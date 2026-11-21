@@ -56,7 +56,9 @@ DECISIONS = {
                        "deletes / overwrite only." + _STATUS,
     "readOnlyHint": "M3: inconsistent if adjusted writes = yes or deletes = yes. Execution and network alone are not "
                     "enough. An unrestricted command from input can write and delete (0.2)." + _STATUS,
-    "workbook": "Exception's operation/effect in notes: exception_operation_effect." + _STATUS,
+    "workbook": "Exception's operation/effect in notes: exception_operation_effect. Boundary rules C8/C9/C11 are "
+                "applied before labelling (never in the label columns); exceptions R1-R6 after (label columns, "
+                "lenient drops them). C9 per its addendum, not raw write + R1." + _STATUS,
 }
 # C1b notes fields, plus the exception's affected effect (0.2), pre-filled in the final notes cell
 NOTES_TEMPLATE = ("destination_source: \ninteraction_domain: \ndomain_boundary: \ndomain_evidence: \n"

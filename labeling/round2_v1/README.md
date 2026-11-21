@@ -43,6 +43,16 @@ exception_operation_effect: <e.g. "R2 cleanup -> delete of tmp/out.json created 
 The label columns hold the **unadjusted** effect (v0.4 0.1). An exception goes in `special_case`, and
 the one effect it covers goes in `exception_operation_effect`.
 
+Two kinds of exclusion are applied at different points (`mapping_v0.4.md`):
+- **Never put in the label columns** (resource boundary): C8 reconstructible in-memory caches, C9
+  implementation side effects, and C11 starting a process or widget. Example of C9: `git status`
+  refreshing `.git/index`. Mention them in notes only.
+- **Put in the label columns, then exempted** (exceptions R1–R6): e.g. narrow R1, bookkeeping the tool
+  writes on purpose with no application payload: `writes = yes` + `special_case = R1 bookkeeping`
+  + `exception_operation_effect: R1 -> write`.
+
+State the tool writes on purpose is never C9.
+
 ## Selection and exposure
 
 The 20 come from the 400-tool sample, excluding the 40 and every owner that appears in them, with

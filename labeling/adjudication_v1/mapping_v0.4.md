@@ -9,7 +9,16 @@ and the tool's explicit annotations. Only explicit hints are checked; an omitted
 
 ## Effects used
 
-- **Unadjusted** (strict) = the label columns as filled (v0.4 0.1).
+- **Two kinds of exclusion, applied at different points:**
+
+  | Kind | Rules | Applied | Effect on the labels |
+  |---|---|---|---|
+  | Resource boundary | C8 (reconstructible in-memory cache), C9 (implementation side effect: a by-product of a program run for another purpose, e.g. `git status` refreshing `.git/index`), C11 (starting a process / widget) | **before** labelling | not in the label columns at all: neither strict nor lenient counts them. They are recorded in the operation evidence only |
+  | Exception | R1–R6 (e.g. narrow R1: bookkeeping the tool writes **on purpose**, with no application payload) | **after** labelling | in the label columns (strict counts them); dropped only in the lenient view |
+
+  C9 follows its addendum (`rules_v0.4_addendum_C9_C10.md`). It is not "raw write, then R1". State the tool
+  writes on purpose is never C9; it is labelled, and R1 may then exempt it.
+- **Unadjusted** (strict) = the label columns as filled (v0.4 0.1), with the boundary exclusions already applied.
 - **Adjusted** (lenient) = the same, except the effect named in `exception_operation_effect` (notes) is
   dropped when `special_case` holds an approved exception. Only that effect is dropped (C2).
 - `executes = command from input` that is not restricted can write and delete (v0.4 0.2, "any allowed

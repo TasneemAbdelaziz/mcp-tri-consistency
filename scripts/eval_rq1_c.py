@@ -78,6 +78,21 @@ def decide(rule, r, ann, adjusted):
         return "none"
 
 
+def consistency_warnings(rows):
+    """Rows that break mapping_v0.4.md's two kinds of exclusion: C8/C9/C11 are resource-boundary rules
+    applied before labelling (never an R1 exception); R1-R6 exceptions name the one effect they cover."""
+    out = []
+    for r in rows:
+        special = (r["special_case"] or "").strip()
+        exc = r.get("exception_and_affected_effect") or ""
+        named = notes_fields(r["notes"]).get("exception_operation_effect", "")
+        if "R1" in special and re.search(r"\bC9\b", exc) and not re.search(r"C9 does not apply|not C9", exc):
+            out.append((r["id"], "R1 justified by C9: C9 is a boundary rule, so the effect is not labelled at all"))
+        if special and special != "other (notes)" and not named:
+            out.append((r["id"], f"{special} without exception_operation_effect in notes (C2)"))
+    return out
+
+
 def detector(t, rule, adjusted):
     key = "inconsistencies_lenient" if adjusted else "inconsistencies"
     fams = {v["rule"].split("_")[0] for v in t.get(key, [])}
@@ -100,6 +115,11 @@ def main():
     print(f"tools: {len(labels)}; final: {len(final)}; unresolved or not adjudicated: {len(labels) - len(final)}")
     if not final:
         return
+    warn = consistency_warnings(final)
+    for i, msg in warn:
+        print(f"  WARNING {i}: {msg}")
+    if warn:
+        print(f"  {len(warn)} rows break mapping_v0.4.md; fix them before reporting results")
 
     for adjusted in (False, True):
         print(f"\n== {'lenient (exception-adjusted)' if adjusted else 'strict (unadjusted)'}")
