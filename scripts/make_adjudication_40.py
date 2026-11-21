@@ -47,6 +47,17 @@ TO_FREEZE = [
     ("0.2", "workbook", "Keep existing enum values unchanged [...] put the affected operation/effect and justification "
      "in `notes`, or adopt a separately versioned operation-evidence sheet."),
 ]
+_STATUS = " [mapping_v0.4.md; approved by Tasneem 2026-11-21; Menna: pending]"
+DECISIONS = {
+    "openWorldHint": "M1: inconsistent if interaction_domain = open; none if closed; unresolved otherwise. "
+                     "The network destination does not decide it." + _STATUS,
+    "destructiveHint": "M2 (only if readOnlyHint is not true): inconsistent if adjusted deletes = yes, or writes = yes "
+                       "with write_mode modifying / overwrite (MCP: only additive updates). Sensitivity M2b: "
+                       "deletes / overwrite only." + _STATUS,
+    "readOnlyHint": "M3: inconsistent if adjusted writes = yes or deletes = yes. Execution and network alone are not "
+                    "enough. An unrestricted command from input can write and delete (0.2)." + _STATUS,
+    "workbook": "Exception's operation/effect in notes: exception_operation_effect." + _STATUS,
+}
 # C1b notes fields, plus the exception's affected effect (0.2), pre-filled in the final notes cell
 NOTES_TEMPLATE = ("destination_source: \ninteraction_domain: \ndomain_boundary: \ndomain_evidence: \n"
                   "exception_operation_effect: ")
@@ -169,7 +180,7 @@ def rules_sheet(wb):
     ws = wb.create_sheet("rules")
     ws.append(["v0.4 rule", "topic", "what v0.4 says (quoted)", "decision"])
     for r in TO_FREEZE:
-        ws.append([*r, ""])
+        ws.append([*r, DECISIONS.get(r[1], "")])
         for c in ws[ws.max_row]:
             c.alignment = Alignment(wrap_text=True, vertical="top")
         ws.cell(ws.max_row, 4).fill = FINAL
