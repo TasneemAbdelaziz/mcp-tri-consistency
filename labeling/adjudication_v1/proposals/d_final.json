@@ -1,19 +1,19 @@
 [
  {
   "n": 1,
-  "polarity": "affirmed",
-  "scope": "other",
+  "polarity": "not_stated",
+  "scope": "",
   "actor": "tool",
   "condition": "",
-  "mode": "additive",
+  "mode": "",
   "world": "",
-  "evidence": "Spawn an interactive terminal widget in a tmux split pane.",
+  "evidence": "",
   "needs_review": "no",
-  "notes": "resource: tmux split-pane widget that survives the call",
-  "rules": "v0.4 D4 (C7 boundary), D1",
-  "interpretation": "Explicit creation of a surviving widget by the tool.",
+  "notes": "runtime lifecycle only: 'Spawn an interactive terminal widget in a tmux split pane.' (C11); nothing stored is described",
+  "rules": "v0.4 D4 + addendum C11",
+  "interpretation": "Starting a widget is runtime lifecycle, not a write claim.",
   "status": "final",
-  "reason": "D4: explicit creation of a surviving session/widget can affirm write. Menna's label."
+  "reason": "C11: creating a process or widget is not a write by itself; the description says nothing is stored. Changed from the earlier proposal (Menna's affirmed) to Tasneem's not_stated."
  },
  {
   "n": 2,

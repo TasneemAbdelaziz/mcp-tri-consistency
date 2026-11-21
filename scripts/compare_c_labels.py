@@ -16,6 +16,7 @@ import openpyxl
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from eval_c_detector import human_inconsistencies, record  # noqa: E402
+from eval_rq1_c import decide  # noqa: E402
 
 COLUMNS = ["writes", "write_mode", "deletes", "executes", "network", "could_not_trace"]
 # the yes/no view of each column, for PABAK
@@ -31,6 +32,8 @@ def load(path):
 
 def kappa(pairs):
     n = len(pairs)
+    if not n:
+        return float("nan"), float("nan")
     po = sum(a == b for a, b in pairs) / n
     ca, cb = Counter(a for a, _ in pairs), Counter(b for _, b in pairs)
     pe = sum(ca[k] * cb[k] for k in ca) / n / n
@@ -72,6 +75,22 @@ def main():
     print(f"  same decision: {agree}/{len(ids)}")
     for d in dis:
         print("  ", d[0], d[1], "A:", d[2], "B:", d[3])
+
+    # the frozen mapping (mapping_v0.4.md), lenient: one decision per tool x applicable rule
+    print("\nDecisions under mapping_v0.4 (lenient; inconsistent / none / unresolved)")
+    for rule in ("M1", "M2", "M3"):
+        pairs = []
+        for i in ids:
+            ann = record(A[i]["repo"], A[i]["tool"])["annotations"]
+            da, db = decide(rule, A[i], ann, True), decide(rule, B[i], ann, True)
+            if da is not None:
+                pairs.append((da, db))
+        if not pairs:
+            print(f"  {rule}: no tool with this hint")
+            continue
+        po, k = kappa(pairs)
+        print(f"  {rule}: n={len(pairs)} agreement {po:.2f} kappa {k:.2f}   "
+              f"A {dict(Counter(a for a, _ in pairs))}  B {dict(Counter(b for _, b in pairs))}")
     if args.show:
         print("\nColumn disagreements:")
         for i in ids:
