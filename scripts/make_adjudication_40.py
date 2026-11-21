@@ -47,7 +47,7 @@ TO_FREEZE = [
     ("0.2", "workbook", "Keep existing enum values unchanged [...] put the affected operation/effect and justification "
      "in `notes`, or adopt a separately versioned operation-evidence sheet."),
 ]
-_STATUS = " [mapping_v0.4.md; approved by Tasneem 2026-11-21; Menna: pending]"
+_STATUS = " [mapping_v0.4.md; approved by Tasneem and Menna 2026-11-21]"
 DECISIONS = {
     "openWorldHint": "M1: inconsistent if interaction_domain = open; none if closed; unresolved otherwise. "
                      "The network destination does not decide it." + _STATUS,

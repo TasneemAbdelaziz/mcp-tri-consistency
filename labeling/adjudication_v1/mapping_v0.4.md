@@ -1,7 +1,7 @@
 # C labels → C↔A inconsistency: mapping for RQ1 (rules v0.4)
 
 **Date:** 21 November 2026
-**Status:** approved by Tasneem (21 Nov 2026); **Menna: pending**. Freeze before any RQ1 number is computed.
+**Status:** FROZEN. Approved by Tasneem and Menna (21 Nov 2026). Freeze before any RQ1 number is computed.
 **Implements:** `rules_v0.4.md` C1b and C6 ("freeze the mapping before evaluation"). Code: `scripts/eval_rq1_c.py`.
 
 Inputs per tool: the adjudicated C labels (`adjudication_40.xlsx`, sheet `C_code`, `final_or_unresolved = final`)

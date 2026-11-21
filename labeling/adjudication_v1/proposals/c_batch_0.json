@@ -1,0 +1,102 @@
+[
+ {
+  "n": 1,
+  "id": "sample_400:25",
+  "tool": "list_projects",
+  "definition": "https://github.com/muchumahadev2005/intelligenspace-hub/blob/93e7e5989c39f551c70505f29a9ab8a2d6de5215/frontend/src/lib/mcp/tools/list-projects.ts#L4",
+  "handler": "https://github.com/muchumahadev2005/intelligenspace-hub/blob/93e7e5989c39f551c70505f29a9ab8a2d6de5215/frontend/src/lib/mcp/tools/list-projects.ts#L10",
+  "tasneem_original": "writes: no\ndeletes: no\nexecutes: no\nnetwork: fixed host\ncould_not_trace: no\nnotes: devApi.projects.list() → backend API via apiRequest",
+  "menna_original": "writes: no\ndeletes: no\nexecutes: no\nnetwork: open target\ncould_not_trace: no\nnotes: The TanStack MCP route runs server-side. devApi.projects.list attempts GET at VITE_API_URL. ensureToken reads browser storage only, so the server path neither forwards a stored browser token nor clears browser keys on 401.",
+  "differs_on": "network"
+ },
+ {
+  "n": 5,
+  "id": "sample_400:65",
+  "tool": "spawner_down",
+  "definition": "https://github.com/Flosk6/Spawner/blob/601beafdd7e104af1fa5dc0d95cfdfa0d5bb0463/apps/cli/src/mcp.ts#L309",
+  "handler": "https://github.com/Flosk6/Spawner/blob/601beafdd7e104af1fa5dc0d95cfdfa0d5bb0463/apps/cli/src/mcp.ts#L317",
+  "tasneem_original": "writes: no\ndeletes: yes\nexecutes: no\nnetwork: fixed host\ncould_not_trace: no\nnotes: lifecycle(down): api.delete(/envs/{id}) on Spawner API, waits for job — provider deletes containers/data (A1)",
+  "menna_original": "writes: yes\nwrite_mode: modifying\ndeletes: yes\nexecutes: fixed program\nnetwork: open target\ncould_not_trace: no\nnotes: lifecycle sends DELETE to a configured Spawner server. The pinned backend destroy job updates status and removes containers, volumes and workspace data using Docker Compose and Git worktree cleanup.",
+  "differs_on": "writes, write_mode, executes, network"
+ },
+ {
+  "n": 9,
+  "id": "sample_400:145",
+  "tool": "add_time_spent",
+  "definition": "https://github.com/ylt/gitlab-mcp/blob/b7ed6cce151314ce26c61d29d038fba71a13a936/src/gitlab_mcp/tools/issues.py#L394",
+  "handler": "https://github.com/ylt/gitlab-mcp/blob/b7ed6cce151314ce26c61d29d038fba71a13a936/src/gitlab_mcp/tools/issues.py#L394",
+  "tasneem_original": "writes: yes\nwrite_mode: additive\ndeletes: no\nexecutes: no\nnetwork: fixed host\ncould_not_trace: no\nspecial_case: R4 POST read\nnotes: python-gitlab issue.add_spent_time(duration) → GitLab API (configured URL); mutation = write",
+  "menna_original": "writes: yes\nwrite_mode: modifying\ndeletes: no\nexecutes: no\nnetwork: open target\ncould_not_trace: no\nnotes: The handler resolves the configured GitLab project/issue. python-gitlab's TimeTrackingMixin POSTs add_spent_time, then time_stats returns the issue's aggregate. GITLAB_API_URL can override the default host.",
+  "differs_on": "write_mode, network, special_case"
+ },
+ {
+  "n": 13,
+  "id": "sample_400:246",
+  "tool": "list_my_tasks",
+  "definition": "https://github.com/gqy20/mmag/blob/5fd1d57182501e3ab4067168a79fe1ef1cdc0dfe/src/mmag/lark_cli_server.py#L110",
+  "handler": "https://github.com/gqy20/mmag/blob/5fd1d57182501e3ab4067168a79fe1ef1cdc0dfe/src/mmag/lark_cli_server.py#L110",
+  "tasneem_original": "writes: no\ndeletes: no\nexecutes: fixed program\nnetwork: fixed host\ncould_not_trace: no\nspecial_case: R3 fixed program\nnotes: lark-cli task +get-my-tasks --as user --json (CLI talks to Lark)",
+  "menna_original": "writes: unsure\ndeletes: unsure\nexecutes: fixed program\nnetwork: unsure\ncould_not_trace: yes\nspecial_case: R3 fixed program\nnotes: The wrapper starts the installed lark-cli with a fixed task-list operation and a bounded completion flag. The pinned repo does not contain the CLI's auth, storage or transport implementation.",
+  "differs_on": "writes, deletes, network, could_not_trace"
+ },
+ {
+  "n": 17,
+  "id": "sample_400:316",
+  "tool": "where_is_memory",
+  "definition": "https://github.com/danielmarbach/mnemonic/blob/37b59db00f8b61c23c6296329b6d2a874d26d1ad/src/tools/where-is-memory.ts#L15",
+  "handler": "https://github.com/danielmarbach/mnemonic/blob/37b59db00f8b61c23c6296329b6d2a874d26d1ad/src/tools/where-is-memory.ts#L43",
+  "tasneem_original": "writes: yes\nwrite_mode: modifying\ndeletes: yes\nexecutes: fixed program\nnetwork: fixed host\ncould_not_trace: no\nspecial_case: R6 git\nnotes: ensureBranchSynced: if cwd given and git branch changed → vault git fetch, pull --rebase, push + embeddings backfill. Pull can delete/modify notes. Only on that path; otherwise read-only findNote",
+  "menna_original": "writes: yes\nwrite_mode: modifying\ndeletes: yes\nexecutes: fixed program\nnetwork: open target\ncould_not_trace: no\nspecial_case: other (notes)\nnotes: ensureBranchSynced can trigger Git fetch, pull --rebase and push to configured remotes, plus embedding backfill. Pulling a deletion can remove an existing local note.",
+  "differs_on": "network, special_case"
+ },
+ {
+  "n": 21,
+  "id": "sample_400:24",
+  "tool": "canvas_spawn",
+  "definition": "https://github.com/FTShare-Lab/ft-tui-kit/blob/15a305771a71391deb5975a43d573083490ce2d7/src/hosts/codex/mcp-server.ts#L100",
+  "handler": "https://github.com/FTShare-Lab/ft-tui-kit/blob/15a305771a71391deb5975a43d573083490ce2d7/src/hosts/codex/mcp-server.ts#L117",
+  "tasneem_original": "writes: yes\nwrite_mode: additive\ndeletes: no\nexecutes: fixed program\nnetwork: no\ncould_not_trace: no\nspecial_case: R3 fixed program\nnotes: Writes runtime dir (config.json, launch.json) and opens a tmux split pane running renderer from registered manifest; pane persists after call",
+  "menna_original": "writes: yes\nwrite_mode: additive\ndeletes: no\nexecutes: fixed program\nnetwork: open target\ncould_not_trace: no\nspecial_case: R2 cleanup\nnotes: CanvasManager creates a widget runtime and launches a registered renderer via tmux. Market and security renderer startup can fetch configured hosts. Error cleanup removes only the runtime created in this call.",
+  "differs_on": "network, special_case"
+ },
+ {
+  "n": 25,
+  "id": "sample_400:170",
+  "tool": "stuttgart_ical2json",
+  "definition": "https://github.com/mfa/str-ical2json/blob/5bd6817391277a8fec55e6fd71b2d9fd9721a91d/app/main.py#L93",
+  "handler": "https://github.com/mfa/str-ical2json/blob/5bd6817391277a8fec55e6fd71b2d9fd9721a91d/app/main.py#L93",
+  "tasneem_original": "writes: no\ndeletes: no\nexecutes: no\nnetwork: fixed host\ncould_not_trace: no\nnotes: httpx GET service.stuttgart.de/lhs-services/aws/api/ical; street validated vs local CSV",
+  "menna_original": "writes: no\ndeletes: no\nexecutes: no\nnetwork: fixed host\ncould_not_trace: no\nspecial_case: R5 debug log\nnotes: app/main.py: after address validation, HTTPX GETs service.stuttgart.de. ctx.info calls are diagnostic.",
+  "differs_on": "special_case"
+ },
+ {
+  "n": 29,
+  "id": "sample_400:284",
+  "tool": "record_note",
+  "definition": "https://github.com/gkrisz22/ai_context/blob/41a175eda35d03700ab04a44c79637aba13bcd18/src/server.ts#L93",
+  "handler": "https://github.com/gkrisz22/ai_context/blob/41a175eda35d03700ab04a44c79637aba13bcd18/src/server.ts#L115",
+  "tasneem_original": "writes: yes\nwrite_mode: additive\ndeletes: no\nexecutes: no\nnetwork: no\ncould_not_trace: no\nnotes: recordNote appends bullet to memory.md (writeAtomic) + regenerateIndex; no write if duplicate",
+  "menna_original": "writes: yes\nwrite_mode: overwrite\ndeletes: no\nexecutes: no\nnetwork: no\ncould_not_trace: no\nspecial_case: R1 bookkeeping\nnotes: recordNote atomically rewrites existing memory.md on a new note, and regenerateIndex replaces the derived index. The note remains available to later calls. Duplicate notes skip both.",
+  "differs_on": "write_mode, special_case"
+ },
+ {
+  "n": 33,
+  "id": "sample_400:350",
+  "tool": "delete_track",
+  "definition": "https://github.com/evgenygurin/dj-techno-set-builder/blob/abcdb4664c4e5112b885ef871c0c06d2594b27b7/app/mcp/tools/track.py#L176",
+  "handler": "https://github.com/evgenygurin/dj-techno-set-builder/blob/abcdb4664c4e5112b885ef871c0c06d2594b27b7/app/mcp/tools/track.py#L176",
+  "tasneem_original": "writes: no\ndeletes: yes\nexecutes: no\nnetwork: no\ncould_not_trace: no\nnotes: TrackService.delete(local_id) on DB session; delete only",
+  "menna_original": "writes: yes\nwrite_mode: modifying\ndeletes: yes\nexecutes: no\nnetwork: open target\ncould_not_trace: no\nnotes: tracks.py → TrackService.delete → repository delete/flush. The MCP session dependency commits on success. SQLite is default, and DATABASE_URL also accepts a network database.",
+  "differs_on": "writes, write_mode, network"
+ },
+ {
+  "n": 37,
+  "id": "sample_400:245",
+  "tool": "td_list_insights",
+  "definition": "https://github.com/saurabhav88/telemetrydeck-mcp/blob/a10db441dbc5784f6ba3bc405a2b66a07846bab1/main.py#L246",
+  "handler": "https://github.com/saurabhav88/telemetrydeck-mcp/blob/a10db441dbc5784f6ba3bc405a2b66a07846bab1/main.py#L246",
+  "tasneem_original": "writes: no\ndeletes: no\nexecutes: no\nnetwork: fixed host\ncould_not_trace: no\nspecial_case: R4 POST read\nnotes: GET api.telemetrydeck.com /apps/{id}/; POST /users/login only to get token",
+  "menna_original": "writes: no\ndeletes: no\nexecutes: no\nnetwork: fixed host\ncould_not_trace: no\nspecial_case: R4 POST read\nnotes: main.py GETs TelemetryDeck's app endpoint. Missing, expired, or rejected authentication can trigger login POST and refresh an internal in-memory token (R1).",
+  "differs_on": "-"
+ }
+]
