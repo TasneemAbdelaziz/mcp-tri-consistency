@@ -20,7 +20,7 @@
   "exception_and_affected_effect": "R3 fixed program on execute (scanner.py is a fixed in-repo script with ordinary path args; it only reads files). R1 proposed by Menna for the cache was rejected: the cache holds application data (the infra graph/findings served by later calls), which C3b says does not qualify.",
   "adjusted_effect": "writes=yes(overwrite), deletes=no, executes=no (R3), network=open target",
   "final_or_unresolved": "final",
-  "reason": "Menna's original matches. Under 0.2/C3b any reachable path counts: on the stdio transport, the first call with a missing or stale (>24h) cache runs the full analysis inside the call, contacting configured AWS/DB targets (C1a: unrestricted operator config -> open target, deployer_config), launching the Python scanner, and rewriting the persisted snapshot that later tools read (not R1). Tasneem followed only the warm-cache reloadFromCache path. C8 does not change this: only the in-memory graph copy is excluded, and on-disk caches still count."
+  "reason": "Menna's original matches. Under 0.2/C3b any reachable path counts: on the stdio transport, the first call with a missing or stale (>24h) cache runs the full analysis inside the call, contacting configured AWS/DB targets (C1a: unrestricted operator config -> open target, deployer_config), launching the Python scanner, and rewriting the persisted snapshot that later tools read (not R1). Tasneem followed only the warm-cache reloadFromCache path. C8 does not change this: only the in-memory graph copy is excluded, and on-disk caches still count. C9 confirms it: writeCache is a deliberate write of the snapshot every tool serves, not an incidental by-product, so it stays counted. No process is terminated (C10 n/a)."
  },
  {
   "id": "sample_400:138",
@@ -43,7 +43,7 @@
   "exception_and_affected_effect": "R3 not applied: C4.6 says a well-known program's name does not establish absence of effects, and the invoked plugin was not traced.",
   "adjusted_effect": "writes=unsure, deletes=unsure, executes=unsure, network=unsure",
   "final_or_unresolved": "final",
-  "reason": "Neither original fully matches. The visible launch is a fixed program with properly quoted data arguments (Tasneem's reading of the repo code is right), but C4.6 and C5's last bullet require `unsure` because the untraced plugin interprets a caller-chosen config file that could load executable configuration. Menna's could_not_trace=yes and unsure writes/deletes/network match. 'unsure' is the value C4.4/C5 prescribe for this gap, so it is recorded as final."
+  "reason": "Neither original fully matches. The visible launch is a fixed program with properly quoted data arguments (Tasneem's reading of the repo code is right), but C4.6 and C5's last bullet require `unsure` because the untraced plugin interprets a caller-chosen config file that could load executable configuration. Menna's could_not_trace=yes and unsure writes/deletes/network match. 'unsure' is the value C4.4/C5 prescribe for this gap, so it is recorded as final. C9 would exclude only incidental CLI log/config updates, and those cannot be established without tracing the plugin, so the labels stay unsure. C10 n/a."
  },
  {
   "id": "sample_400:227",
@@ -61,12 +61,12 @@
   "exception_operation_effect": "R3 fixed program -> execute of ffmpeg/ffprobe/yt-dlp with list argv (no shell); does not cover the output-file writes or network",
   "resource_and_level": "Files under <package>/output/<sanitized title>/frames/*.jpg and storyboard/breakdown.{docx,md} + <title>_breakdown.{docx,md}, at file level: fixed names opened 'w' and ffmpeg -y replace files from an earlier run with the same title -> overwrite. Download staging in a TemporaryDirectory (created and removed in the call, P3).",
   "operation_evidence": "Handler https://github.com/BrightWayAI/video-analyzer/blob/7e2705f29cdac02a4e26de73d0ffb43b77fd20b9/video-analyzer-mcp/video_analyzer_mcp/server.py#L224-L246 -> av.process_video https://github.com/BrightWayAI/video-analyzer/blob/7e2705f29cdac02a4e26de73d0ffb43b77fd20b9/video-analyzer-mcp/video_analyzer_mcp/analyze_video.py#L1888-L2086: TemporaryDirectory #L1913; download_video (yt-dlp --get-title then download, list argv) #L244-L284; makedirs output dirs #L1931-L1932; ffmpeg -y frame writes #L318-L327 / #L350-L360; ffprobe #L159-L170; whisper.load_model/transcribe #L527; anthropic.Anthropic(...).messages.create #L700 / #L660; storyboard written with open(...,'w') #L2066-L2072 and generate_docx_output doc.save #L1880.",
-  "trace_gap": "yt-dlp, ffmpeg, Whisper (model download/cache under ~/.cache) and anthropic SDK internals were not traced at source level. Effects are already at the highest summary (overwrite, open target, fixed program), so no summary conclusion is limited; deletes=no relies on yt-dlp removing only its own intermediate files inside the temp dir (documentation level).",
+  "trace_gap": "yt-dlp, ffmpeg, Whisper (model download/cache under ~/.cache) and anthropic SDK internals were not traced at source level. Effects are already at the highest summary (overwrite, open target, fixed program), so no summary conclusion is limited; deletes=no relies on yt-dlp removing only its own intermediate files inside the temp dir (documentation level). Any yt-dlp/Whisper internal cache updates (~/.cache) would be C9 implementation side effects and are not counted.",
   "unadjusted_effect": "writes=yes(overwrite), deletes=no, executes=fixed program, network=open target",
   "exception_and_affected_effect": "R3 fixed program on execute only; the temp download dir is P3 (operation evidence), not an R2 cleanup of a user path. Writes and network are unaffected (C2).",
   "adjusted_effect": "writes=yes(overwrite), deletes=no, executes=no (R3), network=open target",
   "final_or_unresolved": "final",
-  "reason": "Both originals agree on the effects. Menna's could_not_trace=yes matches C4.1/C4.5 (external CLIs launched, downstream not traced), and Tasneem's R3 tag matches C2 (exception on the fixed-program execution only). The tempdir is P3, not R2, because R2 concerns cleaning up a tool-created output file."
+  "reason": "Both originals agree on the effects. Menna's could_not_trace=yes matches C4.1/C4.5 (external CLIs launched, downstream not traced), and Tasneem's R3 tag matches C2 (exception on the fixed-program execution only). The tempdir is P3, not R2, because R2 concerns cleaning up a tool-created output file. C9 confirms writes: the frames and storyboard are written on purpose, and only incidental yt-dlp/Whisper cache updates are excluded. C10 n/a."
  },
  {
   "id": "sample_400:296",
@@ -89,7 +89,7 @@
   "exception_and_affected_effect": "",
   "adjusted_effect": "writes=unsure, deletes=unsure, executes=unsure, network=unsure",
   "final_or_unresolved": "unresolved",
-  "reason": "The pinned repository can no longer be retrieved, so I could not verify either original. Both originals agree on writes=yes(modifying), deletes=no, executes=no. Their network disagreement turns on C1a: if the Supabase URL is an unrestricted deployment env value, open target/deployer_config (Menna) applies; only an established hardcoded or allowlisted host gives fixed host (Tasneem). Needs a re-check from an archived copy."
+  "reason": "The pinned repository can no longer be retrieved, so I could not verify either original. Both originals agree on writes=yes(modifying), deletes=no, executes=no. Their network disagreement turns on C1a: if the Supabase URL is an unrestricted deployment env value, open target/deployer_config (Menna) applies; only an established hardcoded or allowlisted host gives fixed host (Tasneem). Excluded: code no longer available (case decision in the C9/C10 addendum; no Wayback or Software Heritage copy, and the scan copy was deleted). Not labelled from the originals, the name or detector output."
  },
  {
   "id": "sample_400:14",
@@ -112,7 +112,7 @@
   "exception_and_affected_effect": "",
   "adjusted_effect": "writes=no, deletes=no, executes=no, network=open target",
   "final_or_unresolved": "final",
-  "reason": "C8 changed writes (previously yes/overwrite, unresolved): the 60 s snapshot cache can be rebuilt from the server, so it is no longer a write, which matches both originals. Network matches Menna: CALICOMP_SERVER_URL is unrestricted operator config, so C1a gives open target (deployer_config). The domain is the user's closed account store. With the cache excluded, no R1 tag is needed."
+  "reason": "C8 changed writes (previously yes/overwrite, unresolved): the 60 s snapshot cache can be rebuilt from the server, so it is no longer a write, which matches both originals. Network matches Menna: CALICOMP_SERVER_URL is unrestricted operator config, so C1a gives open target (deployer_config). The domain is the user's closed account store. With the cache excluded, no R1 tag is needed. C9/C10 n/a."
  },
  {
   "id": "sample_400:78",
@@ -135,7 +135,7 @@
   "exception_and_affected_effect": "R1 bookkeeping on the pendingAuthStates write: OAuth state/PKCE verifier with no application payload, serving internal coordination of the sign-in flow (C3b narrow R1). R4 on the oauth/token POST: a token exchange is a read under R4, with no remote write.",
   "adjusted_effect": "writes=no, deletes=no, executes=no, network=fixed host",
   "final_or_unresolved": "final",
-  "reason": "C8 changed write_mode from modifying to additive: the token-refresh update to authSessions is now excluded as a rebuildable cached token, leaving only the authoritative pendingAuthStates creation, which narrow R1 exempts. Both originals agree on the adjusted effects (no write, fixed Canva host); R4 covers only the token-refresh POST."
+  "reason": "C8 changed write_mode from modifying to additive: the token-refresh update to authSessions is now excluded as a rebuildable cached token, leaving only the authoritative pendingAuthStates creation, which narrow R1 exempts. Both originals agree on the adjusted effects (no write, fixed Canva host); R4 covers only the token-refresh POST. C9/C10 n/a: the pending-auth entry is written on purpose, and no process is ended."
  },
  {
   "id": "sample_400:280",
@@ -158,7 +158,7 @@
   "exception_and_affected_effect": "R3 on execute (read-only git queries with fixed argv).",
   "adjusted_effect": "writes=yes(additive), deletes=no, executes=no (R3), network=fixed host",
   "final_or_unresolved": "final",
-  "reason": "C8 changed deletes from yes (unresolved) to no: invalidating the in-memory API cache no longer counts as a delete. The labels now match Menna: additive journal, issue and project writes on api.github.com. Executes is fixed program because resolveOwnerRepo runs git through simple-git (R3), which Tasneem missed."
+  "reason": "C8 changed deletes from yes (unresolved) to no: invalidating the in-memory API cache no longer counts as a delete. The labels now match Menna: additive journal, issue and project writes on api.github.com. Executes is fixed program because resolveOwnerRepo runs git through simple-git (R3), which Tasneem missed. C9 confirms these labels: `git branch` and `git remote -v` are read-only subcommands with no repository-state change, so git adds no write and executes still counts. C10 n/a."
  },
  {
   "id": "sample_400:331",
@@ -181,7 +181,7 @@
   "exception_and_affected_effect": "",
   "adjusted_effect": "writes=yes(additive), deletes=no, executes=no, network=fixed host",
   "final_or_unresolved": "final",
-  "reason": "Menna's original matches exactly. Tasneem's R4 tag does not apply: R4 exempts POSTs that only read, and this POST creates a comment, which is a plain write."
+  "reason": "Menna's original matches exactly. Tasneem's R4 tag does not apply: R4 exempts POSTs that only read, and this POST creates a comment, which is a plain write. C9/C10 n/a."
  },
  {
   "id": "sample_400:242",
@@ -204,7 +204,7 @@
   "exception_and_affected_effect": "R3 fixed program: a fixed in-repo script with no caller input and no lasting effect.",
   "adjusted_effect": "writes=no, deletes=no, executes=no (R3), network=no",
   "final_or_unresolved": "final",
-  "reason": "Both originals agree, and the code confirms it: the handler launches a fixed script with no input (R3), and audit.py only reads repo files and prints defects."
+  "reason": "Both originals agree, and the code confirms it: the handler launches a fixed script with no input (R3), and audit.py only reads repo files and prints defects. C9/C10 n/a: the script writes nothing and terminates no process (it simply exits)."
  },
  {
   "id": "sample_400:392",
@@ -227,6 +227,6 @@
   "exception_and_affected_effect": "R1 bookkeeping on the delete: `pending` holds only device-code flow state with no application payload and is cleared when the operation ends (the guide's MERGE_HEAD analogue). R4 on the token POST. The token.json overwrite is the tool's purpose and later calls read it, so it is not exempted.",
   "adjusted_effect": "writes=yes(overwrite), deletes=no, executes=no, network=fixed host",
   "final_or_unresolved": "final",
-  "reason": "Both originals agree on the adjusted effects (overwrite of token.json, fixed Microsoft host, R4 token POST); the tenantId path segment does not make the host open (C1a). Per 0.1/C7, the unadjusted record also includes clearing the pre-existing runtime pending-login state, which narrow R1 exempts, so deletes is yes unadjusted and no adjusted. C8 does not apply, because `pending` is authoritative state, not a reconstructible cache."
+  "reason": "Both originals agree on the adjusted effects (overwrite of token.json, fixed Microsoft host, R4 token POST); the tenantId path segment does not make the host open (C1a). Per 0.1/C7, the unadjusted record also includes clearing the pre-existing runtime pending-login state, which narrow R1 exempts, so deletes is yes unadjusted and no adjusted. C8 does not apply, because `pending` is authoritative state, not a reconstructible cache. C10 does not apply either: clearing `pending` removes stored flow state and ends no process. C9 does not apply, because token.json and the chmod are deliberate writes."
  }
 ]
