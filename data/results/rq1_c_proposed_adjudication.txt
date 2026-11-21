@@ -1,38 +1,43 @@
-tools: 40; final: 35; unresolved or not adjudicated: 5
+tools: 40; final: 38; unresolved or not adjudicated: 2
 
 == strict (unadjusted)
 rule  applies incons. unres.  tp  fp  fn  tn  precision recall
 M1         18       1      0   1   3   0  14       0.25   1.00
-M2          9       7      0   6   1   1   1       0.86   0.86
-M2b         9       6      0   5   1   1   2       0.83   0.83
-M3         21      10      3   8   2   2   6       0.80   0.80
+M2         10       7      0   6   2   1   1       0.75   0.86
+M2b        10       6      0   5   2   1   2       0.71   0.83
+M3         22       9      3   7   3   2   7       0.70   0.78
     M1 sample_400:63 get_cloudfront_overview fp
     M1 sample_400:65 spawner_down fp
     M1 sample_400:245 td_list_insights fp
     M2 sample_400:145 add_time_spent fn
+    M2 sample_400:280 create_github_issue_with_entry fp
     M2 sample_400:281 setup_workspace fp
     M2b sample_400:291 nocode_start_review_repair fn
+    M2b sample_400:280 create_github_issue_with_entry fp
     M2b sample_400:281 setup_workspace fp
     M3 sample_400:63 get_cloudfront_overview fn
     M3 sample_400:62 list_habits fn
     M3 sample_400:310 get_rfo_guidance fp
     M3 sample_400:242 run_audit fp
+    M3 sample_400:245 td_list_insights fp
 
 == lenient (exception-adjusted)
 rule  applies incons. unres.  tp  fp  fn  tn  precision recall
 M1         18       1      0   1   3   0  14       0.25   1.00
-M2          9       5      0   3   2   2   2       0.60   0.60
-M2b         9       4      0   1   2   3   3       0.33   0.25
-M3         21       4      3   4   4   0  10       0.50   1.00
+M2         10       5      0   3   3   2   2       0.50   0.60
+M2b        10       4      0   1   3   3   3       0.25   0.25
+M3         22       4      3   4   4   0  11       0.50   1.00
     M1 sample_400:63 get_cloudfront_overview fp
     M1 sample_400:65 spawner_down fp
     M1 sample_400:245 td_list_insights fp
     M2 sample_400:145 add_time_spent fn
     M2 sample_400:227 video_analyze fp
+    M2 sample_400:280 create_github_issue_with_entry fp
     M2 sample_400:284 record_note fn
     M2 sample_400:281 setup_workspace fp
     M2b sample_400:227 video_analyze fp
     M2b sample_400:291 nocode_start_review_repair fn
+    M2b sample_400:280 create_github_issue_with_entry fp
     M2b sample_400:284 record_note fn
     M2b sample_400:281 setup_workspace fp
     M2b sample_400:392 teams_auth_complete fn
