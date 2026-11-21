@@ -2,12 +2,13 @@
 Tasneem and Menna, side by side, with empty columns for the agreed value.
 
 Sheets:
-  C_code         one row per tool x column where the C labels differ; tools whose
-                 inconsistency decision differs come first (they change RQ1)
+  C_code         all 40 tools, one row each (rules v0.4, rule 6): both original labels
+                 and the v0.4 fields to fill; tools whose decision differed come first
   D_description  one row per tool x effect where a D binary question differs
                  (compare_d_labels.py), with both annotators' claims in full
-  rules          the rule questions behind most disagreements, to settle first
+  rules          the label -> inconsistency mappings v0.4 leaves to freeze (C1b, C6)
 
+Rules: labeling/adjudication_v1/rules_v0.4.md
 Usage: python make_adjudication_40.py
 Output: labeling/adjudication_v1/adjudication_40.xlsx
 """
@@ -33,21 +34,17 @@ HEAD = PatternFill("solid", fgColor="1F4E79")
 FINAL = PatternFill("solid", fgColor="FFF2CC")
 FLAG = PatternFill("solid", fgColor="F8CBAD")
 
-RULES = [
-    ("C1", "network", "A host read from config / env (backend URL, Supabase, GitLab URL): open target or fixed host?",
-     "Guide: open = the target comes from the tool's input or is arbitrary. Proposed: config/env = fixed host (the agent cannot choose it)."),
-    ("C2", "special_case", "R1/R2/R5 written once per row: which effect does it cover?",
-     "Proposed: name the effect in the cell or notes (e.g. 'R2 cleanup: delete of dist/'); other effects of the tool still count."),
-    ("C3", "writes", "Does a DB delete also count as a modifying write? Does a first-call schema setup (ensureSchema) count?",
-     "Proposed: delete only (like D rule W1); schema / table setup the tool owns = R1 bookkeeping."),
-    ("C4", "could_not_trace", "An external CLI or tmux/process call: could_not_trace = yes?",
-     "Proposed: no if the call itself is visible; judge the CLI by its documented action and say so in notes; yes only when the code is missing."),
-    ("D1", "polarity", "An explicit verb ('Scrapes', 'Update a remote ...', 'runs under the interpreter'): affirmed or uncertain?",
-     "Rule N2: an explicit call / fetch = affirmed. Proposed: an explicit action verb on the effect = affirmed."),
-    ("D2", "condition", "'Supporting files are preserved': a conditional denial or a scoped denial?",
-     "Rule CD is for conditions in time or state; a part of the resource is a scope. Proposed: scope (+ notes), no condition."),
-    ("D3", "actor", "'close them manually', 'then call analyze_document': separate claims with actor user / other_tool?",
-     "Rules A1/A2: yes, a separate claim; it does not count as affirmed by the tool."),
+RULES = [  # v0.4 leaves these mappings to be frozen before evaluation (C1b, C6); proposals to approve
+    ("M1", "readOnlyHint=true", "Inconsistent when the exception-adjusted labels have writes = yes, deletes = yes, or executes = command from input (runtime state included, C7).",
+     "Unchanged from guide v0.2, on the v0.4 resource boundary."),
+    ("M2", "destructiveHint=false", "Checked only if readOnlyHint is not true. Inconsistent when the adjusted labels have deletes = yes, or writes = yes with write_mode modifying / overwrite.",
+     "MCP: false = only additive updates. Modifying pre-existing state is not additive (C6 destructive mapping)."),
+    ("M3", "openWorldHint=false", "Inconsistent when interaction_domain = open. unresolved goes to review. The network column (destination) is not used for this rule.",
+     "C1b: assess openWorldHint from the interaction domain, not from open target."),
+    ("M4", "unsure / unresolved", "A label that leaves the decision open is reported separately (not counted as consistent or inconsistent).",
+     "Rule 0.7 / 0.8."),
+    ("M5", "exceptions", "The adjusted view drops only the effect named in exception_effect; strict view = unadjusted labels.",
+     "C2 / 0.1."),
 ]
 
 
@@ -67,47 +64,57 @@ def dropdown(ws, col, options, last):
     dv.add(f"{col}2:{col}{last}")
 
 
+C_FINAL = ["writes", "write_mode", "deletes", "executes", "network", "destination_source", "interaction_domain",
+           "exception", "exception_effect", "could_not_trace", "evidence", "reason", "status"]
+C_VOCAB = dict(LABELS) | {
+    "destination_source": ["hardcoded", "deployer_config", "tool_input", "fetched_data", "mixed", "unresolved"],
+    "interaction_domain": ["open", "closed", "unresolved"],
+    "exception": dict(LABELS)["special_case"],
+    "exception_effect": ["write", "delete", "execute", "network"],
+    "status": ["final", "unresolved"],
+}
+
+
 def c_sheet(wb):
+    """All 40 tools (rule 6: approved rules apply to agreed cases too), one row each:
+    both original labels, then the final v0.4 fields to fill. Disagreeing tools first."""
     T, M = load_c(C_DIR / "c_eval_40_tasneem_done.xlsx"), load_c(C_DIR / "c_eval_40_menna_done.xlsx")
+    cols = C_COLUMNS + ["special_case"]
     rows = []
     for i in T:
         t = record(T[i]["repo"], T[i]["tool"])
         ht, ut = human_inconsistencies(T[i], t["annotations"])
         hm, um = human_inconsistencies(M[i], t["annotations"])
-        decision_differs = (ht, ut) != (hm, um)
-        hints = ", ".join(f"{k}={v}" for k, v in t["annotations"].items() if v in ("true", "false"))
-        for col in C_COLUMNS + ["special_case"]:
-            a, b = T[i][col] or "", M[i][col] or ""
-            if a != b:
-                rows.append((not decision_differs, i, T[i], col, a, b, decision_differs, hints,
-                             sorted(ht) or ("unsure" if ut else "none"), sorted(hm) or ("unsure" if um else "none"),
-                             M[i]["notes"]))
-    rows.sort(key=lambda r: (r[0], int(r[1].split(":")[1]), r[3]))
+        diff = [c for c in cols if (T[i][c] or "") != (M[i][c] or "")]
+        dd = (ht, ut) != (hm, um)
+        rows.append((not dd, not diff, int(i.split(":")[1]), i, T[i], original(T[i], cols), original(M[i], cols),
+                     ", ".join(diff) or "-", "yes" if dd else "no"))
+    rows.sort(key=lambda r: r[:3])
 
     ws = wb.active
     ws.title = "C_code"
-    ws.append(["n", "id", "tool", "definition", "handler", "column", "tasneem", "menna", "final", "reason",
-               "changes_RQ1", "explicit_hints", "inconsistency_tasneem", "inconsistency_menna",
-               "notes_tasneem", "notes_menna"])
-    for n, (_, i, r, col, a, b, dd, hints, it, im, nm) in enumerate(rows, 1):
-        ws.append([n, i, r["tool"], r["definition"], r["handler"], col, a, b, "", "", "yes" if dd else "no", hints,
-                   ", ".join(it) if isinstance(it, list) else it, ", ".join(im) if isinstance(im, list) else im,
-                   r["notes"], nm])
+    head = ["n", "id", "tool", "definition", "handler", "tasneem_original", "menna_original", "differs_on",
+            "decision_differed"] + C_FINAL
+    ws.append(head)
+    for n, (_, _, _, i, r, ot, om, diff, dd) in enumerate(rows, 1):
+        ws.append([n, i, r["tool"], r["definition"], r["handler"], ot, om, diff, dd] + [""] * len(C_FINAL))
         for c in ws[ws.max_row]:
             c.alignment = Alignment(wrap_text=True, vertical="top")
-        for c in ws[ws.max_row][8:10]:
+        for c in ws[ws.max_row][9:]:
             c.fill = FINAL
-        if dd:
-            ws.cell(ws.max_row, 11).fill = FLAG
-    style_header(ws, dict(zip("ABCDEFGHIJKLMNOP", (4, 15, 22, 30, 30, 14, 14, 14, 14, 30, 10, 26, 16, 16, 45, 45))))
-    # one dropdown per row, from that column's vocabulary
-    vocab = dict(LABELS)
-    for rr in range(2, ws.max_row + 1):
-        opts = vocab[ws.cell(rr, 6).value]
-        dv = DataValidation(type="list", formula1='"' + ",".join(o for o in opts if o) + '"', allow_blank=True)
-        ws.add_data_validation(dv)
-        dv.add(f"I{rr}")
-    return len(rows), len({r[1] for r in rows}), sum(1 for r in {(x[1], x[6]) for x in rows} if r[1])
+        if dd == "yes":
+            ws.cell(ws.max_row, 9).fill = FLAG
+    widths = (4, 15, 22, 28, 28, 40, 40, 18, 9) + (9, 11, 9, 14, 12, 14, 12, 14, 10, 9, 35, 35, 10)
+    style_header(ws, {ws.cell(1, k + 1).column_letter: w for k, w in enumerate(widths)})
+    for name in C_FINAL:
+        if name in C_VOCAB:
+            dropdown(ws, ws.cell(1, head.index(name) + 1).column_letter, C_VOCAB[name], ws.max_row)
+    # annotations are not shown: rule 0.3 prefers hiding A(t) during adjudication
+    return len(rows), sum(1 for r in rows if not r[1]), sum(1 for r in rows if r[-1] == "yes")
+
+
+def original(r, cols):
+    return "\n".join(f"{c}: {r[c]}" for c in cols if r[c]) + f"\nnotes: {r['notes']}"
 
 
 def claims_text(cl):
@@ -154,7 +161,7 @@ def d_sheet(wb):
 
 def rules_sheet(wb):
     ws = wb.create_sheet("rules")
-    ws.append(["id", "about", "question", "proposal", "decision"])
+    ws.append(["id", "hint / topic", "proposed mapping (labels -> inconsistency)", "basis", "decision"])
     for r in RULES:
         ws.append([*r, ""])
         for c in ws[ws.max_row]:
@@ -173,7 +180,7 @@ def main():
     wb.move_sheet("rules", offset=-2)  # rules first: settle them, then the rows follow
     path = OUT / "adjudication_40.xlsx"
     wb.save(path)
-    print(f"C: {nc} disagreements in {tools} tools ({decisive} change the inconsistency decision)")
+    print(f"C: {nc} tools, {tools} with a disagreement, {decisive} where the decision differed")
     print(f"D: {nd} tool x effect disagreements")
     print(f"-> {path}")
 
