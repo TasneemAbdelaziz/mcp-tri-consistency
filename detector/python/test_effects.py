@@ -200,6 +200,34 @@ def test_r3_fixed_vs_dynamic_command(tmp_path):
     assert kinds(tools["shell"]) == {"execute_dynamic"} and tools["shell"]["inconsistencies_lenient"]
 
 
+def test_r3_interpreter_and_which_resolve_a_fixed_program(tmp_path):
+    # rules v0.4 C5: a predetermined program with data arguments is fixed; caller-supplied code is not
+    tools = analyze(tmp_path, '''
+        import asyncio, shutil, subprocess, sys
+        @mcp.tool(annotations={"readOnlyHint": True})
+        def audit():
+            subprocess.run([sys.executable, "mcp/audit.py"], capture_output=True)
+        @mcp.tool(annotations={"readOnlyHint": True})
+        def mod():
+            subprocess.run([sys.executable, "-m", "pip", "list"])
+        @mcp.tool(annotations={"readOnlyHint": True})
+        async def curl(url):
+            exe = shutil.which("curl")
+            await asyncio.create_subprocess_exec(exe, "--silent", url)
+        @mcp.tool(annotations={"readOnlyHint": True})
+        def code(src):
+            subprocess.run([sys.executable, "-c", src])
+        @mcp.tool(annotations={"readOnlyHint": True})
+        def anyprog(name):
+            subprocess.run([shutil.which(name), "--version"])
+    ''')
+    for name in ("audit", "mod", "curl"):
+        assert kinds(tools[name]) == {"execute_fixed"}, name
+        assert tools[name]["inconsistencies_lenient"] == [], name
+    assert kinds(tools["code"]) == {"execute_dynamic"}
+    assert kinds(tools["anyprog"]) == {"execute_dynamic"}
+
+
 def test_r4_post_to_search_or_graphql_query(tmp_path):
     tools = analyze(tmp_path, '''
         import requests

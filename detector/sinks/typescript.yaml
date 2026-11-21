@@ -52,15 +52,28 @@ delete:
   - del
 
 execute:
-  - child_process.*
-  - execa.*
+  # the launching functions only: a trailing ".*" would also match methods on the
+  # returned process (spawnSync(...).stdout.trimEnd(), child.kill()), which run nothing new
+  - child_process.exec
+  - child_process.execSync
+  - child_process.execFile
+  - child_process.execFileSync
+  - child_process.spawn
+  - child_process.spawnSync
+  - child_process.fork
+  - execa.execa
+  - execa.execaSync
+  - execa.execaCommand
+  - execa.execaCommandSync
+  - execa.execaNode
+  - execa.$
   - execa
   - shelljs.exec
   - eval
   - vm.*
   - Function                  # new Function(...)
   - cross-spawn
-  - cross-spawn.*
+  - cross-spawn.sync
 
 network:
   - fetch

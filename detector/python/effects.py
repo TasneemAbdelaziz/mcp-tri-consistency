@@ -318,10 +318,41 @@ def call_text(call, ctx, depth=2):
     return " ".join(parts).lower()
 
 
+def fixed_executable(node, ctx):
+    """True when `node` names a predetermined program: a literal, shutil.which("literal"),
+    or a variable assigned from one of those."""
+    if isinstance(node, ast.Name) and node.id in ctx.assigned:
+        node = ctx.assigned[node.id]
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return bool(node.value.strip())
+    return (isinstance(node, ast.Call) and call_name(node).split(".")[-1] == "which"
+            and bool(node.args) and isinstance(node.args[0], ast.Constant))
+
+
+def is_sys_executable(node):
+    return isinstance(node, ast.Attribute) and node.attr == "executable" \
+        and isinstance(node.value, ast.Name) and node.value.id == "sys"
+
+
+def fixed_argv(elts, ctx):
+    """argv as a list: a fixed program, or this interpreter running a fixed script / module.
+    `sys.executable -c <code>` is fixed only when the code is a literal (C5)."""
+    if is_sys_executable(elts[0]):
+        if len(elts) < 2 or not isinstance(elts[1], ast.Constant):
+            return False
+        if elts[1].value == "-c":
+            return len(elts) > 2 and isinstance(elts[2], ast.Constant)
+        return True
+    return fixed_executable(elts[0], ctx)
+
+
 def fixed_program(call, ctx):
-    """True when the program a subprocess call runs is a literal (its arguments may vary)."""
+    """True when the program a subprocess call runs is predetermined (its arguments may vary)."""
     if not call.args:
         return False
+    # exec-style calls take the program as the first positional argument
+    if call_name(call).split(".")[-1].startswith("create_subprocess_exec"):
+        return fixed_argv(call.args, ctx)
     arg = call.args[0]
     for _ in range(2):  # follow `cmd = [...]` once, and split(f"prog ...")
         if isinstance(arg, ast.Name) and arg.id in ctx.assigned:
@@ -331,7 +362,7 @@ def fixed_program(call, ctx):
     if isinstance(arg, ast.Constant) and isinstance(arg.value, str):
         return bool(arg.value.strip())
     if isinstance(arg, (ast.List, ast.Tuple)) and arg.elts:
-        return isinstance(arg.elts[0], ast.Constant)
+        return fixed_argv(arg.elts, ctx)
     if isinstance(arg, ast.JoinedStr) and arg.values:
         first = arg.values[0]
         return isinstance(first, ast.Constant) and bool(str(first.value).split())

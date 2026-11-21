@@ -76,6 +76,23 @@ test("axios verbs and child_process", () => {
   assert.deepEqual(ex, ["execute_dynamic", "execute_fixed"]);
 });
 
+test("methods on a child process's result are not new executions", () => {
+  const t = analyze({ "s.ts": `
+    import { spawnSync, spawn } from "child_process";
+    server.registerTool("status", { annotations: { readOnlyHint: true } }, async () => {
+      const r = spawnSync("git", ["status", "--porcelain"]);
+      const out = r.stdout.toString().trimEnd();
+      const child = spawn("git", ["log"]);
+      child.stdout.on("data", d => d);
+      child.kill();
+      return out;
+    });` });
+  const ex = t.status.effects.filter(e => e.category === "execute");
+  assert.deepEqual(new Set(ex.map(e => e.sink)), new Set(["child_process.spawnSync", "child_process.spawn"]));
+  assert.ok(ex.every(e => e.kind === "execute_fixed"));
+  assert.deepEqual(t.status.inconsistencies_lenient, []);
+});
+
 test("SQL and ORM chains", () => {
   const t = analyze({ "s.ts": `
     server.registerTool("q", { annotations: { readOnlyHint: true } }, async () => {
