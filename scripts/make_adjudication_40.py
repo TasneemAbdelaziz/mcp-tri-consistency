@@ -2,11 +2,14 @@
 Tasneem and Menna, side by side, with empty columns for the agreed value.
 
 Sheets:
-  C_code         all 40 tools, one row each (rules v0.4, rule 6): both original labels
-                 and the v0.4 fields to fill; tools whose decision differed come first
+  C_code         all 40 tools, one row each (v0.4 rule 6): both original labels, the
+                 final labels in the existing columns and enums (0.2) with the C1b notes
+                 fields, and the section 9 case record; tools whose decision differed first
   D_description  one row per tool x effect where a D binary question differs
-                 (compare_d_labels.py), with both annotators' claims in full
-  rules          the label -> inconsistency mappings v0.4 leaves to freeze (C1b, C6)
+                 (compare_d_labels.py), both annotators' claims, the final claim in the
+                 D columns, and the section 9 case record
+  rules          what v0.4 says must be fixed before evaluation, quoted, with an
+                 empty decision column (no mapping is proposed here)
 
 Rules: labeling/adjudication_v1/rules_v0.4.md
 Usage: python make_adjudication_40.py
@@ -34,18 +37,23 @@ HEAD = PatternFill("solid", fgColor="1F4E79")
 FINAL = PatternFill("solid", fgColor="FFF2CC")
 FLAG = PatternFill("solid", fgColor="F8CBAD")
 
-RULES = [  # v0.4 leaves these mappings to be frozen before evaluation (C1b, C6); proposals to approve
-    ("M1", "readOnlyHint=true", "Inconsistent when the exception-adjusted labels have writes = yes, deletes = yes, or executes = command from input (runtime state included, C7).",
-     "Unchanged from guide v0.2, on the v0.4 resource boundary."),
-    ("M2", "destructiveHint=false", "Checked only if readOnlyHint is not true. Inconsistent when the adjusted labels have deletes = yes, or writes = yes with write_mode modifying / overwrite.",
-     "MCP: false = only additive updates. Modifying pre-existing state is not additive (C6 destructive mapping)."),
-    ("M3", "openWorldHint=false", "Inconsistent when interaction_domain = open. unresolved goes to review. The network column (destination) is not used for this rule.",
-     "C1b: assess openWorldHint from the interaction domain, not from open target."),
-    ("M4", "unsure / unresolved", "A label that leaves the decision open is reported separately (not counted as consistent or inconsistent).",
-     "Rule 0.7 / 0.8."),
-    ("M5", "exceptions", "The adjusted view drops only the effect named in exception_effect; strict view = unadjusted labels.",
-     "C2 / 0.1."),
+# What v0.4 says must be fixed before evaluation, quoted; the decision is the annotators'
+TO_FREEZE = [
+    ("C1b", "openWorldHint", "Assess `openWorldHint` using interaction-domain evidence, not a direct equivalence with "
+     "`open target`. Network presence alone is also insufficient. Freeze the mapping before evaluation."),
+    ("C6", "destructiveHint", "Do not equate destructive behavior only with physical file overwrite or only with "
+     "full-record deletion. [...] Freeze the project's operational mapping separately from mode aggregation."),
+    ("-", "readOnlyHint", "Not addressed in v0.4 (labeling/guide.md v0.2 has the current rule)."),
+    ("0.2", "workbook", "Keep existing enum values unchanged [...] put the affected operation/effect and justification "
+     "in `notes`, or adopt a separately versioned operation-evidence sheet."),
 ]
+# C1b notes fields, plus the exception's affected effect (0.2), pre-filled in the final notes cell
+NOTES_TEMPLATE = ("destination_source: \ninteraction_domain: \ndomain_boundary: \ndomain_evidence: \n"
+                  "exception_operation_effect: ")
+# section 9 case record
+CASE_RECORD = ["guide_version_rules", "resource_and_level", "operation_evidence", "trace_gap",
+               "unadjusted_effect", "exception_and_affected_effect", "adjusted_effect", "final_or_unresolved",
+               "reason", "reviewers_date"]
 
 
 def style_header(ws, widths):
@@ -64,15 +72,7 @@ def dropdown(ws, col, options, last):
     dv.add(f"{col}2:{col}{last}")
 
 
-C_FINAL = ["writes", "write_mode", "deletes", "executes", "network", "destination_source", "interaction_domain",
-           "exception", "exception_effect", "could_not_trace", "evidence", "reason", "status"]
-C_VOCAB = dict(LABELS) | {
-    "destination_source": ["hardcoded", "deployer_config", "tool_input", "fetched_data", "mixed", "unresolved"],
-    "interaction_domain": ["open", "closed", "unresolved"],
-    "exception": dict(LABELS)["special_case"],
-    "exception_effect": ["write", "delete", "execute", "network"],
-    "status": ["final", "unresolved"],
-}
+C_FINAL = [name for name, _ in LABELS] + ["notes"]  # existing columns and enums (0.2)
 
 
 def c_sheet(wb):
@@ -94,21 +94,22 @@ def c_sheet(wb):
     ws = wb.active
     ws.title = "C_code"
     head = ["n", "id", "tool", "definition", "handler", "tasneem_original", "menna_original", "differs_on",
-            "decision_differed"] + C_FINAL
+            "decision_differed"] + C_FINAL + CASE_RECORD
     ws.append(head)
     for n, (_, _, _, i, r, ot, om, diff, dd) in enumerate(rows, 1):
-        ws.append([n, i, r["tool"], r["definition"], r["handler"], ot, om, diff, dd] + [""] * len(C_FINAL))
+        ws.append([n, i, r["tool"], r["definition"], r["handler"], ot, om, diff, dd]
+                  + [""] * (len(C_FINAL) - 1) + [NOTES_TEMPLATE, "v0.4: "] + [""] * (len(CASE_RECORD) - 1))
         for c in ws[ws.max_row]:
             c.alignment = Alignment(wrap_text=True, vertical="top")
         for c in ws[ws.max_row][9:]:
             c.fill = FINAL
         if dd == "yes":
             ws.cell(ws.max_row, 9).fill = FLAG
-    widths = (4, 15, 22, 28, 28, 40, 40, 18, 9) + (9, 11, 9, 14, 12, 14, 12, 14, 10, 9, 35, 35, 10)
+    widths = (4, 15, 22, 28, 28, 40, 40, 18, 9) + (9, 11, 9, 14, 12, 14, 9, 34) + (14, 18, 34, 22, 18, 24, 18, 12, 30, 14)
     style_header(ws, {ws.cell(1, k + 1).column_letter: w for k, w in enumerate(widths)})
-    for name in C_FINAL:
-        if name in C_VOCAB:
-            dropdown(ws, ws.cell(1, head.index(name) + 1).column_letter, C_VOCAB[name], ws.max_row)
+    for name, options in LABELS:
+        dropdown(ws, ws.cell(1, head.index(name) + 1).column_letter, options, ws.max_row)
+    dropdown(ws, ws.cell(1, head.index("final_or_unresolved") + 1).column_letter, ["final", "unresolved"], ws.max_row)
     # annotations are not shown: rule 0.3 prefers hiding A(t) during adjudication
     return len(rows), sum(1 for r in rows if not r[1]), sum(1 for r in rows if r[-1] == "yes")
 
@@ -142,32 +143,37 @@ def d_sheet(wb):
             rows.append((key, diff, claims_text(a), claims_text(b)))
 
     ws = wb.create_sheet("D_description")
-    ws.append(["n", "tool_id", "server", "tool", "description", "effect", "differs_on", "tasneem", "menna",
-               "final_polarity", "final_actor", "final_scope", "final_condition", "final_evidence", "reason"])
+    # final claim in the D columns and vocabulary, then the section 9 case record
+    final = ["polarity", "scope", "actor", "condition", "mode", "world", "evidence", "needs_review", "notes"]
+    record_cols = ["guide_version_rules", "interpretation", "final_or_unresolved", "reason", "reviewers_date"]
+    head = ["n", "tool_id", "server", "tool", "description", "effect", "differs_on", "tasneem", "menna"] + final + record_cols
+    ws.append(head)
     for n, (key, diff, ta, mb) in enumerate(rows, 1):
         server, tool, d = desc[key[0]]
-        ws.append([n, key[0], server, tool, d, key[1], ", ".join(diff), ta, mb, "", "", "", "", "", ""])
+        ws.append([n, key[0], server, tool, d, key[1], ", ".join(diff), ta, mb] + [""] * len(final)
+                  + ["v0.4: "] + [""] * (len(record_cols) - 1))
         for c in ws[ws.max_row]:
             c.alignment = Alignment(wrap_text=True, vertical="top")
-        for c in ws[ws.max_row][9:15]:
+        for c in ws[ws.max_row][9:]:
             c.fill = FINAL
-    style_header(ws, dict(zip("ABCDEFGHIJKLMNO", (4, 15, 20, 20, 60, 9, 20, 45, 45, 12, 11, 12, 18, 30, 30))))
+    widths = (4, 15, 20, 20, 60, 9, 20, 45, 45) + (12, 12, 11, 18, 10, 9, 30, 9, 25) + (14, 30, 12, 30, 14)
+    style_header(ws, {ws.cell(1, k + 1).column_letter: w for k, w in enumerate(widths)})
     last = ws.max_row
-    dropdown(ws, "J", VOCAB["polarity"], last)
-    dropdown(ws, "K", VOCAB["actor"], last)
-    dropdown(ws, "L", VOCAB["scope"], last)
+    for name, options in VOCAB.items():
+        dropdown(ws, ws.cell(1, head.index(name) + 1).column_letter, options, last)
+    dropdown(ws, ws.cell(1, head.index("final_or_unresolved") + 1).column_letter, ["final", "unresolved"], last)
     return len(rows)
 
 
 def rules_sheet(wb):
     ws = wb.create_sheet("rules")
-    ws.append(["id", "hint / topic", "proposed mapping (labels -> inconsistency)", "basis", "decision"])
-    for r in RULES:
+    ws.append(["v0.4 rule", "topic", "what v0.4 says (quoted)", "decision"])
+    for r in TO_FREEZE:
         ws.append([*r, ""])
         for c in ws[ws.max_row]:
             c.alignment = Alignment(wrap_text=True, vertical="top")
-        ws.cell(ws.max_row, 5).fill = FINAL
-    style_header(ws, {"A": 5, "B": 14, "C": 60, "D": 70, "E": 40})
+        ws.cell(ws.max_row, 4).fill = FINAL
+    style_header(ws, {"A": 9, "B": 16, "C": 90, "D": 50})
     ws.freeze_panes = "A2"
 
 
