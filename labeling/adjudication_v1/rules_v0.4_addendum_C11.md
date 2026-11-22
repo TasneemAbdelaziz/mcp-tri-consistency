@@ -1,8 +1,8 @@
 # Rules v0.4, addendum C11: creating a process, session or widget
 
 **Date:** 21 November 2026
-**Status:** chosen by Claude at Tasneem's request (21 Nov 2026), to resolve the open point in addendum C10;
-**Tasneem and Menna: to confirm**. It applies to all 40 tools (v0.4 rule 6).
+**Status:** APPROVED by Tasneem and Menna (23 Nov 2026); first chosen by Claude at Tasneem's request (21 Nov 2026) to resolve the open point in addendum C10.
+It applies to all 40 tools (v0.4 rule 6).
 
 ## The problem
 

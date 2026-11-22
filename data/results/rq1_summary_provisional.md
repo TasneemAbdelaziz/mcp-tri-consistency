@@ -1,8 +1,8 @@
 # RQ1 (C↔A detector), provisional results on the 40 evaluation tools
 
 **Date:** 21 November 2026. **Status: PROVISIONAL.** The adjudicated labels were *proposed by Claude*
-under rules v0.4 + addenda C8–C11 and have not yet been reviewed by the annotators. C8–C11 still need
-Menna's approval, and C11 still needs both annotators to confirm it. Do not report these numbers as final.
+under the frozen rules (`labeling/adjudication_v1/rules_v1.0_FROZEN.md`; C8–C11 approved 23 Nov 2026)
+and have not yet been reviewed by the annotators. Do not report these numbers as final.
 
 ## 1. Agreement before adjudication (independent labels; kept as is, rule 0.4)
 
@@ -79,7 +79,7 @@ How often each annotator matches the proposed final C labels (39 tools):
 
 ## 4. Next
 
-1. The annotators review `adjudication_40_proposed.xlsx`, and Menna approves C8–C11.
+1. The annotators review `adjudication_40_proposed.xlsx`.
 2. **Round 2** (`labeling/round2_v1/`): 20 new tools, labelled independently under the frozen rules.
    `compare_c_labels.py` and `compare_d_labels.py` give κ, including the M1–M3 decisions.
 3. Final RQ1 = `eval_rq1_c.py` on the reviewed workbook.

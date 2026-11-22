@@ -1,7 +1,7 @@
 # Rules v0.4, addendum C8: in-memory caches
 
 **Date:** 21 November 2026
-**Status:** proposed by Tasneem; **Menna: pending**. It applies to all 40 tools (v0.4 rule 6).
+**Status:** APPROVED by Tasneem and Menna (23 Nov 2026). It applies to all 40 tools (v0.4 rule 6).
 **Why:** while adjudicating the 40, five tools could not be settled because v0.4 does not say whether a
 cache in process memory that outlives the call is an included resource (0.1, C3b, C7).
 

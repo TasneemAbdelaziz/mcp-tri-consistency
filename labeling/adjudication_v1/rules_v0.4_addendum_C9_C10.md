@@ -1,7 +1,7 @@
 # Rules v0.4, addendum C9, C10 and two case decisions
 
 **Date:** 21 November 2026
-**Status:** decided by Tasneem; **Menna: pending**. It applies to all 40 tools (v0.4 rule 6).
+**Status:** APPROVED by Tasneem and Menna (23 Nov 2026). It applies to all 40 tools (v0.4 rule 6).
 **Why:** three tools from the adjudication of the 40 (get_repo_status, linkedin_list_connections, update_task)
 and the open question on canvas_spawn.
 
@@ -33,8 +33,7 @@ Separate the **logical effect** (does the tool change the state the user cares a
   tool removes while stopping still count as delete.
 - This narrows C7: "removing a pre-existing session/widget supports delete" applies only when a stored resource
   is removed, not when a process is ended.
-- **Open:** C7 still counts creating a surviving session or widget as a write. Counting creation but not
-  termination needs a stated reason (MCP_Proposed_Rules.md, D6) or a matching change to creation.
+- Creation was settled by addendum C11 (starting a process or widget is not a write either).
 
 ## Case decisions
 
