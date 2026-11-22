@@ -410,9 +410,60 @@ function effectKind(cat, sink, node, scope) {
   return "plain";
 }
 
+// file flag of a write: writeFile(p, d, { flag }) / writeFile(p, d, "utf8"), createWriteStream(p, { flags }), open(p, "wx")
+const FLAG_ARG = { writeFile: 2, outputFile: 2, writeJson: 2, outputJson: 2, createWriteStream: 1, open: 1 };
+function fileFlag(last, node, scope) {
+  const i = FLAG_ARG[last];
+  const a = i !== undefined && node.arguments && node.arguments[i] && unwrap(node.arguments[i]);
+  if (!a) return null;
+  if (last === "open") { const v = scope.literal(a); return typeof v === "string" ? v : null; }
+  const o = scope.ctx.resolve(a);
+  if (!o || !ts.isObjectLiteralExpression(o)) return null;  // a string here is the encoding
+  const v = scope.literal(scope.ctx.prop(o, last === "createWriteStream" ? "flags" : "flag"));
+  return typeof v === "string" ? v : null;
+}
+
+// existsSync(p) / await exists(p) / pathExists(p): the path text it tests, or null
+const EXISTS = /^(existsSync|exists|pathExists|pathExistsSync|access|accessSync)$/;
+function existsTarget(expr, sf) {
+  let e = unwrap(expr);
+  if (e && e.kind === ts.SyntaxKind.AwaitExpression) e = unwrap(e.expression);
+  if (!e || !ts.isCallExpression(e) || !e.arguments.length) return null;
+  const callee = unwrap(e.expression);
+  const name = ts.isPropertyAccessExpression(callee) ? callee.name.text : ts.isIdentifier(callee) ? callee.text : null;
+  return name && EXISTS.test(name) ? unwrap(e.arguments[0]).getText(sf) : null;
+}
+
+// the write only happens when its target does not exist yet: inside `if (!exists(p))`,
+// or after `if (exists(p)) return / throw / continue` in the same block (rules v0.4 C6)
+function writeIfMissing(node, scope) {
+  const sf = scope.info.sf;
+  const target = node.arguments && node.arguments[0] && unwrap(node.arguments[0]).getText(sf);
+  if (!target) return false;
+  for (let n = node; n && n.parent && !isFn(n); n = n.parent) {
+    const p = n.parent;
+    if (ts.isIfStatement(p) && p.thenStatement === n) {
+      const c = unwrap(p.expression);
+      if (ts.isPrefixUnaryExpression(c) && c.operator === ts.SyntaxKind.ExclamationToken && existsTarget(c.operand, sf) === target) return true;
+    }
+    if (ts.isBlock(p) || ts.isSourceFile(p)) {
+      for (const s of p.statements) {
+        if (s === n) break;
+        const exits = s2 => s2 && (ts.isReturnStatement(s2) || ts.isThrowStatement(s2) || ts.isContinueStatement(s2) ||
+          (ts.isBlock(s2) && s2.statements.length === 1 && exits(s2.statements[0])));
+        if (ts.isIfStatement(s) && !s.elseStatement && exits(s.thenStatement) && existsTarget(s.expression, sf) === target) return true;
+      }
+    }
+  }
+  return false;
+}
+
 function writeMode(sink, node, scope, given) {
   if (given) return given;
   const last = sink.split(".").pop().replace(/Sync$/, "");
+  const flag = fileFlag(last, node, scope);
+  if (flag && /[ax]/.test(flag)) return "additive";  // append, or create only if missing
+  if (own(WRITE_MODE, lower(last)) === "overwrite" && writeIfMissing(node, scope)) return "additive";
   if (/^(fetch|axios|got|ky|node-fetch|undici)/.test(sink) || /client|http|api|request/i.test(sink)) {
     const v = httpVerbOf(node, scope, sink);
     return v === "post" ? "additive" : v === "put" || v === "patch" ? "modifying" : "unknown";

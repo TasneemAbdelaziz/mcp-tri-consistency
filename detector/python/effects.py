@@ -414,7 +414,70 @@ SQL_MODES = {"insert": "additive", "create": "additive", "update": "modifying", 
              "replace": "modifying", "upsert": "modifying", "merge": "modifying"}
 
 
-def write_mode(sink, call, ctx):
+EXISTS_FUNCS = {"exists", "isfile", "is_file", "lexists"}
+
+
+def exists_target(test):
+    """os.path.exists(p) / Path(p).exists() / p.exists(): the tested path's source text, or None."""
+    if not isinstance(test, ast.Call) or not isinstance(test.func, (ast.Attribute, ast.Name)):
+        return None
+    name = test.func.attr if isinstance(test.func, ast.Attribute) else test.func.id
+    if name not in EXISTS_FUNCS:
+        return None
+    if test.args:  # os.path.exists(p)
+        return ast.unparse(test.args[0])
+    if isinstance(test.func, ast.Attribute):  # p.exists(), Path(p).exists()
+        return ast.unparse(test.func.value)
+    return None
+
+
+def write_if_missing(stmts):
+    """id(call) -> path text, for calls that only run while that path does not exist yet:
+    inside `if not exists(p):`, or after `if exists(p): return / raise / continue` in the same block."""
+    out = {}
+
+    def mark(nodes, target):
+        for s in nodes:
+            for n in ast.walk(s):
+                if isinstance(n, ast.Call):
+                    out.setdefault(id(n), set()).add(target)
+
+    def block(body):
+        for i, s in enumerate(body):
+            if isinstance(s, ast.If):
+                t = s.test
+                if isinstance(t, ast.UnaryOp) and isinstance(t.op, ast.Not) and exists_target(t.operand):
+                    mark(s.body, exists_target(t.operand))
+                elif exists_target(t) and not s.orelse and s.body \
+                        and isinstance(s.body[-1], (ast.Return, ast.Raise, ast.Continue)):
+                    mark(body[i + 1:], exists_target(t))
+            for field in ("body", "orelse", "finalbody", "handlers"):
+                inner = getattr(s, field, None)
+                if isinstance(inner, list):
+                    block([x for x in inner if isinstance(x, ast.stmt)] + [y for h in inner if isinstance(h, ast.ExceptHandler) for y in h.body])
+    block(stmts)
+    return out
+
+
+def write_target(sink, call):
+    """source text of the path a write goes to, when it can be read off the call"""
+    if (sink in OPENERS or sink.endswith(".open")) and call.args and not sink.startswith("pathlib.Path"):
+        return ast.unparse(call.args[0])
+    if isinstance(call.func, ast.Attribute):  # p.write_text(...), Path(p).open("w")
+        return ast.unparse(call.func.value)
+    return None
+
+
+def write_mode(sink, call, ctx, guarded=None):
+    mode = write_mode_of_call(sink, call, ctx)
+    if mode == "overwrite" and guarded:
+        target = write_target(sink, call)
+        if target is not None and target in guarded.get(id(call), ()):  # rules v0.4 C6: write if missing
+            return "additive"
+    return mode
+
+
+def write_mode_of_call(sink, call, ctx):
     method = sink.split(".")[-1].lower()
     mod = ctx.info["mod"]
     if sink in OPENERS or sink.endswith(".open"):
@@ -484,6 +547,7 @@ class Analyzer:
         effects = []
         rel = ctx.info["rel"]
         in_handler = handler_calls(stmts)
+        guarded = write_if_missing(stmts)
         for stmt in stmts:
             for node in ast.walk(stmt):
                 if not isinstance(node, ast.Call):
@@ -493,7 +557,7 @@ class Analyzer:
                     effect = {"category": cat, "sink": sink, "confidence": conf, "kind": kind,
                               "file": rel, "line": node.lineno, "path": []}
                     if cat == "write":
-                        effect["mode"] = write_mode(sink, node, ctx)
+                        effect["mode"] = write_mode(sink, node, ctx, guarded)
                     elif cat == "network":
                         effect["world"] = network_world(node, ctx)
                     effects.append(effect)

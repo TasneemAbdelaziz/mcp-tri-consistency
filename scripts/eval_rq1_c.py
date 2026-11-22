@@ -42,9 +42,10 @@ def effects(r, adjusted):
     e = {c: (r[c] or "").strip() for c in ("writes", "write_mode", "deletes", "executes", "network")}
     if adjusted and (r["special_case"] or "").strip():
         named = notes_fields(r["notes"]).get("exception_operation_effect", "").lower()
-        for word, col in EFFECT_WORDS.items():
-            if re.search(rf"\b{word}", named):
-                e[col] = "no"
+        # only the effect each exception names after its arrow ("R2 cleanup -> delete of tmp/x"); the
+        # rest of the text may mention other effects that the exception does NOT cover ("writes still count")
+        for word in re.findall(r"->\s*(write|delete|execute|network)", named):
+            e[EFFECT_WORDS[word]] = "no"
     if e["executes"] == "command from input":  # mapping: an unrestricted command can write and delete
         e["writes"], e["deletes"] = "yes", "yes"
         e["write_mode"] = e["write_mode"] or "unknown"

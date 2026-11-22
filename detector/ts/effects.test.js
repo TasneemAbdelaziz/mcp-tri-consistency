@@ -76,6 +76,27 @@ test("axios verbs and child_process", () => {
   assert.deepEqual(ex, ["execute_dynamic", "execute_fixed"]);
 });
 
+test("write mode: write-if-missing and append / exclusive flags are additive (rules v0.4 C6)", () => {
+  const t = analyze({ "s.ts": `
+    import { writeFile, writeFileSync, existsSync } from "fs";
+    async function writeIfMissing(file, text) { if (!existsSync(file)) await writeFile(file, text, "utf8"); }
+    function saveOnce(p, s) { if (existsSync(p)) return; writeFileSync(p, s); }
+    const nd = { annotations: { readOnlyHint: false, destructiveHint: false } };
+    server.registerTool("init", nd, async ({ dir }) => writeIfMissing(dir + "/README.md", "x"));
+    server.registerTool("once", nd, async ({ p }) => saveOnce(p, "x"));
+    server.registerTool("log", nd, async ({ p }) => writeFileSync(p, "x", { flag: "a" }));
+    server.registerTool("excl", nd, async ({ p }) => writeFileSync(p, "x", { flag: "wx" }));
+    server.registerTool("other", nd, async ({ p, q }) => { if (!existsSync(q)) writeFileSync(p, "x"); });
+    server.registerTool("plain", nd, async ({ p }) => writeFileSync(p, "x", "utf8"));` });
+  for (const name of ["init", "once", "log", "excl"]) {
+    assert.deepEqual(t[name].effects.filter(e => e.category === "write").map(e => e.mode), ["additive"], name);
+    assert.deepEqual(t[name].inconsistencies, [], name);
+  }
+  // a guard on a different path, or no guard, still overwrites
+  assert.deepEqual(rules(t.other), new Set(["nondestructive_but_overwrite"]));
+  assert.deepEqual(rules(t.plain), new Set(["nondestructive_but_overwrite"]));
+});
+
 test("methods on a child process's result are not new executions", () => {
   const t = analyze({ "s.ts": `
     import { spawnSync, spawn } from "child_process";

@@ -200,6 +200,38 @@ def test_r3_fixed_vs_dynamic_command(tmp_path):
     assert kinds(tools["shell"]) == {"execute_dynamic"} and tools["shell"]["inconsistencies_lenient"]
 
 
+def test_write_if_missing_is_additive(tmp_path):
+    # rules v0.4 C6: a write that only happens when the file does not exist adds, it does not overwrite
+    tools = analyze(tmp_path, '''
+        import os
+        from pathlib import Path
+        nd = {"readOnlyHint": False, "destructiveHint": False}
+        @mcp.tool(annotations=nd)
+        def init(path):
+            if not os.path.exists(path):
+                with open(path, "w") as f:
+                    f.write("x")
+        @mcp.tool(annotations=nd)
+        def once(p):
+            target = Path(p)
+            if target.exists():
+                return "exists"
+            target.write_text("x")
+        @mcp.tool(annotations=nd)
+        def other(p, q):
+            if not os.path.exists(q):
+                Path(p).write_text("x")
+        @mcp.tool(annotations=nd)
+        def plain(p):
+            Path(p).write_text("x")
+    ''')
+    for name in ("init", "once"):
+        assert {e["mode"] for e in tools[name]["effects"] if e["category"] == "write"} == {"additive"}, name
+        assert tools[name]["inconsistencies"] == [], name
+    assert [v["rule"] for v in tools["other"]["inconsistencies"]] == ["nondestructive_but_overwrite"]
+    assert [v["rule"] for v in tools["plain"]["inconsistencies"]] == ["nondestructive_but_overwrite"]
+
+
 def test_r3_interpreter_and_which_resolve_a_fixed_program(tmp_path):
     # rules v0.4 C5: a predetermined program with data arguments is fixed; caller-supplied code is not
     tools = analyze(tmp_path, '''
