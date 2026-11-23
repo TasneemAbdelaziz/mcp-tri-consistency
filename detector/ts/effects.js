@@ -49,7 +49,10 @@ const ORM = { create: ["write", "additive"], createMany: ["write", "additive"], 
   update: ["write", "modifying"], updateMany: ["write", "modifying"], upsert: ["write", "modifying"],
   delete: ["delete"], deleteMany: ["delete"], remove: ["delete"], destroy: ["delete"], truncate: ["delete"],
   findMany: ["read"], findUnique: ["read"], findFirst: ["read"], select: ["read"], count: ["read"] };
-const HTTP_RECEIVER = /client|http|api|session|axios|request|fetcher/i;
+// a receiver that looks like an HTTP client: `api`, `client`, `githubApi`, `httpClient` ...,
+// not any name that merely contains "api" (apiNamesById is a Map)
+const HTTP_RECEIVER = /^(api|client|http|https|session|axios|request|fetcher|got|ky)$|(api|client|http|session|fetcher)$/i;
+const OPEN_DOMAIN = CATALOG.open_domain_hosts || [];
 // repos with more source files than this are loaded lazily
 const LAZY_OVER = 300;
 // name-based call resolution: skip names too common to identify one function
@@ -458,12 +461,19 @@ function writeIfMissing(node, scope) {
   return false;
 }
 
+// [mode, basis]: basis says why a file write counts as additive: "flag" (append / exclusive
+// create, enforced when the file is opened) or "exists_check" (only the visible code path;
+// another writer could create the file between check and write, TOCTOU)
 function writeMode(sink, node, scope, given) {
-  if (given) return given;
+  if (given) return [given, null];
   const last = sink.split(".").pop().replace(/Sync$/, "");
   const flag = fileFlag(last, node, scope);
-  if (flag && /[ax]/.test(flag)) return "additive";  // append, or create only if missing
-  if (own(WRITE_MODE, lower(last)) === "overwrite" && writeIfMissing(node, scope)) return "additive";
+  if (flag && /[ax]/.test(flag)) return ["additive", "flag"];
+  if (own(WRITE_MODE, lower(last)) === "overwrite" && writeIfMissing(node, scope)) return ["additive", "exists_check"];
+  return [writeModeOfCall(sink, node, scope, last), null];
+}
+
+function writeModeOfCall(sink, node, scope, last) {
   if (/^(fetch|axios|got|ky|node-fetch|undici)/.test(sink) || /client|http|api|request/i.test(sink)) {
     const v = httpVerbOf(node, scope, sink);
     return v === "post" ? "additive" : v === "put" || v === "patch" ? "modifying" : "unknown";
@@ -471,18 +481,40 @@ function writeMode(sink, node, scope, given) {
   return own(WRITE_MODE, lower(last)) || "unknown";
 }
 
+// process.env.X, or a variable / expression built from it (`process.env.X ?? "..."`)
+function fromEnv(expr, scope, depth = 0) {
+  const e = unwrap(expr);
+  if (!e || depth > 3) return false;
+  if (ts.isPropertyAccessExpression(e) || ts.isElementAccessExpression(e)) return /^process\.env\b/.test(e.expression.getText(scope.info.sf));
+  if (ts.isBinaryExpression(e)) return fromEnv(e.left, scope, depth + 1);
+  if (ts.isIdentifier(e)) {
+    const v = (scope.params && scope.params.get(e.text)) || scope.vars.get(e.text) || scope.ctx.resolve(e);
+    return !!v && v !== e && !v.typeName && fromEnv(v, scope, depth + 1);
+  }
+  return false;
+}
+
+// open = the target comes from data (likely tool input), or is a general open-web service (C1b);
+// config = a host the deployer sets (env), relative = a path on a client's configured base URL,
+// unknown = a fixed host. Only "open" counts as an inconsistency; the others go to review.
 function networkWorld(node, scope) {
   let url = node.arguments && node.arguments[0];
   if (!url) return "unknown";
   let u = unwrap(url);
   if (ts.isObjectLiteralExpression(u)) { const p = scope.ctx.prop(u, "url"); if (!p) return "unknown"; u = unwrap(p); }
+  const text = typeof scope.literal(u) === "string" ? scope.literal(u) : ts.isTemplateExpression(u) ? u.head.text : "";
+  if (OPEN_DOMAIN.some(h => text.includes(h))) return "open";
   if (typeof scope.literal(u) === "string" && !ts.isTemplateExpression(u)) return "unknown";
   if (ts.isTemplateExpression(u)) {
     const head = u.head.text;
     if (/:\/\/[^/]/.test(head)) return "unknown";
-    const first = u.templateSpans[0] && scope.literal(u.templateSpans[0].expression);
+    if (head.startsWith("/")) return "relative";  // `/envs/${id}` on a configured client
+    const span = u.templateSpans[0] && u.templateSpans[0].expression;
+    const first = span && scope.literal(span);
     if (!head && typeof first === "string" && /:\/\//.test(first)) return "unknown";  // `${BASE}/x`
+    if (!head && span && fromEnv(span, scope)) return "config";                       // `${process.env.URL}/x`
   }
+  if (fromEnv(u, scope)) return "config";
   if (ts.isIdentifier(u)) { const v = scope.vars.get(u.text); if (v && !v.typeName && typeof scope.literal(v) === "string") return "unknown"; }
   return "open";
 }
@@ -510,7 +542,11 @@ class Analyzer {
         for (const [cat, sink, confidence, mode] of classify(n, scope)) {
           const e = { category: cat, sink, confidence, kind: effectKind(cat, sink, n, scope),
             file: scope.info.rel, line: line(scope.info.sf, n), path: [] };
-          if (cat === "write") e.mode = writeMode(sink, n, scope, mode);
+          if (cat === "write") {
+            const [m, basis] = writeMode(sink, n, scope, mode);
+            e.mode = m;
+            if (basis) e.mode_basis = basis;
+          }
           if (cat === "network") e.world = networkWorld(n, scope);
           effects.push(e);
         }

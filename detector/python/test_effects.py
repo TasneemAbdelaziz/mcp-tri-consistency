@@ -200,6 +200,43 @@ def test_r3_fixed_vs_dynamic_command(tmp_path):
     assert kinds(tools["shell"]) == {"execute_dynamic"} and tools["shell"]["inconsistencies_lenient"]
 
 
+def test_network_world_config_relative_and_open_services(tmp_path):
+    # rules v0.4 C1b: a deployer-config host or a path on a configured client is not an open target
+    # (review), while a general web-search API is an open domain even at a fixed host
+    tools = analyze(tmp_path, '''
+        import os
+        import httpx
+        import requests
+        cw = {"readOnlyHint": True, "openWorldHint": False}
+        BASE = os.getenv("API_URL")
+        @mcp.tool(annotations=cw)
+        def env(item):
+            requests.get(f"{os.environ['API_URL']}/items/{item}")
+        @mcp.tool(annotations=cw)
+        def envvar(item):
+            requests.get(f"{BASE}/items/{item}")
+        @mcp.tool(annotations=cw)
+        def rel(path):
+            client = httpx.Client(base_url="https://api.x.com")
+            client.request("GET", path)
+        @mcp.tool(annotations=cw)
+        def relf(item):
+            client = httpx.Client(base_url="https://api.x.com")
+            client.get(f"/items/{item}")
+        @mcp.tool(annotations=cw)
+        def search(q):
+            requests.get(f"https://serpapi.com/search?q={q}")
+        @mcp.tool(annotations=cw)
+        def anyurl(url):
+            requests.get(url)
+    ''')
+    for name in ("env", "envvar", "rel", "relf"):
+        assert tools[name]["inconsistencies"] == [], name
+        assert tools[name]["review"], name
+    assert [v["rule"] for v in tools["search"]["inconsistencies"]] == ["closedworld_but_open_network"]
+    assert [v["rule"] for v in tools["anyurl"]["inconsistencies"]] == ["closedworld_but_open_network"]
+
+
 def test_write_if_missing_is_additive(tmp_path):
     # rules v0.4 C6: a write that only happens when the file does not exist adds, it does not overwrite
     tools = analyze(tmp_path, '''
@@ -227,6 +264,7 @@ def test_write_if_missing_is_additive(tmp_path):
     ''')
     for name in ("init", "once"):
         assert {e["mode"] for e in tools[name]["effects"] if e["category"] == "write"} == {"additive"}, name
+        assert {e.get("mode_basis") for e in tools[name]["effects"] if e["category"] == "write"} == {"exists_check"}, name
         assert tools[name]["inconsistencies"] == [], name
     assert [v["rule"] for v in tools["other"]["inconsistencies"]] == ["nondestructive_but_overwrite"]
     assert [v["rule"] for v in tools["plain"]["inconsistencies"]] == ["nondestructive_but_overwrite"]

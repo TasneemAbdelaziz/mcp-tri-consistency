@@ -23,6 +23,7 @@ import argparse
 import ast
 import fnmatch
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -469,12 +470,17 @@ def write_target(sink, call):
 
 
 def write_mode(sink, call, ctx, guarded=None):
+    """(mode, basis). basis says why a file write counts as additive: "flag" (open mode a / x,
+    enforced when the file is opened) or "exists_check" (only the visible code path; another
+    writer could create the file between the check and the write, TOCTOU)."""
     mode = write_mode_of_call(sink, call, ctx)
     if mode == "overwrite" and guarded:
         target = write_target(sink, call)
         if target is not None and target in guarded.get(id(call), ()):  # rules v0.4 C6: write if missing
-            return "additive"
-    return mode
+            return "additive", "exists_check"
+    if mode == "additive" and (sink in OPENERS or sink.endswith(".open")):
+        return mode, "flag"
+    return mode, None
 
 
 def write_mode_of_call(sink, call, ctx):
@@ -493,24 +499,62 @@ def write_mode_of_call(sink, call, ctx):
     return WRITE_MODES.get(method, "unknown")
 
 
+OPEN_DOMAIN = yaml.safe_load(SINKS_FILE.read_text(encoding="utf-8")).get("open_domain_hosts") or []
+RELATIVE_NAMES = re.compile(r"^(path|route|endpoint|subpath|resource)$|_(path|route|endpoint)$", re.I)
+
+
+def from_env(node, ctx, depth=0):
+    """os.environ[...] / os.getenv(...) / os.environ.get(...), or a name or `or` built from one."""
+    if node is None or depth > 3:
+        return False
+    if isinstance(node, ast.Name) and node.id in ctx.assigned:
+        return from_env(ctx.assigned[node.id], ctx, depth + 1)
+    if isinstance(node, ast.Name):  # a module-level name: BASE = os.getenv("API_URL")
+        for stmt in ctx.info["tree"].body:
+            if isinstance(stmt, ast.Assign) and any(isinstance(t, ast.Name) and t.id == node.id for t in stmt.targets):
+                return from_env(stmt.value, ctx, depth + 1)
+        return False
+    if isinstance(node, ast.BoolOp):
+        return from_env(node.values[0], ctx, depth + 1)
+    text = ast.unparse(node)
+    return text.startswith(("os.environ[", "os.environ.get(", "os.getenv(", "environ[", "environ.get(", "getenv("))
+
+
 def network_world(call, ctx):
-    """open = the target comes from data (likely tool input); unknown = a fixed host.
-    A fixed host is not proof of a closed world: one service can expose an open world
-    (review v1.1), so it goes to review rather than counting as consistent."""
+    """open = the target comes from data (likely tool input), or is a general open-web service
+    (rules v0.4 C1b); config = a host the deployer sets (env); relative = a path on a client's
+    configured base URL; unknown = a fixed host. Only "open" counts as an inconsistency: a fixed
+    or configured host is not proof of a closed world, so the others go to review."""
     mod = ctx.info["mod"]
     url = call.args[0] if call.args else next((k.value for k in call.keywords if k.arg in ("url", "uri")), None)
     if isinstance(call.func, ast.Attribute) and call.func.attr == "request" and len(call.args) > 1:
         url = call.args[1]  # request(method, url)
     if url is None:
         return "unknown"
-    if literal_str(mod, url) is not None:
-        return "unknown"
+    lit = literal_str(mod, url)
+    head = None
     if isinstance(url, ast.JoinedStr) and url.values:
         first = url.values[0]
         head = first.value if isinstance(first, ast.Constant) else \
             literal_str(mod, first.value) if isinstance(first, ast.FormattedValue) else None
-        if isinstance(head, str) and "://" in head and head.split("://", 1)[1]:
-            return "unknown"  # f"https://api.x.com/{id}": fixed host
+    shown = lit if lit is not None else head if isinstance(head, str) else ""
+    if any(h in shown for h in OPEN_DOMAIN):
+        return "open"
+    if lit is not None:
+        return "unknown"
+    if isinstance(head, str) and "://" in head and head.split("://", 1)[1]:
+        return "unknown"  # f"https://api.x.com/{id}": fixed host
+    if isinstance(head, str) and head.startswith("/"):
+        return "relative"  # f"/items/{id}" on a client with a base URL
+    if isinstance(url, ast.JoinedStr) and url.values and isinstance(url.values[0], ast.FormattedValue) \
+            and from_env(url.values[0].value, ctx):
+        return "config"  # f"{os.environ['URL']}/x"
+    if from_env(url, ctx):
+        return "config"
+    # client.request("GET", path) / client.get(route) on a client object: a path, not a URL
+    if isinstance(url, ast.Name) and RELATIVE_NAMES.search(url.id) and isinstance(call.func, ast.Attribute) \
+            and not call_name(call).startswith(("requests.", "urllib", "aiohttp.request")):
+        return "relative"
     return "open"
 
 
@@ -557,7 +601,9 @@ class Analyzer:
                     effect = {"category": cat, "sink": sink, "confidence": conf, "kind": kind,
                               "file": rel, "line": node.lineno, "path": []}
                     if cat == "write":
-                        effect["mode"] = write_mode(sink, node, ctx, guarded)
+                        effect["mode"], basis = write_mode(sink, node, ctx, guarded)
+                        if basis:
+                            effect["mode_basis"] = basis
                     elif cat == "network":
                         effect["world"] = network_world(node, ctx)
                     effects.append(effect)

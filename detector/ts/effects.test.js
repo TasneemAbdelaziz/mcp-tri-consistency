@@ -76,6 +76,26 @@ test("axios verbs and child_process", () => {
   assert.deepEqual(ex, ["execute_dynamic", "execute_fixed"]);
 });
 
+test("network world (rules v0.4 C1b): config hosts and relative paths go to review; open services are open", () => {
+  const t = analyze({ "s.ts": `
+    const cw = { annotations: { readOnlyHint: true, openWorldHint: false } };
+    const BASE = process.env.API_URL;
+    const apiNamesById = new Map();
+    server.registerTool("env", cw, async ({ id }) => fetch(\`\${process.env.API_URL}/items/\${id}\`));
+    server.registerTool("envvar", cw, async ({ id }) => fetch(\`\${BASE}/items/\${id}\`));
+    server.registerTool("rel", cw, async ({ id }) => api.get(\`/envs/\${id}\`));
+    server.registerTool("map", cw, async ({ id }) => apiNamesById.get(\`api:aws:\${id}\`));
+    server.registerTool("search", cw, async ({ q }) => fetch(\`https://api.search.brave.com/res/v1/web/search?q=\${q}\`));
+    server.registerTool("input", cw, async ({ url }) => fetch(url));` });
+  for (const name of ["env", "envvar", "rel"]) {
+    assert.deepEqual(t[name].inconsistencies, [], name);
+    assert.equal(t[name].review.length >= 1, true, name);
+  }
+  assert.equal(t.map.effects.filter(e => e.category === "network").length, 0);
+  assert.deepEqual(rules(t.search), new Set(["closedworld_but_open_network"]));
+  assert.deepEqual(rules(t.input), new Set(["closedworld_but_open_network"]));
+});
+
 test("write mode: write-if-missing and append / exclusive flags are additive (rules v0.4 C6)", () => {
   const t = analyze({ "s.ts": `
     import { writeFile, writeFileSync, existsSync } from "fs";
@@ -92,6 +112,11 @@ test("write mode: write-if-missing and append / exclusive flags are additive (ru
     assert.deepEqual(t[name].effects.filter(e => e.category === "write").map(e => e.mode), ["additive"], name);
     assert.deepEqual(t[name].inconsistencies, [], name);
   }
+  // why it is additive: an existence check is open to TOCTOU, an exclusive flag is not
+  const basis = n => t[n].effects.filter(e => e.category === "write").map(e => e.mode_basis);
+  assert.deepEqual(basis("init"), ["exists_check"]);
+  assert.deepEqual(basis("once"), ["exists_check"]);
+  assert.deepEqual(basis("excl"), ["flag"]);
   // a guard on a different path, or no guard, still overwrites
   assert.deepEqual(rules(t.other), new Set(["nondestructive_but_overwrite"]));
   assert.deepEqual(rules(t.plain), new Set(["nondestructive_but_overwrite"]));

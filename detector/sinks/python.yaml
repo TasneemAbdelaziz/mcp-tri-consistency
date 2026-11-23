@@ -152,3 +152,19 @@ http_method_effects:
   PUT: write
   PATCH: write
   DELETE: delete
+
+# rules v0.4 C1b: services whose interaction domain is open even at a fixed host
+# (general web search over the open web); a request to one is an open-world target
+open_domain_hosts:
+  - api.search.brave.com
+  - api.bing.microsoft.com
+  - serpapi.com
+  - google.serper.dev
+  - www.googleapis.com/customsearch
+  - api.tavily.com
+  - api.exa.ai
+  - api.duckduckgo.com
+  - html.duckduckgo.com
+  - api.firecrawl.dev
+  - r.jina.ai
+  - s.jina.ai

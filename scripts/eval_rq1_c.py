@@ -10,6 +10,7 @@ Unresolved is counted and left out of precision and recall.
 Usage: python eval_rq1_c.py [--workbook X.xlsx] [--show]
 """
 import argparse
+import json
 import re
 import sys
 from collections import Counter
@@ -18,7 +19,7 @@ from pathlib import Path
 import openpyxl
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from eval_c_detector import record  # noqa: E402
+
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKBOOK = ROOT / "labeling/adjudication_v1/adjudication_40.xlsx"
@@ -108,7 +109,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workbook", default=str(WORKBOOK))
     ap.add_argument("--show", action="store_true")
+    ap.add_argument("--scan", default="data/results/scan",
+                    help="detector output to evaluate (v1: data/results/scan; v2 at the same commits: scan_v2*)")
     a = ap.parse_args()
+    global SCAN_DIR
+    SCAN_DIR = ROOT / a.scan
+    print(f"detector output: {a.scan}")
     ws = openpyxl.load_workbook(a.workbook)["C_code"]
     rows = list(ws.iter_rows(values_only=True))
     labels = [dict(zip(rows[0], r)) for r in rows[1:] if r[1]]
@@ -124,7 +130,11 @@ def main():
 
     for adjusted in (False, True):
         print(f"\n== {'lenient (exception-adjusted)' if adjusted else 'strict (unadjusted)'}")
-        print(f"{'rule':5} {'applies':>7} {'incons.':>7} {'unres.':>6} {'tp':>3} {'fp':>3} {'fn':>3} {'tn':>3}  precision recall")
+        # review = the detector sent the tool to review for this hint and did not flag it: a moved
+        # alarm, not a resolved one, so it is reported next to precision and recall (rev_true: of those,
+        # how many are real inconsistencies the detector therefore missed)
+        print(f"{'rule':5} {'applies':>7} {'incons.':>7} {'unres.':>6} {'tp':>3} {'fp':>3} {'fn':>3} {'tn':>3}  precision recall"
+              f"  {'review':>6} {'rev_true':>8}")
         dis = []
         for rule in RULES:
             c = Counter()
@@ -141,20 +151,36 @@ def main():
                 c["inconsistent"] += truth
                 k = ("tp" if pred else "fn") if truth else ("fp" if pred else "tn")
                 c[k] += 1
+                if not pred and in_review(t, rule):
+                    c["review"] += 1
+                    c["rev_true"] += truth
                 if k in ("fp", "fn"):
                     dis.append((rule, r["id"], r["tool"], k))
             p = c["tp"] / (c["tp"] + c["fp"]) if c["tp"] + c["fp"] else float("nan")
             rc = c["tp"] / (c["tp"] + c["fn"]) if c["tp"] + c["fn"] else float("nan")
-            print(f"{rule:5} {c['applies']:7} {c['inconsistent']:7} {c['unresolved']:6} {c['tp']:3} {c['fp']:3} {c['fn']:3} {c['tn']:3}  {p:9.2f} {rc:6.2f}")
+            print(f"{rule:5} {c['applies']:7} {c['inconsistent']:7} {c['unresolved']:6} {c['tp']:3} {c['fp']:3} {c['fn']:3} {c['tn']:3}  {p:9.2f} {rc:6.2f}"
+                  f"  {c['review']:6} {c['rev_true']:8}")
         if a.show:
             for x in dis:
                 print("   ", *x)
 
 
+SCAN_DIR = ROOT / "data/results/scan"
+
+
+def in_review(t, rule):
+    return any(v["rule"].split("_")[0] == FAMILY[rule] for v in t.get("review", []))
+
+
 def record_for(r):
-    """scan record of an adjudication row (repo from the definition link)"""
+    """scan record of an adjudication row (repo from the definition link), from SCAN_DIR"""
     m = re.match(r"https://github.com/([^/]+/[^/]+)/blob/", r["definition"] or "")
-    return record(m.group(1), r["tool"])
+    path = SCAN_DIR / f"{m.group(1).replace('/', '__')}.jsonl"
+    for line in open(path, encoding="utf-8"):
+        t = json.loads(line)
+        if (t["tool"] or "") == r["tool"] and t.get("entry") and t.get("annotations_kind") not in ("none", "unresolved"):
+            return t
+    raise SystemExit(f"no scan record for {m.group(1)} {r['tool']} in {SCAN_DIR}")
 
 
 if __name__ == "__main__":
