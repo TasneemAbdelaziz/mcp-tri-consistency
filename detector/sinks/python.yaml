@@ -168,3 +168,23 @@ open_domain_hosts:
   - api.firecrawl.dev
   - r.jina.ai
   - s.jina.ai
+
+# remote-service SDKs (fix 4): every call on one of these clients (or on an object reached from it)
+# is network to the host configured when the client was built; the method's first word gives the effect
+sdk_clients:
+  - gitlab.Gitlab
+  - github.Github
+  - supabase.create_client
+  - supabase.Client
+  - slack_sdk.WebClient
+  - notion_client.Client
+  - notion_client.AsyncClient
+  - jira.JIRA
+  - atlassian.Jira
+  - atlassian.Confluence
+
+# first word of an SDK method (add_spent_time -> add, createComment -> create)
+sdk_verbs:
+  additive: [create, add, post, insert, send, upload, publish, comment, append, invite, star, fork]
+  modifying: [update, edit, set, put, patch, upsert, move, rename, merge, approve, close, reopen, assign, transition, archive, lock, unlock, replace]
+  delete: [delete, remove, destroy, purge, revoke, unassign, unstar]

@@ -76,6 +76,22 @@ test("axios verbs and child_process", () => {
   assert.deepEqual(ex, ["execute_dynamic", "execute_fixed"]);
 });
 
+test("SDK clients: the method verb gives write / delete; the host is configured", () => {
+  const t = analyze({ "s.ts": `
+    import { Octokit } from "@octokit/rest";
+    const octokit = new Octokit({ auth: process.env.GITHUB_TOKEN });
+    server.registerTool("comment", { annotations: { readOnlyHint: true, openWorldHint: false } },
+      async ({ owner, repo, n }) => octokit.rest.issues.createComment({ owner, repo, issue_number: n, body: "x" }));
+    server.registerTool("drop", { annotations: { readOnlyHint: false, destructiveHint: false } },
+      async ({ owner, repo }) => octokit.rest.repos.deleteBranchProtection({ owner, repo, branch: "main" }));
+    server.registerTool("list", { annotations: { readOnlyHint: true } },
+      async ({ owner, repo }) => octokit.rest.issues.listForRepo({ owner, repo }));` });
+  assert.deepEqual(rules(t.comment), new Set(["readOnly_but_write"]));
+  assert.ok(t.comment.review.length >= 1);
+  assert.deepEqual(rules(t.drop), new Set(["nondestructive_but_delete"]));
+  assert.deepEqual(t.list.inconsistencies, []);
+});
+
 test("network world (rules v0.4 C1b): config hosts and relative paths go to review; open services are open", () => {
   const t = analyze({ "s.ts": `
     const cw = { annotations: { readOnlyHint: true, openWorldHint: false } };

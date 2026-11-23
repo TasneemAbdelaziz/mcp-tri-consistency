@@ -53,6 +53,13 @@ const ORM = { create: ["write", "additive"], createMany: ["write", "additive"], 
 // not any name that merely contains "api" (apiNamesById is a Map)
 const HTTP_RECEIVER = /^(api|client|http|https|session|axios|request|fetcher|got|ky)$|(api|client|http|session|fetcher)$/i;
 const OPEN_DOMAIN = CATALOG.open_domain_hosts || [];
+// remote-service SDKs (fix 4): calls on these clients are network to their configured host,
+// and the method's first word gives the effect (createComment -> create -> additive write)
+const SDK_CLIENTS = CATALOG.sdk_clients || [];
+const SDK_VERBS = {};
+for (const [mode, words] of Object.entries(CATALOG.sdk_verbs || {})) for (const w of words) SDK_VERBS[w] = mode;
+const sdkRoot = q => typeof q === "string" ? SDK_CLIENTS.find(r => q === r || q.startsWith(r + ".")) || null : null;
+const sdkVerb = method => { const m = /^[a-z]+/.exec(method || ""); return m ? own(SDK_VERBS, m[0]) || null : null; };
 // repos with more source files than this are loaded lazily
 const LAZY_OVER = 300;
 // name-based call resolution: skip names too common to identify one function
@@ -347,6 +354,11 @@ function classify(node, scope) {
     const [cat, mode] = typeof sql === "string" ? sqlCategory(sql) : [null, null];
     if (cat) return [[cat, typeof q === "string" ? q : `?.${method}`, "high", mode]];
   }
+  const sdk = sdkRoot(q);
+  if (sdk && q !== sdk) {
+    const verb = sdkVerb(q.split(".").pop());
+    return [["network", q, "high"], ...(verb ? [[verb === "delete" ? "delete" : "write", q, "high"]] : [])];
+  }
   if (typeof q === "string") {
     const hits = new Set();
     for (const [re, cat] of MATCHERS) if (re.test(q) && !hits.has(cat)) { hits.add(cat); out.push([cat, q, "high"]); }
@@ -474,6 +486,7 @@ function writeMode(sink, node, scope, given) {
 }
 
 function writeModeOfCall(sink, node, scope, last) {
+  if (sdkRoot(sink)) { const v = sdkVerb(last); return v === "additive" || v === "modifying" ? v : "unknown"; }
   if (/^(fetch|axios|got|ky|node-fetch|undici)/.test(sink) || /client|http|api|request/i.test(sink)) {
     const v = httpVerbOf(node, scope, sink);
     return v === "post" ? "additive" : v === "put" || v === "patch" ? "modifying" : "unknown";
@@ -498,6 +511,7 @@ function fromEnv(expr, scope, depth = 0) {
 // config = a host the deployer sets (env), relative = a path on a client's configured base URL,
 // unknown = a fixed host. Only "open" counts as an inconsistency; the others go to review.
 function networkWorld(node, scope) {
+  if (sdkRoot(scope.qualify(node.expression))) return "config";  // the SDK client's configured host
   let url = node.arguments && node.arguments[0];
   if (!url) return "unknown";
   let u = unwrap(url);

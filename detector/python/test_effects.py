@@ -200,6 +200,33 @@ def test_r3_fixed_vs_dynamic_command(tmp_path):
     assert kinds(tools["shell"]) == {"execute_dynamic"} and tools["shell"]["inconsistencies_lenient"]
 
 
+def test_sdk_client_calls_follow_the_method_verb(tmp_path):
+    # remote-service SDKs: the client type is kept along the call chain; every call is network to the
+    # configured host (review for openWorldHint), and the method verb gives write / delete
+    tools = analyze(tmp_path, '''
+        import gitlab
+        @mcp.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
+        def add_time(pid, iid, d):
+            gl = gitlab.Gitlab("https://gitlab.com", private_token="t")
+            issue = gl.projects.get(pid).issues.get(iid)
+            issue.add_spent_time(d)
+        @mcp.tool(annotations={"readOnlyHint": False, "destructiveHint": False})
+        def drop(pid, iid):
+            gl = gitlab.Gitlab("https://gitlab.com", private_token="t")
+            project = gl.projects.get(pid)
+            project.issues.delete(iid)
+        @mcp.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
+        def show(pid):
+            gl = gitlab.Gitlab("https://gitlab.com", private_token="t")
+            return gl.projects.get(pid).issues.list()
+    ''')
+    assert [v["rule"] for v in tools["add_time"]["inconsistencies"]] == ["readOnly_but_write"]
+    assert {e["mode"] for e in tools["add_time"]["effects"] if e["category"] == "write"} == {"additive"}
+    assert tools["add_time"]["review"]  # network to the configured host: review, not open world
+    assert [v["rule"] for v in tools["drop"]["inconsistencies"]] == ["nondestructive_but_delete"]
+    assert tools["show"]["inconsistencies"] == []
+
+
 def test_network_world_config_relative_and_open_services(tmp_path):
     # rules v0.4 C1b: a deployer-config host or a path on a configured client is not an open target
     # (review), while a general web-search API is an open domain even at a fixed host

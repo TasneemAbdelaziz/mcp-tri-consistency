@@ -132,3 +132,19 @@ open_domain_hosts:
   - api.firecrawl.dev
   - r.jina.ai
   - s.jina.ai
+
+# remote-service SDKs (fix 4): see python.yaml
+sdk_clients:
+  - "@octokit/rest.Octokit"
+  - "@octokit/core.Octokit"
+  - "octokit.Octokit"
+  - "@gitbeaker/rest.Gitlab"
+  - "@slack/web-api.WebClient"
+  - "@notionhq/client.Client"
+  - "@linear/sdk.LinearClient"
+
+# first word of an SDK method (add_spent_time -> add, createComment -> create)
+sdk_verbs:
+  additive: [create, add, post, insert, send, upload, publish, comment, append, invite, star, fork]
+  modifying: [update, edit, set, put, patch, upsert, move, rename, merge, approve, close, reopen, assign, transition, archive, lock, unlock, replace]
+  delete: [delete, remove, destroy, purge, revoke, unassign, unstar]

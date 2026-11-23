@@ -72,6 +72,22 @@ READ_ENDPOINT_WORDS = ("search", "query", "token", "oauth", "login", "auth", "lo
 LENIENT_DROP = {"bookkeeping", "cleanup", "temp", "execute_fixed", "post_read_like", "log"}
 
 
+_CATALOG = yaml.safe_load(SINKS_FILE.read_text(encoding="utf-8"))
+SDK_CLIENTS = _CATALOG.get("sdk_clients") or []
+SDK_VERBS = {w: mode for mode, words in (_CATALOG.get("sdk_verbs") or {}).items() for w in words}
+
+
+def sdk_root(q):
+    """The SDK client a qualified name belongs to (gitlab.Gitlab.projects.get -> gitlab.Gitlab), or None."""
+    return next((r for r in SDK_CLIENTS if q and (q == r or q.startswith(r + "."))), None)
+
+
+def sdk_verb(method):
+    """'additive' / 'modifying' / 'delete' from an SDK method's first word (add_spent_time -> add), or None."""
+    m = re.match(r"[a-z]+", method or "")
+    return SDK_VERBS.get(m.group(0)) if m else None
+
+
 def load_sinks(path=SINKS_FILE):
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     generic = [(p, c) for c in CATEGORIES for p in data.get(c) or []]
@@ -203,6 +219,8 @@ class Context:
                 return None
             if q in RETURNS:
                 return RETURNS[q]
+            if sdk_root(q):  # gl.projects.get(pid) stays an object of the gitlab client
+                return q
             last = q.split(".")[-1]
             if last[:1].isupper():  # a constructor: Foo(...) -> Foo
                 return q
@@ -269,6 +287,10 @@ def classify_call(call, ctx, libs, generic):
         for pattern, cat in libs:
             if fnmatch.fnmatchcase(q, pattern):
                 return [(cat, q, "high")]
+        root = sdk_root(q)
+        if root and q != root and method:  # a call on a remote-service SDK client (fix 4)
+            verb = sdk_verb(method)
+            return [("network", q, "high")] + ([("delete" if verb == "delete" else "write", q, "high")] if verb else [])
         constructor = q.split(".")[-1][:1].isupper()
         for pattern, cat in generic:
             # `httpx.*` means its calls, not building a client object
@@ -486,6 +508,9 @@ def write_mode(sink, call, ctx, guarded=None):
 def write_mode_of_call(sink, call, ctx):
     method = sink.split(".")[-1].lower()
     mod = ctx.info["mod"]
+    if sdk_root(sink):
+        verb = sdk_verb(sink.split(".")[-1])
+        return verb if verb in ("additive", "modifying") else "unknown"
     if sink in OPENERS or sink.endswith(".open"):
         pos = 0 if sink.startswith("pathlib.Path") else 1
         node = call.args[pos] if len(call.args) > pos else next((k.value for k in call.keywords if k.arg == "mode"), None)
@@ -526,6 +551,8 @@ def network_world(call, ctx):
     configured base URL; unknown = a fixed host. Only "open" counts as an inconsistency: a fixed
     or configured host is not proof of a closed world, so the others go to review."""
     mod = ctx.info["mod"]
+    if sdk_root(ctx.resolve(call.func)):
+        return "config"  # the SDK client talks to the host it was built with
     url = call.args[0] if call.args else next((k.value for k in call.keywords if k.arg in ("url", "uri")), None)
     if isinstance(call.func, ast.Attribute) and call.func.attr == "request" and len(call.args) > 1:
         url = call.args[1]  # request(method, url)
