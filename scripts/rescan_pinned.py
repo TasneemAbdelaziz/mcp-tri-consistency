@@ -32,6 +32,15 @@ import scan_repos as S  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 
 
+LARGE_FILES = 3000  # code files in the v1 scan; above this a repo needs minutes, not seconds
+
+
+def v1_file_counts():
+    """repo -> number of code files the v1 scan extracted (data/results/scan_manifest.csv)"""
+    return {r["repo"]: int(r["py_files"] or 0) + int(r["ts_files"] or 0)
+            for r in csv.DictReader(open(S.MANIFEST, encoding="utf-8"))}
+
+
 def pinned_sha(repo):
     path = S.RESULTS / f"{repo.replace('/', '__')}.jsonl"
     for line in open(path, encoding="utf-8"):
@@ -93,19 +102,25 @@ def main():
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--budget", type=int, default=S.ANALYSIS_BUDGET, help="analysis seconds per repo")
+    ap.add_argument("--size", choices=["all", "small", "large"], default="all",
+                    help=f"with --all: only repos with at most / more than {LARGE_FILES} code files in the v1 scan, "
+                         "so small and large repos can run as two processes with different settings")
     a = ap.parse_args()
     out = ROOT / a.out
     out.mkdir(parents=True, exist_ok=True)
     S.WORK.mkdir(parents=True, exist_ok=True)
-    manifest = out.parent / f"{out.name}_manifest.csv"
-    gone = set()
-    if manifest.exists():
-        gone = {r["repo"] for r in csv.DictReader(open(manifest, encoding="utf-8")) if r["status"] == "gone"}
+    # one manifest per process, so two processes never append to the same file
+    manifest = out.parent / f"{out.name}_manifest{'' if a.size == 'all' else '_' + a.size}.csv"
+    gone = {r["repo"] for m in out.parent.glob(f"{out.name}_manifest*.csv")
+            for r in csv.DictReader(open(m, encoding="utf-8")) if r["status"] == "gone"}
     repos = a.repos
     if a.all:
         done = {p.stem for p in out.glob("*.jsonl")}
         repos = [r for r in (json.loads(open(p, encoding="utf-8").readline())["repo"]
                              for p in sorted(S.RESULTS.glob("*.jsonl")) if p.stem not in done) if r not in gone]
+        if a.size != "all":
+            files = v1_file_counts()
+            repos = [r for r in repos if (files.get(r, 0) > LARGE_FILES) == (a.size == "large")]
     print(f"{len(repos)} repos to rescan -> {out} (budget {a.budget}s, {a.workers} workers)", file=sys.stderr)
     new = not manifest.exists()
     with open(manifest, "a", newline="", encoding="utf-8") as mf, ProcessPoolExecutor(a.workers) as pool:
