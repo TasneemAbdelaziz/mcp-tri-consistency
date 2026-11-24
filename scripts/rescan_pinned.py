@@ -5,10 +5,18 @@ identical code (data/results/scan/ keeps the v1 output untouched).
 Reuses scan_repos.py (download, extract, analysis roots, detector runs). The sha
 comes from the repo's v1 record, not from the current HEAD.
 
+A repo's results are written only when its analysis finished in time ("ok"). A run that
+ran out of time ("partial") or failed writes nothing, so it is retried on the next --all run
+(use --budget and fewer --workers for the large ones). A repo whose pinned commit can no longer
+be downloaded (HTTP 404: deleted or made private since v1) is recorded as "gone" and skipped:
+v1 and v2 are compared on the repos both versions analysed. Every attempt is logged in
+<out>_manifest.csv.
+
 Usage:
   python rescan_pinned.py --out data/results/scan_v2 owner/repo [owner/repo ...]
-  python rescan_pinned.py --out data/results/scan_v2 --all [--workers 6]   (every repo in scan/, resumable)
+  python rescan_pinned.py --out data/results/scan_v2 --all [--workers 6] [--budget 240]
 """
+import csv
 import argparse
 import json
 import shutil
@@ -30,7 +38,7 @@ def pinned_sha(repo):
         return json.loads(line)["sha"]
 
 
-def rescan(repo, out):
+def rescan(repo, out, budget):
     t0 = time.time()
     key = repo.replace("/", "__")
     work = S.WORK / f"v2_{key}"
@@ -44,7 +52,7 @@ def rescan(repo, out):
         S.extract(archive, src)
         archive.unlink()
         tools, skipped = [], 0
-        deadline = time.time() + S.ANALYSIS_BUDGET
+        deadline = time.time() + budget
         for i, root in enumerate(S.analysis_roots(src)):
             prefix = root.relative_to(src).as_posix()
             has_py = any(root.rglob("*.py"))
@@ -65,12 +73,15 @@ def rescan(repo, out):
                     if prefix != ".":
                         t["file"] = f"{prefix}/{t['file']}"
                     tools.append(t | {"lang": lang, "package_root": prefix})
+        if skipped:  # ran out of time: incomplete, so nothing is written and the repo is retried
+            return repo, "partial", len(tools), round(time.time() - t0, 1), ""
         with open(out / f"{key}.jsonl", "w", encoding="utf-8") as f:
             for t in tools:
                 f.write(json.dumps(t | {"repo": repo, "sha": sha}, ensure_ascii=False) + "\n")
-        return repo, "partial" if skipped else "ok", len(tools), round(time.time() - t0, 1)
+        return repo, "ok", len(tools), round(time.time() - t0, 1), ""
     except Exception as e:  # noqa: BLE001
-        return repo, f"error: {type(e).__name__}: {e}"[:200], 0, round(time.time() - t0, 1)
+        msg = f"{type(e).__name__}: {e}"[:200]
+        return repo, "gone" if "http 404" in msg else "error", 0, round(time.time() - t0, 1), msg
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
@@ -81,20 +92,31 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--budget", type=int, default=S.ANALYSIS_BUDGET, help="analysis seconds per repo")
     a = ap.parse_args()
     out = ROOT / a.out
     out.mkdir(parents=True, exist_ok=True)
     S.WORK.mkdir(parents=True, exist_ok=True)
+    manifest = out.parent / f"{out.name}_manifest.csv"
+    gone = set()
+    if manifest.exists():
+        gone = {r["repo"] for r in csv.DictReader(open(manifest, encoding="utf-8")) if r["status"] == "gone"}
     repos = a.repos
     if a.all:
         done = {p.stem for p in out.glob("*.jsonl")}
-        repos = [json.loads(open(p, encoding="utf-8").readline())["repo"]
-                 for p in sorted(S.RESULTS.glob("*.jsonl")) if p.stem not in done]
-    print(f"{len(repos)} repos to rescan -> {out}", file=sys.stderr)
-    with ProcessPoolExecutor(a.workers) as pool:
-        futs = [pool.submit(rescan, r, out) for r in repos]
+        repos = [r for r in (json.loads(open(p, encoding="utf-8").readline())["repo"]
+                             for p in sorted(S.RESULTS.glob("*.jsonl")) if p.stem not in done) if r not in gone]
+    print(f"{len(repos)} repos to rescan -> {out} (budget {a.budget}s, {a.workers} workers)", file=sys.stderr)
+    new = not manifest.exists()
+    with open(manifest, "a", newline="", encoding="utf-8") as mf, ProcessPoolExecutor(a.workers) as pool:
+        w = csv.writer(mf)
+        if new:
+            w.writerow(["repo", "status", "tools", "seconds", "budget", "error"])
+        futs = [pool.submit(rescan, r, out, a.budget) for r in repos]
         for i, fut in enumerate(as_completed(futs), 1):
-            repo, status, n, sec = fut.result()
+            repo, status, n, sec, err = fut.result()
+            w.writerow([repo, status, n, sec, a.budget, err])
+            mf.flush()
             if status != "ok" or len(repos) <= 20:
                 print(f"{i}/{len(repos)} {repo} {status} tools={n} {sec}s", file=sys.stderr)
             elif i % 50 == 0:
