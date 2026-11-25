@@ -5,8 +5,15 @@ handler (interprocedural, up to depth k) and collect the sinks it can reach:
 read / write / delete / execute / network. Then compare with the annotations:
 
     readOnlyHint=true     => no write, delete or execute
-    destructiveHint=false => no delete
-    openWorldHint=false   => no network
+    destructiveHint=false => no delete and no modifying / overwriting write
+                             (MCP: "only additive updates"; checked only if readOnlyHint is not true)
+    openWorldHint=false   => no request to an open target; a fixed host, a host from deployer
+                             config or a relative path on a configured client goes to review
+
+Each effect records a kind (bookkeeping, cleanup, temp, execute_fixed, post_read_like, log
+mark the labelling exceptions R1-R5), a write mode with its basis (flag / exists_check), and
+for network calls the target world (open / config / relative / a fixed host). Findings are
+reported strict (every effect) and lenient (exception kinds dropped).
 
 Only explicit hints can be violated; an omitted hint means the SDK default
 (readOnly=false, destructive=true, openWorld=true), which never contradicts.

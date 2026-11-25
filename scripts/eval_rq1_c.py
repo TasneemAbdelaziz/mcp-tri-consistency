@@ -135,27 +135,9 @@ def main():
         # how many are real inconsistencies the detector therefore missed)
         print(f"{'rule':5} {'applies':>7} {'incons.':>7} {'unres.':>6} {'tp':>3} {'fp':>3} {'fn':>3} {'tn':>3}  precision recall"
               f"  {'review':>6} {'rev_true':>8}")
-        dis = []
+        counts, dis = evaluate(final, adjusted)
         for rule in RULES:
-            c = Counter()
-            for r in final:
-                t = record_for(r)
-                d = decide(rule, r, t["annotations"], adjusted)
-                if d is None:
-                    continue
-                c["applies"] += 1
-                if d == "unresolved":
-                    c["unresolved"] += 1
-                    continue
-                truth, pred = d == "inconsistent", detector(t, rule, adjusted)
-                c["inconsistent"] += truth
-                k = ("tp" if pred else "fn") if truth else ("fp" if pred else "tn")
-                c[k] += 1
-                if not pred and in_review(t, rule):
-                    c["review"] += 1
-                    c["rev_true"] += truth
-                if k in ("fp", "fn"):
-                    dis.append((rule, r["id"], r["tool"], k))
+            c = counts[rule]
             p = c["tp"] / (c["tp"] + c["fp"]) if c["tp"] + c["fp"] else float("nan")
             rc = c["tp"] / (c["tp"] + c["fn"]) if c["tp"] + c["fn"] else float("nan")
             print(f"{rule:5} {c['applies']:7} {c['inconsistent']:7} {c['unresolved']:6} {c['tp']:3} {c['fp']:3} {c['fn']:3} {c['tn']:3}  {p:9.2f} {rc:6.2f}"
@@ -166,6 +148,45 @@ def main():
 
 
 SCAN_DIR = ROOT / "data/results/scan"
+
+
+def final_rows(workbook):
+    """adjudicated rows of a workbook's C_code sheet marked final"""
+    rows = list(openpyxl.load_workbook(workbook)["C_code"].iter_rows(values_only=True))
+    labels = [dict(zip(rows[0], r)) for r in rows[1:] if r[1]]
+    return labels, [r for r in labels if (r["final_or_unresolved"] or "").strip() == "final"]
+
+
+def evaluate(final, adjusted):
+    """rule -> Counter(applies, inconsistent, unresolved, tp, fp, fn, tn, review, rev_true), and the fp/fn list"""
+    counts, dis = {}, []
+    for rule in RULES:
+        c = Counter()
+        for r in final:
+            t = record_for(r)
+            d = decide(rule, r, t["annotations"], adjusted)
+            if d is None:
+                continue
+            c["applies"] += 1
+            if d == "unresolved":
+                c["unresolved"] += 1
+                continue
+            truth, pred = d == "inconsistent", detector(t, rule, adjusted)
+            c["inconsistent"] += truth
+            k = ("tp" if pred else "fn") if truth else ("fp" if pred else "tn")
+            c[k] += 1
+            if not pred and in_review(t, rule):
+                c["review"] += 1
+                c["rev_true"] += truth
+            if k in ("fp", "fn"):
+                dis.append((rule, r["id"], r["tool"], k))
+        counts[rule] = c
+    return counts, dis
+
+
+def set_scan(scan):
+    global SCAN_DIR
+    SCAN_DIR = ROOT / scan
 
 
 def in_review(t, rule):

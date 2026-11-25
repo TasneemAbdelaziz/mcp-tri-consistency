@@ -1,4 +1,4 @@
-"""Adjudication workbook for the 40 evaluation tools: every disagreement between
+﻿"""Adjudication workbook for the 40 evaluation tools: every disagreement between
 Tasneem and Menna, side by side, with empty columns for the agreed value.
 
 Sheets:
@@ -12,9 +12,11 @@ Sheets:
                  empty decision column (no mapping is proposed here)
 
 Rules: labeling/adjudication_v1/rules_v0.4.md
-Usage: python make_adjudication_40.py
-Output: labeling/adjudication_v1/adjudication_40.xlsx
+Usage: python make_adjudication_40.py                     (the 40: labeling/adjudication_v1/adjudication_40.xlsx)
+       python make_adjudication_40.py --round2            (Round 2: labeling/round2_v1/adjudication_round2.xlsx)
+       python make_adjudication_40.py --c A.xlsx B.xlsx --d A.xlsx B.xlsx --out X.xlsx
 """
+import argparse
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -80,6 +82,8 @@ def style_header(ws, widths):
 
 
 def dropdown(ws, col, options, last):
+    if last < 2:  # no rows (e.g. no D disagreement at all)
+        return
     dv = DataValidation(type="list", formula1='"' + ",".join(o for o in options if o) + '"', allow_blank=True)
     ws.add_data_validation(dv)
     dv.add(f"{col}2:{col}{last}")
@@ -88,10 +92,10 @@ def dropdown(ws, col, options, last):
 C_FINAL = [name for name, _ in LABELS] + ["notes"]  # existing columns and enums (0.2)
 
 
-def c_sheet(wb):
+def c_sheet(wb, ta, mb):
     """All 40 tools (rule 6: approved rules apply to agreed cases too), one row each:
     both original labels, then the final v0.4 fields to fill. Disagreeing tools first."""
-    T, M = load_c(C_DIR / "c_eval_40_tasneem_done.xlsx"), load_c(C_DIR / "c_eval_40_menna_done.xlsx")
+    T, M = load_c(ta), load_c(mb)
     cols = C_COLUMNS + ["special_case"]
     rows = []
     for i in T:
@@ -143,8 +147,8 @@ def claims_text(cl):
     return "\n".join(out) or "not_stated"
 
 
-def d_sheet(wb):
-    T, M = load_d(D_DIR / "d_eval_40_tasneem_done.xlsx"), load_d(D_DIR / "d_eval_40_menna_done.xlsx")
+def d_sheet(wb, ta, mb):
+    T, M = load_d(ta), load_d(mb)
     desc = {}
     for (tid, _), cl in list(T.items()) + list(M.items()):
         desc[tid] = (cl[0]["server"], cl[0]["tool"], cl[0]["description"])
@@ -190,14 +194,30 @@ def rules_sheet(wb):
     ws.freeze_panes = "A2"
 
 
+R2 = ROOT / "labeling/round2_v1"
+
+
 def main():
-    OUT.mkdir(parents=True, exist_ok=True)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--round2", action="store_true", help="the Round 2 *_done.xlsx files in labeling/round2_v1")
+    ap.add_argument("--c", nargs=2, metavar=("TASNEEM", "MENNA"))
+    ap.add_argument("--d", nargs=2, metavar=("TASNEEM", "MENNA"))
+    ap.add_argument("--out")
+    a = ap.parse_args()
+    if a.round2:
+        c = a.c or [R2 / "c_round2_20_tasneem_done.xlsx", R2 / "c_round2_20_menna_done.xlsx"]
+        d = a.d or [R2 / "d_round2_20_tasneem_done.xlsx", R2 / "d_round2_20_menna_done.xlsx"]
+        path = Path(a.out) if a.out else R2 / "adjudication_round2.xlsx"
+    else:
+        c = a.c or [C_DIR / "c_eval_40_tasneem_done.xlsx", C_DIR / "c_eval_40_menna_done.xlsx"]
+        d = a.d or [D_DIR / "d_eval_40_tasneem_done.xlsx", D_DIR / "d_eval_40_menna_done.xlsx"]
+        path = Path(a.out) if a.out else OUT / "adjudication_40.xlsx"
+    path.parent.mkdir(parents=True, exist_ok=True)
     wb = openpyxl.Workbook()
-    nc, tools, decisive = c_sheet(wb)
-    nd = d_sheet(wb)
+    nc, tools, decisive = c_sheet(wb, *c)
+    nd = d_sheet(wb, *d)
     rules_sheet(wb)
     wb.move_sheet("rules", offset=-2)  # rules first: settle them, then the rows follow
-    path = OUT / "adjudication_40.xlsx"
     wb.save(path)
     print(f"C: {nc} tools, {tools} with a disagreement, {decisive} where the decision differed")
     print(f"D: {nd} tool x effect disagreements")
