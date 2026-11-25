@@ -48,14 +48,47 @@ def build(s, key, rebuild):
     return img, "built"
 
 
+ROOT = HERE.parent
+SCANS = {"v1": ROOT / "data" / "results" / "scan", "v2": ROOT / "data" / "results" / "scan_v2"}
+
+
+def sinks(key, tool):
+    """the detector's effects for the tool (v1 and v2, same pinned commit), one entry per call site,
+    with the function that contains the call site (last callee on the effect's path)"""
+    out, seen = [], {}
+    for ver, d in SCANS.items():
+        f = d / f"{key}.jsonl"
+        if not f.exists():
+            continue
+        for line in f.read_text(encoding="utf-8").splitlines():
+            r = json.loads(line)
+            if r.get("tool") != tool:
+                continue
+            for e in r.get("effects", []):
+                k = (e.get("category"), e.get("sink"), e.get("file"), e.get("line"), e.get("mode"), e.get("kind"))
+                if k in seen:
+                    out[seen[k]]["versions"].append(ver)
+                    continue
+                path = e.get("path") or []
+                seen[k] = len(out)
+                out.append({"i": len(out), "category": e.get("category"), "sink": e.get("sink"), "file": e.get("file") or r["file"],
+                            "line": e.get("line"), "mode": e.get("mode"), "kind": e.get("kind"),
+                            "func": path[-1].split(":")[1] if path and path[-1].count(":") >= 2 else None,
+                            "versions": [ver]})
+    return out
+
+
 def run(s, key, img):
     out = HERE / "out" / key
     out.mkdir(parents=True, exist_ok=True)
-    spec = {k: s[k] for k in ("command", "cwd", "tool") if k in s} | {"env": s.get("env", {}), "calls": s.get("calls")}
+    spec = {k: s[k] for k in ("command", "cwd", "tool") if k in s} | {"env": s.get("env", {}), "calls": s.get("calls"),
+                                                                     "sinks": sinks(key, s["tool"])}
     (out / "spec.json").write_text(json.dumps(spec), encoding="utf-8")
     code, log = sh(["docker", "run", "--rm", "--network", "none", "--cap-add", "SYS_PTRACE",
                     "--security-opt", "seccomp=unconfined", "-v", f"{out}:/out", "-v", f"{out / 'spec.json'}:/spec.json:ro",
                     "-v", f"{HERE / 'harness.py'}:/opt/harness/harness.py:ro",
+                    "-v", f"{HERE / 'covhook.cjs'}:/opt/harness/covhook.cjs:ro",
+                    "-v", f"{HERE / 'pycov.py'}:/opt/harness/pycov.py:ro",
                     img, "/opt/harness/bin/python", "/opt/harness/harness.py", "--spec", "/spec.json", "--out", "/out"], 900)
     return code, log
 

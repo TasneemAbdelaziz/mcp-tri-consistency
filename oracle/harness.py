@@ -162,6 +162,42 @@ def capture_ids(text, kind=""):
             IDS.append((kind, m.group(1)))
 
 
+TRUTHY = [False]  # booleans default to false; the read-before-write step sets them true
+READ_LIKE = re.compile(r"^(read|get|show|view|fetch|load|open|inspect)_?", re.I)
+VERB = re.compile(r"^(write|update|set|save|put|edit|modify|delete|remove|create|add|read|get|show|view|fetch|load|open|inspect)_?", re.I)
+FIELDS = {}  # token-like values the server returned (revision, etag, cursor...), for chained calls
+TOKEN_KEY = re.compile(r"(revision|rev|version|etag|sha|hash|token|cursor|handle|checksum)$")
+
+
+def capture_fields(text):
+    """per key, the shallowest value in the result (the document's own revision, not a nested one)"""
+    try:
+        level, got = [json.loads(text)], {}
+    except (ValueError, TypeError):
+        return
+    while level:
+        nxt = []
+        for o in level:
+            items = o.items() if isinstance(o, dict) else enumerate(o) if isinstance(o, list) else []
+            for k, v in items:
+                if isinstance(k, str) and isinstance(v, (str, int)) and not isinstance(v, bool) and TOKEN_KEY.search(k.lower()):
+                    got.setdefault(k.lower(), v)
+                if isinstance(v, (dict, list)):
+                    nxt.append(v)
+        level = nxt
+    FIELDS.update(got)
+
+
+def chained(name):
+    """expectedRevision / prior_etag / revision -> a value of that key returned earlier"""
+    n = name.lower()
+    base = re.sub(r"^(expected|prior|previous|current|last|old|base|if_?match)_?", "", n)
+    for k in (n, base):
+        if TOKEN_KEY.search(k) and k in FIELDS:
+            return FIELDS[k]
+    return None
+
+
 def pick_id(name):
     """the latest captured id whose kind matches the parameter (project_id -> a project's id)"""
     want = re.sub(r"_?id$", "", name.lower())
@@ -203,6 +239,8 @@ def value(name, schema, relative=False):
         return m.group(1)
     if name in DOC:
         return DOC[name]
+    if chained(name) is not None:
+        return chained(name)
     if "const" in schema:
         return schema["const"]
     if "enum" in schema:
@@ -213,7 +251,7 @@ def value(name, schema, relative=False):
     if t in ("integer", "number"):
         return max(1, schema.get("minimum", 1))
     if t == "boolean":
-        return False
+        return TRUTHY[0]
     if t == "array":
         return [value(name, schema.get("items", {"type": "string"}), relative)] if schema.get("minItems") else []
     if t == "object":
@@ -256,6 +294,142 @@ def rejected(status, text):
                                              text or "", re.I))
 
 
+COV = Path("/out/cov")
+PIDS = COV / "pids"
+
+
+async def take_coverage():
+    """signal every server process that loaded a coverage hook; return the files written since"""
+    import signal
+    seen = set(COV.rglob("*.json"))
+    pids = [p for p in PIDS.glob("*") if p.name.isdigit()] if PIDS.exists() else []
+    acks = {}
+    for p in pids:
+        ack = PIDS / f"{p.name}.ack"
+        acks[p.name] = ack.read_text() if ack.exists() else None
+        try:
+            os.kill(int(p.name), signal.SIGUSR2)
+        except OSError:
+            acks.pop(p.name)
+    for _ in range(40):  # up to 4 s for every live process to write its file
+        await asyncio.sleep(0.1)
+        if all((PIDS / f"{k}.ack").exists() and (PIDS / f"{k}.ack").read_text() != v for k, v in acks.items()):
+            break
+    await asyncio.sleep(0.2)
+    return sorted(set(COV.rglob("*.json")) - seen)
+
+
+def ident(sink):
+    names = re.findall(r"[A-Za-z_$][\w$]*", sink or "")
+    return names[-1] if names else ""
+
+
+SOURCES = {}
+
+
+def bodies(text, name):
+    """(start, end) offsets of the bodies of functions / methods called `name` in JS source"""
+    n = re.escape(name)
+    heads = re.finditer(rf"(?<![\w$.])(?:async\s+)?(?:function\s*\*?\s*)?{n}\s*\([^()]*(?:\([^()]*\)[^()]*)*\)\s*(?::[^{{;]+)?\{{"
+                        rf"|(?<![\w$]){n}\s*[:=]\s*(?:async\s*)?(?:function\s*\*?\s*\w*\s*)?(?:\([^()]*\)|[\w$]+)\s*(?:=>)?\s*\{{", text)
+    out = []
+    for m in heads:
+        if re.match(r"\s*(if|for|while|switch|catch|return)\b", text[max(0, m.start() - 8):m.start()][-8:]):
+            continue
+        i, depth, q = m.end(), 1, None
+        while i < len(text) and depth:
+            c = text[i]
+            if q:
+                if c == "\\":
+                    i += 1
+                elif c == q:
+                    q = None
+            elif c in "'\"`":
+                q = c
+            elif c == "{":
+                depth += 1
+            elif c == "}":
+                depth -= 1
+            i += 1
+        out.append((m.start(), i))
+    return out
+
+
+def node_reach(eff, files):
+    """was the sink's call site executed? V8 block coverage of the running (possibly built) JS:
+    the sink line itself when the source file runs as is, else occurrences of the sink's method
+    inside the enclosing function (by name), else anywhere in the script built from the same file"""
+    method, func = ident(eff["sink"]), re.split(r"[.~]", eff.get("func") or "")[-1] or None  # Class.method -> method
+    src, stem = "/app/" + eff["file"], Path(eff["file"]).stem
+    found = {}
+    for f in files:
+        try:
+            scripts = json.loads(Path(f).read_text()).get("result", [])
+        except (ValueError, OSError):
+            continue
+        for sc in scripts:
+            url = sc.get("url", "")
+            if not url.startswith("file:///app/") or "/node_modules/" in url:
+                continue
+            path = url[len("file://"):]
+            if path not in SOURCES:
+                try:
+                    SOURCES[path] = Path(path).read_text(errors="replace")
+                except OSError:
+                    SOURCES[path] = ""
+            text = SOURCES[path]
+            ranges = [(r["startOffset"], r["endOffset"], r["count"]) for fn in sc["functions"] for r in fn["ranges"]]
+            def covered(o):
+                inner = min((r for r in ranges if r[0] <= o < r[1]), key=lambda r: r[1] - r[0], default=None)
+                return bool(inner and inner[2] > 0)
+            occ = [m.start() for m in re.finditer(rf"(?<![\w$]){re.escape(method)}(?![\w$])", text)] if method else []
+            if path == src and eff.get("line"):
+                starts = [0] + [m.end() for m in re.finditer("\n", text)]
+                ln = eff["line"] - 1
+                if ln < len(starts):
+                    lo, hi = starts[ln], starts[ln + 1] if ln + 1 < len(starts) else len(text)
+                    on = [o for o in occ if lo <= o < hi] or [lo + len(text[lo:hi]) - len(text[lo:hi].lstrip())]
+                    found.setdefault("line", []).append(any(covered(o) for o in on))
+                    continue
+            if func:
+                # the function's body located in the running source text (V8 often leaves names empty);
+                # a function that never ran has no range of its own, so its sites fall in a zero range
+                for s, e in bodies(text, func):
+                    inside = [o for o in occ if s <= o < e]
+                    if inside:
+                        found.setdefault("function", []).append(any(covered(o) for o in inside))
+            if Path(path).stem == stem and occ:
+                found.setdefault("file", []).append(any(covered(o) for o in occ))
+    for level in ("line", "function", "file"):
+        if level in found:
+            return {"reached": any(found[level]), "by": level}
+    return None
+
+
+def py_reach(eff, files):
+    src = "/app/" + eff["file"]
+    if not files:
+        return None
+    hit = False
+    for f in files:
+        try:
+            lines = json.loads(Path(f).read_text())
+        except (ValueError, OSError):
+            continue
+        hit = hit or eff.get("line") in set(lines.get(src, []))
+    return {"reached": hit, "by": "line"}
+
+
+def reach(sinks, files):
+    node = [f for f in files if Path(f).parent.name == "node"]
+    py = [f for f in files if Path(f).name.startswith("py-")]
+    out = []
+    for eff in sinks or []:
+        r = (py_reach(eff, py) if eff["file"].endswith(".py") else node_reach(eff, node)) or {"reached": None, "by": ""}
+        out.append({"i": eff["i"], **r})
+    return out
+
+
 SYS = re.compile(r"^(\d+)\s+(\d\d):(\d\d):(\d\d)\.(\d+)\s+(\w+)\((.*)$")
 
 
@@ -293,10 +467,19 @@ def syscalls(t0, t1):
 
 async def run(spec, out):
     seed()
-    env = {"HOME": str(HOME), "PATH": os.environ["PATH"], "TMPDIR": "/tmp", **spec.get("env", {})}
+    import shutil
+    shutil.rmtree(COV, ignore_errors=True)  # no files from an earlier run
+    COV.mkdir(parents=True, exist_ok=True)
+    env = {"HOME": str(HOME), "PATH": os.environ["PATH"], "TMPDIR": "/tmp",
+           # coverage, one file per call (covhook.cjs / pycov.py); output in /out, outside the watched roots
+           "NODE_V8_COVERAGE": str(COV / "node"), "NODE_OPTIONS": "--require /opt/harness/covhook.cjs",
+           "ORACLE_COV_DIR": str(COV), "ORACLE_COV_PIDS": str(PIDS), **spec.get("env", {})}
+    command = list(spec["command"])
+    if re.search(r"(^|/)python3?(\.\d+)?$", command[0]):
+        command = [command[0], "/opt/harness/pycov.py", *command[1:]]
     params = StdioServerParameters(
         command="strace",
-        args=["-f", "-tt", "-s", "256", "-e", "trace=%file,%process,%network", "-o", str(TRACE), *spec["command"]],
+        args=["-f", "-tt", "-s", "256", "-e", "trace=%file,%process,%network", "-o", str(TRACE), *command],
         cwd=spec["cwd"], env=env)
     record = {"spec": spec, "calls": []}
     async with stdio_client(params) as (r, w):
@@ -330,26 +513,58 @@ async def run(spec, out):
                             status = "error_result" if res.isError else "ok"
                         except Exception as e:  # noqa: BLE001
                             text, status = type(e).__name__, "exception"
+                        capture_fields(text)
                         capture_ids(text, re.sub(r"^.*?(add|create|new|init|save|write|record|insert)_?", "", t.name.lower()).rstrip("s"))
                         record["warmup"].append({"tool": t.name, "status": status, "result": text[:200]})
                         if not rejected(status, text) and '"success":false' not in text.replace(" ", ""):
                             break
             record["ids_captured"] = IDS[-5:]
             await asyncio.sleep(1)  # let start-up writes settle before the first snapshot
-            for args in spec.get("calls") or inputs(tool.inputSchema or {}):
+            done, record["chained"] = [], 0
+            queue = list(spec.get("calls") or inputs(tool.inputSchema or {}))
+            while queue:
+                args = queue.pop(0)
+                done.append(args)
+                await take_coverage()  # counters start at zero for this call
                 before = snapshot()
                 views = data_views()
                 t0 = time.time()
                 try:
                     res = await asyncio.wait_for(s.call_tool(tool.name, args), 60)
-                    text = " ".join(getattr(c, "text", "") for c in res.content)[:500]
+                    full = " ".join(getattr(c, "text", "") for c in res.content)
                     status = "error_result" if res.isError else "ok"
                 except Exception as e:  # noqa: BLE001
-                    text, status = f"{type(e).__name__}: {e}"[:500], "exception"
+                    full, status = f"{type(e).__name__}: {e}", "exception"
+                text = full[:500]
                 await asyncio.sleep(0.5)
                 t1 = time.time()
+                after = snapshot()
+                cov_files = await take_coverage()
                 record["calls"].append({"args": args, "status": status, "result": text,
-                                        "fs": diff(before, snapshot(), views), "syscalls": syscalls(t0, t1)})
+                                        "fs": diff(before, after, views), "syscalls": syscalls(t0, t1),
+                                        "coverage_files": [Path(f).name for f in cov_files],
+                                        "reach": reach(spec.get("sinks"), [str(f) for f in cov_files])})
+                capture_fields(full)
+                # chained calls: values the tool returned (a revision...) feed one more round of variants
+                if not queue and not spec.get("calls") and not record.get("chained"):
+                    # read-before-write: the read tool on the same noun (write_memory -> read_memory),
+                    # with booleans false and true, so a revision / etag it returns can be passed back
+                    noun = VERB.sub("", tool.name).lower()
+                    for t in tools:
+                        if t.name != tool.name and READ_LIKE.search(t.name) and VERB.sub("", t.name).lower() == noun:
+                            for truthy in (False, True):
+                                TRUTHY[0] = truthy
+                                for a2 in inputs(t.inputSchema or {}):
+                                    try:
+                                        res = await asyncio.wait_for(s.call_tool(t.name, a2), 60)
+                                        rt = " ".join(getattr(c, "text", "") for c in res.content)
+                                    except Exception as e:  # noqa: BLE001
+                                        rt = type(e).__name__
+                                    capture_fields(rt)
+                                    record["warmup"].append({"tool": t.name, "args": a2, "result": rt[:200], "phase": "read-before-write"})
+                            TRUTHY[0] = False
+                    queue = [v for v in inputs(tool.inputSchema or {}) if v not in done]
+                    record["chained"] = len(queue)
     return record
 
 

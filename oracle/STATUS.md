@@ -56,3 +56,18 @@ openWorldHint is not decided by execution (a host is not open/closed by itself).
 - Decision pending: a v2.1 fix (atomic replace = overwrite, SQL PRAGMA as a write). It needs a rescan
   from zero.
 - Push of the local commits on branch `tasneem`: waits for Tasneem's yes.
+
+## Update 25 Nov (later): coverage, chaining, comparison
+- Coverage per call: Node via `covhook.cjs` (NODE_OPTIONS --require; SIGUSR2 -> v8.takeCoverage, counters reset),
+  Python via `pycov.py` (coverage.py, SIGUSR2 -> lines since last signal). The harness signals before and
+  after each target call; `reach` in record.json says, per detector sink (spec.sinks from scan v1 + v2),
+  whether its call site ran (by line, by enclosing function body located in the built JS, or by file).
+- Input chaining: token-like fields a server returns (revision, etag, cursor...) feed one more round
+  of variants; before it, a read-before-write step calls the read tool on the same noun
+  (write_memory -> read_memory) with booleans false and true. This reached write_memory's update path.
+- `compare.py`: oracle vs each annotator (c_eval_40_*_done.xlsx) vs detector v1/v2, through
+  eval_rq1_c.decide(). "not observed" is "no" only when every detector sink of that category ran.
+  Output: oracle/out/compare.md. Result on the 4 runnable tools: oracle = Menna 3/3, = Tasneem 1/3
+  (record_note: overwrite of INDEX.md observed); detector v1/v2 vs oracle tp 2, fp 1 (run_audit M3, strict).
+- Next: choose ~50-80 locally runnable tools automatically (stdio, no credentials) and run them;
+  HTTP transport; M1 needs a domain signal the sandbox cannot give (stays unresolved).
