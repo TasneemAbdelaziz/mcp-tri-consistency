@@ -5,6 +5,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         python3 python3-venv python3-pip strace git sqlite3 ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 # the harness's own environment (MCP client, coverage), kept apart from the server's
-RUN python3 -m venv /opt/harness && /opt/harness/bin/pip install --no-cache-dir "mcp==1.9.4" "coverage==7.6.1"
+RUN python3 -m venv /opt/harness && /opt/harness/bin/pip install --no-cache-dir "mcp==1.9.4" "pydantic==2.11.7" "coverage==7.6.1" "hypothesis==6.112.0" "uv==0.4.30"
 COPY harness.py /opt/harness/harness.py
 WORKDIR /app

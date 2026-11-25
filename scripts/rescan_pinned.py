@@ -95,7 +95,17 @@ def rescan(repo, out, budget):
         shutil.rmtree(work, ignore_errors=True)
 
 
+def keep_awake():
+    """Windows: no idle sleep while this process runs (released when it exits; settings unchanged).
+    A closed lid or a manual Sleep still sleeps."""
+    if sys.platform == "win32":
+        import ctypes
+        ES_CONTINUOUS, ES_SYSTEM_REQUIRED = 0x80000000, 0x00000001
+        ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED)
+
+
 def main():
+    keep_awake()
     ap = argparse.ArgumentParser()
     ap.add_argument("repos", nargs="*")
     ap.add_argument("--out", required=True)

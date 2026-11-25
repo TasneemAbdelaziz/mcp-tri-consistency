@@ -39,7 +39,20 @@ def fetch(repo):
                 shutil.copyfileobj(f, out)
     archive.unlink()
     (d / "sha.txt").write_text(sha)
+    (d / "date.txt").write_text(commit_date(repo, sha))
     return sha
+
+
+def commit_date(repo, sha):
+    """committer date of the pinned commit: dependencies are resolved as of that day (uv --exclude-newer)"""
+    import os
+    import urllib.request
+    req = urllib.request.Request(f"https://api.github.com/repos/{repo}/commits/{sha}",
+                                 headers={"Accept": "application/vnd.github+json",
+                                          **({"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"}
+                                             if os.environ.get("GITHUB_TOKEN") else {})})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)["commit"]["committer"]["date"]
 
 
 if __name__ == "__main__":
