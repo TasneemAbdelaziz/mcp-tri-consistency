@@ -5,7 +5,7 @@ reviewed adjudication. Every number below comes from a file in the repository (p
 
 ---
 
-## 3. Dataset
+## 4. Dataset
 
 **Sources.** We collected MCP server repositories from three sources (`scripts/build_dataset.py`):
 
@@ -50,7 +50,7 @@ Omitted hints follow the SDK defaults (`readOnlyHint=false`, `destructiveHint=tr
 
 ---
 
-## 4. Approach: a static C↔A detector
+## 5. Approach: a static C↔A detector
 
 The detector reads code without running it. Running thousands of unknown servers is unsafe and
 impractical, since each needs its own dependencies, credentials and services. There are two
@@ -58,7 +58,7 @@ implementations with the same design:
 - Python, on the standard `ast` module (`detector/python/`);
 - TypeScript/JavaScript, on the TypeScript compiler API (`detector/ts/`).
 
-**4.1 Tools and annotations.** Each file is parsed into an AST. Tool registrations are recognised
+**5.1 Tools and annotations.** Each file is parsed into an AST. Tool registrations are recognised
 in their common forms: FastMCP decorators, `add_tool`, low-level `Tool(...)` with a `call_tool`
 dispatcher, `registerTool` / `tool` / `addTool`, decorators, and wrappers. A file counts only if it
 imports an MCP SDK. Each hint is evaluated as one of four values:
@@ -68,7 +68,7 @@ imports an MCP SDK. Each hint is evaluated as one of four values:
 
 The tool's handler is the entry point for the next step.
 
-**4.2 Effects.** From the handler, the detector follows calls inside the repository up to depth
+**5.2 Effects.** From the handler, the detector follows calls inside the repository up to depth
 k = 3, building an interprocedural call graph.
 - Calls are resolved with a flow-insensitive analysis of imports (absolute and relative), module
   functions, methods, constructors, `with ... as` bindings and type annotations.
@@ -92,7 +92,7 @@ handler, and:
 - a *kind* that marks the labelling exceptions R1–R5: bookkeeping, cleanup, a fixed program, a
   read-like POST, or a diagnostic log.
 
-**4.3 Comparison.** Only explicit hints are compared, following the MCP 2025-06-18 definitions:
+**5.3 Comparison.** Only explicit hints are compared, following the MCP 2025-06-18 definitions:
 
 | Hint | Inconsistent with |
 |---|---|
@@ -106,8 +106,8 @@ handler, and:
 
 The detector has 60 unit tests (34 Python, 26 TypeScript).
 
-**4.4 Versions.** Detector v1 produced the first scan. After the development-set analysis
-(Section 5), four fixes gave v2:
+**5.4 Versions.** Detector v1 produced the first scan. After the development-set analysis
+(Section 6), four fixes gave v2:
 1. Execute: process-result methods, interpreter and `which` programs.
 2. Write mode: write-if-missing and append / exclusive flags.
 3. Network target: deployer configuration, relative paths, open-domain services.
@@ -118,7 +118,7 @@ on identical code.
 
 ---
 
-## 5. Labeling and evaluation protocol
+## 6. Labeling and evaluation protocol
 
 **Rules.** The labelling rules operationalise the MCP definitions:
 - principles P1–P3;
@@ -162,7 +162,7 @@ are reported as a review rate, with how many of them are true inconsistencies.
 
 ---
 
-## 6. Results (to fill)
+## 7. Results (to fill)
 
 **RQ1.** [TBD after Round 2 and the reviewed adjudication.]
 
@@ -203,7 +203,7 @@ explain the inconsistencies. [TBD: rerun on v2, and the manual check of 30 tools
 
 ---
 
-## 7. Threats to validity
+## 8. Threats to validity
 
 **Construct validity.**
 - The labels follow rules derived from the MCP specification and refined on a development set,

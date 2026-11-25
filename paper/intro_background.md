@@ -89,7 +89,7 @@ written with the official SDKs:
 - TypeScript: `@modelcontextprotocol/sdk`.
 
 These SDKs offer several registration styles (decorators, `add_tool`, `registerTool`, low-level
-handlers with a dispatcher), which a static analysis must recognise (Section 4.1).
+handlers with a dispatcher), which a static analysis must recognise (Section 5).
 
 ### 2.2 Tool annotations
 
@@ -173,23 +173,23 @@ Whether agents act on hints in this way is RQ4 [Menna]. A hint that claims *less
 
 ---
 
-## 8. Discussion (skeleton; fill when the numbers are final)
+## 9. Discussion (skeleton; fill when the numbers are final)
 
-**8.1 What the inconsistencies are.** [TBD from the v2 per-family table.] Expected structure:
+**9.1 What the inconsistencies are.** [TBD from the v2 per-family table.] Expected structure:
 - which hint is most often wrong (v1: `destructiveHint=false` 12.2% of the tools where it applies,
   `openWorldHint=false` 9.5%, `readOnlyHint=true` 7.9%);
 - the typical effect behind each (writes behind `readOnlyHint=true`; modifying updates behind
   `destructiveHint=false`; open services behind `openWorldHint=false`);
 - two short examples from the labelled sets, with pinned links.
 
-**8.2 Born, not drifted (RQ3).** Most inconsistencies exist when the annotation is written
+**9.2 Born, not drifted (RQ3).** Most inconsistencies exist when the annotation is written
 (v1: 88.5%), often in the same commit as the conflicting code (1,676 of 3,675 tools). The developer wrote both
 and did not see the conflict. Copy-paste is not the explanation: uniform tuples are rarer among repositories
 with inconsistencies (53 of 491, 10.8%) than among all repositories with three or more annotated tools (460 of
 1,815, 25.3%). [TBD: the manual check of 30 tools
 for reformatting.]
 
-**8.3 Implications.**
+**9.3 Implications.**
 - *For server developers:* annotate from the handler's effects, not by copying. A check like
   ours can run in CI on each change to a handler.
 - *For clients and registries:* treat an explicit safe hint as a claim to verify. A registry can run
@@ -199,11 +199,11 @@ for reformatting.]
   - is a configured host "open world" (C1a/C1b)?
   - is starting a process a write (C11)?
 
-  Our rules (Section 5) are one explicit answer. The sensitivity analyses show how much the
+  Our rules (Section 6) are one explicit answer. The sensitivity analyses show how much the
   prevalence depends on these choices (10.5–13.9%).
 - *For agents (RQ4):* [Menna].
 
-**8.4 What a static check cannot settle.** These cases need run-time information or human judgment:
+**9.4 What a static check cannot settle.** These cases need run-time information or human judgment:
 - run-time values (hosts from configuration, commands from input);
 - guards spread across functions;
 - whether a record existed before the call.
@@ -213,7 +213,7 @@ findings were real, from Round 2.]
 
 ---
 
-## 9. Conclusion (draft)
+## 10. Conclusion (draft)
 
 MCP tool annotations are hand-written promises about a tool's side effects. In a random sample of
 5,000 repositories, [TBD]% of annotated tools make a promise their code breaks. Most are wrong from

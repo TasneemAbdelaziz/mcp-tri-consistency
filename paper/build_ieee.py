@@ -1,0 +1,175 @@
+"""The paper draft as a manuscript in the IEEE Access layout: title, authors, abstract and index
+terms across the page, body in two columns, sections I, II, ... with A, B, ... subsections,
+references numbered [1], [2], ... in order of first citation (IEEE style). No journal branding,
+DOI or dates: this is a manuscript, not a published article.
+
+Sources: paper/intro_background.md, paper/draft_sections.md (section order as in build_pdf.py),
+abstract and index terms below.
+Usage: python paper/build_ieee.py  ->  paper/paper_ieee.html, paper/paper_ieee.pdf
+"""
+import re
+import subprocess
+from pathlib import Path
+
+import markdown
+
+from build_pdf import sections
+
+HERE = Path(__file__).resolve().parent
+
+TITLE = "Do MCP Tool Annotations Keep Their Promises? An Empirical Study of Code&ndash;Annotation Consistency in Model Context Protocol Servers"
+AUTHORS = "TASNEEM ABDELAZIZ<sup>1</sup> AND MENNA [SURNAME]<sup>1</sup>"
+AFFIL = "<sup>1</sup>[Department, University, City, Country]"
+CORRESP = "Corresponding author: [Name] ([e-mail])"
+
+ABSTRACT = """Large language model agents act on the world through tools, and the Model Context Protocol
+(MCP) has become a common way to expose them. Besides code and a natural-language description, an MCP
+tool carries annotations: machine-readable hints that claim it is read-only, non-destructive,
+idempotent or closed-world. Clients use them to decide which calls need a human's confirmation, yet
+they are written by hand and nothing checks them against the code. We study whether the code and the
+annotations of MCP tools agree. We build a static detector for Python and TypeScript/JavaScript MCP
+servers that traces each tool's handler to file, process and network sinks and maps the effects it
+finds to the four hints under explicit, frozen rules. We evaluate the detector against two-annotator
+labels and against an execution oracle that runs servers in a sandbox [TBD: precision and recall].
+On a random sample of 5,000 repositories with 33,021 annotated tools, [TBD: v2] of annotated tools
+have at least one inconsistency (v1: 11.2%, 95% CI 10.9&ndash;11.5%), affecting 24.6% of repositories;
+the rate stays between 10.5% and 13.9% across rule variants. Tracing each inconsistency through git
+history shows that 88.5% are present when the annotation is written, not introduced by later code
+changes, and copying one annotation tuple across a repository's tools does not explain them. We
+release the dataset, the detector, the rules, the labels and the scripts, so that the check can run
+where annotations are written: in a server's continuous integration and at the registry."""
+
+INDEX_TERMS = ("Model Context Protocol, tool annotations, large language model agents, static analysis, "
+               "code&ndash;documentation consistency, empirical software engineering, mining software repositories")
+
+ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
+
+
+def clean_title(t):
+    return re.sub(r"\s*\((?:to fill|draft|skeleton[^)]*|checked[^)]*)\)\s*$", "", t).strip()
+
+
+def main():
+    a = sections(HERE / "intro_background.md")
+    b = sections(HERE / "draft_sections.md")
+    pick = lambda d, prefix: next(v for k, v in d.items() if re.sub(r"^\d+\.\s*", "", k).startswith(prefix))
+    order = [(a, "Introduction"), (a, "Background"), (a, "Related work"), (b, "Dataset"), (b, "Approach"),
+             (b, "Labeling"), (b, "Results"), (b, "Threats"), (a, "Discussion"), (a, "Conclusion")]
+    body = "\n\n".join(pick(d, p) for d, p in order)
+    refs_block = pick(a, "References")
+
+    # references: key -> text; numbered by first citation in the body (uncited ones at the end)
+    entries = re.findall(r"(?ms)^- \*\*\[([^\]]+)\]\*\*\s*(.*?)(?=^- \*\*\[|\Z)", refs_block)
+    texts = {k: " ".join(v.split()) for k, v in entries}
+    order_keys = []
+    for m in re.finditer(r"\[([A-Za-z][\w-]*)\]", body):
+        if m.group(1) in texts and m.group(1) not in order_keys:
+            order_keys.append(m.group(1))
+    order_keys += [k for k in texts if k not in order_keys]
+    num = {k: i + 1 for i, k in enumerate(order_keys)}
+    body = re.sub(r"\[([A-Za-z][\w-]*)\]", lambda m: f"[{num[m.group(1)]}]" if m.group(1) in num else m.group(0), body)
+
+    # headings: '## 5. Approach: ...' -> 'V. APPROACH: ...'; '### 5.2 X' -> 'B. X'
+    def h2(m):
+        n = int(m.group(1))
+        return f"## {ROMAN[n - 1]}. {clean_title(m.group(2)).upper()}"
+    body = re.sub(r"(?m)^## (\d+)\. (.*)$", h2, body)
+    body = re.sub(r"(?m)^### \d+\.(\d+)\.? (.*)$", lambda m: f"### {chr(64 + int(m.group(1)))}. {m.group(2).upper()}", body)
+    # run-in subheadings '**5.3 Comparison.** text' -> IEEE subsection 'C. COMPARISON' + paragraph
+    body = re.sub(r"(?m)^\*\*\d+\.(\d+) ([^*]+?)\.?\*\*\s*",
+                  lambda m: f"### {chr(64 + int(m.group(1)))}. {m.group(2).upper()}\n\n", body)
+    body = re.sub(r"(?m)^---+\s*$", "", body)
+
+    # lists right under a sentence and 3-space nested items (Python-Markdown needs a blank line / 4 spaces)
+    item = re.compile(r"^\s*([-*+]|\d+\.)\s")
+    out = []
+    for line in body.splitlines():
+        m = re.match(r"^( {1,3})(?=\S)", line)  # list items and their paragraphs: 4 spaces
+        if m:
+            line = "    " + line[len(m.group(1)):]
+        prev = out[-1] if out else ""
+        if item.match(line) and prev.strip() and not item.match(prev) and not prev.lstrip().startswith("|") \
+                and not (prev.startswith(" ") and line.startswith(" ")):
+            out.append("")
+        out.append(line)
+    html_body = markdown.markdown("\n".join(out), extensions=["tables", "fenced_code", "sane_lists"])
+
+    # wide tables span both columns
+    def table(m):
+        t = m.group(0)
+        head = re.search(r"<tr>(.*?)</tr>", t, re.S)
+        cols = len(re.findall(r"<th", head.group(1))) if head else 0
+        return t.replace("<table>", f'<table class="{"wide" if cols > 3 else "narrow"}">', 1)
+    html_body = re.sub(r"<table>.*?</table>", table, html_body, flags=re.S)
+    refs_html = "\n".join(f'<li><span class="rn">[{num[k]}]</span> {markdown.markdown(texts[k])[3:-4]}</li>'
+                          for k in order_keys)
+
+    html = f"""<!doctype html><html><head><meta charset="utf-8"><title>Manuscript (IEEE Access layout)</title>
+<style>
+@page {{ size: 8.5in 11in; margin: 0.75in 0.6in 0.8in 0.6in;
+  @bottom-center {{ content: counter(page); font: 8pt "Times New Roman", serif; color: #444; }} }}
+:root {{ --accent: #00629b; }}
+body {{ font-family: "Times New Roman", Times, serif; font-size: 9.6pt; line-height: 1.2; color: #000; margin: 0; }}
+.band {{ height: 6px; background: var(--accent); margin-bottom: 14px; }}
+.runhead {{ font: italic 8pt "Times New Roman", serif; color: #555; text-align: right; margin-bottom: 10px; }}
+h1.title {{ font-family: Arial, Helvetica, sans-serif; font-size: 20pt; font-weight: normal; line-height: 1.15;
+  color: var(--accent); margin: 0 0 12px; }}
+.authors {{ font-family: Arial, Helvetica, sans-serif; font-size: 10pt; font-weight: bold; margin: 0 0 6px; }}
+.affil, .corresp {{ font-size: 8.5pt; margin: 0 0 3px; }}
+.abstract {{ border-top: 1px solid var(--accent); border-bottom: 1px solid var(--accent); padding: 8px 0;
+  margin: 12px 0 14px; font-size: 9pt; text-align: justify; }}
+.abstract b.lbl {{ font-family: Arial, Helvetica, sans-serif; color: var(--accent); font-size: 8.5pt; letter-spacing: .3px; }}
+.abstract p {{ margin: 0 0 6px; }}
+.note {{ font-size: 8pt; color: #555; margin: 0 0 12px; }}
+.cols {{ column-count: 2; column-gap: 0.25in; text-align: justify; hyphens: auto; }}
+.cols p {{ margin: 0 0 5px; text-indent: 1em; }}
+.cols h2 + p, .cols h3 + p, .cols ul + p, .cols ol + p, .cols table + p {{ text-indent: 0; }}
+h2 {{ font-family: Arial, Helvetica, sans-serif; font-size: 9pt; font-weight: bold; color: var(--accent);
+  margin: 12px 0 5px; letter-spacing: .2px; break-after: avoid; }}
+h3 {{ font-family: Arial, Helvetica, sans-serif; font-size: 8.6pt; font-weight: bold; color: var(--accent);
+  margin: 9px 0 4px; break-after: avoid; }}
+ul, ol {{ margin: 2px 0 6px; padding-left: 1.3em; }}
+li {{ margin: 1px 0; }}
+table {{ border-collapse: collapse; font-size: 7.6pt; margin: 6px 0 8px; width: 100%; break-inside: avoid; text-align: left; }}
+table.wide {{ column-span: all; }}
+th, td {{ border-top: 0.6px solid #000; border-bottom: 0.6px solid #000; padding: 2px 4px; vertical-align: top;
+  word-break: break-word; }}
+th {{ font-weight: bold; }}
+code {{ font-family: Consolas, "Courier New", monospace; font-size: 8pt; }}
+pre {{ font-size: 7.5pt; white-space: pre-wrap; }}
+.refs {{ font-size: 8pt; list-style: none; padding: 0; text-align: left; }}
+.refs li {{ margin: 0 0 3px; padding-left: 2.4em; text-indent: -2.4em; word-break: break-word; }}
+.rn {{ display: inline-block; width: 2.2em; text-indent: 0; }}
+</style></head><body>
+<div class="band"></div>
+<div class="runhead">Manuscript in IEEE Access format &middot; working draft</div>
+<h1 class="title">{TITLE}</h1>
+<p class="authors">{AUTHORS}</p>
+<p class="affil">{AFFIL}</p>
+<p class="corresp">{CORRESP}</p>
+<div class="abstract">
+<p><b class="lbl">ABSTRACT</b> {" ".join(ABSTRACT.split())}</p>
+<p><b class="lbl">INDEX TERMS</b> {INDEX_TERMS}</p>
+</div>
+<p class="note">Draft: [TBD] marks a number pending the detector v2 rescan, the execution oracle and the
+reviewed adjudication; [Menna] marks the D(t), D&harr;A and RQ4 parts. Author names and affiliations are placeholders.</p>
+<div class="cols">
+{html_body}
+<h2>REFERENCES</h2>
+<ol class="refs">
+{refs_html}
+</ol>
+</div>
+</body></html>"""
+    out_html = HERE / "paper_ieee.html"
+    out_html.write_text(html, encoding="utf-8")
+    browser = next(p for p in [r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+                               r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"] if Path(p).exists())
+    pdf = HERE / "paper_ieee.pdf"
+    subprocess.run([browser, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+                    f"--print-to-pdf={pdf}", out_html.as_uri()], check=True, timeout=120, capture_output=True)
+    print(pdf, pdf.stat().st_size, "refs:", len(order_keys))
+
+
+if __name__ == "__main__":
+    main()
