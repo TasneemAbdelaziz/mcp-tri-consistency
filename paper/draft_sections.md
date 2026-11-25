@@ -12,9 +12,7 @@ reviewed adjudication. Every number below comes from a file in the repository (p
 1. **MCP Registry packages.** 14,861 servers published to the official MCP Registry as npm or
    PyPI packages. A package is built from its repository, so the repository holds the server code
    (`scripts/registry_packages.py`).
-2. **GitHub code search** for files that use the annotation names (`readOnlyHint`,
-   `destructiveHint`, `idempotentHint`, `openWorldHint`) in Python and TypeScript/JavaScript, with
-   each query split by file size to stay under the 1,000-result cap. This gave 41,108 repositories
+2. **GitHub code search** for files that use the annotation names (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) in Python and TypeScript/JavaScript. Each query was split by file size to stay under the 1,000-result cap. This gave 41,108 repositories
    (`scripts/github_code_search.py`). It follows the collection idea of Hasan et al., but searches
    for the annotations themselves rather than SDK imports.
 3. **A census of remote servers.** We called `tools/list` anonymously on every registry server with
@@ -42,8 +40,7 @@ Outcomes (`data/results/scan_manifest.csv`):
 | error | 16 |
 | partial (time budget) | 10 |
 
-**Unit of analysis.** A tool with at least one explicit hint (`true` / `false`) whose annotations
-can be read statically: **33,021 tools in 2,204 repositories** (`data/results/rq2_v1_sensitivity.md`).
+**Unit of analysis.** The unit is a tool with at least one explicit hint (`true` / `false`) and statically readable annotations. The sample has **33,021 such tools in 2,204 repositories** (`data/results/rq2_v1_sensitivity.md`).
 Omitted hints follow the SDK defaults (`readOnlyHint=false`, `destructiveHint=true`,
 `openWorldHint=true`) and can never contradict the code, so they are not checked.
 `idempotentHint` is not checked.
@@ -58,9 +55,7 @@ implementations with the same design:
 - Python, on the standard `ast` module (`detector/python/`);
 - TypeScript/JavaScript, on the TypeScript compiler API (`detector/ts/`).
 
-**5.1 Tools and annotations.** Each file is parsed into an AST. Tool registrations are recognised
-in their common forms: FastMCP decorators, `add_tool`, low-level `Tool(...)` with a `call_tool`
-dispatcher, `registerTool` / `tool` / `addTool`, decorators, and wrappers. A file counts only if it
+**5.1 Tools and annotations.** Each file is parsed into an AST. Tool registrations are recognised in their common forms. These include FastMCP decorators, `add_tool`, and low-level `Tool(...)` with a `call_tool` dispatcher. They also include `registerTool` / `tool` / `addTool`, decorators, and wrappers. A file counts only if it
 imports an MCP SDK. Each hint is evaluated as one of four values:
 - `true` / `false`;
 - `omitted` (not written);
@@ -70,10 +65,8 @@ The tool's handler is the entry point for the next step.
 
 **5.2 Effects.** From the handler, the detector follows calls inside the repository up to depth
 k = 3, building an interprocedural call graph.
-- Calls are resolved with a flow-insensitive analysis of imports (absolute and relative), module
-  functions, methods, constructors, `with ... as` bindings and type annotations.
-- In TypeScript, an untyped method call with at most three same-named definitions in the
-  repository follows all of them, a class-hierarchy-style fallback.
+- Calls are resolved with a flow-insensitive analysis. It covers imports (absolute and relative), module functions, methods, constructors, `with ... as` bindings and type annotations.
+- In TypeScript, an untyped method call may have up to three same-named definitions in the repository. The detector then follows all of them, a class-hierarchy-style fallback.
 - Repositories with more than 300 files are loaded lazily.
 
 Each call is classified against a manually curated sink catalog (`detector/sinks/*.yaml`). The
@@ -82,8 +75,7 @@ catalog covers file, process, network, SQL, ORM, GitPython and remote-service SD
 - HTTP method effects;
 - a list of open-domain services.
 
-Rules that are not lists sit in the code: SQL statements by their first keyword, file modes, and
-distinctive method names on untyped receivers (marked low confidence).
+Rules that are not lists sit in the code. They classify SQL statements by their first keyword and file opens by their mode. They also match distinctive method names on untyped receivers, marked low confidence.
 
 Each effect records its category (read, write, delete, execute, network), the call path from the
 handler, and:
@@ -130,10 +122,8 @@ on identical code.
 They were frozen as v1.0 before any evaluation data was labelled
 (`labeling/adjudication_v1/rules_v1.0_FROZEN.md`).
 
-**Development set (40 tools).** Drawn from a 400-tool stratified sample. It has 10 tools per stratum
-of the v1 detector's effects (execute, delete, network, none), so that rare effects are represented.
-It has one tool per owner. The two authors labelled the description (D) and, after a gap, the code
-(C) independently and blind to the annotations and detector output.
+**Development set (40 tools).** Drawn from a 400-tool stratified sample. It has 10 tools per stratum of the v1 detector's effects (execute, delete, network, none). This keeps rare effects represented.
+It has one tool per owner. The two authors labelled the description (D) and, after a gap, the code (C). Both worked independently and blind to the annotations and detector output.
 
 Agreement before adjudication:
 
@@ -143,9 +133,7 @@ Agreement before adjudication:
 | C | per column | 0.30 (network) – 0.77 (execute) |
 
 The disagreements led to the clarified rules C8–C11 and the mapping. A model proposed adjudicated
-labels under these rules, and both authors reviewed them [TBD: number changed on review]. The 40
-tools are a development set: the v2 detector fixes were derived from them, and results on them are
-reported as development results only.
+labels under these rules, and both authors reviewed them [TBD: number changed on review]. The 40 tools are a development set. The v2 detector fixes were derived from them, so we report results on them as development results only.
 
 **Evaluation set (Round 2, 20 tools).** Drawn after the rules were frozen:
 - 5 per stratum;
@@ -195,9 +183,7 @@ tools; `data/results/rq3_summary.txt`):
 | the code changed afterwards (drift) | 11.5% |
 | drift older than a month | 106 tools in 26 repositories |
 
-Copy-paste signal: 25.3% of repositories with three or more annotated tools give all of them the same
-annotation tuple, but only 10.8% (53 of 491) of the repositories with an inconsistency do, so copying does not
-explain the inconsistencies. [TBD: rerun on v2, and the manual check of 30 tools.]
+Copy-paste signal: 25.3% of repositories with three or more annotated tools give all of them the same annotation tuple. Only 10.8% (53 of 491) of the repositories with an inconsistency do. Copying therefore does not explain the inconsistencies. [TBD: rerun on v2, and the manual check of 30 tools.]
 
 **RQ4.** [Menna.]
 
@@ -209,9 +195,7 @@ explain the inconsistencies. [TBD: rerun on v2, and the manual check of 30 tools
 - The labels follow rules derived from the MCP specification and refined on a development set,
   then frozen.
 - Agreement is reported before adjudication.
-- Decisions with reasonable alternatives are reported as sensitivity analyses: exceptions (strict),
-  modifying-as-destructive (M2b), configured hosts as open, existence-check writes (TOCTOU) and
-  execution-only. The RQ2 conclusion holds across them (10.5–13.9%).
+- Decisions with reasonable alternatives are reported as sensitivity analyses. These cover exceptions (strict), modifying-as-destructive (M2b), configured hosts as open, existence-check writes (TOCTOU) and execution-only. The RQ2 conclusion holds across them (10.5–13.9%).
 
 **Internal validity.**
 - The detector was revised on the development set only.

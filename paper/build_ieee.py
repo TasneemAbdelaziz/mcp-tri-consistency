@@ -22,22 +22,22 @@ AUTHORS = "TASNEEM ABDELAZIZ<sup>1</sup>, MENNA SAMY<sup>1</sup>, AND MOHAMMED E
 AFFIL = "<sup>1</sup>[Department, University, City, Country]"
 CORRESP = "Corresponding author: [Name] ([e-mail])"
 
-ABSTRACT = """Large language model agents act on the world through tools, and the Model Context Protocol
+ABSTRACT = """Large language model agents act on the world through tools. The Model Context Protocol
 (MCP) has become a common way to expose them. Besides code and a natural-language description, an MCP
-tool carries annotations: machine-readable hints that claim it is read-only, non-destructive,
-idempotent or closed-world. Clients use them to decide which calls need a human's confirmation, yet
-they are written by hand and nothing checks them against the code. We study whether the code and the
+tool carries annotations. These machine-readable hints claim that it is read-only, non-destructive,
+idempotent or closed-world. Clients use them to decide which calls need a human's confirmation. Yet
+they are written by hand, and nothing checks them against the code. We study whether the code and the
 annotations of MCP tools agree. We build a static detector for Python and TypeScript/JavaScript MCP
-servers that traces each tool's handler to file, process and network sinks and maps the effects it
+servers. It traces each tool's handler to file, process and network sinks. It then maps the effects it
 finds to the four hints under explicit, frozen rules. We evaluate the detector against two-annotator
-labels and against an execution oracle that runs servers in a sandbox [TBD: precision and recall].
-On a random sample of 5,000 repositories with 33,021 annotated tools, [TBD: v2] of annotated tools
-have at least one inconsistency (v1: 11.2%, 95% CI 10.9&ndash;11.5%), affecting 24.6% of repositories;
-the rate stays between 10.5% and 13.9% across rule variants. Tracing each inconsistency through git
-history shows that 88.5% are present when the annotation is written, not introduced by later code
-changes, and copying one annotation tuple across a repository's tools does not explain them. We
-release the dataset, the detector, the rules, the labels and the scripts, so that the check can run
-where annotations are written: in a server's continuous integration and at the registry."""
+labels and an execution oracle that runs servers in a sandbox. [TBD: precision and recall.] We study a
+random sample of 5,000 repositories with 33,021 annotated tools. Of these tools, [TBD: v2] have at
+least one inconsistency (v1: 11.2%, 95% CI 10.9&ndash;11.5%). They affect 24.6% of repositories, and the
+rate stays between 10.5% and 13.9% across rule variants. Git history shows that 88.5% of
+inconsistencies are present when the annotation is written. Only 11.5% come from later code changes.
+Copying one annotation tuple across a repository's tools does not explain them. We release the
+dataset, the detector, the rules, the labels and the scripts. The check can then run where
+annotations are written: in continuous integration and at the registry."""
 
 INDEX_TERMS = ("Model Context Protocol, tool annotations, large language model agents, static analysis, "
                "code&ndash;documentation consistency, empirical software engineering, mining software repositories")
@@ -151,8 +151,8 @@ pre {{ font-size: 7.5pt; white-space: pre-wrap; }}
 <p><b class="lbl">ABSTRACT</b> {" ".join(ABSTRACT.split())}</p>
 <p><b class="lbl">INDEX TERMS</b> {INDEX_TERMS}</p>
 </div>
-<p class="note">Draft: [TBD] marks a number pending the detector v2 rescan, the execution oracle and the
-reviewed adjudication; [Menna] marks the D(t), D&harr;A and RQ4 parts. The affiliation and the corresponding author are placeholders.</p>
+<p class="note">Draft. [TBD] marks a number that waits for the v2 rescan, the execution oracle or the adjudication.
+[Menna] marks the D(t), D&harr;A and RQ4 parts. The affiliation and the corresponding author are placeholders.</p>
 <div class="cols">
 {html_body}
 <h2>REFERENCES</h2>

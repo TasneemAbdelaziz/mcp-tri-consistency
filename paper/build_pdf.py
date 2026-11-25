@@ -75,10 +75,9 @@ li {{ margin: 2px 0; }}
 </style></head><body>
 <h1 class="title">When Read-Only Isn&rsquo;t: Side-Effect Annotations That Contradict the Code in MCP Servers</h1>
 <p class="meta">Working draft, {date.today():%d %B %Y}</p>
-<p class="note"><b>Draft status.</b> [TBD] marks a number that changes after the detector v2 rescan, the
-execution oracle and the reviewed adjudication; [Menna] marks the D(t), D&harr;A and RQ4 parts.
-References were checked against their publisher pages or the specification source; unverifiable
-claims were removed. The title is a working title.</p>
+<p class="note"><b>Draft status.</b> [TBD] marks a number that waits for the v2 rescan, the execution oracle or
+the adjudication. [Menna] marks the D(t), D&harr;A and RQ4 parts. Every reference was checked against its
+publisher page or the specification source. Claims we could not check were removed.</p>
 {html_body}
 </body></html>"""
     out_html = HERE / "paper_draft.html"
