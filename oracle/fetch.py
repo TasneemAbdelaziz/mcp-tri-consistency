@@ -46,13 +46,13 @@ def fetch(repo):
 def commit_date(repo, sha):
     """committer date of the pinned commit: dependencies are resolved as of that day (uv --exclude-newer)"""
     import os
-    import urllib.request
-    req = urllib.request.Request(f"https://api.github.com/repos/{repo}/commits/{sha}",
-                                 headers={"Accept": "application/vnd.github+json",
-                                          **({"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"}
-                                             if os.environ.get("GITHUB_TOKEN") else {})})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)["commit"]["committer"]["date"]
+    import httpx  # same client as the scan's download (its certificate store)
+    headers = {"Accept": "application/vnd.github+json"}
+    if os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
+    r = httpx.get(f"https://api.github.com/repos/{repo}/commits/{sha}", headers=headers, timeout=30)
+    r.raise_for_status()
+    return r.json()["commit"]["committer"]["date"]
 
 
 if __name__ == "__main__":

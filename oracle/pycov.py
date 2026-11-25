@@ -2,7 +2,7 @@
 signal (per file) to $ORACLE_COV_DIR/py-<pid>-<n>.json and starts counting again, so the harness
 gets one coverage file per tool call.
 
-Usage: <server python> /opt/harness/pycov.py script.py [args]   (or  -m module [args])
+Usage: <server python> /opt/harness/pycov.py script.py [args]   (or  -m module [args], or --call pkg.mod:func)
 coverage is imported from the harness venv; the server's own packages come first on sys.path.
 """
 import glob
@@ -38,7 +38,18 @@ def flush(*_):
 signal.signal(signal.SIGUSR2, flush)
 sys.argv = sys.argv[1:]
 cov.start()
-if sys.argv[0] == "-m":
+if sys.argv[0] == "--call":  # a console-script entry point, "package.module:function"
+    import importlib
+    mod, _, fn = sys.argv[1].partition(":")
+    sys.argv = [mod] + sys.argv[2:]
+    obj = importlib.import_module(mod)
+    for part in (fn or "main").split("."):
+        obj = getattr(obj, part)
+    res = obj()
+    if asyncio_ := sys.modules.get("asyncio"):
+        if asyncio_.iscoroutine(res):
+            asyncio_.run(res)
+elif sys.argv[0] == "-m":
     sys.argv = sys.argv[1:]
     runpy.run_module(sys.argv[0], run_name="__main__", alter_sys=True)
 else:

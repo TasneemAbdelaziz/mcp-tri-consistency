@@ -30,7 +30,7 @@ from mcp.client.stdio import stdio_client
 WORK = Path("/work")
 HOME = Path("/home/run")
 ROOTS = [WORK, HOME, Path("/app"), Path("/tmp")]
-SKIP = {"node_modules", "__pycache__", ".npm", ".cache", ".venv", "venv"}
+SKIP = {"node_modules", "__pycache__", ".npm", ".cache", ".venv", "venv", ".venv-run", ".git", ".pnpm-store"}
 TRACE = Path("/out/trace.log")
 
 
@@ -223,10 +223,33 @@ def from_pattern(pattern):
         return "test"
 
 
+DEFS = {}  # $defs / definitions of the schema being filled
+
+
+def deref(schema):
+    """resolve local $ref (#/$defs/X, #/definitions/X) and merge allOf"""
+    for _ in range(10):
+        ref = schema.get("$ref") if isinstance(schema, dict) else None
+        if not ref:
+            break
+        target = DEFS.get(ref.split("/")[-1], {})
+        schema = {**target, **{k: v for k, v in schema.items() if k != "$ref"}}
+    if isinstance(schema, dict) and "allOf" in schema:
+        merged = {k: v for k, v in schema.items() if k != "allOf"}
+        for part in schema["allOf"]:
+            part = deref(part)
+            merged["properties"] = {**merged.get("properties", {}), **part.get("properties", {})}
+            merged["required"] = merged.get("required", []) + part.get("required", [])
+            merged.update({k: v for k, v in part.items() if k not in ("properties", "required")})
+        schema = merged
+    return schema
+
+
 def value(name, schema, relative=False):
     """one input value from a JSON schema property, by type, format, pattern and name"""
+    schema = deref(schema)
     if "anyOf" in schema or "oneOf" in schema:
-        opts = [o for o in schema.get("anyOf", schema.get("oneOf", [])) if o.get("type") != "null"]
+        opts = [deref(o) for o in schema.get("anyOf", schema.get("oneOf", [])) if deref(o).get("type") != "null"]
         schema = {**schema, **(opts[0] if opts else {})}
     t = schema.get("type")
     if isinstance(t, list):
@@ -254,7 +277,7 @@ def value(name, schema, relative=False):
         return TRUTHY[0]
     if t == "array":
         return [value(name, schema.get("items", {"type": "string"}), relative)] if schema.get("minItems") else []
-    if t == "object":
+    if t == "object" or (t is None and "properties" in schema):
         return {k: value(k, v, relative) for k, v in schema.get("properties", {}).items() if k in schema.get("required", [])}
     if schema.get("format") in FORMATS:
         return FORMATS[schema["format"]]
@@ -276,16 +299,22 @@ def value(name, schema, relative=False):
 
 
 def inputs(schema):
-    """variants: required-only and all properties, each with absolute and relative paths"""
+    """variants: required-only, all properties, and required + one optional property at a time
+    (servers that take exactly one of two), each with absolute and relative paths; at most 10"""
+    DEFS.clear()
+    DEFS.update(schema.get("$defs", {}) or {})
+    DEFS.update(schema.get("definitions", {}) or {})
+    schema = deref(schema)
     props = schema.get("properties", {}) or {}
     req = schema.get("required", []) or []
+    opt = [k for k in props if k not in req]
     out = []
     for rel in (False, True):
-        for keys in (req, list(props)):
+        for keys in [req, list(props)] + [req + [k] for k in opt]:
             v = {k: value(k, props[k], rel) for k in keys if k in props}
             if v not in out:
                 out.append(v)
-    return out
+    return out[:10]
 
 
 def rejected(status, text):
@@ -482,7 +511,8 @@ async def run(spec, out):
         args=["-f", "-tt", "-s", "256", "-e", "trace=%file,%process,%network", "-o", str(TRACE), *command],
         cwd=spec["cwd"], env=env)
     record = {"spec": spec, "calls": []}
-    async with stdio_client(params) as (r, w):
+    errlog = open("/out/server_stderr.log", "w")
+    async with stdio_client(params, errlog=errlog) as (r, w):
         async with ClientSession(r, w) as s:
             await asyncio.wait_for(s.initialize(), 120)
             tools = (await s.list_tools()).tools
@@ -576,8 +606,16 @@ def main():
     spec = json.loads(Path(a.spec).read_text())
     try:
         record = asyncio.run(run(spec, Path(a.out)))
-    except Exception as e:  # noqa: BLE001
-        record = {"spec": spec, "error": f"{type(e).__name__}: {e}"[:1000]}
+    except BaseException as e:  # noqa: BLE001  (ExceptionGroup from the client task group)
+        inner = e
+        while getattr(inner, "exceptions", None):
+            inner = inner.exceptions[0]
+        tail = ""
+        try:
+            tail = Path("/out/server_stderr.log").read_text(errors="replace")[-600:]
+        except OSError:
+            pass
+        record = {"spec": spec, "error": f"{type(inner).__name__}: {inner}"[:400] + " | server stderr: " + tail}
     Path(a.out, "record.json").write_text(json.dumps(record, indent=1))
     print(json.dumps({k: record.get(k) for k in ("error", "tools_listed")}))
 

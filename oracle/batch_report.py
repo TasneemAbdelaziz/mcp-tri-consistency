@@ -1,0 +1,114 @@
+"""Feasibility and detector accuracy from the batch run (oracle/batch/out, status.jsonl).
+
+Feasibility: per repo and per tool, the furthest stage reached (fetched, spec inferred, built,
+server started, tool listed, a call accepted).
+Accuracy: for every tool that ran, the oracle row (compare.oracle_row: observed effects, "no" only
+when every detector sink of that category executed) decided with eval_rq1_c.decide (strict and
+lenient are the same here: the oracle applies C9 / R1 / R2 mechanically), against detector v1 and
+v2 flags. Unresolved decisions are counted and left out of precision and recall.
+
+Usage: python oracle/batch_report.py [--out oracle/batch/report.md]
+"""
+import argparse
+import csv
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(HERE))
+import eval_rq1_c as E  # noqa: E402
+from batch import safe  # noqa: E402
+from compare import oracle_row  # noqa: E402
+
+B = HERE / "batch"
+
+
+def scan_record(key, tool, scan):
+    p = ROOT / scan / f"{key}.jsonl"
+    if not p.exists():
+        return None
+    for line in p.read_text(encoding="utf-8").splitlines():
+        t = json.loads(line)
+        if t.get("tool") == tool and t.get("entry") and t.get("annotations_kind") not in ("none", "unresolved"):
+            return t
+    return None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=str(B / "report.md"))
+    a = ap.parse_args()
+    cands = list(csv.DictReader(open(B / "candidates.csv", encoding="utf-8")))
+    status = [json.loads(line) for line in open(B / "status.jsonl", encoding="utf-8")] if (B / "status.jsonl").exists() else []
+    last_tool = {(s["repo"], s["tool"]): s for s in status if s.get("tool")}
+    repo_stage = {}
+    for s in status:
+        if not s.get("tool"):
+            repo_stage[s["repo"]] = s["stage"]
+    feas = Counter()
+    for c in cands:
+        s = last_tool.get((c["repo"], c["tool"]))
+        feas[s["stage"] if s else repo_stage.get(c["repo"], "not attempted")] += 1
+    lines = ["# Execution oracle: batch report", "",
+             f"Candidates: {len(cands)} tools in {len({c['repo'] for c in cands})} repos "
+             f"({sum(c['flagged'] == 'yes' for c in cands)} flagged by v1 strict).", "",
+             "## Feasibility (furthest stage per tool)", "", "| stage | tools |", "|---|---|"]
+    lines += [f"| {k} | {v} |" for k, v in feas.most_common()]
+    rules = ["M2", "M2b", "M3"]
+    counts = {(v, r, adj): Counter() for v in ("v1", "v2") for r in rules for adj in (False, True)}
+    effect_mix, detail = Counter(), []
+    for c in cands:
+        rp = B / "out" / c["key"] / safe(c["tool"]) / "record.json"
+        if not rp.exists():
+            continue
+        rec = json.loads(rp.read_text(encoding="utf-8"))
+        if rec.get("error") or not any(x["status"] == "ok" for x in rec.get("calls", [])):
+            continue
+        orow, why = oracle_row(rec)
+        for col in ("writes", "deletes", "executes"):
+            effect_mix[(col, orow[col])] += 1
+        for ver, scan in (("v1", "data/results/scan"), ("v2", "data/results/scan_v2")):
+            t = scan_record(c["key"], c["tool"], scan)
+            if not t:
+                continue
+            for rule in rules:
+                d = E.decide(rule, orow, t["annotations"], False)
+                if d is None:
+                    continue
+                for adj in (False, True):
+                    k = counts[(ver, rule, adj)]
+                    k["applies"] += 1
+                    if d == "unresolved":
+                        k["unresolved"] += 1
+                        continue
+                    pred = E.detector(t, rule, adj)
+                    k[("tp" if pred else "fn") if d == "inconsistent" else ("fp" if pred else "tn")] += 1
+                    if ver == "v1" and not adj and ((d == "inconsistent") != pred):
+                        detail.append((c["repo"], c["tool"], rule, "fn" if d == "inconsistent" else "fp",
+                                       f"{orow['writes']}/{orow['write_mode']}/{orow['deletes']}"))
+    lines += ["", "## Oracle effects of the tools that ran (at least one accepted call)", "",
+              "| column | yes | no | unsure |", "|---|---|---|---|"]
+    for col in ("writes", "deletes", "executes"):
+        lines.append(f"| {col} | {effect_mix[(col, 'yes')]} | {effect_mix[(col, 'no')]} | {effect_mix[(col, 'unsure')]} |")
+    lines += ["", "## Detector against the oracle", "",
+              "| detector | mode | rule | applies | unresolved | tp | fp | fn | tn | precision | recall |",
+              "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for (ver, rule, adj), k in counts.items():
+        if not k["applies"]:
+            continue
+        p = k["tp"] / (k["tp"] + k["fp"]) if k["tp"] + k["fp"] else float("nan")
+        r = k["tp"] / (k["tp"] + k["fn"]) if k["tp"] + k["fn"] else float("nan")
+        lines.append(f"| {ver} | {'lenient' if adj else 'strict'} | {rule} | {k['applies']} | {k['unresolved']} | "
+                     f"{k['tp']} | {k['fp']} | {k['fn']} | {k['tn']} | {p:.2f} | {r:.2f} |")
+    lines += ["", "## Disagreements (v1 strict)", "", "| repo | tool | rule | kind | oracle writes/mode/deletes |",
+              "|---|---|---|---|---|"] + [f"| {' | '.join(x)} |" for x in detail]
+    Path(a.out).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()
