@@ -3,16 +3,15 @@
 Status 25 Nov 2026. Companion to `draft_sections.md` (Dataset, Approach, Labeling, Results, Threats).
 Markers:
 - **[TBD]**: a number that changes after the v2 rescan, Round 2 or the reviewed adjudication.
-- **[cite]**: a claim that needs a reference we have not checked yet.
-- **[verify]**: a reference recalled from memory. Check authors, venue and year before submission.
+- References in brackets ([MCP-Schema], [Hasan2026], ...) are listed at the end. Each was checked
+  against its publisher page or the source file on 25 Nov 2026. Claims we could not check were removed.
 - **[Menna]**: her part (D(t), D↔A, RQ4).
 
 ---
 
 ## 1. Introduction
 
-Large language model agents act through *tools*. The Model Context Protocol (MCP) [cite: MCP
-specification] has become a common way to expose them: a server lists its tools, and a client (an
+Large language model agents act through *tools*. The Model Context Protocol (MCP) [MCP-Tools] has become a common way to expose them: a server lists its tools, and a client (an
 agent or an IDE) lets the model call them. MCP servers are ordinary programs that read files, run
 commands, write to databases and call remote services, often with the user's credentials. Hasan et
 al. [Hasan2026] found familiar maintainability problems in public MCP servers, and security
@@ -27,11 +26,12 @@ For each tool, a server tells the client three things:
    - `idempotentHint`: repeated calls have no additional effect;
    - `openWorldHint`: interacts with an open world of external entities.
 
-Clients use annotations to decide what to show and what to ask. A read-only tool may run without a
-confirmation prompt, while a destructive one is flagged to the user [cite: client behaviour,
-e.g. client documentation]. The specification treats annotations as *hints*: they are not
-guaranteed to describe the tool faithfully, and clients should not rely on them from untrusted
-servers [cite: MCP spec 2025-06-18, ToolAnnotations].
+Annotations were added to describe "whether it is read-only or destructive" [MCP-Changelog]. The
+specification also asks for a human in the loop who can deny tool invocations, and for confirmation
+prompts on sensitive operations [MCP-Tools]. Annotations are the machine-readable signal of which
+operations those are. Yet the specification treats them as *hints* that are "not guaranteed to
+provide a faithful description of tool behavior" [MCP-Schema]. Clients must consider them untrusted
+unless the server is trusted [MCP-Tools].
 
 Annotations are written by hand, next to code that changes. Nothing checks that the two agree.
 
@@ -91,15 +91,15 @@ handlers with a dispatcher), which a static analysis must recognise (Section 4.1
 
 ### 2.2 Tool annotations
 
-Annotations were added to the specification in the 2025-03-26 revision and kept in 2025-06-18
-[cite: spec changelog]. We use the 2025-06-18 definitions.
+Annotations were added to the specification in the 2025-03-26 revision [MCP-Changelog] and kept in
+2025-06-18. We use the 2025-06-18 definitions [MCP-Schema].
 
 | Hint | Default | Meaning when true | Meaning when false |
 |---|---|---|---|
 | `readOnlyHint` | false | does not modify its environment | may modify it |
 | `destructiveHint` | true | may perform destructive updates | performs only additive updates |
 | `idempotentHint` | false | repeated calls with the same arguments have no additional effect | — |
-| `openWorldHint` | true | may interact with an open world of external entities | its domain of interaction is closed |
+| `openWorldHint` | true | may interact with an open world of external entities (e.g. web search) | its domain of interaction is closed (e.g. a memory tool) |
 
 Notes on the definitions:
 - `destructiveHint` and `idempotentHint` are meaningful only when `readOnlyHint` is false.
@@ -113,13 +113,13 @@ Notes on the definitions:
 
 A hint that claims more safety than the code has is the dangerous direction. A client that trusts
 `readOnlyHint=true` may skip the confirmation for a tool that writes or deletes. An agent that
-trusts `openWorldHint=false` may pass private data to a tool that sends it to an open service
-[cite: agent-side use of hints; RQ4 Menna]. A hint that claims *less* safety (an explicit
+trusts `openWorldHint=false` may pass private data to a tool that sends it to an open service.
+Whether agents act on hints in this way is RQ4 [Menna]. A hint that claims *less* safety (an explicit
 `readOnlyHint=false` on a read-only tool) only costs a prompt. We report both but focus on the first.
 
 ---
 
-## 3. Related work (to complete; each entry to be checked)
+## 3. Related work
 
 **MCP security and quality.**
 - Hasan et al. [Hasan2026] studied 1,899 open-source MCP servers (583 after a star filter):
@@ -132,22 +132,23 @@ trusts `openWorldHint=false` may pass private data to a tool that sends it to an
   Our dataset collection follows theirs (GitHub code search) but searches for the annotation names.
   Their study does not compare a tool's code with its own declared behaviour.
 - Threat models and attacks on MCP:
-  - tool poisoning [cite: Invariant Labs 2025, verify];
-  - surveys of MCP security [cite: Hou et al. 2025, "MCP: landscape, security threats and future
-    research directions", verify];
-  - audits of MCP servers [cite: Radosevich and Halloran 2025, "MCP Safety Audit", verify].
+  - tool poisoning: instructions hidden in tool descriptions that the model follows [Invariant2025];
+  - a survey of the MCP landscape with a taxonomy of 16 threat scenarios across the server lifecycle
+    [Hou2025];
+  - coercing models into harmful tool use through MCP, with an agentic auditing tool,
+    MCPSafetyScanner [Radosevich2025].
 
   These works show that descriptions can manipulate a model. We ask a complementary question: are the
   machine-readable claims honest about the code?
 
 **Description–behaviour consistency in apps.**
 - Mobile-app research checked app descriptions against the permissions and behaviour of the code:
-  - WHYPER [verify: Pandita et al., USENIX Security 2013] and AutoCog [verify: Qu et al., CCS 2014]
-    compare a description with requested permissions;
-  - CHABADA [verify: Gorla et al., ICSE 2014] flags apps whose API use is unusual for their described
-    topic;
-  - privacy-policy checkers compare declared and actual data flows [verify: PoliCheck, Andow et al.,
-    USENIX Security 2020].
+  - WHYPER [Pandita2013] and AutoCog [Qu2014] check whether a description justifies the
+    permissions an app requests;
+  - CHABADA [Gorla2014] clusters apps by description topic and flags apps whose API use is unusual
+    for their cluster;
+  - PoliCheck [Andow2020] compares an app's privacy policy with its actual data flows, per receiving
+    entity.
 - MCP annotations differ in two ways:
   - they are a declaration *per tool*, written by the same developer next to the code;
   - they are defined by the protocol with a small, fixed vocabulary.
@@ -156,14 +157,14 @@ trusts `openWorldHint=false` may pass private data to a tool that sends it to an
 
 **Code–comment inconsistency.**
 - Work on comments that disagree with code:
-  - early detection of comment–code inconsistencies [verify: Tan et al., iComment, SOSP 2007];
-  - empirical studies of how they arise as code evolves [verify: Wen et al., ICPC 2019];
-  - learned detectors [cite].
+  - iComment [Tan2007] extracts rules from comments and checks the code against them;
+  - Wen et al. [Wen2019] mined how code and comments co-evolve in 1,500 Java projects;
+  - just-in-time detection flags a comment made inconsistent by a code change [Panthaplackel2021].
 - Our RQ3 asks the same "born or drifted" question for annotations.
 
 **Static effect analysis.**
-- Our detector is a sink-based interprocedural analysis, close to taint and side-effect analyses
-  [cite: e.g. FlowDroid; Python taint tools, verify].
+- Our detector is a sink-based interprocedural analysis, related to static taint analysis such as
+  FlowDroid [Arzt2014].
 - Unlike taint analysis, it does not track data from a source. It asks whether a sink of a given
   category is reachable from a tool's handler within depth 3, and classifies the sink's mode
   (additive or modifying writes, open or configured network targets).
@@ -215,3 +216,41 @@ MCP tool annotations are hand-written promises about a tool's side effects. In a
 the moment they are written. A static check finds them with [TBD] precision and [TBD] recall on an
 independent labelled set. We release the detector, its catalog, the frozen rules and the labels, so
 that the check can run where annotations are written: in the server's CI and at the registry.
+
+---
+
+## References (checked 25 Nov 2026)
+
+- **[MCP-Schema]** Model Context Protocol, specification 2025-06-18, `schema.ts`, `ToolAnnotations`.
+  https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/schema/2025-06-18/schema.ts
+- **[MCP-Tools]** Model Context Protocol, specification 2025-06-18, Server: Tools.
+  https://modelcontextprotocol.io/specification/2025-06-18/server/tools
+- **[MCP-Changelog]** Model Context Protocol, specification 2025-03-26, Key changes.
+  https://modelcontextprotocol.io/specification/2025-03-26/changelog
+- **[Hasan2026]** M. M. Hasan, H. Li, E. Fallahzadeh, G. K. Rajbahadur, B. Adams, A. E. Hassan.
+  Model Context Protocol (MCP) at First Glance: Studying the Security and Maintainability of MCP
+  Servers. ACM TOSEM, 2026 (just accepted). doi:10.1145/3814959. arXiv:2506.13538.
+- **[Invariant2025]** Invariant Labs. MCP Security Notification: Tool Poisoning Attacks. Blog post,
+  1 Apr 2025. https://invariantlabs.ai/blog/mcp-security-notification
+- **[Hou2025]** X. Hou, Y. Zhao, S. Wang, H. Wang. Model Context Protocol (MCP): Landscape, Security
+  Threats, and Future Research Directions. arXiv:2503.23278, 2025 (FSE 2026 journal-first).
+- **[Radosevich2025]** B. Radosevich, J. T. Halloran. MCP Safety Audit: LLMs with the Model Context
+  Protocol Allow Major Security Exploits. arXiv:2504.03767, 2025.
+- **[Pandita2013]** R. Pandita, X. Xiao, W. Yang, W. Enck, T. Xie. WHYPER: Towards Automating Risk
+  Assessment of Mobile Applications. USENIX Security 2013, pp. 527–542.
+- **[Qu2014]** Z. Qu, V. Rastogi, X. Zhang, Y. Chen, T. Zhu, Z. Chen. AutoCog: Measuring the
+  Description-to-permission Fidelity in Android Applications. ACM CCS 2014, pp. 1354–1365.
+- **[Gorla2014]** A. Gorla, I. Tavecchia, F. Gross, A. Zeller. Checking App Behavior Against App
+  Descriptions. ICSE 2014, pp. 1025–1035. doi:10.1145/2568225.2568276.
+- **[Andow2020]** B. Andow et al. Actions Speak Louder than Words: Entity-Sensitive Privacy Policy and
+  Data Flow Analysis with PoliCheck. USENIX Security 2020, pp. 985–1002.
+- **[Tan2007]** L. Tan, D. Yuan, G. Krishna, Y. Zhou. /* iComment: Bugs or Bad Comments? */.
+  SOSP 2007.
+- **[Wen2019]** F. Wen, C. Nagy, G. Bavota, M. Lanza. A Large-Scale Empirical Study on Code-Comment
+  Inconsistencies. ICPC 2019, pp. 53–64.
+- **[Panthaplackel2021]** S. Panthaplackel, J. J. Li, M. Gligoric, R. J. Mooney. Deep Just-In-Time
+  Inconsistency Detection Between Comments and Source Code. AAAI 2021, 35(1), pp. 427–435.
+  doi:10.1609/aaai.v35i1.16119.
+- **[Arzt2014]** S. Arzt et al. FlowDroid: Precise Context, Flow, Field, Object-sensitive and
+  Lifecycle-aware Taint Analysis for Android Apps. PLDI 2014, pp. 259–269.
+  doi:10.1145/2594291.2594299.
