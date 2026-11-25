@@ -17,8 +17,8 @@ from build_pdf import sections
 
 HERE = Path(__file__).resolve().parent
 
-TITLE = "Do MCP Tool Annotations Keep Their Promises? An Empirical Study of Code&ndash;Annotation Consistency in Model Context Protocol Servers"
-AUTHORS = "TASNEEM ABDELAZIZ<sup>1</sup> AND MENNA [SURNAME]<sup>1</sup>"
+TITLE = "When Read-Only Isn&rsquo;t: Side-Effect Annotations That Contradict the Code in MCP Servers"
+AUTHORS = "TASNEEM ABDELAZIZ<sup>1</sup>, MENNA SAMY<sup>1</sup>, AND MOHAMMED ELKHOLY<sup>1</sup>"
 AFFIL = "<sup>1</sup>[Department, University, City, Country]"
 CORRESP = "Corresponding author: [Name] ([e-mail])"
 
@@ -152,7 +152,7 @@ pre {{ font-size: 7.5pt; white-space: pre-wrap; }}
 <p><b class="lbl">INDEX TERMS</b> {INDEX_TERMS}</p>
 </div>
 <p class="note">Draft: [TBD] marks a number pending the detector v2 rescan, the execution oracle and the
-reviewed adjudication; [Menna] marks the D(t), D&harr;A and RQ4 parts. Author names and affiliations are placeholders.</p>
+reviewed adjudication; [Menna] marks the D(t), D&harr;A and RQ4 parts. The affiliation and the corresponding author are placeholders.</p>
 <div class="cols">
 {html_body}
 <h2>REFERENCES</h2>

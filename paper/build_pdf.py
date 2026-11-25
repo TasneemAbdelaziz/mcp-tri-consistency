@@ -73,7 +73,7 @@ code {{ font-family: Consolas, "Courier New", monospace; font-size: 9pt; backgro
 pre {{ background: #f2f2f2; padding: 6px; font-size: 8.5pt; white-space: pre-wrap; }}
 li {{ margin: 2px 0; }}
 </style></head><body>
-<h1 class="title">Tool Annotations versus Code in MCP Servers</h1>
+<h1 class="title">When Read-Only Isn&rsquo;t: Side-Effect Annotations That Contradict the Code in MCP Servers</h1>
 <p class="meta">Working draft, {date.today():%d %B %Y}</p>
 <p class="note"><b>Draft status.</b> [TBD] marks a number that changes after the detector v2 rescan, the
 execution oracle and the reviewed adjudication; [Menna] marks the D(t), D&harr;A and RQ4 parts.
