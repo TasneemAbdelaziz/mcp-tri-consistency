@@ -56,8 +56,10 @@ inconsistent tools) are [Menna].
 - RQ2: [TBD: v2] of annotated tools have at least one inconsistency (v1: 11.2%, 95% CI 10.9–11.5,
   in 24.6% of repositories). The rate stays between 10.5% and 13.9% across the rule variants.
 - RQ3: most inconsistencies are present when the annotation is written (v1: 88.5%), not introduced
-  by later code changes (11.5%). A quarter of repositories with three or more annotated tools give
-  all of them the same annotation tuple.
+  by later code changes (11.5%). For 1,676 of the 3,675 inconsistent tools, the annotation and the
+  conflicting code were written in the same commit. Copying one annotation tuple to every tool does not
+  explain them: repositories with inconsistencies are less often uniform (10.8%) than repositories
+  overall (25.3%).
 
 **Contributions.**
 1. The first measurement of code–annotation consistency in MCP servers, on a random sample of 5,000
@@ -181,8 +183,10 @@ Whether agents act on hints in this way is RQ4 [Menna]. A hint that claims *less
 - two short examples from the labelled sets, with pinned links.
 
 **8.2 Born, not drifted (RQ3).** Most inconsistencies exist when the annotation is written
-(v1: 88.5%), and a quarter of multi-tool repositories use one annotation tuple for every tool. This
-points to annotation by template rather than by reading the code. [TBD: the manual check of 30 tools
+(v1: 88.5%), often in the same commit as the conflicting code (1,676 of 3,675 tools). The developer wrote both
+and did not see the conflict. Copy-paste is not the explanation: uniform tuples are rarer among repositories
+with inconsistencies (53 of 491, 10.8%) than among all repositories with three or more annotated tools (460 of
+1,815, 25.3%). [TBD: the manual check of 30 tools
 for reformatting.]
 
 **8.3 Implications.**

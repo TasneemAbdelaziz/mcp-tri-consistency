@@ -196,7 +196,8 @@ tools; `data/results/rq3_summary.txt`):
 | drift older than a month | 106 tools in 26 repositories |
 
 Copy-paste signal: 25.3% of repositories with three or more annotated tools give all of them the same
-annotation tuple. [TBD: rerun on v2, and the manual check of 30 tools.]
+annotation tuple, but only 10.8% (53 of 491) of the repositories with an inconsistency do, so copying does not
+explain the inconsistencies. [TBD: rerun on v2, and the manual check of 30 tools.]
 
 **RQ4.** [Menna.]
 
