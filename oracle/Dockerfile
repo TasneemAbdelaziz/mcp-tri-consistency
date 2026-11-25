@@ -1,0 +1,10 @@
+# Sandbox for the execution oracle: one MCP server per container, run under strace.
+# Node 22 (TS/JS servers) + Python 3 (Python servers and the harness) + strace + git.
+FROM node:22-bookworm
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        python3 python3-venv python3-pip strace git sqlite3 ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+# the harness's own environment (MCP client, coverage), kept apart from the server's
+RUN python3 -m venv /opt/harness && /opt/harness/bin/pip install --no-cache-dir "mcp==1.9.4" "coverage==7.6.1"
+COPY harness.py /opt/harness/harness.py
+WORKDIR /app

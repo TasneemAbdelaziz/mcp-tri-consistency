@@ -14,3 +14,7 @@ node_modules/
 data/tmp/
 data/results/scan/
 labeling/d_labels_v1/sealed/
+
+# execution oracle: downloaded repos and run outputs
+oracle/work/
+oracle/out/
