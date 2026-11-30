@@ -144,6 +144,23 @@ labels under these rules, and both authors reviewed them [TBD: number changed on
 Labelled independently under the frozen rules (`labeling/round2_v1/`). We report κ on the M1–M3
 decisions [TBD], and precision and recall of v1 and v2 [TBD].
 
+**Execution oracle.** Human labels are costly, and the two authors disagreed on some effects. We therefore add a second ground truth from execution (`oracle/`).
+It needs no human judgment:
+- **Sample.** We draw 120 repositories from the v1 scan, stratified by the v1 strict verdict. Half have a flagged tool, half have none.
+- **Tools.** We take up to three tools per repository where M2 or M3 applies: 321 tools, 92 of them flagged.
+- **Build.** Each repository is downloaded at its pinned commit. Its install and start commands are inferred from its manifests.
+- **Dependencies.** Python dependencies are resolved as of the commit date. TypeScript entries are bundled with esbuild.
+- **Sandbox.** Each tool runs in a fresh Docker container without network, under `strace`.
+- **Inputs.** Inputs are generated from the tool's JSON schema: types, formats, patterns, enums and documented examples.
+- **State.** Login-like and create-like tools run first, so the target finds data to act on.
+- **Chaining.** Identifiers and revisions returned by earlier calls feed later calls.
+
+For each call, the oracle records a file-system diff of the watched folders. JSON and SQLite files are diffed per record (rule C6). It also records the processes started and the connections attempted. The boundary rules apply mechanically: C9 (`.git`, `__pycache__`), R1 (logs) and R2 (temporary files).
+
+An effect that is not observed is not a "no": the inputs may miss the path. The oracle therefore also records line coverage of each call. Node uses V8 coverage, and Python uses coverage.py. A missing effect counts as "no" only when every detector sink of that category ran. Otherwise the decision is unresolved. The domain of a connection cannot be judged without network, so M1 stays unresolved here.
+
+On the development set, the oracle ran four of the five tools. Its decisions matched one author on 3 of 3 decided rules, and the other on 1 of 3. It thus settles disagreements with evidence rather than opinion.
+
 **Measures.** Each tool × applicable hint is *inconsistent*, *none* or *unresolved*. Unresolved
 decisions are reported separately and excluded from precision and recall. Detector review findings
 are reported as a review rate, with how many of them are true inconsistencies.
@@ -162,6 +179,11 @@ Development set, detector v1 → v2:
 | strict | 0.57 → 0.65 | 0.81 → 0.81 |
 
 Optimistic: the fixes were derived from these tools.
+
+Execution oracle, 321 tools in 120 repositories:
+- Feasibility: [TBD] installed, [TBD] started, [TBD] accepted at least one call.
+- Precision and recall of v1 and v2 on M2 and M3, decided rules only: [TBD] (`oracle/batch/report.md`).
+- Unresolved decisions: [TBD].
 
 **RQ2.** Detector v1, 33,021 tools:
 
@@ -210,6 +232,12 @@ Copy-paste signal: 25.3% of repositories with three or more annotated tools give
 - It cannot follow guards across functions or the creation time of records.
 - Its interaction domain is approximated from URLs and a host list.
 - The catalog is hand-made: recall is measured against human labels, and the catalog is released.
+
+**Execution oracle limits.**
+- Only servers that install and start without credentials can run. This biases the oracle sample toward self-contained servers.
+- Generated inputs may miss paths, so many decisions stay unresolved. Coverage keeps them out of precision and recall.
+- Without network, the oracle sees connection attempts but not their domain.
+- The detector and the oracle share the sink catalog only through coverage. The oracle's effects come from the operating system.
 
 **External validity.**
 - Python and TypeScript/JavaScript only.
