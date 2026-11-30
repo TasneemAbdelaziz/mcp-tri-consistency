@@ -20,7 +20,7 @@ Per repo:
 Every stage's outcome goes to oracle/batch/status.jsonl (append; done tools are skipped on rerun).
 A failure is a feasibility result, not an error.
 
-Usage: python oracle/batch.py [--limit N] [--only owner/repo ... [--redo]]
+Usage: python oracle/batch.py [--limit N] [--only owner/repo ... [--redo]] [--retry start_failed ...]
 """
 import argparse
 import csv
@@ -61,6 +61,9 @@ def env_for(texts):
     for t in texts:
         for groups in re.findall(pat, t):
             names.add(next(g for g in groups if g))
+    for t in texts:  # const { A, B } = process.env
+        for block in re.findall(r"\{([^{}]{1,400})\}\s*=\s*process\.env", t):
+            names |= set(re.findall(r"\b([A-Z][A-Z0-9_]{2,})\b", block))
     env = {}
     for n in sorted(names):
         if n in ("HOME", "PATH", "TMPDIR", "NODE_ENV", "PORT", "HOST", "DEBUG", "LOG_LEVEL", "PYTHONPATH", "NODE_OPTIONS",
@@ -102,7 +105,7 @@ def node_spec(src, rec):
     elif (root / "yarn.lock").exists():
         install = "yarn install"
     else:
-        install = "(npm ci --no-audit --no-fund || npm install --no-audit --no-fund)"
+        install = "(npm ci --no-audit --no-fund || npm install --no-audit --no-fund || npm install --no-audit --no-fund --legacy-peer-deps)"
     pj = {}
     for d in [entry.parent, *entry.parents]:
         if (d / "package.json").exists():
@@ -182,6 +185,46 @@ def py_spec(src, rec, date):
             "entry": "/app/" + entry.relative_to(src).as_posix()}, ""
 
 
+def env_value(n):
+    """a neutral value for an environment variable, by its name"""
+    if re.search(r"DATABASE_URL|DB_URL", n):
+        return "file:/work/data/app.db"
+    if re.search(r"SQLITE|DB_PATH|DB_FILE", n):
+        return "/work/data/app.db"
+    if re.search(r"FILE$", n):
+        return "/work/data/store.json"
+    if re.search(r"PATH|DIR|ROOT|FOLDER|HOME|WORKSPACE|VAULT|NOTES|DATA|STORE|CWD|REPO", n):
+        return "/work"
+    if re.search(r"_IDS?$|GUILD|CHANNEL|ACCOUNT|ORG|PROJECT|TEAM|USER", n):
+        return "1"
+    if re.search(r"URL|ENDPOINT|HOST|BASE", n):
+        return "http://127.0.0.1:9/"
+    return "test"
+
+
+PATHISH = re.compile(r"root|repo|dir|path|vault|workspace|folder|notes|data|base|home|project|cwd", re.I)
+
+
+def adapt(detail, cmd, env):
+    """after a failed start, what the server's own message asks for: environment variables it names
+    ("set DISCORD_BOT_TOKEN and DISCORD_GUILD_ID") and a path option its usage line shows
+    ("usage: server.py [--repo REPO]", "required option '--root <dir>'"); None if nothing new"""
+    err = detail.split("server stderr:", 1)[-1]
+    new_env = dict(env)
+    for n in re.findall(r"\b([A-Z][A-Z0-9]*_[A-Z0-9_]{2,})\b", err):
+        if n not in new_env and not n.startswith(("ORACLE_", "NODE_", "PYTHON")):
+            new_env[n] = env_value(n)
+    new_cmd = [c for c in cmd if c != "/work"]
+    opts = re.findall(r"(--[a-z][\w-]*)[ =]\[?<?([A-Za-z_]+)", err)
+    for flag, _ in opts:
+        if PATHISH.search(flag) and flag not in new_cmd:
+            new_cmd += [flag, "/work"]
+            break
+    if new_env == env and new_cmd == cmd:
+        return None
+    return new_cmd, new_env
+
+
 def log(row):
     with open(B / "status.jsonl", "a", encoding="utf-8") as f:
         f.write(json.dumps(row | {"time": time.strftime("%Y-%m-%d %H:%M:%S")}) + "\n")
@@ -207,10 +250,10 @@ def build(spec, key):
     return img, out
 
 
-def run_tool(spec, key, tool, img, command):
+def run_tool(spec, key, tool, img, command, env=None):
     out = B / "out" / key / safe(tool)
     out.mkdir(parents=True, exist_ok=True)
-    s = {"command": command, "cwd": spec["cwd"], "tool": tool, "env": spec["env"], "calls": None,
+    s = {"command": command, "cwd": spec["cwd"], "tool": tool, "env": spec["env"] if env is None else env, "calls": None,
          "sinks": R.sinks(key, tool)}
     (out / "spec.json").write_text(json.dumps(s), encoding="utf-8")
     code, log_ = R.sh(["docker", "run", "--rm", "--network", "none", "--cap-add", "SYS_PTRACE",
@@ -236,6 +279,8 @@ def main():
     ap.add_argument("--limit", type=int)
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--redo", action="store_true", help="run the --only repos again even if done")
+    ap.add_argument("--retry", nargs="*", metavar="STAGE",
+                    help="run again the repos whose last result was one of these stages (e.g. start_failed build_failed)")
     a = ap.parse_args()
     if sys.platform == "win32":  # no idle sleep while the batch runs
         import ctypes
@@ -250,6 +295,14 @@ def main():
             elif r["stage"] in ("no_spec", "fetch_failed", "build_failed"):
                 done.add((r["repo"], "*"))
     repos = list(dict.fromkeys(r["repo"] for r in rows))
+    if a.retry:
+        last = {}
+        for line in open(B / "status.jsonl", encoding="utf-8"):
+            r = json.loads(line)
+            last[(r["repo"], r.get("tool") or "*")] = r["stage"]
+        again = {rp for (rp, _), st in last.items() if st in a.retry}
+        repos = [r for r in repos if r in again]
+        done = {d for d in done if d[0] not in again}
     if a.only:
         repos = [r for r in repos if r in a.only]
     for n, repo in enumerate(repos[:a.limit] if a.limit else repos):
@@ -282,14 +335,26 @@ def main():
         if spec.get("fallback_command") and not bundle_failed:
             commands.append(spec["fallback_command"])
         commands += [c + ["/work"] for c in list(commands)]
-        good = None
-        for t in tools:
-            for cmd in ([good] if good else commands):
-                stage, detail = run_tool(spec, key, t["tool"], img, cmd)
+        good = None  # (command, env) that started the server, reused for the repo's other tools
+        for i, t in enumerate(tools):
+            if i and good is None and stage == "start_failed":
+                # same server: it did not start for the first tool with any command, so it will not now
+                log({"repo": repo, "tool": t["tool"], "stage": "start_failed", "detail": "same server as " + tools[0]["tool"],
+                     "command": cmd, "env_added": sorted(set(env) - set(spec["env"]))})
+                continue
+            for cmd, env in ([good] if good else [(c, spec["env"]) for c in commands]):
+                stage, detail = run_tool(spec, key, t["tool"], img, cmd, env)
+                for _ in range(2):  # follow what the server's error message asks for
+                    nxt = adapt(detail, cmd, env) if stage == "start_failed" else None
+                    if not nxt:
+                        break
+                    cmd, env = nxt
+                    stage, detail = run_tool(spec, key, t["tool"], img, cmd, env)
                 if stage != "start_failed":
-                    good = good or cmd
+                    good = good or (cmd, env)
                     break
-            log({"repo": repo, "tool": t["tool"], "stage": stage, "detail": detail, "command": cmd})
+            log({"repo": repo, "tool": t["tool"], "stage": stage, "detail": detail, "command": cmd,
+                 "env_added": sorted(set(env) - set(spec["env"]))})
         R.sh(["docker", "rmi", "-f", img], 300)
 
 

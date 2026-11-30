@@ -46,7 +46,7 @@ SKIP_DIRS = {"node_modules", ".git", "dist", "build", "out", "coverage", ".next"
              ".venv", "venv", "__pycache__"}
 MAX_ARCHIVE = 300 * 1024 * 1024
 MAX_FILE = 2 * 1024 * 1024
-DOWNLOAD_BUDGET = 300  # seconds per repo for the archive (all attempts; 8 run in parallel)
+DOWNLOAD_BUDGET = int(__import__("os").environ.get("SCAN_DOWNLOAD_BUDGET", 300))  # seconds per repo for the archive (all attempts; 8 run in parallel); retries of big repos set more
 ANALYSIS_BUDGET = 240  # seconds per repo for all detector runs; the rest is marked partial
 FIELDS = ["repo", "sha", "status", "py_files", "ts_files", "tools", "annotated", "inconsistent_strict",
           "inconsistent_lenient", "review", "seconds", "error"]
