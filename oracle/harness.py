@@ -597,7 +597,20 @@ async def run(spec, out):
     errlog = open("/out/server_stderr.log", "w")
     async with stdio_client(params, errlog=errlog) as (r, w):
         async with ClientSession(r, w) as s:
-            await asyncio.wait_for(s.initialize(), init_timeout)
+            try:
+                await asyncio.wait_for(s.initialize(), init_timeout)
+            except asyncio.TimeoutError:
+                # the server never answered on standard input (e.g. it serves MCP over HTTP); closing the
+                # session would wait for a process that does not stop, so the record is written now
+                try:
+                    tail = Path("/out/server_stderr.log").read_text(errors="replace")[-600:]
+                except OSError:
+                    tail = ""
+                record["error"] = (f"TimeoutError: initialize did not answer within {init_timeout} s"
+                                   " | server stderr: " + tail)
+                record["timing"]["total_s"] = round(time.time() - record["timing"]["t0"], 2)
+                save(out, record, partial=False)
+                os._exit(0)
             record["timing"]["initialize_s"] = round(time.time() - record["timing"]["t0"], 2)
             tools = (await s.list_tools()).tools
             record["tools_listed"] = [t.name for t in tools]
