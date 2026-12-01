@@ -155,7 +155,7 @@ pre {{ font-size: 7.5pt; white-space: pre-wrap; }}
 <p class="corresp">{CORRESP}</p>
 <div class="abstract">
 <p><b class="lbl">ABSTRACT</b> {" ".join(ABSTRACT.split())}</p>
-<p><b class="lbl">INDEX TERMS</b> {INDEX_TERMS}</p>
+<p><b class="lbl">KEYWORDS</b> {INDEX_TERMS}</p>
 </div>
 <p class="note">Draft. [TBD] marks a number that waits for the v2 rescan, the execution oracle or the adjudication.
 [Menna] marks the D(t), D&harr;A and RQ4 parts. The affiliation and the corresponding author are placeholders.</p>
