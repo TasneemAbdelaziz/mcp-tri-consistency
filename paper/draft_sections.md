@@ -159,9 +159,18 @@ Development set, detector v1 → v2:
 These figures are optimistic, because the v2 corrections were derived from the same tools.
 
 Execution oracle (321 tools in 120 repositories):
-- Feasibility: [TBD] installed, [TBD] started, and [TBD] accepted at least one call.
-- Precision and recall of v1 and v2 on M2 and M3, decided rules only: [TBD].
-- Unresolved decisions: [TBD].
+
+| Stage | Tools |
+|---|---|
+| installed | 242 (75%) |
+| server started | 119 (37%) |
+| at least one accepted call | 30 (9%) |
+
+Most failures need credentials, external services, a browser or undeclared dependencies. Automatic execution thus reaches a small minority of real servers. This supports static analysis as the primary instrument.
+
+On the decided rules, detector v2 agreed with the oracle in every case. The lenient decisions were 19 true negatives for M3 and 4 for M2. No decided case was inconsistent, so precision and recall are undefined on this sample. Three M3 and four M2 decisions stayed unresolved.
+
+Time limits rarely ended a run. Of 240 container runs, 6 stopped at the 600-second container limit. Five stopped at the 120-second start-up limit. No call in a saved record reached the 60-second limit. Doubling the start-up limit changed none of the three servers concerned. [TBD: container limit raised to 1,800 seconds.]
 
 Reference benchmark (78 annotated tools in eight servers; 25 executed with accepted calls), detector v2 against the oracle, lenient:
 
@@ -203,11 +212,11 @@ Corrected for precision and recall (provisional, development labels only): `read
 
 | Class | v1 | v2 |
 |---|---|---|
-| inconsistent since the annotation was written | 88.5% | 86.5% |
-| code changed after the annotation (drift) | 11.5% | 13.5% |
-| drift older than one month | 106 tools in 26 repositories | [TBD] |
+| inconsistent since the annotation was written | 88.5% | 87.3% |
+| code changed after the annotation (drift) | 11.5% | 12.7% |
+| drift older than one month | 106 tools in 26 repositories | 84 tools in 24 repositories |
 
-The v2 shares cover 2,352 tool–hint pairs whose witness lines were already traced. [TBD: the remaining 933 pairs, being traced.]
+The v2 shares cover 3,001 of 3,285 tool–hint pairs (91%). For the rest, no annotation line could be located.
 
 Copy-and-paste signal: 25.3% of repositories with at least three annotated tools assign one annotation tuple to all of them. Only 10.5% (48 of 458) of repositories with a v2 inconsistency do so (v1: 10.8%). Copying therefore does not explain the inconsistencies. [TBD: manual check of 30 tools.]
 

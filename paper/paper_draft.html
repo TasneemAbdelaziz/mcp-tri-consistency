@@ -109,7 +109,7 @@ publisher page or the specification source. Claims we could not check were remov
 <ul>
 <li>RQ1: [TBD: precision and recall of detector v2]. On the maintainers' reference servers, the detector missed no inconsistency. All 12 of its flags were false positives, from three recurring patterns.</li>
 <li>RQ2: 9.8% of annotated tools exhibit at least one inconsistency (95% confidence interval (CI): 9.5–10.1%). These inconsistencies affect 23.3% of repositories. The rate remains between 9.0% and 12.6% across all rule variants.</li>
-<li>RQ3: Most inconsistencies (88.5% under v1) exist from the moment the annotation is written. Only 11.5% arise from subsequent code changes. For 1,676 of the 3,675 inconsistent tools, the annotation and the conflicting code share one commit. Copying one annotation tuple across tools does not explain the inconsistencies. Uniform tuples occur in 10.8% of inconsistent repositories, against 25.3% overall.</li>
+<li>RQ3: Most inconsistencies (87.3%) exist from the moment the annotation is written. Only 12.7% arise from subsequent code changes. For 1,384 of 3,001 traced inconsistencies, the annotation and the conflicting code share one commit. Copying one annotation tuple across tools does not explain the inconsistencies. Uniform tuples occur in 10.5% of inconsistent repositories, against 25.3% overall.</li>
 </ul>
 <p><strong>Contributions.</strong> This paper makes the following contributions:</p>
 <ol>
@@ -326,11 +326,31 @@ publisher page or the specification source. Claims we could not check were remov
 </table>
 <p>These figures are optimistic, because the v2 corrections were derived from the same tools.</p>
 <p>Execution oracle (321 tools in 120 repositories):</p>
-<ul>
-<li>Feasibility: [TBD] installed, [TBD] started, and [TBD] accepted at least one call.</li>
-<li>Precision and recall of v1 and v2 on M2 and M3, decided rules only: [TBD].</li>
-<li>Unresolved decisions: [TBD].</li>
-</ul>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>installed</td>
+<td>242 (75%)</td>
+</tr>
+<tr>
+<td>server started</td>
+<td>119 (37%)</td>
+</tr>
+<tr>
+<td>at least one accepted call</td>
+<td>30 (9%)</td>
+</tr>
+</tbody>
+</table>
+<p>Most failures need credentials, external services, a browser or undeclared dependencies. Automatic execution thus reaches a small minority of real servers. This supports static analysis as the primary instrument.</p>
+<p>On the decided rules, detector v2 agreed with the oracle in every case. The lenient decisions were 19 true negatives for M3 and 4 for M2. No decided case was inconsistent, so precision and recall are undefined on this sample. Three M3 and four M2 decisions stayed unresolved.</p>
+<p>Time limits rarely ended a run. Of 240 container runs, 6 stopped at the 600-second container limit. Five stopped at the 120-second start-up limit. No call in a saved record reached the 60-second limit. Doubling the start-up limit changed none of the three servers concerned. [TBD: container limit raised to 1,800 seconds.]</p>
 <p>Reference benchmark (78 annotated tools in eight servers; 25 executed with accepted calls), detector v2 against the oracle, lenient:</p>
 <table>
 <thead>
@@ -449,21 +469,21 @@ publisher page or the specification source. Claims we could not check were remov
 <tr>
 <td>inconsistent since the annotation was written</td>
 <td>88.5%</td>
-<td>86.5%</td>
+<td>87.3%</td>
 </tr>
 <tr>
 <td>code changed after the annotation (drift)</td>
 <td>11.5%</td>
-<td>13.5%</td>
+<td>12.7%</td>
 </tr>
 <tr>
 <td>drift older than one month</td>
 <td>106 tools in 26 repositories</td>
-<td>[TBD]</td>
+<td>84 tools in 24 repositories</td>
 </tr>
 </tbody>
 </table>
-<p>The v2 shares cover 2,352 tool–hint pairs whose witness lines were already traced. [TBD: the remaining 933 pairs, being traced.]</p>
+<p>The v2 shares cover 3,001 of 3,285 tool–hint pairs (91%). For the rest, no annotation line could be located.</p>
 <p>Copy-and-paste signal: 25.3% of repositories with at least three annotated tools assign one annotation tuple to all of them. Only 10.5% (48 of 458) of repositories with a v2 inconsistency do so (v1: 10.8%). Copying therefore does not explain the inconsistencies. [TBD: manual check of 30 tools.]</p>
 <p><strong>RQ4.</strong> [Menna.]</p>
 <h2>7. Threats to validity</h2>
@@ -509,7 +529,7 @@ publisher page or the specification source. Claims we could not check were remov
 <li>the typical effect behind each violation: writes behind <code>readOnlyHint=true</code>, modifying updates behind <code>destructiveHint=false</code>, and open services behind <code>openWorldHint=false</code>;</li>
 <li>two illustrative examples from the labeled sets, with links to pinned commits.</li>
 </ul>
-<p><strong>8.2 Inconsistent at creation (RQ3).</strong> Most inconsistencies exist from the moment the annotation is written (88.5% under v1). Frequently, the annotation and the conflicting code appear in the same commit (1,676 of 3,675 tools). The developer thus wrote both artifacts without noticing the conflict. Copy-and-paste does not account for this pattern. Uniform annotation tuples are rarer among repositories with inconsistencies (53 of 491; 10.8%). Among all repositories with at least three annotated tools, the proportion is 25.3% (460 of 1,815). [TBD: manual check of 30 tools for reformatting.]</p>
+<p><strong>8.2 Inconsistent at creation (RQ3).</strong> Most inconsistencies exist from the moment the annotation is written (87.3%). Frequently, the annotation and the conflicting code appear in the same commit (1,384 of 3,001 traced pairs). The developer thus wrote both artifacts without noticing the conflict. Copy-and-paste does not account for this pattern. Uniform annotation tuples are rarer among repositories with inconsistencies (48 of 458; 10.5%). Among all repositories with at least three annotated tools, the proportion is 25.3% (409 of 1,618). [TBD: manual check of 30 tools for reformatting.]</p>
 <p><strong>8.3 Implications.</strong></p>
 <ul>
 <li><em>Server developers</em> should derive annotations from the handler's effects rather than copy them. A check such as ours can run in continuous integration on every change to a handler.</li>

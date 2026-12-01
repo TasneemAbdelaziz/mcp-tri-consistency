@@ -77,7 +77,7 @@ An annotation that overstates safety is the hazardous case. A client that trusts
 **Findings.** Our main results are as follows:
 - RQ1: [TBD: precision and recall of detector v2]. On the maintainers' reference servers, the detector missed no inconsistency. All 12 of its flags were false positives, from three recurring patterns.
 - RQ2: 9.8% of annotated tools exhibit at least one inconsistency (95% confidence interval (CI): 9.5–10.1%). These inconsistencies affect 23.3% of repositories. The rate remains between 9.0% and 12.6% across all rule variants.
-- RQ3: Most inconsistencies (88.5% under v1) exist from the moment the annotation is written. Only 11.5% arise from subsequent code changes. For 1,676 of the 3,675 inconsistent tools, the annotation and the conflicting code share one commit. Copying one annotation tuple across tools does not explain the inconsistencies. Uniform tuples occur in 10.8% of inconsistent repositories, against 25.3% overall.
+- RQ3: Most inconsistencies (87.3%) exist from the moment the annotation is written. Only 12.7% arise from subsequent code changes. For 1,384 of 3,001 traced inconsistencies, the annotation and the conflicting code share one commit. Copying one annotation tuple across tools does not explain the inconsistencies. Uniform tuples occur in 10.5% of inconsistent repositories, against 25.3% overall.
 
 **Contributions.** This paper makes the following contributions:
 1. The first large-scale measurement of code–annotation consistency in MCP servers, based on 5,000 randomly sampled repositories.
@@ -110,7 +110,7 @@ Other studies address threats and attacks against MCP. Tool poisoning hides inst
 - the typical effect behind each violation: writes behind `readOnlyHint=true`, modifying updates behind `destructiveHint=false`, and open services behind `openWorldHint=false`;
 - two illustrative examples from the labeled sets, with links to pinned commits.
 
-**8.2 Inconsistent at creation (RQ3).** Most inconsistencies exist from the moment the annotation is written (88.5% under v1). Frequently, the annotation and the conflicting code appear in the same commit (1,676 of 3,675 tools). The developer thus wrote both artifacts without noticing the conflict. Copy-and-paste does not account for this pattern. Uniform annotation tuples are rarer among repositories with inconsistencies (53 of 491; 10.8%). Among all repositories with at least three annotated tools, the proportion is 25.3% (460 of 1,815). [TBD: manual check of 30 tools for reformatting.]
+**8.2 Inconsistent at creation (RQ3).** Most inconsistencies exist from the moment the annotation is written (87.3%). Frequently, the annotation and the conflicting code appear in the same commit (1,384 of 3,001 traced pairs). The developer thus wrote both artifacts without noticing the conflict. Copy-and-paste does not account for this pattern. Uniform annotation tuples are rarer among repositories with inconsistencies (48 of 458; 10.5%). Among all repositories with at least three annotated tools, the proportion is 25.3% (409 of 1,618). [TBD: manual check of 30 tools for reformatting.]
 
 **8.3 Implications.**
 - *Server developers* should derive annotations from the handler's effects rather than copy them. A check such as ours can run in continuous integration on every change to a handler.

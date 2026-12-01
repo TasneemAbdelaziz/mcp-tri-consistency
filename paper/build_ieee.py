@@ -36,7 +36,7 @@ inconsistency, but all its flags are false positives. [TBD: precision and recall
 repositories and analyze 32,350 annotated tools at pinned commits. Of these tools, 9.8% exhibit at least
 one inconsistency (95% confidence interval: 9.5&ndash;10.1%). Inconsistencies affect 23.3% of
 repositories, and the rate remains between 9.0% and 12.6% across rule variants. Version-history
-analysis shows that 88.5% of inconsistencies exist when the annotation is first written. Only 11.5%
+analysis shows that 87.3% of inconsistencies exist when the annotation is first written. Only 12.7%
 result from subsequent code changes. Copying annotation tuples across tools does not explain the
 inconsistencies. We release the dataset, detector, rules, labels and scripts. These artifacts enable
 consistency checks in continuous integration and at registries."""
