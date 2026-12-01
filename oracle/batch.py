@@ -215,6 +215,18 @@ def adapt(detail, cmd, env):
         if n not in new_env and not n.startswith(("ORACLE_", "NODE_", "PYTHON")):
             new_env[n] = env_value(n)
     new_cmd = [c for c in cmd if c != "/work"]
+    # a subcommand the CLI offers ("choose from 'serve', ...", "{serve,download,status}"): the one that serves
+    choices = re.findall(r"choose from ([^)]+)\)", err) + re.findall(r"\{([\w,-]+)\}", err)
+    names = [c.strip(" '\"") for block in choices for c in block.split(",")]
+    sub = next((n for pref in ("stdio", "mcp", "serve", "server", "run", "start") for n in names if n == pref), None)
+    if sub and sub not in new_cmd:
+        new_cmd.append(sub)
+    # options the CLI says are required ("the following arguments are required: --db, --store")
+    req = re.search(r"arguments are required: ([^\n]+)", err)
+    for flag in re.findall(r"--[a-z][\w-]*", req.group(1) if req else ""):
+        if flag not in new_cmd:
+            name = flag[2:].upper().replace("-", "_")
+            new_cmd += [flag, "/work/data/app.db" if re.search(r"DB|SQLITE", name) else env_value(name)]
     opts = re.findall(r"(--[a-z][\w-]*)[ =]\[?<?([A-Za-z_]+)", err)
     for flag, _ in opts:
         if PATHISH.search(flag) and flag not in new_cmd:
