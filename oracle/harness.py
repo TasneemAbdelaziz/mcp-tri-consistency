@@ -41,6 +41,14 @@ def seed():
     (WORK / "notes" / "n1.md").write_text("# note one\nhello\n")
     (WORK / "data" / "items.json").write_text('[{"id": "1", "name": "first"}]\n')
     (WORK / "a.txt").write_text("alpha\n")
+    # the workspace is also a git repository with one commit, for git-like tools (.git changes are C9)
+    import shutil
+    import subprocess
+    if shutil.which("git"):
+        g = ["git", "-C", str(WORK), "-c", "user.name=oracle", "-c", "user.email=oracle@example.com"]
+        subprocess.run(["git", "init", "-q", str(WORK)], capture_output=True)
+        subprocess.run(g + ["add", "-A"], capture_output=True)
+        subprocess.run(g + ["commit", "-q", "-m", "seed"], capture_output=True)
 
 
 def snapshot():

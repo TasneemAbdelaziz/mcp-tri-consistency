@@ -35,6 +35,10 @@ def effects(call):
     trunc = {e["path"] for e in sys_ if e["call"] == "open_write" and "O_TRUNC" in e["flags"] and not e["failed"]}
     renamed_onto = {e["paths"][-1] for e in sys_ if e["call"].startswith("rename") and len(e["paths"]) >= 2 and not e["failed"]}
     opened = {e["path"] for e in sys_ if e["call"] == "open_write" and "O_CREAT" in e["flags"] and not e["failed"]}
+    # opened only for appending (O_APPEND, no O_TRUNC): the existing content stays, an additive update (C6)
+    opens = [e for e in sys_ if e["call"] == "open_write" and not e["failed"]]
+    appended = {e["path"] for e in opens if "O_APPEND" in e["flags"]} - \
+               {e["path"] for e in opens if "O_APPEND" not in e["flags"]}
     unlinked = {p for e in sys_ if e["call"] in ("unlink", "unlinkat") and not e["failed"] for p in e["paths"][-1:]}
     out = []
     for p in fs["created"]:
@@ -49,7 +53,8 @@ def effects(call):
             out += [("write", "additive", f"{p}#{k}") for k in r["added"]]
             out += [("write", "modifying", f"{p}#{k}") for k in r["changed"]]
         else:
-            out.append(("write", "overwrite" if p in trunc or p in renamed_onto else "modifying", p))
+            mode = "overwrite" if p in trunc or p in renamed_onto else "additive" if p in appended else "modifying"
+            out.append(("write", mode, p))
     for p in fs["deleted"]:
         out.append(("delete", "", p))
     for p in sorted(opened & unlinked):  # created and removed within the call: temp (R2)

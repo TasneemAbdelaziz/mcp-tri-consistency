@@ -52,7 +52,9 @@ FIELDS = ["repo", "sha", "status", "py_files", "ts_files", "tools", "annotated",
           "inconsistent_lenient", "review", "seconds", "error"]
 BAD_CHARS = re.compile(r'[<>:"|?*\x00-\x1f]')
 PACKAGE_MARKERS = ("package.json", "pyproject.toml", "setup.py", "setup.cfg")
-HINT_RE = re.compile(r"readOnlyHint|destructiveHint|openWorldHint|idempotentHint")
+# camelCase (MCP schema) and snake_case (newer SDK types: read_only_hint=True)
+HINT_RE = re.compile(r"readOnlyHint|destructiveHint|openWorldHint|idempotentHint"
+                     r"|read_only_hint|destructive_hint|open_world_hint|idempotent_hint")
 
 
 class NetworkDown(Exception):

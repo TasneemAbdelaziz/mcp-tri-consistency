@@ -71,7 +71,7 @@ def env_for(texts):
             continue
         if re.search(r"DATABASE_URL|DB_URL|SQLITE", n):
             env[n] = "file:/work/data/app.db" if "URL" in n else "/work/data/app.db"
-        elif re.search(r"FILE$", n):
+        elif re.search(r"FILE", n):  # MEMORY_FILE_PATH is a file, not a folder
             env[n] = "/work/data/store.json"
         elif re.search(r"PATH|DIR|ROOT|FOLDER|HOME|WORKSPACE|VAULT|NOTES|DATA|STORE|CWD", n):
             env[n] = "/work"
@@ -191,7 +191,7 @@ def env_value(n):
         return "file:/work/data/app.db"
     if re.search(r"SQLITE|DB_PATH|DB_FILE", n):
         return "/work/data/app.db"
-    if re.search(r"FILE$", n):
+    if re.search(r"FILE", n):  # MEMORY_FILE_PATH is a file, not a folder
         return "/work/data/store.json"
     if re.search(r"PATH|DIR|ROOT|FOLDER|HOME|WORKSPACE|VAULT|NOTES|DATA|STORE|CWD|REPO", n):
         return "/work"
