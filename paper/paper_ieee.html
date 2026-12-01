@@ -308,7 +308,7 @@ pre { font-size: 7.5pt; white-space: pre-wrap; }
 </tr>
 </tbody>
 </table>
-<p>The disagreements led to the clarified rules C8–C11 and to the mapping. An LLM proposed adjudicated labels under these rules, and both annotators reviewed them [TBD: labels changed]. The 40 tools constitute a development set. Because the v2 corrections were derived from them, results on this set are reported as development results only.</p>
+<p>The disagreements led to the clarified rules C8–C11 and to the mapping. An LLM proposed adjudicated labels under these rules. These labels have not been reviewed by the annotators. The 40 tools constitute a development set. Because the v2 corrections were derived from them, results on this set are reported as development results only.</p>
 <p><strong>Evaluation set (Round 2, 20 tools).</strong> The set was drawn after the rules were frozen:</p>
 <ul>
 <li>five tools per stratum;</li>
@@ -334,7 +334,7 @@ pre { font-size: 7.5pt; white-space: pre-wrap; }
 <p><strong>Reference benchmark.</strong> We also evaluate the detector on servers written by the maintainers of MCP. The benchmark contains the seven official reference servers and the FastMCP examples, at pinned commits. Their annotations come from the authors of the hint definitions themselves. Their effects are real: files, a JSON Lines store and Git repositories. Most of them run without credentials, so the oracle can execute them. The set is small, so we also verify every disagreement by reading the code.</p>
 <p><strong>Measures.</strong> Each pair of a tool and an applicable hint is classified as <em>inconsistent</em>, <em>consistent</em> or <em>unresolved</em>. Unresolved decisions are reported separately and excluded from precision and recall. Findings routed to review are reported as a review rate, together with the share confirmed as inconsistencies.</p>
 <h2>VI. RESULTS</h2>
-<p><strong>RQ1.</strong> [TBD: results on the evaluation set and the reviewed adjudication.]</p>
+<p><strong>RQ1.</strong> [TBD: results on the evaluation set.]</p>
 <p>Development set, detector v1 → v2:</p>
 <table class="narrow">
 <thead>
@@ -383,7 +383,7 @@ pre { font-size: 7.5pt; white-space: pre-wrap; }
 </table>
 <p>Most failures need credentials, external services, a browser or undeclared dependencies. Automatic execution thus reaches a small minority of real servers. This supports static analysis as the primary instrument.</p>
 <p>On the decided rules, detector v2 agreed with the oracle in every case. The lenient decisions were 19 true negatives for M3 and 4 for M2. No decided case was inconsistent, so precision and recall are undefined on this sample. Three M3 and four M2 decisions stayed unresolved.</p>
-<p>Time limits rarely ended a run. Of 240 container runs, 6 stopped at the 600-second container limit. Five stopped at the 120-second start-up limit. No call in a saved record reached the 60-second limit. Doubling the start-up limit changed none of the three servers concerned. [TBD: container limit raised to 1,800 seconds.]</p>
+<p>Time limits rarely ended a run. Of 240 container runs, 6 stopped at the 600-second container limit. Five stopped at the 120-second start-up limit. No call in a saved record reached the 60-second limit. Doubling the start-up limit changed none of the three servers concerned. All six container-limit stops came from one server that speaks MCP over HTTP, not standard input. It never answered and never exited. With an 1,800-second limit, its tools stopped the same way. No tool call was therefore cut short by a time limit.</p>
 <p>Reference benchmark (78 annotated tools in eight servers; 25 executed with accepted calls), detector v2 against the oracle, lenient:</p>
 <table class="wide">
 <thead>
@@ -533,7 +533,7 @@ pre { font-size: 7.5pt; white-space: pre-wrap; }
 <li>The detector was revised on the development set only.</li>
 <li>Detectors v1 and v2 were run on identical commits.</li>
 <li>The evaluation set is independent and was labeled under frozen rules.</li>
-<li>Adjudication was proposed by an LLM and reviewed by both annotators.</li>
+<li>Development-set adjudication was proposed by an LLM and not reviewed. Development results are therefore provisional. The independent evaluation set does not rely on it.</li>
 </ul>
 <p><strong>Limitations of the detector.</strong></p>
 <ul>

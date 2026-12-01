@@ -170,7 +170,7 @@ Most failures need credentials, external services, a browser or undeclared depen
 
 On the decided rules, detector v2 agreed with the oracle in every case. The lenient decisions were 19 true negatives for M3 and 4 for M2. No decided case was inconsistent, so precision and recall are undefined on this sample. Three M3 and four M2 decisions stayed unresolved.
 
-Time limits rarely ended a run. Of 240 container runs, 6 stopped at the 600-second container limit. Five stopped at the 120-second start-up limit. No call in a saved record reached the 60-second limit. Doubling the start-up limit changed none of the three servers concerned. [TBD: container limit raised to 1,800 seconds.]
+Time limits rarely ended a run. Of 240 container runs, 6 stopped at the 600-second container limit. Five stopped at the 120-second start-up limit. No call in a saved record reached the 60-second limit. Doubling the start-up limit changed none of the three servers concerned. All six container-limit stops came from one server that speaks MCP over HTTP, not standard input. It never answered and never exited. With an 1,800-second limit, its tools stopped the same way. No tool call was therefore cut short by a time limit.
 
 Reference benchmark (78 annotated tools in eight servers; 25 executed with accepted calls), detector v2 against the oracle, lenient:
 
