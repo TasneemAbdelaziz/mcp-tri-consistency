@@ -50,7 +50,7 @@ def missing_programs(calls):
 
 def oracle_row(rec, lenient=False):
     """strict: every effect counts except C9 (a boundary rule); lenient: the exceptions R1 / R2 are left out too"""
-    calls = rec.get("calls", [])
+    calls = [c for c in rec.get("calls", []) if not c.get("repeat")]  # repeat calls are for idempotence only
     counted = [e for c in calls for e in effects(c) if e["rule"] != "C9" and not (lenient and e["rule"])]
     missing = missing_programs(calls)
     sinks = rec["spec"].get("sinks") or []

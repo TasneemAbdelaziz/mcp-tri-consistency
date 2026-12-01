@@ -267,13 +267,14 @@ def build(spec, key):
 CONTAINER_TIMEOUT = 600   # seconds inside the container (coreutils timeout); the host waits 300 s longer
 INIT_TIMEOUT = 120        # seconds for the MCP initialize handshake
 LAST_RUN = {}             # exit code and wall time of the latest container, added to its status line
+EXTRA_SPEC = {}           # extra harness settings for an experiment (e.g. {"repeat": True} for idempotence)
 
 
 def run_tool(spec, key, tool, img, command, env=None):
     out = B / "out" / key / safe(tool)
     out.mkdir(parents=True, exist_ok=True)
     s = {"command": command, "cwd": spec["cwd"], "tool": tool, "env": spec["env"] if env is None else env, "calls": None,
-         "sinks": R.sinks(key, tool), "init_timeout": INIT_TIMEOUT}
+         "sinks": R.sinks(key, tool), "init_timeout": INIT_TIMEOUT} | EXTRA_SPEC
     (out / "spec.json").write_text(json.dumps(s), encoding="utf-8")
     name = f"oracle-run-{abs(hash((key, tool))) % 10**8}"
     t_start = time.time()

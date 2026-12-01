@@ -93,7 +93,7 @@ def main():
         if rec.get("error"):
             table.append(base | {"status": "run_error", "detail": rec["error"][:200]})
             continue
-        calls = rec.get("calls", [])
+        calls = [c for c in rec.get("calls", []) if not c.get("repeat")]  # repeat calls are for idempotence only
         effs = [e for c in calls for e in effects(c)]
         counted = [e for e in effs if not e["rule"]]
         def has(cat):

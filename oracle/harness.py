@@ -643,28 +643,31 @@ async def run(spec, out):
             while queue:
                 args = queue.pop(0)
                 done.append(args)
-                await take_coverage()  # counters start at zero for this call
-                before = snapshot()
-                views = data_views()
-                t0 = time.time()
-                try:
-                    res = await asyncio.wait_for(s.call_tool(tool.name, args), call_timeout)
-                    full = " ".join(getattr(c, "text", "") for c in res.content)
-                    status = "error_result" if res.isError else "ok"
-                except Exception as e:  # noqa: BLE001
-                    full, status = f"{type(e).__name__}: {e}", "exception"
-                text = full[:500]
-                await asyncio.sleep(0.5)
-                t1 = time.time()
-                after = snapshot()
-                tc = time.time()
-                cov_files = await take_coverage()
-                record["calls"].append({"args": args, "status": status, "result": text,
-                                        "fs": diff(before, after, views), "syscalls": syscalls(t0, t1),
-                                        "coverage_files": [Path(f).name for f in cov_files],
-                                        "reach": reach(spec.get("sinks"), [str(f) for f in cov_files]),
-                                        "duration_s": round(t1 - t0, 2), "coverage_s": round(time.time() - tc, 2)})
-                save(out, record)
+                # repeat mode (idempotence): the same call again, at once; its effects are what the second
+                # call adds beyond the first, recorded with "repeat": true and ignored by the other analyses
+                for rep in range(2 if spec.get("repeat") else 1):
+                    await take_coverage()  # counters start at zero for this call
+                    before = snapshot()
+                    views = data_views()
+                    t0 = time.time()
+                    try:
+                        res = await asyncio.wait_for(s.call_tool(tool.name, args), call_timeout)
+                        full = " ".join(getattr(c, "text", "") for c in res.content)
+                        status = "error_result" if res.isError else "ok"
+                    except Exception as e:  # noqa: BLE001
+                        full, status = f"{type(e).__name__}: {e}", "exception"
+                    text = full[:500]
+                    await asyncio.sleep(0.5)
+                    t1 = time.time()
+                    after = snapshot()
+                    tc = time.time()
+                    cov_files = await take_coverage()
+                    record["calls"].append({"args": args, "status": status, "result": text, "repeat": bool(rep),
+                                            "fs": diff(before, after, views), "syscalls": syscalls(t0, t1),
+                                            "coverage_files": [Path(f).name for f in cov_files],
+                                            "reach": reach(spec.get("sinks"), [str(f) for f in cov_files]),
+                                            "duration_s": round(t1 - t0, 2), "coverage_s": round(time.time() - tc, 2)})
+                    save(out, record)
                 capture_fields(full)
                 # chained calls: values the tool returned (a revision...) feed one more round of variants
                 if not queue and not spec.get("calls") and not record.get("chained"):
