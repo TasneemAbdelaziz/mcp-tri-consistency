@@ -18,6 +18,7 @@ ABBREV = ["e.g.", "i.e.", "et al.", "vs.", "Fig.", "cf.", "approx.", "No.", "pp.
 def prose(text):
     """paragraphs of prose (list items are their own paragraphs)"""
     text = text.split("## References")[0]
+    text = text[text.find("\n## "):]  # the status note above the first section is not part of the paper
     text = re.sub(r"(?s)```.*?```", "", text)
     paras, cur = [], []
     for line in text.splitlines():

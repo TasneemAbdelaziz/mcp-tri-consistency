@@ -22,22 +22,23 @@ AUTHORS = "TASNEEM ABDELAZIZ<sup>1</sup>, MENNA SAMY<sup>1</sup>, AND MOHAMMED E
 AFFIL = "<sup>1</sup>[Department, University, City, Country]"
 CORRESP = "Corresponding author: [Name] ([e-mail])"
 
-ABSTRACT = """Large language model agents act on the world through tools. The Model Context Protocol
-(MCP) has become a common way to expose them. Besides code and a natural-language description, an MCP
-tool carries annotations. These machine-readable hints claim that it is read-only, non-destructive,
-idempotent or closed-world. Clients use them to decide which calls need a human's confirmation. Yet
-they are written by hand, and nothing checks them against the code. We study whether the code and the
-annotations of MCP tools agree. We build a static detector for Python and TypeScript/JavaScript MCP
-servers. It traces each tool's handler to file, process and network sinks. It then maps the effects it
-finds to the four hints under explicit, frozen rules. We evaluate the detector against two-annotator
-labels and an execution oracle that runs servers in a sandbox. [TBD: precision and recall.] We study a
-random sample of 5,000 repositories with 33,021 annotated tools. Of these tools, [TBD: v2] have at
-least one inconsistency (v1: 11.2%, 95% CI 10.9&ndash;11.5%). They affect 24.6% of repositories, and the
-rate stays between 10.5% and 13.9% across rule variants. Git history shows that 88.5% of
-inconsistencies are present when the annotation is written. Only 11.5% come from later code changes.
-Copying one annotation tuple across a repository's tools does not explain them. We release the
-dataset, the detector, the rules, the labels and the scripts. The check can then run where
-annotations are written: in continuous integration and at the registry."""
+ABSTRACT = """Large language model (LLM) agents interact with their environment through tools. The Model Context
+Protocol (MCP) has become a common interface for exposing such tools. Besides its code and a
+natural-language description, each MCP tool carries annotations. These machine-readable hints declare a
+tool read-only, non-destructive, idempotent or closed-world. Clients rely on them to decide which calls
+require human confirmation. However, annotations are written manually, and no mechanism verifies them
+against the code. This paper investigates whether the code and the annotations of MCP tools are
+consistent. We present a static detector for Python and TypeScript/JavaScript MCP servers. It traces
+each tool handler to file, process and network sinks. It then maps the detected effects to the hints
+under explicit, frozen rules. We evaluate the detector against human labels and against an execution
+oracle based on sandboxed runs. [TBD: precision and recall.] We analyze a random sample of 5,000
+repositories containing 33,021 annotated tools. Of these tools, [TBD: v2] exhibit at least one
+inconsistency (v1: 11.2%; 95% confidence interval: 10.9&ndash;11.5%). Inconsistencies affect 24.6% of
+repositories, and the rate remains between 10.5% and 13.9% across rule variants. Version-history
+analysis shows that 88.5% of inconsistencies exist when the annotation is first written. Only 11.5%
+result from subsequent code changes. Copying annotation tuples across tools does not explain the
+inconsistencies. We release the dataset, detector, rules, labels and scripts. These artifacts enable
+consistency checks in continuous integration and at registries."""
 
 INDEX_TERMS = ("Model Context Protocol, tool annotations, large language model agents, static analysis, "
                "code&ndash;documentation consistency, empirical software engineering, mining software repositories")

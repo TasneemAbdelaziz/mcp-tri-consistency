@@ -1,175 +1,151 @@
-# Paper draft: Dataset, Approach, Labeling protocol, Threats (C↔A part)
+# Paper draft: Dataset, Approach, Labeling protocol, Results, Threats (C↔A part)
 
-Status 24 Nov 2026. Numbers marked [TBD] change after the detector v2 rescan, Round 2 and the
-reviewed adjudication. Every number below comes from a file in the repository (path given).
+Status 1 Dec 2026. Numbers marked [TBD] change after the detector v2 rescan, the execution oracle and
+the reviewed adjudication. Every number comes from a file in the repository (replication package):
+dataset `scripts/build_dataset.py`, `data/processed/dataset_repos.csv`; scan `scripts/scan_repos.py`,
+`data/results/scan_manifest.csv`; RQ2 `data/results/rq2_v1_sensitivity.md`; RQ3
+`data/results/rq3_summary.txt`; rules `labeling/adjudication_v1/rules_v1.0_FROZEN.md`; oracle
+`oracle/`, `oracle/batch/report.md`. Style: no sentence over 20 words (`python paper/check_sentences.py`).
 
 ---
 
 ## 4. Dataset
 
-**Sources.** We collected MCP server repositories from three sources (`scripts/build_dataset.py`):
+**Sources.** We collected MCP server repositories from three sources:
 
-1. **MCP Registry packages.** 14,861 servers published to the official MCP Registry as npm or
-   PyPI packages. A package is built from its repository, so the repository holds the server code
-   (`scripts/registry_packages.py`).
-2. **GitHub code search** for files that use the annotation names (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) in Python and TypeScript/JavaScript. Each query was split by file size to stay under the 1,000-result cap. This gave 41,108 repositories
-   (`scripts/github_code_search.py`). It follows the collection idea of Hasan et al., but searches
-   for the annotations themselves rather than SDK imports.
-3. **A census of remote servers.** We called `tools/list` anonymously on every registry server with
-   a remote endpoint. 3,718 servers answered, exposing 77,084 tools
-   (`data/raw/census_v2/summary.md`). We kept servers whose repository was known and that had at
-   least one annotated tool. The census also supplies the descriptions D(t) of remote tools.
+1. **MCP Registry packages.** The official MCP Registry lists 14,861 servers published as npm or PyPI packages. Each package is built from a repository, which therefore contains the server code.
+2. **GitHub code search.** We searched Python and TypeScript/JavaScript files for the annotation names (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`). Each query was partitioned by file size to remain below the 1,000-result limit. This search yielded 41,108 repositories. It follows the collection strategy of Hasan et al. [Hasan2026], but targets annotations rather than SDK imports.
+3. **Census of remote servers.** We issued anonymous `tools/list` requests to every registry server with a remote endpoint. In total, 3,718 servers responded, exposing 77,084 tools. We retained servers with a known repository and at least one annotated tool. The census also provides the descriptions D(t) of remote tools.
 
-Merging the sources by repository, dropping forks and de-duplicating gives **51,473 repositories**
-(`data/processed/dataset_repos.csv`).
+After merging the sources by repository, removing forks and eliminating duplicates, the dataset contains **51,473 repositories**.
 
-**Scan sample.** We shuffled the list with a fixed seed and scanned the first **5,000** repositories
-(`scripts/scan_repos.py`, seed 7). For each repository the scan:
-- records the HEAD commit, so every result is pinned to a commit;
-- downloads that commit's archive;
-- keeps code files only;
-- analyses the package roots that contain an annotation name.
+**Scan sample.** We shuffled the dataset with a fixed seed and scanned the first **5,000** repositories. For each repository, the scanner:
+- records the HEAD commit, so that every result is pinned to a commit;
+- downloads the archive of that commit;
+- retains source code files only;
+- analyzes the package roots that contain an annotation name.
 
-Outcomes (`data/results/scan_manifest.csv`):
+The scan outcomes are as follows:
 
 | Outcome | Repositories |
 |---|---|
-| analysed | 3,832 |
+| analyzed | 3,832 |
 | no annotation names | 870 |
 | unreachable (deleted or private) | 225 |
 | error | 16 |
-| partial (time budget) | 10 |
+| partial (time budget exceeded) | 10 |
 
-**Unit of analysis.** The unit is a tool with at least one explicit hint (`true` / `false`) and statically readable annotations. The sample has **33,021 such tools in 2,204 repositories** (`data/results/rq2_v1_sensitivity.md`).
-Omitted hints follow the SDK defaults (`readOnlyHint=false`, `destructiveHint=true`,
-`openWorldHint=true`) and can never contradict the code, so they are not checked.
-`idempotentHint` is not checked.
+**Unit of analysis.** The unit of analysis is a tool with at least one explicit hint (`true` or `false`) and statically readable annotations. The sample contains **33,021 such tools in 2,204 repositories**. Omitted hints take the SDK defaults (`readOnlyHint=false`, `destructiveHint=true`, `openWorldHint=true`). Such defaults cannot contradict the code and are therefore not analyzed. As explained in Section 2.2, `idempotentHint` is also excluded.
 
 ---
 
 ## 5. Approach: a static C↔A detector
 
-The detector reads code without running it. Running thousands of unknown servers is unsafe and
-impractical, since each needs its own dependencies, credentials and services. There are two
-implementations with the same design:
-- Python, on the standard `ast` module (`detector/python/`);
-- TypeScript/JavaScript, on the TypeScript compiler API (`detector/ts/`).
+The detector analyzes source code without executing it. Executing thousands of unknown servers is unsafe and impractical. Each server requires its own dependencies, credentials and services. We provide two implementations that share one design:
+- Python, based on the standard `ast` module;
+- TypeScript/JavaScript, based on the TypeScript compiler API.
 
-**5.1 Tools and annotations.** Each file is parsed into an AST. Tool registrations are recognised in their common forms. These include FastMCP decorators, `add_tool`, and low-level `Tool(...)` with a `call_tool` dispatcher. They also include `registerTool` / `tool` / `addTool`, decorators, and wrappers. A file counts only if it
-imports an MCP SDK. Each hint is evaluated as one of four values:
-- `true` / `false`;
-- `omitted` (not written);
-- `unresolved` (written, but its value is only known at run time).
+**5.1 Tools and annotations.** Each file is parsed into an abstract syntax tree (AST). The detector recognizes tool registrations in their common forms. These include FastMCP decorators, `add_tool`, and low-level `Tool(...)` declarations with a `call_tool` dispatcher. They also include `registerTool`, `tool` and `addTool` calls, decorators, and wrappers. A file is analyzed only if it imports an MCP SDK. Each hint takes one of four values:
+- `true` or `false`;
+- `omitted`, when the hint is absent;
+- `unresolved`, when its value is determined only at run time.
 
-The tool's handler is the entry point for the next step.
+The handler of each tool serves as the entry point of the effect analysis.
 
-**5.2 Effects.** From the handler, the detector follows calls inside the repository up to depth
-k = 3, building an interprocedural call graph.
-- Calls are resolved with a flow-insensitive analysis. It covers imports (absolute and relative), module functions, methods, constructors, `with ... as` bindings and type annotations.
-- In TypeScript, an untyped method call may have up to three same-named definitions in the repository. The detector then follows all of them, a class-hierarchy-style fallback.
+**5.2 Effects.** Starting from the handler, the detector follows calls within the repository up to depth k = 3. It thereby builds an interprocedural call graph.
+- Call targets are resolved by a flow-insensitive analysis. The analysis covers absolute and relative imports, module functions, methods, constructors, `with ... as` bindings and type annotations.
+- In TypeScript, an untyped method call may match up to three same-named definitions in the repository. The detector then follows all of them, in the manner of class hierarchy analysis.
 - Repositories with more than 300 files are loaded lazily.
 
-Each call is classified against a manually curated sink catalog (`detector/sinks/*.yaml`). The
-catalog covers file, process, network, SQL, ORM, GitPython and remote-service SDK operations, plus:
+Each call is matched against a manually curated sink catalog. The catalog covers file, process, network, Structured Query Language (SQL), object–relational mapping (ORM), GitPython and remote-service SDK operations. It additionally specifies:
 - write modes;
-- HTTP method effects;
+- the effects of Hypertext Transfer Protocol (HTTP) methods;
 - a list of open-domain services.
 
-Rules that are not lists sit in the code. They classify SQL statements by their first keyword and file opens by their mode. They also match distinctive method names on untyped receivers, marked low confidence.
+Rules that cannot be expressed as lists are implemented in code. SQL statements are classified by their first keyword, and file opens by their mode. Distinctive method names on untyped receivers are also matched, with low confidence.
 
-Each effect records its category (read, write, delete, execute, network), the call path from the
-handler, and:
-- for writes, a mode (additive, modifying, overwrite) and its basis;
+Each effect records its category (read, write, delete, execute or network) and the call path from the handler. It also records:
+- for writes, a mode (additive, modifying or overwrite) and the evidence for it;
 - for network calls, the target (`open`, `config`, `relative`, or a fixed host);
-- a *kind* that marks the labelling exceptions R1–R5: bookkeeping, cleanup, a fixed program, a
-  read-like POST, or a diagnostic log.
+- a *kind* that marks the labeling exceptions R1–R5. These are bookkeeping, cleanup, a fixed program, a read-like POST request and a diagnostic log.
 
-**5.3 Comparison.** Only explicit hints are compared, following the MCP 2025-06-18 definitions:
+**5.3 Comparison.** Only explicit hints are compared, according to the MCP 2025-06-18 definitions:
 
 | Hint | Inconsistent with |
 |---|---|
-| `readOnlyHint=true` | a write, delete or execute |
-| `destructiveHint=false` (if `readOnlyHint` is not true) | a delete, or a modifying / overwriting write ("only additive updates") |
-| `openWorldHint=false` | a request to an open target. Fixed, configured and relative targets go to review |
+| `readOnlyHint=true` | a write, delete or execute effect |
+| `destructiveHint=false` (if `readOnlyHint` is not true) | a delete, or a modifying or overwriting write ("only additive updates") |
+| `openWorldHint=false` | a request to an open target; fixed, configured and relative targets are routed to review |
 
-- **Strict** results count every effect.
-- **Lenient** results drop the exception kinds.
-- Findings from a dispatcher shared by several tools go to review.
+- *Strict* results count every effect.
+- *Lenient* results exclude effects of the exception kinds.
+- Findings that originate in a dispatcher shared by several tools are routed to review.
 
-The detector has 60 unit tests (34 Python, 26 TypeScript).
+The detector is covered by 60 unit tests (34 for Python, 26 for TypeScript).
 
-**5.4 Versions.** Detector v1 produced the first scan. After the development-set analysis
-(Section 6), four fixes gave v2:
-1. Execute: process-result methods, interpreter and `which` programs.
-2. Write mode: write-if-missing and append / exclusive flags.
-3. Network target: deployer configuration, relative paths, open-domain services.
+**5.4 Versions.** Detector v1 produced the initial scan. The development-set analysis (Section 6) motivated four corrections, which constitute v2:
+1. Execute: process-result methods, interpreters and `which` lookups.
+2. Write mode: write-if-missing operations and append or exclusive flags.
+3. Network target: deployer configuration, relative paths and open-domain services.
 4. Remote-service SDKs.
 
-v2 is run on the **same pinned commits** as v1 (`scripts/rescan_pinned.py`), so the two are compared
-on identical code.
+Detector v2 is applied to the **same pinned commits** as v1. Both versions are therefore compared on identical code.
 
 ---
 
 ## 6. Labeling and evaluation protocol
 
-**Rules.** The labelling rules operationalise the MCP definitions:
+**Rules.** The labeling rules operationalize the MCP definitions. They comprise:
 - principles P1–P3;
 - exceptions R1–R6;
 - code rules C1–C11;
 - description rules D1–D4;
-- the C→A mapping M1–M3 (and the M2b sensitivity).
+- the C→A mapping M1–M3, with the M2b sensitivity variant.
 
-They were frozen as v1.0 before any evaluation data was labelled
-(`labeling/adjudication_v1/rules_v1.0_FROZEN.md`).
+The rules were frozen as version 1.0 before any evaluation data was labeled.
 
-**Development set (40 tools).** Drawn from a 400-tool stratified sample. It has 10 tools per stratum of the v1 detector's effects (execute, delete, network, none). This keeps rare effects represented.
-It has one tool per owner. The two authors labelled the description (D) and, after a gap, the code (C). Both worked independently and blind to the annotations and detector output.
+**Development set (40 tools).** The set was drawn from a stratified sample of 400 tools. It contains 10 tools per stratum of the v1 detector's effects (execute, delete, network, none). This stratification ensures that rare effects are represented. Each owner contributes at most one tool. The first two authors labeled the descriptions (D) and, after an interval, the code (C). Both annotators worked independently, without access to the annotations or the detector output.
 
-Agreement before adjudication:
+Inter-annotator agreement before adjudication, measured by Cohen's kappa (κ):
 
 | Sheet | Measure | κ |
 |---|---|---|
 | D | affirmed effects | 0.84 |
 | C | per column | 0.30 (network) – 0.77 (execute) |
 
-The disagreements led to the clarified rules C8–C11 and the mapping. A model proposed adjudicated
-labels under these rules, and both authors reviewed them [TBD: number changed on review]. The 40 tools are a development set. The v2 detector fixes were derived from them, so we report results on them as development results only.
+The disagreements led to the clarified rules C8–C11 and to the mapping. An LLM proposed adjudicated labels under these rules, and both annotators reviewed them [TBD: labels changed]. The 40 tools constitute a development set. Because the v2 corrections were derived from them, results on this set are reported as development results only.
 
-**Evaluation set (Round 2, 20 tools).** Drawn after the rules were frozen:
-- 5 per stratum;
-- excluding the 40 tools and every owner among them;
-- one per owner;
-- seed 2026.
+**Evaluation set (Round 2, 20 tools).** The set was drawn after the rules were frozen:
+- five tools per stratum;
+- excluding the 40 development tools and all their owners;
+- at most one tool per owner;
+- random seed 2026.
 
-Labelled independently under the frozen rules (`labeling/round2_v1/`). We report κ on the M1–M3
-decisions [TBD], and precision and recall of v1 and v2 [TBD].
+The tools were labeled independently under the frozen rules. We report κ on the M1–M3 decisions [TBD], and the precision and recall of v1 and v2 [TBD].
 
-**Execution oracle.** Human labels are costly, and the two authors disagreed on some effects. We therefore add a second ground truth from execution (`oracle/`).
-It needs no human judgment:
-- **Sample.** We draw 120 repositories from the v1 scan, stratified by the v1 strict verdict. Half have a flagged tool, half have none.
-- **Tools.** We take up to three tools per repository where M2 or M3 applies: 321 tools, 92 of them flagged.
-- **Build.** Each repository is downloaded at its pinned commit. Its install and start commands are inferred from its manifests.
-- **Dependencies.** Python dependencies are resolved as of the commit date. TypeScript entries are bundled with esbuild.
-- **Sandbox.** Each tool runs in a fresh Docker container without network, under `strace`.
-- **Inputs.** Inputs are generated from the tool's JSON schema: types, formats, patterns, enums and documented examples.
-- **State.** Login-like and create-like tools run first, so the target finds data to act on.
-- **Chaining.** Identifiers and revisions returned by earlier calls feed later calls.
+**Execution oracle.** Human labeling is expensive, and the two annotators disagreed on several effects. We therefore derive a second ground truth from execution. The oracle requires no human judgment:
+- **Sample.** We draw 120 repositories from the v1 scan, stratified by the v1 strict verdict. Half contain a flagged tool, and half contain none.
+- **Tools.** We select up to three tools per repository to which M2 or M3 applies. This yields 321 tools, 92 of them flagged.
+- **Build.** Each repository is retrieved at its pinned commit. Install and start commands are inferred from its manifests.
+- **Dependencies.** Python dependencies are resolved as of the commit date. TypeScript entry points are bundled with esbuild.
+- **Sandbox.** Each tool runs in a fresh Docker container without network access, traced by `strace`.
+- **Inputs.** Inputs are generated from the tool's JSON Schema, using types, formats, patterns, enumerations and documented examples.
+- **State.** Authentication-like and creation-like tools run first, so that the target tool finds data to operate on.
+- **Chaining.** Identifiers and revisions returned by earlier calls are supplied to later calls.
 
-For each call, the oracle records a file-system diff of the watched folders. JSON and SQLite files are diffed per record (rule C6). It also records the processes started and the connections attempted. The boundary rules apply mechanically: C9 (`.git`, `__pycache__`), R1 (logs) and R2 (temporary files).
+For each call, the oracle records a file-system difference over the monitored directories. JSON and SQLite files are compared at record level (rule C6). The oracle also records spawned processes and attempted connections. Rule C9, covering version-control and bytecode files, is applied as a boundary rule. The exceptions R1 (bookkeeping) and R2 (temporary files) count in strict mode only. A call is accepted only if it returns a result rather than an error message.
 
-An effect that is not observed is not a "no": the inputs may miss the path. The oracle therefore also records line coverage of each call. Node uses V8 coverage, and Python uses coverage.py. A missing effect counts as "no" only when every detector sink of that category ran. Otherwise the decision is unresolved. The domain of a connection cannot be judged without network, so M1 stays unresolved here.
+The absence of an observed effect does not establish that the effect cannot occur. The generated inputs may not reach the relevant path. The oracle therefore records line coverage for each call. It uses V8 coverage for Node.js and coverage.py for Python. A missing effect counts as absent only when every detector sink of that category was executed. Otherwise, the decision is unresolved. Writes and deletions are also unresolved when the server invokes a program absent from the sandbox. Without network access, the domain of a connection cannot be determined, so M1 remains unresolved.
 
-On the development set, the oracle ran four of the five tools. Its decisions matched one author on 3 of 3 decided rules, and the other on 1 of 3. It thus settles disagreements with evidence rather than opinion.
+On the development set, the oracle executed four of the five tools. Its decisions agreed with one annotator on three of three decided rules. They agreed with the other annotator on one of three. The oracle thus resolves annotator disagreements with execution evidence.
 
-**Measures.** Each tool × applicable hint is *inconsistent*, *none* or *unresolved*. Unresolved
-decisions are reported separately and excluded from precision and recall. Detector review findings
-are reported as a review rate, with how many of them are true inconsistencies.
+**Measures.** Each pair of a tool and an applicable hint is classified as *inconsistent*, *consistent* or *unresolved*. Unresolved decisions are reported separately and excluded from precision and recall. Findings routed to review are reported as a review rate, together with the share confirmed as inconsistencies.
 
 ---
 
 ## 7. Results (to fill)
 
-**RQ1.** [TBD after Round 2 and the reviewed adjudication.]
+**RQ1.** [TBD: results on the evaluation set and the reviewed adjudication.]
 
 Development set, detector v1 → v2:
 
@@ -178,14 +154,14 @@ Development set, detector v1 → v2:
 | lenient | 0.56 → 0.83 | 0.71 → 0.71 |
 | strict | 0.57 → 0.65 | 0.81 → 0.81 |
 
-Optimistic: the fixes were derived from these tools.
+These figures are optimistic, because the v2 corrections were derived from the same tools.
 
-Execution oracle, 321 tools in 120 repositories:
-- Feasibility: [TBD] installed, [TBD] started, [TBD] accepted at least one call.
-- Precision and recall of v1 and v2 on M2 and M3, decided rules only: [TBD] (`oracle/batch/report.md`).
+Execution oracle (321 tools in 120 repositories):
+- Feasibility: [TBD] installed, [TBD] started, and [TBD] accepted at least one call.
+- Precision and recall of v1 and v2 on M2 and M3, decided rules only: [TBD].
 - Unresolved decisions: [TBD].
 
-**RQ2.** Detector v1, 33,021 tools:
+**RQ2.** Detector v1 on 33,021 tools:
 
 | Measure | Value |
 |---|---|
@@ -193,19 +169,17 @@ Execution oracle, 321 tools in 120 repositories:
 | Tools with an inconsistency (strict) | 13.9% |
 | Repositories with an inconsistency (lenient) | 24.6% |
 
-Sensitivity range 10.5–13.9% across the rule variants (`data/results/rq2_v1_sensitivity.md`).
-[TBD: v2, and a prevalence corrected by precision and recall.]
+The rate ranges from 10.5% to 13.9% across the rule variants. [TBD: v2 results and the prevalence corrected for precision and recall.]
 
-**RQ3.** On detector v1 findings, with git history at the pinned commits (538 repositories, 3,675
-tools; `data/results/rq3_summary.txt`):
+**RQ3.** We analyzed detector v1 findings using the version history at the pinned commits (538 repositories, 3,675 tools):
 
 | Class | Share |
 |---|---|
-| inconsistent since the annotation was written (born) | 88.5% |
-| the code changed afterwards (drift) | 11.5% |
-| drift older than a month | 106 tools in 26 repositories |
+| inconsistent since the annotation was written | 88.5% |
+| code changed after the annotation (drift) | 11.5% |
+| drift older than one month | 106 tools in 26 repositories |
 
-Copy-paste signal: 25.3% of repositories with three or more annotated tools give all of them the same annotation tuple. Only 10.8% (53 of 491) of the repositories with an inconsistency do. Copying therefore does not explain the inconsistencies. [TBD: rerun on v2, and the manual check of 30 tools.]
+Copy-and-paste signal: 25.3% of repositories with at least three annotated tools assign one annotation tuple to all of them. Only 10.8% (53 of 491) of repositories with an inconsistency do so. Copying therefore does not explain the inconsistencies. [TBD: rerun on v2 and manual check of 30 tools.]
 
 **RQ4.** [Menna.]
 
@@ -214,36 +188,32 @@ Copy-paste signal: 25.3% of repositories with three or more annotated tools give
 ## 8. Threats to validity
 
 **Construct validity.**
-- The labels follow rules derived from the MCP specification and refined on a development set,
-  then frozen.
+- The labels follow rules derived from the MCP specification, refined on a development set and then frozen.
 - Agreement is reported before adjudication.
-- Decisions with reasonable alternatives are reported as sensitivity analyses. These cover exceptions (strict), modifying-as-destructive (M2b), configured hosts as open, existence-check writes (TOCTOU) and execution-only. The RQ2 conclusion holds across them (10.5–13.9%).
+- Decisions with defensible alternatives are examined through sensitivity analyses. These cover the exceptions (strict mode), modifying-as-destructive (M2b), configured hosts as open, and execution-only effects. They also cover writes guarded by existence checks, which are prone to time-of-check to time-of-use (TOCTOU) races. The RQ2 conclusion holds across all variants (10.5–13.9%).
 
 **Internal validity.**
 - The detector was revised on the development set only.
-- v1 and v2 run on identical commits.
-- The evaluation set is independent and labelled under frozen rules.
-- Adjudication was model-proposed and author-reviewed.
+- Detectors v1 and v2 were run on identical commits.
+- The evaluation set is independent and was labeled under frozen rules.
+- Adjudication was proposed by an LLM and reviewed by both annotators.
 
-**Detector limits.**
-- A static analysis does not see run-time values.
-- It does not follow calls beyond depth 3, into external packages missing from the catalog, or
-  through dynamic dispatch.
-- It cannot follow guards across functions or the creation time of records.
-- Its interaction domain is approximated from URLs and a host list.
-- The catalog is hand-made: recall is measured against human labels, and the catalog is released.
+**Limitations of the detector.**
+- Static analysis cannot observe run-time values.
+- The detector does not follow calls beyond depth three, into packages absent from the catalog, or through dynamic dispatch.
+- It cannot track guards across functions or the creation time of records.
+- The interaction domain is approximated from uniform resource locators (URLs) and a host list.
+- The sink catalog is manually curated. Its recall is therefore measured against human labels, and the catalog is released.
 
-**Execution oracle limits.**
-- Only servers that install and start without credentials can run. This biases the oracle sample toward self-contained servers.
-- Generated inputs may miss paths, so many decisions stay unresolved. Coverage keeps them out of precision and recall.
-- Without network, the oracle sees connection attempts but not their domain.
-- The detector and the oracle share the sink catalog only through coverage. The oracle's effects come from the operating system.
+**Limitations of the execution oracle.**
+- Only servers that install and start without credentials can be executed. The oracle sample is therefore biased toward self-contained servers.
+- Generated inputs may not reach every path, so many decisions remain unresolved. Coverage keeps such decisions out of precision and recall.
+- Without network access, the oracle observes connection attempts but not the domains of their destinations.
+- The oracle derives effects from the operating system, independently of the sink catalog. The catalog enters only through the coverage of sink lines.
 
 **External validity.**
-- Python and TypeScript/JavaScript only.
-- Open-source repositories reachable on GitHub. About 4.5% of the sampled repositories were deleted
-  or private.
-- Remote-only servers enter through descriptions, not code.
+- The study covers Python and TypeScript/JavaScript only.
+- It covers open-source repositories hosted on GitHub. About 4.5% of the sampled repositories had been deleted or made private.
+- Remote-only servers enter the dataset through their descriptions, not their code.
 
-**RQ3.** `git blame` gives a line's last change, so reformatting inflates drift. A manual check of 30
-tools estimates this [TBD].
+**Validity of RQ3.** The `git blame` command reports the last change to each line, so reformatting inflates drift. A manual check of 30 tools estimates this effect [TBD].
