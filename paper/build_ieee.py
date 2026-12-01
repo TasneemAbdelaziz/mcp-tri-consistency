@@ -40,8 +40,10 @@ result from subsequent code changes. Copying annotation tuples across tools does
 inconsistencies. We release the dataset, detector, rules, labels and scripts. These artifacts enable
 consistency checks in continuous integration and at registries."""
 
-INDEX_TERMS = ("Model Context Protocol, tool annotations, large language model agents, static analysis, "
-               "code&ndash;documentation consistency, empirical software engineering, mining software repositories")
+# IEEE index terms: alphabetical, lower case except proper names
+INDEX_TERMS = ("Code&ndash;annotation consistency, dynamic analysis, empirical software engineering, "
+               "large language model (LLM) agents, mining software repositories, Model Context Protocol (MCP), "
+               "software security, static analysis, tool annotations")
 
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
 
