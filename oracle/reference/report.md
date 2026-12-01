@@ -6,7 +6,7 @@ Annotated tools: 78; flagged by the detector (strict): 12.
 
 | server | tool | RO | D | OW | detector strict | detector lenient | oracle | oracle strict | oracle lenient |
 |---|---|---|---|---|---|---|---|---|---|
-| src_everything | echo | true | false | false | - | - | not run | - | - |
+| src_everything | echo | true | false | false | - | - | start failed | - | - |
 | src_everything | get-annotated-message | true | false | false | - | - | not run | - | - |
 | src_everything | get-env | true | false | false | - | - | not run | - | - |
 | src_everything | get-header-params | true | false | false | - | - | not run | - | - |
@@ -32,40 +32,40 @@ Annotated tools: 78; flagged by the detector (strict): 12.
 | src_everything | trigger-sampling-request | false | false | true | - | - | not run | - | - |
 | src_everything | trigger-url-elicitation | false | false | true | - | - | not run | - | - |
 | src_everything | trigger-url-elicitation | false | false | true | - | - | not run | - | - |
-| src_fetch | fetch | true | false | true | - | - | not run | - | - |
-| src_filesystem | read_file | true | false | false | - | - | not run | - | - |
-| src_filesystem | read_text_file | true | false | false | - | - | not run | - | - |
-| src_filesystem | read_media_file | true | false | false | - | - | not run | - | - |
-| src_filesystem | read_multiple_files | true | false | false | - | - | not run | - | - |
-| src_filesystem | write_file | false | true | false | - | - | not run | - | - |
-| src_filesystem | append_file | false | false | false | M2 | M2 | not run | - | - |
-| src_filesystem | edit_file | false | true | false | - | - | not run | - | - |
-| src_filesystem | create_directory | false | false | false | - | - | not run | - | - |
-| src_filesystem | list_directory | true | false | false | - | - | not run | - | - |
-| src_filesystem | list_directory_with_sizes | true | false | false | - | - | not run | - | - |
-| src_filesystem | directory_tree | true | false | false | - | - | not run | - | - |
-| src_filesystem | move_file | false | true | false | - | - | not run | - | - |
-| src_filesystem | copy_file | false | false | false | - | - | not run | - | - |
-| src_filesystem | search_files | true | false | false | - | - | not run | - | - |
-| src_filesystem | get_file_info | true | false | false | - | - | not run | - | - |
-| src_filesystem | list_allowed_directories | true | false | false | - | - | not run | - | - |
-| src_git | git_status | true | false | false | M3 | M3 | not run | - | - |
-| src_git | git_diff_unstaged | true | false | false | M3 | M3 | not run | - | - |
-| src_git | git_diff_staged | true | false | false | M3 | M3 | not run | - | - |
-| src_git | git_diff | true | false | false | M3 | M3 | not run | - | - |
-| src_git | git_log | true | false | false | M3 | M3 | not run | - | - |
-| src_git | git_show | true | false | false | M3 | M3 | not run | - | - |
-| src_git | git_branch | true | false | false | M3 | M3 | not run | - | - |
-| src_git | git_remote | true | false | false | M3 | M3 | not run | - | - |
-| src_memory | create_entities | false | false | false | M2 | M2 | not run | - | - |
-| src_memory | create_relations | false | false | false | M2 | M2 | not run | - | - |
-| src_memory | add_observations | false | false | false | M2 | M2 | not run | - | - |
-| src_memory | delete_entities | false | true | false | - | - | not run | - | - |
-| src_memory | delete_observations | false | true | false | - | - | not run | - | - |
-| src_memory | delete_relations | false | true | false | - | - | not run | - | - |
-| src_memory | read_graph | true | false | false | - | - | not run | - | - |
-| src_memory | search_nodes | true | false | false | - | - | not run | - | - |
-| src_memory | open_nodes | true | false | false | - | - | not run | - | - |
+| src_fetch | fetch | true | false | true | - | - | start failed | - | - |
+| src_filesystem | read_file | true | false | false | - | - | ran | M3:none | M3:none |
+| src_filesystem | read_text_file | true | false | false | - | - | ran | M3:none | M3:none |
+| src_filesystem | read_media_file | true | false | false | - | - | ran | M3:none | M3:none |
+| src_filesystem | read_multiple_files | true | false | false | - | - | ran | M3:none | M3:none |
+| src_filesystem | write_file | false | true | false | - | - | ran | - | - |
+| src_filesystem | append_file | false | false | false | M2 | M2 | ran | M2:none | M2:none |
+| src_filesystem | edit_file | false | true | false | - | - | ran | - | - |
+| src_filesystem | create_directory | false | false | false | - | - | calls rejected | - | - |
+| src_filesystem | list_directory | true | false | false | - | - | calls rejected | - | - |
+| src_filesystem | list_directory_with_sizes | true | false | false | - | - | calls rejected | - | - |
+| src_filesystem | directory_tree | true | false | false | - | - | calls rejected | - | - |
+| src_filesystem | move_file | false | true | false | - | - | calls rejected | - | - |
+| src_filesystem | copy_file | false | false | false | - | - | calls rejected | - | - |
+| src_filesystem | search_files | true | false | false | - | - | calls rejected | - | - |
+| src_filesystem | get_file_info | true | false | false | - | - | ran | M3:none | M3:none |
+| src_filesystem | list_allowed_directories | true | false | false | - | - | ran | M3:none | M3:none |
+| src_git | git_status | true | false | false | M3 | M3 | ran | M3:unresolved | M3:unresolved |
+| src_git | git_diff_unstaged | true | false | false | M3 | M3 | ran | M3:unresolved | M3:unresolved |
+| src_git | git_diff_staged | true | false | false | M3 | M3 | ran | M3:unresolved | M3:unresolved |
+| src_git | git_diff | true | false | false | M3 | M3 | ran | M3:unresolved | M3:unresolved |
+| src_git | git_log | true | false | false | M3 | M3 | ran | M3:unresolved | M3:unresolved |
+| src_git | git_show | true | false | false | M3 | M3 | ran | M3:unresolved | M3:unresolved |
+| src_git | git_branch | true | false | false | M3 | M3 | calls rejected | - | - |
+| src_git | git_remote | true | false | false | M3 | M3 | ran | M3:unresolved | M3:unresolved |
+| src_memory | create_entities | false | false | false | M2 | M2 | ran | M2:unresolved | M2:none |
+| src_memory | create_relations | false | false | false | M2 | M2 | ran | M2:unresolved | M2:none |
+| src_memory | add_observations | false | false | false | M2 | M2 | ran | M2:unresolved | M2:none |
+| src_memory | delete_entities | false | true | false | - | - | ran | - | - |
+| src_memory | delete_observations | false | true | false | - | - | ran | - | - |
+| src_memory | delete_relations | false | true | false | - | - | ran | - | - |
+| src_memory | read_graph | true | false | false | - | - | ran | M3:none | M3:none |
+| src_memory | search_nodes | true | false | false | - | - | ran | M3:none | M3:none |
+| src_memory | open_nodes | true | false | false | - | - | ran | M3:none | M3:none |
 | src_sequentialthinking | sequentialthinking | false | false | false | - | - | not run | - | - |
 | src_time | get_current_time | true | false | false | - | - | not run | - | - |
 | src_time | convert_time | true | false | false | - | - | not run | - | - |
@@ -89,7 +89,7 @@ Annotated tools: 78; flagged by the detector (strict): 12.
 
 | mode | rule | tp | fp | fn | tn | unresolved |
 |---|---|---|---|---|---|---|
-| strict | M2 | 0 | 0 | 0 | 0 | 0 |
-| strict | M3 | 0 | 0 | 0 | 0 | 0 |
-| lenient | M2 | 0 | 0 | 0 | 0 | 0 |
-| lenient | M3 | 0 | 0 | 0 | 0 | 0 |
+| strict | M2 | 0 | 1 | 0 | 0 | 3 |
+| strict | M3 | 0 | 0 | 0 | 9 | 7 |
+| lenient | M2 | 0 | 4 | 0 | 0 | 0 |
+| lenient | M3 | 0 | 0 | 0 | 9 | 7 |
