@@ -41,6 +41,7 @@ WORK = ROOT / "data/tmp/rq3"
 HINT_OF_RULE = {"readOnly": "readOnlyHint", "nondestructive": "destructiveHint", "closedworld": "openWorldHint"}
 FIELDS = ["repo", "status", "tools", "drift", "born", "unknown", "seconds", "error"]
 GIT_ENV = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
+ONLY = None  # optional repo filter (--repos-file)
 
 
 def rmtree(path):
@@ -164,7 +165,7 @@ def run(limit, workers):
     done = set()
     if MANIFEST.exists():
         done = {r["repo"] for r in csv.DictReader(open(MANIFEST, encoding="utf-8"))}
-    todo = [r for r in sorted(by) if r not in done][:limit]
+    todo = [r for r in sorted(by) if r not in done and (ONLY is None or r in ONLY)][:limit]
     print(f"{len(by)} repos with inconsistencies, {len(done)} done, {len(todo)} to do", file=sys.stderr)
     new = not MANIFEST.exists()
     with open(MANIFEST, "a", newline="", encoding="utf-8") as f, ProcessPoolExecutor(workers) as pool:
@@ -215,5 +216,17 @@ if __name__ == "__main__":
     ap.add_argument("--limit", type=int)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--summary", action="store_true")
+    ap.add_argument("--scan", help="detector output to trace (default: v1, data/results/scan)")
+    ap.add_argument("--out", help="folder for the per-repo results (default: data/results/rq3)")
+    ap.add_argument("--manifest", help="manifest csv (default: data/results/rq3_manifest.csv)")
+    ap.add_argument("--repos-file", help="trace only the repos listed in this file (one per line)")
     a = ap.parse_args()
+    if a.scan:
+        SCAN = ROOT / a.scan
+    if a.out:
+        OUT = ROOT / a.out
+    if a.manifest:
+        MANIFEST = ROOT / a.manifest
+    if a.repos_file:
+        ONLY = set(Path(a.repos_file).read_text(encoding="utf-8").split())
     rq3_summary() if a.summary else run(a.limit, a.workers)
