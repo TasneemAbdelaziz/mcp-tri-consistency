@@ -1,0 +1,29 @@
+{
+ "spec": {
+  "command": [
+   "/app/.venv-run/bin/python",
+   "--call",
+   "spotify_mcp.cli:app"
+  ],
+  "cwd": "/app/apps/mcp",
+  "tool": "sync_history",
+  "env": {
+   "APPDATA": "/work",
+   "TOKEN_ENCRYPT_KEY": "test",
+   "PYTHONPATH": "/app/apps/mcp"
+  },
+  "calls": null,
+  "sinks": [],
+  "init_timeout": 240
+ },
+ "calls": [],
+ "timing": {
+  "t0": 1796155142.2510273,
+  "init_timeout_s": 240,
+  "call_timeout_s": 60,
+  "total_s": 160.54,
+  "saved_at_s": 160.54
+ },
+ "error": "McpError: Connection closed | server stderr:                                   \u2502\n\u2502 \u2771 167 \u2502   \u2502   raise RuntimeError(\"OAuth flow timed out - no callback         \u2502\n\u2502       received within 120 seconds.\")                                         \u2502\n\u2502   168 \u2502   if \"error\" in result:                                              \u2502\n\u2502   169 \u2502   \u2502   raise RuntimeError(f\"OAuth error: {result['error']}\")          \u2502\n\u2502   170 \u2502   if result.get(\"state\") != state:                                   \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nRuntimeError: OAuth flow timed out - no callback received within 120 seconds.\n",
+ "partial": false
+}

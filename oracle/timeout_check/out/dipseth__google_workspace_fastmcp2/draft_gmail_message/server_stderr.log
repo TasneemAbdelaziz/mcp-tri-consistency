@@ -1,0 +1,550 @@
+/app/.venv-run/lib/python3.11/site-packages/google/api_core/_python_version_support.py:254: FutureWarning: You are using a Python version (3.11.2) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+  warnings.warn(message, FutureWarning)
+2026-12-01 19:44:01 gchat/card_tools.py:75 [I] Card Framework v2 is available for rich card creation
+2026-12-01 19:44:06 /server.py:103 [I] 🚀 Phase 1 OAuth Migration Configuration:
+2026-12-01 19:44:06 /server.py:104 [I]   ENABLE_UNIFIED_AUTH: True
+2026-12-01 19:44:06 /server.py:105 [I]   LEGACY_COMPAT_MODE: True
+2026-12-01 19:44:06 /server.py:106 [I]   CREDENTIAL_MIGRATION: True
+2026-12-01 19:44:06 /server.py:107 [I]   SERVICE_CACHING: True
+2026-12-01 19:44:06 /server.py:108 [I]   ENHANCED_LOGGING: True
+2026-12-01 19:44:06 /server.py:121 [I] 🚀 Minimal Tools Startup Mode: DISABLED (all tools available)
+2026-12-01 19:44:06 /server.py:127 [I] 🔐 Credential storage mode: file_encrypted
+[12/01/26 19:44:06] WARNING  Authorization consent screen disabled  proxy.py:542
+                             - only use for local development or                
+                             testing. In production, this screen                
+                             protects against confused deputy                   
+                             attacks.                                           
+                    WARNING  Using non-secure cookies for           proxy.py:628
+                             development; deploy with HTTPS for                 
+                             production.                                        
+2026-12-01 19:44:06 auth/sso_google_provider.py:408 [I]   🔑 Token auth: admin key + per-user keys + OAuth
+2026-12-01 19:44:06 auth/sso_google_provider.py:467 [I]   🔓 Metadata patched: token_endpoint_auth_methods includes "none"
+2026-12-01 19:44:06 auth/sso_google_provider.py:478 [I] ✅ GoogleProvider configured for OAuth 2.1 (MCP protocol auth)
+2026-12-01 19:44:06 auth/sso_google_provider.py:479 [I]   🌐 Base URL: http://localhost:8002
+2026-12-01 19:44:06 auth/sso_google_provider.py:480 [I]   🔐 PKCE: Automatic (S256)
+2026-12-01 19:44:06 auth/sso_google_provider.py:481 [I]   📋 DCR: Built-in (RFC 7591)
+2026-12-01 19:44:06 auth/sso_google_provider.py:482 [I]   🔍 Discovery: Auto-registered (RFC 9728 + RFC 8414)
+2026-12-01 19:44:06 auth/sso_google_provider.py:483 [I]   🎯 Callback: /auth/callback
+2026-12-01 19:44:06 auth/sso_google_provider.py:484 [I]   🔓 Auto-register: Unknown clients proxied automatically
+2026-12-01 19:44:06 auth/sso_google_provider.py:485 [I]   ⚡ Consent page: DISABLED (Google provides its own)
+2026-12-01 19:44:06 auth/sso_google_provider.py:486 [I]   🐛 OAuth DEBUG logging: ENABLED
+2026-12-01 19:44:06 auth/sso_google_provider.py:487 [I]   ✅ Compatible with: Claude.ai, Claude Desktop, MCP Inspector
+[12/01/26 19:44:07] WARNING  Authorization consent screen disabled  proxy.py:542
+                             - only use for local development or                
+                             testing. In production, this screen                
+                             protects against confused deputy                   
+                             attacks.                                           
+                    WARNING  Using non-secure cookies for           proxy.py:628
+                             development; deploy with HTTPS for                 
+                             production.                                        
+                    DEBUG    Initialized OAuth proxy provider with  proxy.py:739
+                             upstream server                                    
+                             https://github.com/login/oauth/authori             
+                             ze                                                 
+2026-12-01 19:44:07 /server.py:220 [I] ✅ GitHubProvider configured for alpha OAuth
+2026-12-01 19:44:07 /server.py:221 [I]   🔒 Required scopes: ['user:email']
+2026-12-01 19:44:07 /server.py:231 [I] ✅ GitHub configured for star-gating (Google handles all tokens)
+2026-12-01 19:44:07 auth/dual_oauth_provider.py:329 [I] ✅ Patched GoogleProvider.authorize → provider selection page
+2026-12-01 19:44:07 /server.py:245 [I]   🔀 Provider selection page: /auth/select
+2026-12-01 19:44:07 middleware/session_sampling_handler.py:369 [W] ⚠️ LiteLLM handler failed, trying Anthropic: LiteLLM sampling requires the sampling extra: google-workspace-unlimited[sampling]
+2026-12-01 19:45:08 middleware/session_sampling_handler.py:376 [W] ⚠️ Failed to configure Anthropic handler: [Errno 2] No such file or directory
+Exception ignored in: <function AsyncHttpxClientWrapper.__del__ at 0x7f89db012520>
+Traceback (most recent call last):
+  File "/app/.venv-run/lib/python3.11/site-packages/anthropic/_base_client.py", line 1830, in __del__
+    if self.is_closed:
+       ^^^^^^^^^^^^^^
+  File "/app/.venv-run/lib/python3.11/site-packages/httpx2/_client.py", line 219, in is_closed
+    return self._state == ClientState.CLOSED
+           ^^^^^^^^^^^
+AttributeError: 'AsyncHttpxClientWrapper' object has no attribute '_state'
+2026-12-01 19:45:08 middleware/session_sampling_handler.py:379 [W] ⚠️ No sampling handler — set VENICE_INFERENCE_KEY, LITELLM_API_KEY, or ANTHROPIC_API_KEY
+2026-12-01 19:45:08 /server.py:275 [I] 🗄️ FastMCP state store: disk
+2026-12-01 19:45:13 /server.py:336 [I] 🧵 Background tasks extension registered
+2026-12-01 19:45:13 /server.py:341 [I] 🔐 FastMCP running with GoogleProvider OAuth 2.1
+2026-12-01 19:45:13 /server.py:342 [I]   ✅ RFC 9728 Protected Resource Metadata: auto-registered
+2026-12-01 19:45:13 /server.py:343 [I]   ✅ RFC 8414 Authorization Server Metadata: auto-registered
+2026-12-01 19:45:13 /server.py:344 [I]   ✅ RFC 7591 Dynamic Client Registration: auto-registered
+2026-12-01 19:45:13 /server.py:345 [I]   ✅ Bearer token validation: active on /mcp endpoint
+2026-12-01 19:45:13 /server.py:346 [I]   ⚡ Consent page: DISABLED (Google provides its own)
+2026-12-01 19:45:13 /server.py:353 [I]   📝 Uvicorn access logging: DEBUG (traces all HTTP requests)
+2026-12-01 19:45:13 middleware/server_middleware_setup.py:65 [I]   🔀 Registered dual OAuth route: /auth/github/authorize
+2026-12-01 19:45:13 middleware/server_middleware_setup.py:65 [I]   🔀 Registered dual OAuth route: /auth/github/callback
+2026-12-01 19:45:13 middleware/server_middleware_setup.py:65 [I]   🔀 Registered dual OAuth route: /auth/select
+2026-12-01 19:45:13 middleware/server_middleware_setup.py:65 [I]   🔀 Registered dual OAuth route: /auth/select/google
+2026-12-01 19:45:13 tools/code_mode.py:1550 [I] Code Mode enabled — LLMs will use BM25 search + sandboxed execution + stdlib helpers
+2026-12-01 19:45:13 auth/dual_auth_bridge.py:84 [I] 🌉 DualAuthBridge initialized
+2026-12-01 19:45:13 auth/middleware.py:1491 [I] 🔐 Encryption key derived from MCP_API_KEY (crypto-bound)
+2026-12-01 19:45:13 auth/middleware.py:3806 [I] 📊 OAuth Transition Status: MODERN
+2026-12-01 19:45:13 auth/middleware.py:3807 [I]   🏗️ Architecture: FastMCP 2.12.x built-in OAuth proxy
+2026-12-01 19:45:13 auth/middleware.py:3808 [I]   🔐 Security: Enhanced with automatic PKCE
+2026-12-01 19:45:13 auth/middleware.py:3809 [I]   📋 Scope Management: ScopeRegistry integration
+2026-12-01 19:45:13 auth/middleware.py:3810 [I]   🎯 Token Validation: Google tokeninfo API
+2026-12-01 19:45:13 auth/middleware.py:3811 [I]   ⚠️ Note: Custom OAuth endpoints disabled to prevent conflicts
+2026-12-01 19:45:13 middleware/server_middleware_setup.py:87 [I] 🔧 Configuring service selection for OAuth system
+2026-12-01 19:45:13 middleware/server_middleware_setup.py:89 [I] ✅ Service selection interface enabled for OAuth flows
+2026-12-01 19:45:13 middleware/server_middleware_setup.py:93 [I] ✅ AuthMiddleware RE-ENABLED with Phase 1 & 2 fixes:
+2026-12-01 19:45:13 middleware/server_middleware_setup.py:94 [I]   ✅ Instance-level session tracking (no FastMCP context dependency)
+2026-12-01 19:45:13 middleware/server_middleware_setup.py:95 [I]   ✅ Simplified auto-injection (90 lines → 20 lines)
+2026-12-01 19:45:13 middleware/server_middleware_setup.py:96 [I]   ✅ All 18 unit tests passing
+2026-12-01 19:45:13 middleware/server_middleware_setup.py:97 [I]   🔍 Monitoring for context lifecycle issues...
+2026-12-01 19:45:13 middleware/session_tool_filtering_middleware.py:743 [I] ✅ SessionToolFilteringMiddleware enabled for per-session tool management
+2026-12-01 19:45:13 middleware/server_middleware_setup.py:120 [I]   ✅ Per-session tool enable/disable supported via scope='session'
+2026-12-01 19:45:13 middleware/server_middleware_setup.py:133 [I] ✅ Photos scope step-up middleware registered
+2026-12-01 19:45:13 middleware/server_middleware_setup.py:141 [I] 🎭 Setting up Enhanced Template Parameter Middleware with full modular architecture...
+2026-12-01 19:45:14 middleware/template_middleware.py:159 [I] ✨ Custom filters registered with Jinja2 environment
+2026-12-01 19:45:14 middleware/template_core/macro_manager.py:158 [I] 📚 Discovered 10 macros from 11 template files
+2026-12-01 19:45:14 middleware/template_middleware.py:119 [I] ✨ Enhanced Template Middleware initialized with modular architecture
+2026-12-01 19:45:14 middleware/template_middleware.py:122 [I]    Simple templating: ✅ Available
+2026-12-01 19:45:14 middleware/template_middleware.py:123 [I]    Jinja2 templating: ✅ Available
+2026-12-01 19:45:14 middleware/template_middleware.py:126 [I]    Caching: enabled
+2026-12-01 19:45:14 middleware/template_middleware.py:127 [I]    Cache TTL: 300 seconds
+2026-12-01 19:45:14 middleware/template_middleware.py:691 [I] ✅ Enhanced template middleware with modular architecture added to FastMCP server
+2026-12-01 19:45:14 gmail/email_wrapper_setup.py:461 [I] Creating singleton ModuleWrapper for gmail.mjml_types...
+2026-12-01 19:45:14 adapters/module_wrapper/__init__.py:429 [I] Initializing ModuleWrapper for gmail.mjml_types...
+2026-12-01 19:45:14 config/qdrant_docker.py:343 [I] Running inside Docker container - auto-launch disabled. Use docker-compose to manage Qdrant service.
+2026-12-01 19:45:14 config/qdrant_client.py:56 [W] Qdrant not available - features requiring vector storage will be disabled
+2026-12-01 19:45:29 config/qdrant_client.py:101 [I] 🔗 Initializing centralized Qdrant client...
+/app/config/qdrant_client.py:110: UserWarning: Api key is used with an insecure connection.
+  _qdrant_client = QdrantClient(
+2026-12-01 19:45:29 config/qdrant_client.py:144 [E] ❌ Failed to initialize Qdrant client: [Errno 2] No such file or directory
+2026-12-01 19:45:29 adapters/module_wrapper/qdrant_mixin.py:136 [E] Failed to get Qdrant client: Centralized Qdrant client not available
+2026-12-01 19:45:29 adapters/module_wrapper/__init__.py:436 [W] ModuleWrapper entering DEGRADED mode for gmail.mjml_types: Centralized Qdrant client not available — in-memory operations (symbols, DSL) will work; vector search will return empty results until services recover
+2026-12-01 19:45:29 adapters/module_wrapper/__init__.py:603 [I] Introspecting module gmail.mjml_types (max depth: 3)...
+2026-12-01 19:45:33 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule html (depth: 1/3)...
+2026-12-01 19:45:33 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule html.entities (depth: 2/3)...
+2026-12-01 19:45:33 adapters/module_wrapper/__init__.py:650 [I] Introspected 769 components from gmail.mjml_types
+2026-12-01 19:45:33 adapters/module_wrapper/relationships_mixin.py:341 [I] Extracting relationships from 769 components...
+2026-12-01 19:45:33 adapters/module_wrapper/relationships_mixin.py:373 [I] Extracted 9 relationships
+2026-12-01 19:45:33 adapters/module_wrapper/relationships_mixin.py:428 [I] Grouped relationships for 8 parent components
+2026-12-01 19:45:33 adapters/module_wrapper/core.py:576 [I] Generated 28 symbols for gmail.mjml_types
+2026-12-01 19:45:33 adapters/module_wrapper/__init__.py:463 [W] ModuleWrapper DEGRADED for gmail.mjml_types: 769 components introspected in-memory
+2026-12-01 19:45:33 gmail/email_wrapper_setup.py:513 [W] ⚠️ Email wrapper DEGRADED: 769 components, 15 symbols (in-memory only — vector search unavailable)
+2026-12-01 19:45:33 adapters/module_wrapper/domain_mixin.py:266 [I] Running 2 post_init hooks for domain 'Email Blocks (MJML)'
+2026-12-01 19:45:33 adapters/module_wrapper/graph_mixin.py:1235 [I] Registered component metadata batch: 0 resources, 3 containers, 1 wrappers
+2026-12-01 19:45:33 gmail/email_wrapper_setup.py:428 [I] Registered email component metadata: 3 containers, 13 widget types
+2026-12-01 19:45:33 gmail/email_wrapper_setup.py:411 [I] Registered email skill templates with ModuleWrapper
+2026-12-01 19:45:33 adapters/module_wrapper/wrapper_factory.py:86 [I] WrapperRegistry: created wrapper 'email'
+2026-12-01 19:45:33 middleware/server_middleware_setup.py:160 [I] 📧 Registered email_symbols as Jinja2 global
+2026-12-01 19:45:33 middleware/server_middleware_setup.py:164 [I] ✅ Enhanced Template Parameter Middleware enabled - modular architecture with 12 focused components active
+2026-12-01 19:45:33 middleware/server_middleware_setup.py:302 [I] ⏭️  Enhanced Sampling Middleware disabled - set SAMPLING_TOOLS=true in .env to enable
+2026-12-01 19:45:33 middleware/server_middleware_setup.py:311 [I] 🔄 Initializing Qdrant unified middleware...
+2026-12-01 19:45:33 middleware/qdrant_core/client.py:75 [I] 🔧 Parsed Qdrant URL: http://localhost:6333 -> host=localhost, port=6333, https=False
+2026-12-01 19:45:33 middleware/qdrant_core/client.py:98 [I] 🚀 QdrantClientManager created (deferred initialization)
+2026-12-01 19:45:33 middleware/qdrant_core/storage.py:345 [I] Set RIC provider: ToolResponseProvider
+2026-12-01 19:45:33 middleware/qdrant_middleware.py:239 [I] 🚀 Qdrant Unified Middleware created (delegating to qdrant_core managers)
+2026-12-01 19:45:33 middleware/server_middleware_setup.py:324 [I] ✅ Qdrant unified middleware created (async init via lifespan)
+2026-12-01 19:45:33 middleware/server_middleware_setup.py:325 [I] 🔧 Qdrant URL: http://localhost:6333
+2026-12-01 19:45:33 middleware/server_middleware_setup.py:326 [I] 🔧 API Key configured: True
+2026-12-01 19:45:33 middleware/server_middleware_setup.py:339 [I] 👤 Setting up Profile Enrichment Middleware for People API integration...
+2026-12-01 19:45:33 middleware/profile_enrichment_middleware.py:113 [I] 👤 Profile Enrichment Middleware initialized
+2026-12-01 19:45:33 middleware/profile_enrichment_middleware.py:114 [I]   In-memory caching: enabled
+2026-12-01 19:45:33 middleware/profile_enrichment_middleware.py:118 [I]   Cache TTL: 300s
+2026-12-01 19:45:33 middleware/profile_enrichment_middleware.py:119 [I]   Qdrant persistent cache: disabled
+2026-12-01 19:45:33 middleware/server_middleware_setup.py:360 [I] ✅ Profile Enrichment Middleware enabled with in-memory caching only
+2026-12-01 19:45:33 middleware/server_middleware_setup.py:363 [I]   📦 In-memory cache (5-minute TTL)
+2026-12-01 19:45:33 middleware/server_middleware_setup.py:364 [I]   ℹ️ Qdrant persistent cache: disabled (Qdrant not available)
+2026-12-01 19:45:34 middleware/server_middleware_setup.py:369 [I] 🏷️ Setting up TagBasedResourceMiddleware for service:// resource handling...
+2026-12-01 19:45:34 middleware/server_middleware_setup.py:374 [I] ✅ TagBasedResourceMiddleware enabled - service:// URIs will be handled via tag-based tool discovery
+2026-12-01 19:45:34 middleware/privacy/middleware.py:66 [I] PrivacyMiddleware initialized (mode=disabled, exclude=frozenset({'check_drive_auth', 'set_privacy_mode', 'manage_tools', 'get_server_info'}))
+2026-12-01 19:45:34 middleware/server_middleware_setup.py:387 [I] Privacy middleware registered (default=disabled, per-session toggle available)
+2026-12-01 19:45:34 middleware/server_middleware_setup.py:430 [I] X402 Payment middleware disabled (PAYMENT_ENABLED=false)
+2026-12-01 19:45:34 middleware/server_middleware_setup.py:446 [I] ✅ ResponseLimitingMiddleware enabled — max 500,000 bytes (all tools)
+2026-12-01 19:45:34 middleware/server_middleware_setup.py:457 [I] ✅ Dashboard cache middleware registered (outermost)
+2026-12-01 19:45:34 middleware/server_middleware_setup.py:517 [I] Redis caching disabled (REDIS_IO_URL_STRING not set)
+2026-12-01 19:45:35 /server.py:378 [I] 🔧 Registering server management tools...
+2026-12-01 19:45:35 tools/server_tools.py:1773 [I] Server management tools registered: health_check, server_info, manage_credentials, manage_tools, set_privacy_mode, verify_payment
+2026-12-01 19:45:35 /server.py:380 [I] ✅ Server management tools registered
+2026-12-01 19:45:35 /server.py:384 [I] ✅ MCP App UI resources registered
+2026-12-01 19:45:37 gmail/gmail_tools.py:65 [I] Setting up Gmail tools (delegating to modular structure)...
+2026-12-01 19:45:37 gmail/service.py:123 [I] Setting up Gmail tools with middleware-based service injection...
+2026-12-01 19:45:38 gmail/service.py:145 [I] ✅ Gmail tools setup completed successfully
+2026-12-01 19:45:38 gmail/service.py:146 [I] Available Gmail tools:
+2026-12-01 19:45:38 gmail/service.py:147 [I]   📧 Message tools: search_gmail_messages, get_gmail_message_content, get_gmail_messages_content_batch, get_gmail_thread_content, download_gmail_attachment
+2026-12-01 19:45:38 gmail/service.py:150 [I]   ✍️  Compose tools: send_gmail_message, draft_gmail_message, reply_to_gmail_message, draft_gmail_reply
+2026-12-01 19:45:38 gmail/service.py:153 [I]   🏷️  Label tools: list_gmail_labels, manage_gmail_label, modify_gmail_message_labels
+2026-12-01 19:45:38 gmail/service.py:156 [I]   🔍 Filter tools: list_gmail_filters, create_gmail_filter, get_gmail_filter, delete_gmail_filter
+2026-12-01 19:45:38 gmail/service.py:159 [I]   ✅ Allow list tools: add_to_gmail_allow_list, remove_from_gmail_allow_list, view_gmail_allow_list
+2026-12-01 19:45:38 gmail/gmail_tools.py:67 [I] ✅ Gmail tools setup completed via modular delegation
+2026-12-01 19:45:38 docs/docs_tools.py:1525 [I] Google Docs tools registered successfully
+2026-12-01 19:45:38 forms/forms_tools.py:893 [I] Setting up Google Forms tools
+2026-12-01 19:45:38 forms/forms_tools.py:2142 [I] Successfully registered 9 Google Forms tools with enhanced documentation
+2026-12-01 19:45:38 slides/slides_tools.py:356 [I] Setting up Google Slides tools
+2026-12-01 19:45:38 slides/slides_tools.py:1035 [I] Successfully registered 5 Google Slides tools
+2026-12-01 19:45:38 gcalendar/calendar_tools.py:552 [I] Setting up Google Calendar tools
+2026-12-01 19:45:38 gcalendar/calendar_tools.py:2850 [I] Successfully registered 9 Google Calendar tools
+2026-12-01 19:45:38 gchat/chat_tools.py:459 [I] Setting up Google Chat tools
+2026-12-01 19:45:38 gchat/chat_tools.py:1858 [I] Basic chat tools registered (list_spaces, list_messages, send_message, search_messages, manage_space)
+2026-12-01 19:45:38 gchat/card_tools.py:487 [I] Setting up card tools
+2026-12-01 19:45:39 gchat/wrapper_setup.py:385 [I] 🔧 Creating singleton ModuleWrapper for card_framework.v2...
+2026-12-01 19:45:39 adapters/module_wrapper/__init__.py:429 [I] Initializing ModuleWrapper for card_framework...
+2026-12-01 19:45:39 adapters/module_wrapper/qdrant_mixin.py:136 [E] Failed to get Qdrant client: Centralized Qdrant client not available
+2026-12-01 19:45:39 adapters/module_wrapper/__init__.py:436 [W] ModuleWrapper entering DEGRADED mode for card_framework: Centralized Qdrant client not available — in-memory operations (symbols, DSL) will work; vector search will return empty results until services recover
+2026-12-01 19:45:39 adapters/module_wrapper/__init__.py:603 [I] Introspecting module card_framework (max depth: 5)...
+2026-12-01 19:45:39 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.action_response (depth: 1/5)...
+2026-12-01 19:45:39 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule dataclasses (depth: 2/5)...
+2026-12-01 19:45:39 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.action_status (depth: 1/5)...
+2026-12-01 19:45:39 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.annotation (depth: 1/5)...
+2026-12-01 19:45:39 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework (depth: 2/5)...
+2026-12-01 19:45:39 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.attachment (depth: 1/5)...
+2026-12-01 19:45:40 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.card (depth: 1/5)...
+2026-12-01 19:45:40 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.card_action (depth: 1/5)...
+2026-12-01 19:45:40 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.card_fixed_footer (depth: 1/5)...
+2026-12-01 19:45:40 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.card_header (depth: 1/5)...
+2026-12-01 19:45:40 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.dialog_action (depth: 1/5)...
+2026-12-01 19:45:40 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.emoji (depth: 1/5)...
+2026-12-01 19:45:40 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.enums (depth: 1/5)...
+2026-12-01 19:45:40 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.message (depth: 1/5)...
+2026-12-01 19:45:40 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.section (depth: 1/5)...
+2026-12-01 19:45:40 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.space (depth: 1/5)...
+2026-12-01 19:45:40 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.user (depth: 1/5)...
+2026-12-01 19:45:41 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.widget (depth: 1/5)...
+2026-12-01 19:45:41 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.widgets (depth: 1/5)...
+2026-12-01 19:45:41 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.widgets.action (depth: 2/5)...
+2026-12-01 19:45:41 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.widgets.button (depth: 2/5)...
+2026-12-01 19:45:41 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.widgets.button_list (depth: 2/5)...
+2026-12-01 19:45:41 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.widgets.chip_list (depth: 2/5)...
+2026-12-01 19:45:41 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.widgets.color (depth: 2/5)...
+2026-12-01 19:45:41 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.widgets.columns (depth: 2/5)...
+2026-12-01 19:45:42 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.widgets.date_time_picker (depth: 2/5)...
+2026-12-01 19:45:42 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.widgets.decorated_text (depth: 2/5)...
+2026-12-01 19:45:42 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.widgets.divider (depth: 2/5)...
+2026-12-01 19:45:42 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.widgets.grid (depth: 2/5)...
+2026-12-01 19:45:43 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.widgets.icon (depth: 2/5)...
+2026-12-01 19:45:43 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.widgets.image (depth: 2/5)...
+2026-12-01 19:45:43 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.widgets.on_click (depth: 2/5)...
+2026-12-01 19:45:43 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.widgets.open_link (depth: 2/5)...
+2026-12-01 19:45:43 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.widgets.overflow_menu (depth: 2/5)...
+2026-12-01 19:45:44 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.widgets.selection_input (depth: 2/5)...
+2026-12-01 19:45:45 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.widgets.selection_item (depth: 2/5)...
+2026-12-01 19:45:45 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.widgets.suggestions (depth: 2/5)...
+2026-12-01 19:45:45 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.widgets.switch_control (depth: 2/5)...
+2026-12-01 19:45:45 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.widgets.text_input (depth: 2/5)...
+2026-12-01 19:45:45 adapters/module_wrapper/indexing_mixin.py:482 [I] Recursively indexing submodule card_framework.v2.widgets.text_paragraph (depth: 2/5)...
+2026-12-01 19:45:45 adapters/module_wrapper/indexing_mixin.py:547 [I] Indexing widgets module: card_framework.v2.widgets
+2026-12-01 19:45:45 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.Action
+2026-12-01 19:45:45 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.ActionParameter
+2026-12-01 19:45:45 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.BorderStyle
+2026-12-01 19:45:45 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.Button
+2026-12-01 19:45:45 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.ButtonList
+2026-12-01 19:45:45 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.Chip
+2026-12-01 19:45:45 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.ChipList
+2026-12-01 19:45:45 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.Color
+2026-12-01 19:45:45 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.Column
+2026-12-01 19:45:45 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.Columns
+2026-12-01 19:45:45 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.DateTimePicker
+2026-12-01 19:45:45 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.DecoratedText
+2026-12-01 19:45:45 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.Divider
+2026-12-01 19:45:45 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.Grid
+2026-12-01 19:45:45 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.GridItem
+2026-12-01 19:45:45 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.Icon
+2026-12-01 19:45:45 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.Image
+2026-12-01 19:45:45 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.ImageComponent
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.ImageCropStyle
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.OnClick
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.OpenLink
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.OverflowMenu
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.OverflowMenuItem
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.SelectionInput
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.SelectionItem
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.SuggestionItem
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.Suggestions
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.SwitchControl
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.TextInput
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.TextParagraph
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.action
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.button
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.button_list
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.chip_list
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.color
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.columns
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.date_time_picker
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.decorated_text
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.divider
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.grid
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.icon
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.image
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.on_click
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.open_link
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.overflow_menu
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.selection_input
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.selection_item
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.suggestions
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.switch_control
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.text_input
+2026-12-01 19:45:46 adapters/module_wrapper/indexing_mixin.py:565 [I] Added widget component: card_framework.widgets.text_paragraph
+2026-12-01 19:45:46 adapters/module_wrapper/__init__.py:650 [I] Introspected 2899 components from card_framework
+2026-12-01 19:45:46 adapters/module_wrapper/relationships_mixin.py:341 [I] Extracting relationships from 2899 components...
+2026-12-01 19:45:46 adapters/module_wrapper/relationships_mixin.py:373 [I] Extracted 724 relationships
+2026-12-01 19:45:46 adapters/module_wrapper/relationships_mixin.py:428 [I] Grouped relationships for 52 parent components
+2026-12-01 19:45:46 adapters/module_wrapper/core.py:576 [I] Generated 110 symbols for card_framework
+2026-12-01 19:45:46 adapters/module_wrapper/__init__.py:463 [W] ModuleWrapper DEGRADED for card_framework: 2899 components introspected in-memory
+2026-12-01 19:45:46 gchat/wrapper_setup.py:553 [W] ⚠️ Card framework wrapper DEGRADED: 2899 components (in-memory only — vector search unavailable until Qdrant/embeddings recover)
+2026-12-01 19:45:46 adapters/module_wrapper/domain_mixin.py:266 [I] Running 4 post_init hooks for domain 'Google Chat Cards'
+2026-12-01 19:45:46 adapters/module_wrapper/relationships_mixin.py:341 [I] Extracting relationships from 2899 components...
+2026-12-01 19:45:46 adapters/module_wrapper/relationships_mixin.py:373 [I] Extracted 1177 relationships
+2026-12-01 19:45:46 adapters/module_wrapper/relationships_mixin.py:428 [I] Grouped relationships for 52 parent components
+2026-12-01 19:45:46 adapters/module_wrapper/relationships_mixin.py:838 [I] Generated 3 symbols for custom components: ['Carousel', 'CarouselCard', 'NestedWidget']
+2026-12-01 19:45:46 adapters/module_wrapper/relationships_mixin.py:854 [I] Registered 11 custom component relationships
+2026-12-01 19:45:46 adapters/module_wrapper/relationships_mixin.py:958 [I] Created 3 custom ModuleComponents: ['CarouselCard', 'NestedWidget', 'Carousel']
+2026-12-01 19:45:46 gchat/wrapper_setup.py:439 [I] 🔧 Registered 3 custom Chat API components: ['Carousel', 'CarouselCard', 'NestedWidget']
+2026-12-01 19:45:46 adapters/module_wrapper/graph_mixin.py:1235 [I] Registered component metadata batch: 7 resources, 10 containers, 5 wrappers
+2026-12-01 19:45:46 gchat/wrapper_setup.py:208 [I] 📋 Registered card component metadata: 7 resources, 10 containers, 5 wrappers, 13 widgets
+2026-12-01 19:45:46 adapters/module_wrapper/input_resolver_mixin.py:121 [I] Registered input resolution: 5 extractors, 4 overflow handlers, 3 param key overrides
+2026-12-01 19:45:46 gchat/wrapper_setup.py:236 [I] 📋 Registered card input resolution: 5 extractors, 4 overflow handlers
+2026-12-01 19:45:46 gchat/wrapper_setup.py:985 [I] Registered gchat skill templates with ModuleWrapper
+2026-12-01 19:45:46 adapters/module_wrapper/domain_mixin.py:266 [I] Running 1 post_pipeline hooks for domain 'Google Chat Cards'
+2026-12-01 19:45:46 adapters/module_wrapper/relationships_mixin.py:1044 [W] No Qdrant client - cannot index custom components
+2026-12-01 19:45:46 adapters/module_wrapper/wrapper_factory.py:86 [I] WrapperRegistry: created wrapper 'card_framework'
+2026-12-01 19:45:46 gchat/card_tools.py:420 [I] ✅ Singleton wrapper ready: 2902 components
+2026-12-01 19:45:46 gchat/card_tools.py:337 [W] ⚠️ Qdrant client not available - template storage disabled
+2026-12-01 19:45:46 gchat/wrapper_api.py:92 [I] 🔣 Loaded 113 symbols from ModuleWrapper
+2026-12-01 19:45:46 /server.py:462 [I] ⏭️ Skills Provider disabled - set ENABLE_SKILLS_PROVIDER=true in .env to enable
+2026-12-01 19:45:46 /server.py:473 [I] ⏭️ ColBERT embedding disabled - set COLBERT_EMBEDDING_DEV=true in .env to enable
+2026-12-01 19:45:46 /server.py:492 [I] ⚠️ ModuleWrapper middleware temporarily disabled - testing MCP SDK 1.21.1 compatibility
+2026-12-01 19:45:46 prompts/gmail_prompts.py:59 [I] 📁 Found Gmail template directory: prompts/templates/gmail
+2026-12-01 19:45:46 prompts/gmail_prompts.py:59 [I] 📁 Found Gmail template directory: prompts/templates
+2026-12-01 19:45:46 prompts/gmail_prompts.py:63 [I] ✅ Using 2 template directories
+2026-12-01 19:45:46 prompts/gmail_prompts.py:80 [I] ✅ Clean Gmail prompts initialized with Jinja2
+2026-12-01 19:45:46 prompts/gmail_prompts.py:309 [I] ✅ Gmail prompts with Jinja2 templates registered successfully
+2026-12-01 19:45:46 prompts/gmail_prompts.py:310 [I]    • quick_email_demo: Simple zero-config demo with resource integration
+2026-12-01 19:45:46 prompts/gmail_prompts.py:313 [I]    • Template Parameter Middleware: {{resource://uri}} expressions supported
+2026-12-01 19:45:46 prompts/gmail_prompts.py:316 [I]    • Jinja2 Templates: Professional presentation layer
+2026-12-01 19:45:46 prompts/structured_response_demo_prompts.py:67 [I] ✅ Structured Response Demo prompts initialized with Jinja2
+2026-12-01 19:45:46 prompts/structured_response_demo_prompts.py:870 [I] ✅ Structured Response Demo prompts registered successfully
+2026-12-01 19:45:46 prompts/structured_response_demo_prompts.py:871 [I]    • structured_tool_showcase: Random/specific tool demonstration
+2026-12-01 19:45:46 prompts/structured_response_demo_prompts.py:872 [I]    • structured_response_comparison: Before/after format comparison
+2026-12-01 19:45:46 prompts/structured_response_demo_prompts.py:873 [I]    • structured_interactive_demo: Gamified challenge experience
+2026-12-01 19:45:46 prompts/structured_response_demo_prompts.py:874 [I]    • structured_response_benefits: Comprehensive system overview
+2026-12-01 19:45:46 sheets/sheets_tools.py:233 [I] Setting up Google Sheets tools
+2026-12-01 19:45:46 sheets/sheets_tools.py:1952 [I] ✅ Google Sheets tools setup complete
+2026-12-01 19:45:46 photos/photos_tools.py:130 [I] Setting up Google Photos tools
+2026-12-01 19:45:46 photos/photos_tools.py:811 [I] ✅ Google Photos tools setup complete
+2026-12-01 19:45:46 photos/advanced_tools.py:276 [I] Setting up advanced Google Photos tools
+2026-12-01 19:45:46 photos/advanced_tools.py:1411 [I] ✅ Advanced Google Photos tools setup complete
+2026-12-01 19:45:46 drive/upload_tools.py:1327 [I] ℹ️ OAuth callback handler registration skipped - now handled in fastmcp_oauth_endpoints.py
+2026-12-01 19:45:46 resources/user_resources.py:1018 [I] ✅ User and authentication resources registered
+2026-12-01 19:45:46 resources/workspace_resources.py:220 [I] ✅ Workspace content resources registered
+2026-12-01 19:45:46 resources/gmail_resources.py:154 [I] ✅ Gmail resources registered
+2026-12-01 19:45:46 resources/service_list_resources.py:147 [I] Registering simplified service list resources (handled by TagBasedResourceMiddleware)...
+2026-12-01 19:45:46 resources/service_list_resources.py:613 [I] ✅ Registered 3 enhanced service resources (all handled by TagBasedResourceMiddleware)
+2026-12-01 19:45:46 resources/service_list_resources.py:616 [I]    1. service://{service}/lists - Get available list types with metadata
+2026-12-01 19:45:46 resources/service_list_resources.py:619 [I]    2. service://{service}/{list_type} - Get all items with pagination
+2026-12-01 19:45:46 resources/service_list_resources.py:620 [I]    3. service://{service}/{list_type}/{item_id} - Get item details
+2026-12-01 19:45:46 resources/service_list_resources.py:621 [I] 
+2026-12-01 19:45:46 resources/service_list_resources.py:622 [I] 📌 TagBasedResourceMiddleware handles all the complex logic:
+2026-12-01 19:45:46 resources/service_list_resources.py:623 [I]    • URI pattern matching and parsing
+2026-12-01 19:45:46 resources/service_list_resources.py:624 [I]    • Tool discovery via tags
+2026-12-01 19:45:46 resources/service_list_resources.py:625 [I]    • User email injection from auth context
+2026-12-01 19:45:46 resources/service_list_resources.py:626 [I]    • Direct tool calling with proper parameters
+2026-12-01 19:45:46 resources/service_list_resources.py:627 [I]    • Response formatting and error handling
+2026-12-01 19:45:46 resources/service_list_resources.py:628 [I] 
+2026-12-01 19:45:46 resources/service_list_resources.py:629 [I] 🔧 Supported services: gmail, drive, calendar, docs, sheets, chat, forms, slides, photos
+2026-12-01 19:45:46 /server.py:540 [I] ✅ Service list resources registered - URIs handled by TagBasedResourceMiddleware
+2026-12-01 19:45:46 /server.py:546 [I] ✅ Data dashboard wired to 12 list tools
+2026-12-01 19:45:46 /server.py:589 [I] ⏭️ App providers disabled - set ENABLE_APP_PROVIDERS=true in .env to enable
+2026-12-01 19:45:46 resources/completions.py:174 [I] ✅ Argument completion registered (chat digest template, Chat/Sheets prompts)
+2026-12-01 19:45:46 /server.py:604 [I] 📚 Registering template macro resources...
+2026-12-01 19:45:46 resources/template_resources.py:129 [I] Registering template macro resources (handled by EnhancedTemplateMiddleware)...
+2026-12-01 19:45:46 resources/template_resources.py:328 [I] ✅ Registered 2 template macro resources (all handled by EnhancedTemplateMiddleware)
+2026-12-01 19:45:46 resources/template_resources.py:331 [I]    1. template://macros - Get all available macros with usage examples
+2026-12-01 19:45:46 resources/template_resources.py:334 [I]    2. template://macros/{macro_name} - Get specific macro usage example
+2026-12-01 19:45:46 resources/template_resources.py:337 [I] 
+2026-12-01 19:45:46 resources/template_resources.py:338 [I] 📌 EnhancedTemplateMiddleware handles the complex logic:
+2026-12-01 19:45:46 resources/template_resources.py:339 [I]    • Template file scanning for macro definitions
+2026-12-01 19:45:46 resources/template_resources.py:340 [I]    • Usage example extraction from comments
+2026-12-01 19:45:46 resources/template_resources.py:341 [I]    • Macro registry management and caching
+2026-12-01 19:45:46 resources/template_resources.py:342 [I]    • Automatic resource creation for discovered macros
+2026-12-01 19:45:46 /server.py:606 [I] ✅ Template macro resources registered - URIs handled by EnhancedTemplateMiddleware
+2026-12-01 19:45:46 tools/health_endpoints.py:112 [I] ✅ Health check endpoints registered:
+2026-12-01 19:45:46 tools/health_endpoints.py:113 [I]    • /health - Comprehensive health status (for liveness probe)
+2026-12-01 19:45:46 tools/health_endpoints.py:114 [I]    • /ready - Readiness check (for readiness probe)
+2026-12-01 19:45:46 tools/feedback_endpoints.py:412 [I] Feedback endpoints registered:
+2026-12-01 19:45:46 tools/feedback_endpoints.py:413 [I]    /card-feedback - Receive feedback from card buttons
+2026-12-01 19:45:46 tools/feedback_endpoints.py:414 [I]    /card-feedback/stats - View feedback statistics
+2026-12-01 19:45:46 tools/feedback_endpoints.py:415 [I]    /email-feedback - Receive feedback from email buttons
+2026-12-01 19:45:46 /server.py:637 [I] Attachment download endpoint registered (/attachment-download)
+2026-12-01 19:45:46 /server.py:653 [I] 🎨 Registering template macro management tools...
+2026-12-01 19:45:46 tools/template_macro_tools.py:468 [I] ✅ Template macro tools registered: create_template_macro, remove_template_macro
+2026-12-01 19:45:46 /server.py:655 [I] ✅ Template macro management tools registered
+2026-12-01 19:45:46 /server.py:661 [I] 📊 Registering Qdrant search tools...
+2026-12-01 19:45:46 middleware/qdrant_core/tools.py:211 [I] 🔧 Using middleware's qdrant_core managers
+2026-12-01 19:45:46 middleware/qdrant_core/qdrant_models_wrapper.py:53 [I] Creating ModuleWrapper for qdrant_client.models...
+2026-12-01 19:45:46 adapters/module_wrapper/__init__.py:429 [I] Initializing ModuleWrapper for qdrant_client.models...
+2026-12-01 19:45:46 adapters/module_wrapper/qdrant_mixin.py:136 [E] Failed to get Qdrant client: Centralized Qdrant client not available
+2026-12-01 19:45:46 adapters/module_wrapper/__init__.py:436 [W] ModuleWrapper entering DEGRADED mode for qdrant_client.models: Centralized Qdrant client not available — in-memory operations (symbols, DSL) will work; vector search will return empty results until services recover
+2026-12-01 19:45:46 adapters/module_wrapper/__init__.py:603 [I] Introspecting module qdrant_client.models (max depth: 2)...
+2026-12-01 19:47:36 adapters/module_wrapper/__init__.py:650 [I] Introspected 10583 components from qdrant_client.models
+2026-12-01 19:47:36 adapters/module_wrapper/relationships_mixin.py:341 [I] Extracting relationships from 10583 components...
+2026-12-01 19:47:36 adapters/module_wrapper/relationships_mixin.py:373 [I] Extracted 771 relationships
+2026-12-01 19:47:36 adapters/module_wrapper/relationships_mixin.py:428 [I] Grouped relationships for 200 parent components
+2026-12-01 19:47:36 adapters/module_wrapper/core.py:576 [I] Generated 422 symbols for qdrant_client.models
+2026-12-01 19:47:36 adapters/module_wrapper/__init__.py:463 [W] ModuleWrapper DEGRADED for qdrant_client.models: 10583 components introspected in-memory
+2026-12-01 19:47:36 middleware/qdrant_core/qdrant_models_wrapper.py:90 [I] Registered Qdrant skill templates with ModuleWrapper
+2026-12-01 19:47:36 middleware/qdrant_core/qdrant_models_wrapper.py:76 [I] ModuleWrapper ready for qdrant_client.models: 10583 components, 422 classes
+2026-12-01 19:47:36 adapters/module_wrapper/wrapper_factory.py:86 [I] WrapperRegistry: created wrapper 'qdrant_models'
+2026-12-01 19:47:36 adapters/module_wrapper/relationships_mixin.py:341 [I] Extracting relationships from 10583 components...
+2026-12-01 19:47:37 adapters/module_wrapper/relationships_mixin.py:373 [I] Extracted 789 relationships
+2026-12-01 19:47:37 adapters/module_wrapper/relationships_mixin.py:428 [I] Grouped relationships for 200 parent components
+2026-12-01 19:47:37 /server.py:663 [I] ✅ Qdrant search and diagnostic tools registered
+2026-12-01 19:47:37 /server.py:665 [I] 📋 Registering Qdrant resources...
+2026-12-01 19:47:37 middleware/qdrant_core/resources.py:561 [I] ✅ Qdrant resources registered with FastMCP (handled by QdrantUnifiedMiddleware)
+2026-12-01 19:47:37 middleware/qdrant_core/resources.py:567 [I] 📊 Registered 8 qdrant:// resources:
+2026-12-01 19:47:37 middleware/qdrant_core/resources.py:568 [I]    • qdrant://collections/list - List all collections
+2026-12-01 19:47:37 middleware/qdrant_core/resources.py:569 [I]    • qdrant://collection/{name}/info - Collection details
+2026-12-01 19:47:37 middleware/qdrant_core/resources.py:570 [I]    • qdrant://collection/{name}/responses/recent - Recent responses
+2026-12-01 19:47:37 middleware/qdrant_core/resources.py:571 [I]    • qdrant://collection/{name}/{point_id} - Point details by UUID
+2026-12-01 19:47:37 middleware/qdrant_core/resources.py:572 [I]    • qdrant://search/{query} - Global semantic search
+2026-12-01 19:47:37 middleware/qdrant_core/resources.py:573 [I]    • qdrant://search/{collection}/{query} - Collection search
+2026-12-01 19:47:37 middleware/qdrant_core/resources.py:574 [I]    • qdrant://cache - Tool response cache metadata
+2026-12-01 19:47:37 middleware/qdrant_core/resources.py:575 [I]    • qdrant://status - Middleware status and health
+2026-12-01 19:47:37 /server.py:667 [I] ✅ Qdrant resources registered - qdrant:// URIs available
+2026-12-01 19:47:37 /server.py:678 [I] 📋 Dynamic MCP instructions will be updated via lifespan on server start
+2026-12-01 19:47:37 auth/oauth_proxy.py:76 [I] 🔐 OAuth Proxy initialized
+2026-12-01 19:47:37 auth/fastmcp_oauth_endpoints.py:2645 [I] 🔍 GoogleProvider active — RFC-compliant OAuth endpoints auto-registered
+2026-12-01 19:47:37 auth/fastmcp_oauth_endpoints.py:2648 [I]   ✅ Protected Resource:  http://localhost:8002/.well-known/oauth-protected-resource
+2026-12-01 19:47:37 auth/fastmcp_oauth_endpoints.py:2651 [I]   ✅ Auth Server Metadata: http://localhost:8002/.well-known/oauth-authorization-server
+2026-12-01 19:47:37 auth/fastmcp_oauth_endpoints.py:2654 [I]   ✅ Authorization:        http://localhost:8002/authorize
+2026-12-01 19:47:37 auth/fastmcp_oauth_endpoints.py:2655 [I]   ✅ Token Exchange:       http://localhost:8002/token
+2026-12-01 19:47:37 auth/fastmcp_oauth_endpoints.py:2656 [I]   ✅ Callback:             http://localhost:8002/auth/callback
+2026-12-01 19:47:37 auth/fastmcp_oauth_endpoints.py:2657 [I]   ✅ MCP Endpoint:         http://localhost:8002/mcp
+2026-12-01 19:47:37 auth/fastmcp_oauth_endpoints.py:2726 [I]   ✅ Supplemental /oauth/status endpoint registered
+2026-12-01 19:47:37 auth/fastmcp_oauth_endpoints.py:518 [I]   GET /auth/services/select (Service selection page)
+2026-12-01 19:47:37 auth/fastmcp_oauth_endpoints.py:519 [I]   POST /auth/services/selected (Service selection form handler)
+2026-12-01 19:47:37 auth/fastmcp_oauth_endpoints.py:2729 [I]   ✅ Service selection routes registered (/auth/services/select)
+2026-12-01 19:47:37 auth/fastmcp_oauth_endpoints.py:807 [I]   ✅ Legacy /oauth2callback route registered (GoogleProvider mode)
+2026-12-01 19:47:37 auth/fastmcp_oauth_endpoints.py:2734 [I]   ✅ Legacy /oauth2callback registered for start_google_auth flow
+2026-12-01 19:47:37 auth/fastmcp_oauth_endpoints.py:2545 [I]   ✅ Config API routes registered (/api/privacy-mode, /api/sampling-config, /api/models, /api/revoke)
+2026-12-01 19:47:37 auth/fastmcp_oauth_endpoints.py:2739 [I]   ✅ Config API routes registered for OAuth success page
+2026-12-01 19:47:37 auth/fastmcp_oauth_endpoints.py:2626 [I]   ✅ Status check route registered (/auth/status-check)
+2026-12-01 19:47:37 auth/fastmcp_oauth_endpoints.py:2742 [I]   ✅ Status check route registered for credential status page
+2026-12-01 19:47:37 auth/fastmcp_oauth_endpoints.py:2747 [I] 🔐 Authentication: Handled by GoogleProvider (no manual _auth override)
+2026-12-01 19:47:37 /server.py:721 [I] Starting Google Drive Upload Server
+2026-12-01 19:47:37 /server.py:722 [I] Configuration: http://localhost:8002
+2026-12-01 19:47:37 /server.py:723 [I] Protocol: HTTP
+2026-12-01 19:47:37 /server.py:726 [I] OAuth callback: /work
+2026-12-01 19:47:37 /server.py:727 [I] Credentials directory: /work
+2026-12-01 19:47:37 /server.py:753 [I] 📡 Starting server with STDIO transport (command-based)
+2026-12-01 19:47:38 /server.py:820 [E] Server error: [Errno 2] No such file or directory
+Traceback (most recent call last):
+  File "/app/server.py", line 754, in main
+    mcp.run(transport="stdio")
+  File "/app/.venv-run/lib/python3.11/site-packages/fastmcp/server/mixins/transport.py", line 121, in run
+    anyio.run(
+  File "/app/.venv-run/lib/python3.11/site-packages/anyio/_core/_eventloop.py", line 83, in run
+    return async_backend.run(func, args, {}, backend_options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv-run/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 2548, in run
+    return runner.run(wrapper())
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 653, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/app/.venv-run/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 2531, in wrapper
+    return await func(*args)
+           ^^^^^^^^^^^^^^^^^
+  File "/app/.venv-run/lib/python3.11/site-packages/fastmcp/server/mixins/transport.py", line 94, in run_async
+    await self.run_stdio_async(
+  File "/app/.venv-run/lib/python3.11/site-packages/fastmcp/server/mixins/transport.py", line 233, in run_stdio_async
+    log_server_banner(server=self)
+  File "/app/.venv-run/lib/python3.11/site-packages/fastmcp/utilities/cli.py", line 211, in log_server_banner
+    newer_version = check_for_newer_version()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv-run/lib/python3.11/site-packages/fastmcp/utilities/version_check.py", line 145, in check_for_newer_version
+    latest_version = get_latest_version(include_prereleases)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv-run/lib/python3.11/site-packages/fastmcp/utilities/version_check.py", line 121, in get_latest_version
+    latest_version = _fetch_latest_version(include_prereleases)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv-run/lib/python3.11/site-packages/fastmcp/utilities/version_check.py", line 77, in _fetch_latest_version
+    response = httpx2.get(PYPI_URL, timeout=REQUEST_TIMEOUT_SECONDS)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv-run/lib/python3.11/site-packages/httpx2/_api.py", line 194, in get
+    return request(
+           ^^^^^^^^
+  File "/app/.venv-run/lib/python3.11/site-packages/httpx2/_api.py", line 101, in request
+    with Client(
+         ^^^^^^^
+  File "/app/.venv-run/lib/python3.11/site-packages/httpx2/_client.py", line 661, in __init__
+    self._transport = self._init_transport(
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv-run/lib/python3.11/site-packages/httpx2/_client.py", line 702, in _init_transport
+    return HTTPTransport(
+           ^^^^^^^^^^^^^^
+  File "/app/.venv-run/lib/python3.11/site-packages/httpx2/_transports/default.py", line 149, in __init__
+    ssl_context = create_ssl_context(verify=verify, cert=cert, trust_env=trust_env)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv-run/lib/python3.11/site-packages/httpx2/_config.py", line 35, in create_ssl_context
+    ctx = httpcore2.default_ssl_context(_trust_env=trust_env)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv-run/lib/python3.11/site-packages/httpcore2/_ssl.py", line 22, in default_ssl_context
+    return ssl.create_default_context(cafile=cafile)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/ssl.py", line 770, in create_default_context
+    context.load_verify_locations(cafile, capath, cadata)
+FileNotFoundError: [Errno 2] No such file or directory
+Traceback (most recent call last):
+  File "/opt/harness/pycov.py", line 48, in <module>
+    res = obj()
+          ^^^^^
+  File "/app/server.py", line 754, in main
+    mcp.run(transport="stdio")
+  File "/app/.venv-run/lib/python3.11/site-packages/fastmcp/server/mixins/transport.py", line 121, in run
+    anyio.run(
+  File "/app/.venv-run/lib/python3.11/site-packages/anyio/_core/_eventloop.py", line 83, in run
+    return async_backend.run(func, args, {}, backend_options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv-run/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 2548, in run
+    return runner.run(wrapper())
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 653, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/app/.venv-run/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 2531, in wrapper
+    return await func(*args)
+           ^^^^^^^^^^^^^^^^^
+  File "/app/.venv-run/lib/python3.11/site-packages/fastmcp/server/mixins/transport.py", line 94, in run_async
+    await self.run_stdio_async(
+  File "/app/.venv-run/lib/python3.11/site-packages/fastmcp/server/mixins/transport.py", line 233, in run_stdio_async
+    log_server_banner(server=self)
+  File "/app/.venv-run/lib/python3.11/site-packages/fastmcp/utilities/cli.py", line 211, in log_server_banner
+    newer_version = check_for_newer_version()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv-run/lib/python3.11/site-packages/fastmcp/utilities/version_check.py", line 145, in check_for_newer_version
+    latest_version = get_latest_version(include_prereleases)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv-run/lib/python3.11/site-packages/fastmcp/utilities/version_check.py", line 121, in get_latest_version
+    latest_version = _fetch_latest_version(include_prereleases)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv-run/lib/python3.11/site-packages/fastmcp/utilities/version_check.py", line 77, in _fetch_latest_version
+    response = httpx2.get(PYPI_URL, timeout=REQUEST_TIMEOUT_SECONDS)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv-run/lib/python3.11/site-packages/httpx2/_api.py", line 194, in get
+    return request(
+           ^^^^^^^^
+  File "/app/.venv-run/lib/python3.11/site-packages/httpx2/_api.py", line 101, in request
+    with Client(
+         ^^^^^^^
+  File "/app/.venv-run/lib/python3.11/site-packages/httpx2/_client.py", line 661, in __init__
+    self._transport = self._init_transport(
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv-run/lib/python3.11/site-packages/httpx2/_client.py", line 702, in _init_transport
+    return HTTPTransport(
+           ^^^^^^^^^^^^^^
+  File "/app/.venv-run/lib/python3.11/site-packages/httpx2/_transports/default.py", line 149, in __init__
+    ssl_context = create_ssl_context(verify=verify, cert=cert, trust_env=trust_env)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv-run/lib/python3.11/site-packages/httpx2/_config.py", line 35, in create_ssl_context
+    ctx = httpcore2.default_ssl_context(_trust_env=trust_env)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv-run/lib/python3.11/site-packages/httpcore2/_ssl.py", line 22, in default_ssl_context
+    return ssl.create_default_context(cafile=cafile)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/ssl.py", line 770, in create_default_context
+    context.load_verify_locations(cafile, capath, cadata)
+FileNotFoundError: [Errno 2] No such file or directory
