@@ -42,9 +42,15 @@ def v1_file_counts():
 
 
 def pinned_sha(repo):
+    """the v1 commit: from the repo's v1 results, or (a repo v1 found no annotation names in) the v1 manifest"""
     path = S.RESULTS / f"{repo.replace('/', '__')}.jsonl"
-    for line in open(path, encoding="utf-8"):
-        return json.loads(line)["sha"]
+    if path.exists():
+        for line in open(path, encoding="utf-8"):
+            return json.loads(line)["sha"]
+    for r in csv.DictReader(open(S.MANIFEST, encoding="utf-8")):
+        if r["repo"] == repo and r["sha"]:
+            return r["sha"]
+    raise RuntimeError("no pinned commit")
 
 
 def rescan(repo, out, budget):

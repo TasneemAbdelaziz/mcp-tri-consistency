@@ -291,7 +291,8 @@ def value(name, schema, relative=False):
     if t == "boolean":
         return TRUTHY[0]
     if t == "array":
-        return [value(name, schema.get("items", {"type": "string"}), relative)] if schema.get("minItems") else []
+        # one item: an empty list rarely reaches the tool's effect (create_entities(entities=[]) creates nothing)
+        return [value(name, schema.get("items", {"type": "string"}), relative)]
     if t == "object" or (t is None and "properties" in schema):
         return {k: value(k, v, relative) for k, v in schema.get("properties", {}).items() if k in schema.get("required", [])}
     if schema.get("format") in FORMATS:
@@ -301,7 +302,7 @@ def value(name, schema, relative=False):
     if schema.get("pattern"):
         return from_pattern(schema["pattern"])
     if any(k in n for k in ("path", "file", "dir", "folder")):
-        folder = "dir" in n or "folder" in n
+        folder = any(k in n for k in ("dir", "folder", "repo", "root", "workspace", "project", "cwd"))  # repo_path is a folder
         if relative:
             return "notes" if folder else "notes/n1.md"
         return str(WORK / "notes") if folder else str(WORK / "notes" / "n1.md")

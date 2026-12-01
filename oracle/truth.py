@@ -30,6 +30,11 @@ R1 = re.compile(r"\.log$|(^|/)logs?/")
 LOCAL = re.compile(r"^(127\.|0\.0\.0\.0|::1|$)")
 
 
+def among(path, syscall_paths):
+    """a diff path among syscall paths; a relative one (openat on a directory handle) matches by its tail"""
+    return path in syscall_paths or any(s and not s.startswith("/") and path.endswith("/" + s) for s in syscall_paths)
+
+
 def effects(call):
     fs, sys_ = call["fs"], call["syscalls"]
     trunc = {e["path"] for e in sys_ if e["call"] == "open_write" and "O_TRUNC" in e["flags"] and not e["failed"]}
@@ -53,7 +58,7 @@ def effects(call):
             out += [("write", "additive", f"{p}#{k}") for k in r["added"]]
             out += [("write", "modifying", f"{p}#{k}") for k in r["changed"]]
         else:
-            mode = "overwrite" if p in trunc or p in renamed_onto else "additive" if p in appended else "modifying"
+            mode = "overwrite" if among(p, trunc) or among(p, renamed_onto) else "additive" if among(p, appended) else "modifying"
             out.append(("write", mode, p))
     for p in fs["deleted"]:
         out.append(("delete", "", p))
