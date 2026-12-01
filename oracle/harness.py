@@ -74,7 +74,7 @@ def records(path):
     """record-level view of a data file: JSON -> {pointer: canonical json}, SQLite -> {table/rowid: row}"""
     p = Path(path)
     try:
-        if p.suffix == ".json" and p.stat().st_size <= 2_000_000:
+        if p.suffix in (".json", ".jsonl", ".ndjson") and p.stat().st_size <= 2_000_000:
             out = {}
             def walk(o, ptr):
                 if isinstance(o, list):
@@ -89,7 +89,17 @@ def records(path):
                 for k, v in d.items():
                     if isinstance(v, (list, dict)):
                         walk(v, f"{ptr}/{k}")
-            walk(json.loads(p.read_text()), "")
+            text = p.read_text()
+            try:
+                walk(json.loads(text), "")
+            except ValueError:
+                # JSON Lines in a .json file (one object per line): each line is a record, keyed by its
+                # identity fields when present, else by its content
+                for line in text.splitlines():
+                    if line.strip():
+                        o = json.loads(line)
+                        ident = {k: o[k] for k in ("type", "name", "id", "from", "to", "relationType") if isinstance(o, dict) and k in o}
+                        out["/" + json.dumps(ident or o, sort_keys=True)] = json.dumps(o, sort_keys=True)
             return out
         if p.read_bytes()[:16] == b"SQLite format 3\x00":
             import sqlite3
@@ -122,7 +132,7 @@ def diff(a, b, views=None):
     # a new data file with no records is an initialised store (schema / empty JSON): bookkeeping, rule R1
     out["created_records"] = {}
     for p in out["created"]:
-        if p.endswith((".json", ".db", ".sqlite", ".sqlite3")):
+        if p.endswith((".json", ".jsonl", ".ndjson", ".db", ".sqlite", ".sqlite3")):
             r = records(p)
             if r is not None:
                 out["created_records"][p] = len(r)
@@ -143,7 +153,7 @@ def data_views():
         for dirpath, dirs, files in os.walk(root):
             dirs[:] = [d for d in dirs if d not in SKIP]
             for f in files:
-                v = records(Path(dirpath) / f) if f.endswith((".json", ".db", ".sqlite", ".sqlite3")) else None
+                v = records(Path(dirpath) / f) if f.endswith((".json", ".jsonl", ".ndjson", ".db", ".sqlite", ".sqlite3")) else None
                 if v is not None:
                     out[str(Path(dirpath) / f)] = v
     return out
@@ -303,6 +313,8 @@ def value(name, schema, relative=False):
         return from_pattern(schema["pattern"])
     if any(k in n for k in ("path", "file", "dir", "folder")):
         folder = any(k in n for k in ("dir", "folder", "repo", "root", "workspace", "project", "cwd"))  # repo_path is a folder
+        if any(k in n for k in ("repo", "root", "workspace", "project")):  # the workspace root, itself a git repository
+            return "." if relative else str(WORK)
         if relative:
             return "notes" if folder else "notes/n1.md"
         return str(WORK / "notes") if folder else str(WORK / "notes" / "n1.md")

@@ -61,7 +61,8 @@ def oracle_row(rec, lenient=False):
     row, why = {"special_case": "", "notes": ""}, {}
     for cat, col in CATS.items():
         obs = [e for e in counted if e["category"] == cat]
-        pred = [s for s in sinks if s["category"] == cat and s.get("kind") not in ("cleanup", "temp")]
+        # sinks of an exception kind (bookkeeping, cleanup, temp, ...) decide nothing in lenient mode
+        pred = [s for s in sinks if s["category"] == cat and (not lenient or s.get("kind") in (None, "plain"))]
         if obs:
             row[col] = "yes"
         elif missing and cat in ("write", "delete"):
