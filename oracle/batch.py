@@ -256,7 +256,9 @@ def run_tool(spec, key, tool, img, command, env=None):
     s = {"command": command, "cwd": spec["cwd"], "tool": tool, "env": spec["env"] if env is None else env, "calls": None,
          "sinks": R.sinks(key, tool)}
     (out / "spec.json").write_text(json.dumps(s), encoding="utf-8")
-    code, log_ = R.sh(["docker", "run", "--rm", "--network", "none", "--cap-add", "SYS_PTRACE",
+    name = f"oracle-run-{abs(hash((key, tool))) % 10**8}"
+    R.sh(["docker", "rm", "-f", name], 60)
+    code, log_ = R.sh(["docker", "run", "--rm", "--name", name, "--network", "none", "--cap-add", "SYS_PTRACE",
                        "--security-opt", "seccomp=unconfined", "--memory", "3g", "--pids-limit", "512",
                        "-v", f"{out}:/out", "-v", f"{out / 'spec.json'}:/spec.json:ro",
                        "-v", f"{HERE / 'harness.py'}:/opt/harness/harness.py:ro",
@@ -264,6 +266,9 @@ def run_tool(spec, key, tool, img, command, env=None):
                        "-v", f"{HERE / 'pycov.py'}:/opt/harness/pycov.py:ro",
                        img, "timeout", "600", "/opt/harness/bin/python", "/opt/harness/harness.py",
                        "--spec", "/spec.json", "--out", "/out"], 900)
+    if code == 124 and "ORACLE_TIMEOUT" in log_:
+        R.sh(["docker", "rm", "-f", name], 60)  # the hung container
+        return "timeout", "no answer within 900 s"
     rec_p = out / "record.json"
     if not rec_p.exists():
         return "no_record", log_[-400:]

@@ -21,7 +21,13 @@ BASE = "mcp-oracle:0.1"
 
 
 def sh(args, timeout):
-    p = subprocess.run(args, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
+    """run a command; a hang past `timeout` is a result (code 124), not a crash of the whole batch"""
+    try:
+        p = subprocess.run(args, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
+    except subprocess.TimeoutExpired as e:
+        out = (e.stdout or b"") + (e.stderr or b"")
+        out = out.decode("utf-8", "replace") if isinstance(out, bytes) else out
+        return 124, (out + f"\nORACLE_TIMEOUT after {timeout}s")[-3000:]
     return p.returncode, (p.stdout + p.stderr)[-3000:]
 
 
