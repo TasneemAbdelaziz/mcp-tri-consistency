@@ -21,7 +21,7 @@ FAMILY_HINT = {"readOnly": "readOnlyHint", "nondestructive": "destructiveHint", 
 def load_blame():
     out = {}
     # v1 blame first, then blame traced on v2 output (data/results/rq3_v2), which takes precedence
-    files = sorted((ROOT / "data/results/rq3").glob("*.jsonl")) + sorted((ROOT / "data/results/rq3_v2").glob("*.jsonl"))
+    files = sorted((ROOT / "data/results/rq3").glob("*.jsonl")) + sorted((ROOT / "data/results/rq3_v2").glob("*.jsonl")) + sorted((ROOT / "data/results/rq3_v2b").glob("*.jsonl"))
     for f in files:
         for line in f.read_text(encoding="utf-8").splitlines():
             r = json.loads(line)
@@ -55,7 +55,10 @@ def main():
                 fam = v["rule"].split("_")[0]
                 w = v.get("witness") or {}
                 if fam in FAMILY_HINT and w.get("file"):
-                    by_hint[FAMILY_HINT[fam]].add((w["file"], w.get("line")))
+                    # blame data keeps repository-relative paths (package root prefixed), as rq3_git_history
+                    root = t.get("package_root") or "."
+                    path = w["file"] if root == "." or w["file"].startswith(root + "/") else f"{root}/{w['file']}"
+                    by_hint[FAMILY_HINT[fam]].add((path, w.get("line")))
             if not by_hint:
                 continue
             inconsistent_repos.add(t["repo"])

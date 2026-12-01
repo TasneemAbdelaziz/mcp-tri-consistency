@@ -116,9 +116,17 @@ def analyse(repo, tools):
         sha = tools[0]["sha"]
         if git(["cat-file", "-e", sha], work)[0] != 0:  # the scanned commit is no longer on a branch
             git(["fetch", "--quiet", "--filter=blob:none", "origin", sha], work)
+        # one record per tool and violated hint (a tool can break several hints; each has its own
+        # annotation line), with the witness lines of that hint's rules
+        pairs = []
         for t in tools:
-            rules = t["inconsistencies_lenient"]
-            hint = HINT_OF_RULE[rules[0]["rule"].split("_")[0]]
+            by_hint = defaultdict(list)
+            for v in t["inconsistencies_lenient"]:
+                fam = v["rule"].split("_")[0]
+                if fam in HINT_OF_RULE:
+                    by_hint[HINT_OF_RULE[fam]].append(v)
+            pairs += [(t, h, rs) for h, rs in by_hint.items()]
+        for t, hint, rules in pairs:
             ann_line = annotation_line(work, sha, t, hint)
             ann = blame(work, sha, t["file"], ann_line) if ann_line else None
             sinks = []

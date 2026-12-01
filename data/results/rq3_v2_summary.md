@@ -2,12 +2,12 @@
 
 | Class | Tool-hint pairs | Share of decided |
 |---|---|---|
-| born | 2034 | 86.5% |
-| drift | 318 | 13.5% |
-| not covered (no v1 blame for this tool and hint) | 332 | - |
-| not covered (a v2 witness line was not blamed) | 601 | - |
+| born | 2549 | 87.2% |
+| drift | 373 | 12.8% |
+| not covered (no v1 blame for this tool and hint) | 331 | - |
+| not covered (a v2 witness line was not blamed) | 32 | - |
 
-Born in the same commit as the conflicting code: 1001 of 2034 born pairs.
+Born in the same commit as the conflicting code: 1345 of 2549 born pairs.
 
 Copy-paste signal (repositories with at least three annotated tools):
 - all tools share one annotation tuple: 409 of 1618 (25.3%)
