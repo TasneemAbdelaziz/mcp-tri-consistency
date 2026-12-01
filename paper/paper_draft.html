@@ -93,7 +93,7 @@ publisher page or the specification source. Claims we could not check were remov
 <ul>
 <li><code>destructiveHint</code> and <code>idempotentHint</code> are meaningful only when <code>readOnlyHint</code> is false.</li>
 <li>An <em>omitted</em> hint assumes its default value. The defaults are the conservative values: may write, may destroy, open world. Consequently, an omitted hint cannot overstate safety. We therefore analyze only <em>explicit</em> hints. An explicit <code>readOnlyHint=true</code>, <code>destructiveHint=false</code> or <code>openWorldHint=false</code> constitutes a claim that the code may violate.</li>
-<li>We do not analyze <code>idempotentHint</code>, because idempotence depends on state observed at run time.</li>
+<li>We do not analyze <code>idempotentHint</code> statically. Idempotence concerns the effect of repeating a call, not the effects of a single call. Our detector models single-call effects only. Section 6 reports a feasibility check with the execution oracle.</li>
 </ul>
 <h3>1.3 Consequences of inconsistent annotations</h3>
 <p>An annotation that overstates safety is the hazardous case. A client that trusts <code>readOnlyHint=true</code> may skip the confirmation for a tool that writes or deletes data. An agent that trusts <code>openWorldHint=false</code> may pass private data to a tool that transmits it externally. Whether agents actually rely on hints in this manner is examined in RQ4 [Menna]. Conversely, an annotation that understates safety merely causes an unnecessary prompt. An example is an explicit <code>readOnlyHint=false</code> on a read-only tool. We report both directions but focus on the former.</p>
@@ -484,7 +484,9 @@ publisher page or the specification source. Claims we could not check were remov
 </tbody>
 </table>
 <p>The v2 shares cover 3,001 of 3,285 tool–hint pairs (91%). For the rest, no annotation line could be located.</p>
-<p>Copy-and-paste signal: 25.3% of repositories with at least three annotated tools assign one annotation tuple to all of them. Only 10.5% (48 of 458) of repositories with a v2 inconsistency do so (v1: 10.8%). Copying therefore does not explain the inconsistencies. [TBD: manual check of 30 tools.]</p>
+<p>Copy-and-paste signal: 25.3% of repositories with at least three annotated tools assign one annotation tuple to all of them. Only 10.5% (48 of 458) of repositories with a v2 inconsistency do so (v1: 10.8%). Copying therefore does not explain the inconsistencies.</p>
+<p>Reformatting check: we blamed all 452 drift cases again, ignoring whitespace changes and moved or copied lines. Only 56 of them (12%) became born. Drift is therefore slightly overstated, and the born share is a lower bound.</p>
+<p><strong>Idempotence (feasibility).</strong> We called each accepted input twice for the 15 runnable tools with an explicit <code>idempotentHint</code>. None of the seven tools declaring <code>idempotentHint=true</code> changed any state on the repeated call. The non-idempotent <code>append_file</code> appended again, so the check detects repeated effects. Absence of a change covers only the inputs tried, so it is not a proof.</p>
 <p><strong>RQ4.</strong> [Menna.]</p>
 <h2>7. Threats to validity</h2>
 <p><strong>Construct validity.</strong></p>
@@ -521,15 +523,38 @@ publisher page or the specification source. Claims we could not check were remov
 <li>It covers open-source repositories hosted on GitHub. About 4.5% of the sampled repositories had been deleted or made private.</li>
 <li>Remote-only servers enter the dataset through their descriptions, not their code.</li>
 </ul>
-<p><strong>Validity of RQ3.</strong> The <code>git blame</code> command reports the last change to each line, so reformatting inflates drift. A manual check of 30 tools estimates this effect [TBD].</p>
+<p><strong>Validity of RQ3.</strong> The <code>git blame</code> command reports the last change to each line, so reformatting inflates drift. Ignoring whitespace and moved lines reclassifies 12% of the drift cases as born.</p>
 <h2>8. Discussion (skeleton; fill when the numbers are final)</h2>
-<p><strong>8.1 Nature of the inconsistencies.</strong> [TBD: per-family table for v2.] The discussion will cover:</p>
-<ul>
-<li>the hint most often violated (v1: <code>destructiveHint=false</code> in 12.2% of applicable tools, <code>openWorldHint=false</code> 9.5%, <code>readOnlyHint=true</code> 7.9%);</li>
-<li>the typical effect behind each violation: writes behind <code>readOnlyHint=true</code>, modifying updates behind <code>destructiveHint=false</code>, and open services behind <code>openWorldHint=false</code>;</li>
-<li>two illustrative examples from the labeled sets, with links to pinned commits.</li>
-</ul>
-<p><strong>8.2 Inconsistent at creation (RQ3).</strong> Most inconsistencies exist from the moment the annotation is written (87.3%). Frequently, the annotation and the conflicting code appear in the same commit (1,384 of 3,001 traced pairs). The developer thus wrote both artifacts without noticing the conflict. Copy-and-paste does not account for this pattern. Uniform annotation tuples are rarer among repositories with inconsistencies (48 of 458; 10.5%). Among all repositories with at least three annotated tools, the proportion is 25.3% (409 of 1,618). [TBD: manual check of 30 tools for reformatting.]</p>
+<p><strong>8.1 Nature of the inconsistencies.</strong> The hints differ in how often they are violated and by which effect (detector v2, lenient):</p>
+<table>
+<thead>
+<tr>
+<th>Hint</th>
+<th>Violated</th>
+<th>Most frequent effect behind the violation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>destructiveHint=false</code></td>
+<td>11.9% of 7,277 tools</td>
+<td>overwrite (41%), modifying write (35%), delete (24%)</td>
+</tr>
+<tr>
+<td><code>openWorldHint=false</code></td>
+<td>7.4% of 14,400 tools</td>
+<td>a request to an open target (100%)</td>
+</tr>
+<tr>
+<td><code>readOnlyHint=true</code></td>
+<td>7.0% of 19,142 tools</td>
+<td>additive write (54%), execution (17%), overwrite (13%), delete (9%)</td>
+</tr>
+</tbody>
+</table>
+<p><code>destructiveHint=false</code> is the most fragile hint. A plausible explanation is that developers read it as "does not delete". The specification, however, allows only additive updates. Overwrites and in-place edits therefore break it most often. Behind <code>readOnlyHint=true</code>, the dominant effect is an additive write, such as a cache, an index or a log. Such writes look harmless to developers but contradict "does not modify its environment".</p>
+<p>A typical case is the <code>record_note</code> tool of one development-set server. It declares <code>destructiveHint=false</code>, yet each call rewrites an index file in place. Execution in the sandbox confirmed the overwrite.</p>
+<p><strong>8.2 Inconsistent at creation (RQ3).</strong> Most inconsistencies exist from the moment the annotation is written (87.3%). Frequently, the annotation and the conflicting code appear in the same commit (1,384 of 3,001 traced pairs). The developer thus wrote both artifacts without noticing the conflict. Copy-and-paste does not account for this pattern. Uniform annotation tuples are rarer among repositories with inconsistencies (48 of 458; 10.5%). Among all repositories with at least three annotated tools, the proportion is 25.3% (409 of 1,618). Reformatting does not explain the drift cases either: ignoring whitespace and moved lines turns only 12% of them into born.</p>
 <p><strong>8.3 Implications.</strong></p>
 <ul>
 <li><em>Server developers</em> should derive annotations from the handler's effects rather than copy them. A check such as ours can run in continuous integration on every change to a handler.</li>
