@@ -60,7 +60,7 @@ Annotations were introduced in the 2025-03-26 revision of the specification [MCP
 Three properties of these definitions shape our analysis:
 - `destructiveHint` and `idempotentHint` are meaningful only when `readOnlyHint` is false.
 - An *omitted* hint assumes its default value. The defaults are the conservative values: may write, may destroy, open world. Consequently, an omitted hint cannot overstate safety. We therefore analyze only *explicit* hints. An explicit `readOnlyHint=true`, `destructiveHint=false` or `openWorldHint=false` constitutes a claim that the code may violate.
-- We do not analyze `idempotentHint`, because idempotence depends on state observed at run time.
+- We do not analyze `idempotentHint` statically. Idempotence concerns the effect of repeating a call, not the effects of a single call. Our detector models single-call effects only. Section 6 reports a feasibility check with the execution oracle.
 
 ### 1.3 Consequences of inconsistent annotations
 
@@ -105,12 +105,19 @@ Other studies address threats and attacks against MCP. Tool poisoning hides inst
 
 ## 8. Discussion (skeleton; fill when the numbers are final)
 
-**8.1 Nature of the inconsistencies.** [TBD: per-family table for v2.] The discussion will cover:
-- the hint most often violated (v1: `destructiveHint=false` in 12.2% of applicable tools, `openWorldHint=false` 9.5%, `readOnlyHint=true` 7.9%);
-- the typical effect behind each violation: writes behind `readOnlyHint=true`, modifying updates behind `destructiveHint=false`, and open services behind `openWorldHint=false`;
-- two illustrative examples from the labeled sets, with links to pinned commits.
+**8.1 Nature of the inconsistencies.** The hints differ in how often they are violated and by which effect (detector v2, lenient):
 
-**8.2 Inconsistent at creation (RQ3).** Most inconsistencies exist from the moment the annotation is written (87.3%). Frequently, the annotation and the conflicting code appear in the same commit (1,384 of 3,001 traced pairs). The developer thus wrote both artifacts without noticing the conflict. Copy-and-paste does not account for this pattern. Uniform annotation tuples are rarer among repositories with inconsistencies (48 of 458; 10.5%). Among all repositories with at least three annotated tools, the proportion is 25.3% (409 of 1,618). [TBD: manual check of 30 tools for reformatting.]
+| Hint | Violated | Most frequent effect behind the violation |
+|---|---|---|
+| `destructiveHint=false` | 11.9% of 7,277 tools | overwrite (41%), modifying write (35%), delete (24%) |
+| `openWorldHint=false` | 7.4% of 14,400 tools | a request to an open target (100%) |
+| `readOnlyHint=true` | 7.0% of 19,142 tools | additive write (54%), execution (17%), overwrite (13%), delete (9%) |
+
+`destructiveHint=false` is the most fragile hint. A plausible explanation is that developers read it as "does not delete". The specification, however, allows only additive updates. Overwrites and in-place edits therefore break it most often. Behind `readOnlyHint=true`, the dominant effect is an additive write, such as a cache, an index or a log. Such writes look harmless to developers but contradict "does not modify its environment".
+
+A typical case is the `record_note` tool of one development-set server. It declares `destructiveHint=false`, yet each call rewrites an index file in place. Execution in the sandbox confirmed the overwrite.
+
+**8.2 Inconsistent at creation (RQ3).** Most inconsistencies exist from the moment the annotation is written (87.3%). Frequently, the annotation and the conflicting code appear in the same commit (1,384 of 3,001 traced pairs). The developer thus wrote both artifacts without noticing the conflict. Copy-and-paste does not account for this pattern. Uniform annotation tuples are rarer among repositories with inconsistencies (48 of 458; 10.5%). Among all repositories with at least three annotated tools, the proportion is 25.3% (409 of 1,618). Reformatting does not explain the drift cases either: ignoring whitespace and moved lines turns only 12% of them into born.
 
 **8.3 Implications.**
 - *Server developers* should derive annotations from the handler's effects rather than copy them. A check such as ours can run in continuous integration on every change to a handler.

@@ -218,7 +218,11 @@ Corrected for precision and recall (provisional, development labels only): `read
 
 The v2 shares cover 3,001 of 3,285 tool–hint pairs (91%). For the rest, no annotation line could be located.
 
-Copy-and-paste signal: 25.3% of repositories with at least three annotated tools assign one annotation tuple to all of them. Only 10.5% (48 of 458) of repositories with a v2 inconsistency do so (v1: 10.8%). Copying therefore does not explain the inconsistencies. [TBD: manual check of 30 tools.]
+Copy-and-paste signal: 25.3% of repositories with at least three annotated tools assign one annotation tuple to all of them. Only 10.5% (48 of 458) of repositories with a v2 inconsistency do so (v1: 10.8%). Copying therefore does not explain the inconsistencies.
+
+Reformatting check: we blamed all 452 drift cases again, ignoring whitespace changes and moved or copied lines. Only 56 of them (12%) became born. Drift is therefore slightly overstated, and the born share is a lower bound.
+
+**Idempotence (feasibility).** We called each accepted input twice for the 15 runnable tools with an explicit `idempotentHint`. None of the seven tools declaring `idempotentHint=true` changed any state on the repeated call. The non-idempotent `append_file` appended again, so the check detects repeated effects. Absence of a change covers only the inputs tried, so it is not a proof.
 
 **RQ4.** [Menna.]
 
@@ -255,4 +259,4 @@ Copy-and-paste signal: 25.3% of repositories with at least three annotated tools
 - It covers open-source repositories hosted on GitHub. About 4.5% of the sampled repositories had been deleted or made private.
 - Remote-only servers enter the dataset through their descriptions, not their code.
 
-**Validity of RQ3.** The `git blame` command reports the last change to each line, so reformatting inflates drift. A manual check of 30 tools estimates this effect [TBD].
+**Validity of RQ3.** The `git blame` command reports the last change to each line, so reformatting inflates drift. Ignoring whitespace and moved lines reclassifies 12% of the drift cases as born.

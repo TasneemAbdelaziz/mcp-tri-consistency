@@ -102,7 +102,10 @@ def verdict(rec):
         if first.get("repeat") or not accepted(first) or not accepted(c):
             continue
         pairs += 1
-        extra += [f"{e['category']}({e['mode']}) {e['target'][-60:]}" for e in effects(c) if not e["rule"]]
+        # idempotence concerns the environment's state: only writes and deletes are additional effects
+        # (a repeated read-only command or connection attempt changes nothing)
+        extra += [f"{e['category']}({e['mode']}) {e['target'][-60:]}" for e in effects(c)
+                  if not e["rule"] and e["category"] in ("write", "delete")]
     if not pairs:
         return "undecided", 0, []
     return ("additional effect" if extra else "none observed"), pairs, extra

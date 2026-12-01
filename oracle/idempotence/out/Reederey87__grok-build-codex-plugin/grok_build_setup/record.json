@@ -1,0 +1,3060 @@
+{
+ "spec": {
+  "command": [
+   "node",
+   "/app/mcp-server/src/.oracle-entry.mjs"
+  ],
+  "cwd": "/app",
+  "tool": "grok_build_setup",
+  "env": {
+   "CODEX_HOME": "/work",
+   "XAI_API_KEY": "test"
+  },
+  "calls": null,
+  "sinks": [
+   {
+    "i": 0,
+    "category": "read",
+    "sink": "fs.statSync",
+    "file": "mcp-server/src/lib/workspace.mjs",
+    "line": 10,
+    "mode": null,
+    "kind": "plain",
+    "func": "canonicalDirectory",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 1,
+    "category": "execute",
+    "sink": "child_process.spawn",
+    "file": "mcp-server/src/lib/process.mjs",
+    "line": 54,
+    "mode": null,
+    "kind": "execute_dynamic",
+    "func": "runProcess",
+    "versions": [
+     "v1",
+     "v1",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 2,
+    "category": "execute",
+    "sink": "child_process.spawn.stdout.setEncoding",
+    "file": "mcp-server/src/lib/process.mjs",
+    "line": 172,
+    "mode": null,
+    "kind": "execute_fixed",
+    "func": "runProcess",
+    "versions": [
+     "v1",
+     "v1"
+    ]
+   },
+   {
+    "i": 3,
+    "category": "execute",
+    "sink": "child_process.spawn.stderr.setEncoding",
+    "file": "mcp-server/src/lib/process.mjs",
+    "line": 173,
+    "mode": null,
+    "kind": "execute_fixed",
+    "func": "runProcess",
+    "versions": [
+     "v1",
+     "v1"
+    ]
+   },
+   {
+    "i": 4,
+    "category": "execute",
+    "sink": "child_process.spawn.stdout.on",
+    "file": "mcp-server/src/lib/process.mjs",
+    "line": 174,
+    "mode": null,
+    "kind": "execute_fixed",
+    "func": "runProcess",
+    "versions": [
+     "v1",
+     "v1"
+    ]
+   },
+   {
+    "i": 5,
+    "category": "execute",
+    "sink": "child_process.spawn.stderr.on",
+    "file": "mcp-server/src/lib/process.mjs",
+    "line": 177,
+    "mode": null,
+    "kind": "execute_fixed",
+    "func": "runProcess",
+    "versions": [
+     "v1",
+     "v1"
+    ]
+   },
+   {
+    "i": 6,
+    "category": "execute",
+    "sink": "child_process.spawn.on",
+    "file": "mcp-server/src/lib/process.mjs",
+    "line": 181,
+    "mode": null,
+    "kind": "execute_fixed",
+    "func": "runProcess",
+    "versions": [
+     "v1",
+     "v1"
+    ]
+   },
+   {
+    "i": 7,
+    "category": "execute",
+    "sink": "child_process.spawn.on",
+    "file": "mcp-server/src/lib/process.mjs",
+    "line": 184,
+    "mode": null,
+    "kind": "execute_fixed",
+    "func": "runProcess",
+    "versions": [
+     "v1",
+     "v1"
+    ]
+   },
+   {
+    "i": 8,
+    "category": "write",
+    "sink": "fs.mkdirSync",
+    "file": "mcp-server/src/tools/setup.mjs",
+    "line": 58,
+    "mode": "additive",
+    "kind": "plain",
+    "func": "runSetup",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 9,
+    "category": "write",
+    "sink": "fs.chmodSync",
+    "file": "mcp-server/src/tools/setup.mjs",
+    "line": 59,
+    "mode": "modifying",
+    "kind": "plain",
+    "func": "runSetup",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 10,
+    "category": "write",
+    "sink": "fs.mkdirSync",
+    "file": "mcp-server/src/tools/setup.mjs",
+    "line": 60,
+    "mode": "additive",
+    "kind": "bookkeeping",
+    "func": "runSetup",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 11,
+    "category": "write",
+    "sink": "fs.chmodSync",
+    "file": "mcp-server/src/tools/setup.mjs",
+    "line": 61,
+    "mode": "modifying",
+    "kind": "bookkeeping",
+    "func": "runSetup",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 12,
+    "category": "write",
+    "sink": "fs.chmodSync",
+    "file": "mcp-server/src/tools/setup.mjs",
+    "line": 62,
+    "mode": "modifying",
+    "kind": "bookkeeping",
+    "func": "runSetup",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 13,
+    "category": "write",
+    "sink": "fs.writeFileSync",
+    "file": "mcp-server/src/tools/setup.mjs",
+    "line": 63,
+    "mode": "overwrite",
+    "kind": "bookkeeping",
+    "func": "runSetup",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 14,
+    "category": "delete",
+    "sink": "fs.unlinkSync",
+    "file": "mcp-server/src/tools/setup.mjs",
+    "line": 64,
+    "mode": null,
+    "kind": "bookkeeping",
+    "func": "runSetup",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 15,
+    "category": "delete",
+    "sink": "fs.unlinkSync",
+    "file": "mcp-server/src/tools/setup.mjs",
+    "line": 67,
+    "mode": null,
+    "kind": "bookkeeping",
+    "func": "runSetup",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 16,
+    "category": "network",
+    "sink": "fetch",
+    "file": "mcp-server/src/lib/api-fallback.mjs",
+    "line": 75,
+    "mode": null,
+    "kind": "plain",
+    "func": "runXaiApiFallback",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 17,
+    "category": "write",
+    "sink": "fetch",
+    "file": "mcp-server/src/lib/api-fallback.mjs",
+    "line": 75,
+    "mode": "additive",
+    "kind": "post_read_like",
+    "func": "runXaiApiFallback",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   }
+  ],
+  "init_timeout": 120,
+  "repeat": true
+ },
+ "calls": [
+  {
+   "args": {},
+   "status": "ok",
+   "result": "{\n  \"ready\": false,\n  \"grok_available\": false,\n  \"local_cli_available\": false,\n  \"grok_version\": null,\n  \"auth_ok\": false,\n  \"auth_status\": \"cli_unavailable\",\n  \"inspect_status\": \"not_run\",\n  \"requested_model\": null,\n  \"effective_model\": null,\n  \"model_alias_applied\": false,\n  \"default_model\": null,\n  \"available_models\": [],\n  \"model_available\": false,\n  \"model_ok\": false,\n  \"smoke_status\": \"not_requested\",\n  \"model_results\": [],\n  \"source\": null,\n  \"local_ready\": false,\n  \"fallback_ready\": fals",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/home/run/.local/state/grok-build-mcp/jobs/f53b52ad6d21cceb72dfa78fb67614fe/.write-probe-17-8cb005ca-7f80-4302-bf8e-eef869bad818",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_TRUNC",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "unlink",
+     "paths": [
+      "/home/run/.local/state/grok-build-mcp/jobs/f53b52ad6d21cceb72dfa78fb67614fe/.write-probe-17-8cb005ca-7f80-4302-bf8e-eef869bad818"
+     ],
+     "failed": false
+    }
+   ],
+   "coverage_files": [
+    "coverage-17-1796156577457-0.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 8,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 9,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 10,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 11,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 12,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 13,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 14,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 15,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "function"
+    }
+   ],
+   "duration_s": 0.59,
+   "coverage_s": 0.76
+  },
+  {
+   "args": {},
+   "status": "ok",
+   "result": "{\n  \"ready\": false,\n  \"grok_available\": false,\n  \"local_cli_available\": false,\n  \"grok_version\": null,\n  \"auth_ok\": false,\n  \"auth_status\": \"cli_unavailable\",\n  \"inspect_status\": \"not_run\",\n  \"requested_model\": null,\n  \"effective_model\": null,\n  \"model_alias_applied\": false,\n  \"default_model\": null,\n  \"available_models\": [],\n  \"model_available\": false,\n  \"model_ok\": false,\n  \"smoke_status\": \"not_requested\",\n  \"model_results\": [],\n  \"source\": null,\n  \"local_ready\": false,\n  \"fallback_ready\": fals",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/home/run/.local/state/grok-build-mcp/jobs/f53b52ad6d21cceb72dfa78fb67614fe/.write-probe-17-90f622df-41a1-4db0-87e8-bf2ea0ba419c",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_TRUNC",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "unlink",
+     "paths": [
+      "/home/run/.local/state/grok-build-mcp/jobs/f53b52ad6d21cceb72dfa78fb67614fe/.write-probe-17-90f622df-41a1-4db0-87e8-bf2ea0ba419c"
+     ],
+     "failed": false
+    }
+   ],
+   "coverage_files": [
+    "coverage-17-1796156579224-0.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 8,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 9,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 10,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 11,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 12,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 13,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 14,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 15,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "function"
+    }
+   ],
+   "duration_s": 0.61,
+   "coverage_s": 0.7
+  },
+  {
+   "args": {
+    "cwd": "test",
+    "check_model": "test",
+    "run_smoke_test": false,
+    "smoke_models": "default",
+    "allow_api_fallback": false
+   },
+   "status": "error_result",
+   "result": "{\n  \"error\": \"Working directory does not exist: /app/test\"\n}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "coverage-17-1796156580921-0.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 9,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 10,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 11,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 12,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 13,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 14,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 15,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "function"
+    }
+   ],
+   "duration_s": 0.51,
+   "coverage_s": 0.62
+  },
+  {
+   "args": {
+    "cwd": "test",
+    "check_model": "test",
+    "run_smoke_test": false,
+    "smoke_models": "default",
+    "allow_api_fallback": false
+   },
+   "status": "error_result",
+   "result": "{\n  \"error\": \"Working directory does not exist: /app/test\"\n}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "coverage-17-1796156582407-0.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 9,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 10,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 11,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 12,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 13,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 14,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 15,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "function"
+    }
+   ],
+   "duration_s": 0.5,
+   "coverage_s": 0.6
+  },
+  {
+   "args": {
+    "cwd": "test"
+   },
+   "status": "error_result",
+   "result": "{\n  \"error\": \"Working directory does not exist: /app/test\"\n}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "coverage-17-1796156583917-0.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 9,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 10,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 11,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 12,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 13,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 14,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 15,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "function"
+    }
+   ],
+   "duration_s": 0.51,
+   "coverage_s": 0.58
+  },
+  {
+   "args": {
+    "cwd": "test"
+   },
+   "status": "error_result",
+   "result": "{\n  \"error\": \"Working directory does not exist: /app/test\"\n}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "coverage-17-1796156585393-0.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 9,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 10,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 11,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 12,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 13,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 14,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 15,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "function"
+    }
+   ],
+   "duration_s": 0.51,
+   "coverage_s": 0.66
+  },
+  {
+   "args": {
+    "check_model": "test"
+   },
+   "status": "ok",
+   "result": "{\n  \"ready\": false,\n  \"grok_available\": false,\n  \"local_cli_available\": false,\n  \"grok_version\": null,\n  \"auth_ok\": false,\n  \"auth_status\": \"cli_unavailable\",\n  \"inspect_status\": \"not_run\",\n  \"requested_model\": \"test\",\n  \"effective_model\": \"test\",\n  \"model_alias_applied\": false,\n  \"default_model\": null,\n  \"available_models\": [],\n  \"model_available\": false,\n  \"model_ok\": false,\n  \"smoke_status\": \"not_requested\",\n  \"model_results\": [],\n  \"source\": null,\n  \"local_ready\": false,\n  \"fallback_ready\": ",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/home/run/.local/state/grok-build-mcp/jobs/f53b52ad6d21cceb72dfa78fb67614fe/.write-probe-17-1bfc9f5c-2c77-40dd-ad64-b3a2021a2551",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_TRUNC",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "unlink",
+     "paths": [
+      "/home/run/.local/state/grok-build-mcp/jobs/f53b52ad6d21cceb72dfa78fb67614fe/.write-probe-17-1bfc9f5c-2c77-40dd-ad64-b3a2021a2551"
+     ],
+     "failed": false
+    }
+   ],
+   "coverage_files": [
+    "coverage-17-1796156587020-0.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 8,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 9,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 10,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 11,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 12,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 13,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 14,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 15,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "function"
+    }
+   ],
+   "duration_s": 0.57,
+   "coverage_s": 0.77
+  },
+  {
+   "args": {
+    "check_model": "test"
+   },
+   "status": "ok",
+   "result": "{\n  \"ready\": false,\n  \"grok_available\": false,\n  \"local_cli_available\": false,\n  \"grok_version\": null,\n  \"auth_ok\": false,\n  \"auth_status\": \"cli_unavailable\",\n  \"inspect_status\": \"not_run\",\n  \"requested_model\": \"test\",\n  \"effective_model\": \"test\",\n  \"model_alias_applied\": false,\n  \"default_model\": null,\n  \"available_models\": [],\n  \"model_available\": false,\n  \"model_ok\": false,\n  \"smoke_status\": \"not_requested\",\n  \"model_results\": [],\n  \"source\": null,\n  \"local_ready\": false,\n  \"fallback_ready\": ",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/home/run/.local/state/grok-build-mcp/jobs/f53b52ad6d21cceb72dfa78fb67614fe/.write-probe-17-0a376389-c333-4830-8995-b841f25fc102",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_TRUNC",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "unlink",
+     "paths": [
+      "/home/run/.local/state/grok-build-mcp/jobs/f53b52ad6d21cceb72dfa78fb67614fe/.write-probe-17-0a376389-c333-4830-8995-b841f25fc102"
+     ],
+     "failed": false
+    }
+   ],
+   "coverage_files": [
+    "coverage-17-1796156588889-0.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 8,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 9,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 10,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 11,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 12,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 13,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 14,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 15,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "function"
+    }
+   ],
+   "duration_s": 0.6,
+   "coverage_s": 0.68
+  },
+  {
+   "args": {
+    "run_smoke_test": false
+   },
+   "status": "ok",
+   "result": "{\n  \"ready\": false,\n  \"grok_available\": false,\n  \"local_cli_available\": false,\n  \"grok_version\": null,\n  \"auth_ok\": false,\n  \"auth_status\": \"cli_unavailable\",\n  \"inspect_status\": \"not_run\",\n  \"requested_model\": null,\n  \"effective_model\": null,\n  \"model_alias_applied\": false,\n  \"default_model\": null,\n  \"available_models\": [],\n  \"model_available\": false,\n  \"model_ok\": false,\n  \"smoke_status\": \"not_requested\",\n  \"model_results\": [],\n  \"source\": null,\n  \"local_ready\": false,\n  \"fallback_ready\": fals",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/home/run/.local/state/grok-build-mcp/jobs/f53b52ad6d21cceb72dfa78fb67614fe/.write-probe-17-9e8283ca-9e79-48d7-b11a-596da88f0fa5",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_TRUNC",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "unlink",
+     "paths": [
+      "/home/run/.local/state/grok-build-mcp/jobs/f53b52ad6d21cceb72dfa78fb67614fe/.write-probe-17-9e8283ca-9e79-48d7-b11a-596da88f0fa5"
+     ],
+     "failed": false
+    }
+   ],
+   "coverage_files": [
+    "coverage-17-1796156590499-0.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 8,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 9,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 10,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 11,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 12,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 13,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 14,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 15,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "function"
+    }
+   ],
+   "duration_s": 0.56,
+   "coverage_s": 0.73
+  },
+  {
+   "args": {
+    "run_smoke_test": false
+   },
+   "status": "ok",
+   "result": "{\n  \"ready\": false,\n  \"grok_available\": false,\n  \"local_cli_available\": false,\n  \"grok_version\": null,\n  \"auth_ok\": false,\n  \"auth_status\": \"cli_unavailable\",\n  \"inspect_status\": \"not_run\",\n  \"requested_model\": null,\n  \"effective_model\": null,\n  \"model_alias_applied\": false,\n  \"default_model\": null,\n  \"available_models\": [],\n  \"model_available\": false,\n  \"model_ok\": false,\n  \"smoke_status\": \"not_requested\",\n  \"model_results\": [],\n  \"source\": null,\n  \"local_ready\": false,\n  \"fallback_ready\": fals",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/home/run/.local/state/grok-build-mcp/jobs/f53b52ad6d21cceb72dfa78fb67614fe/.write-probe-17-bb7497c3-537d-4ce0-a49f-fd23e1f87c25",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_TRUNC",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "unlink",
+     "paths": [
+      "/home/run/.local/state/grok-build-mcp/jobs/f53b52ad6d21cceb72dfa78fb67614fe/.write-probe-17-bb7497c3-537d-4ce0-a49f-fd23e1f87c25"
+     ],
+     "failed": false
+    }
+   ],
+   "coverage_files": [
+    "coverage-17-1796156592146-0.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 8,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 9,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 10,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 11,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 12,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 13,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 14,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 15,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "function"
+    }
+   ],
+   "duration_s": 0.56,
+   "coverage_s": 0.63
+  },
+  {
+   "args": {
+    "smoke_models": "default"
+   },
+   "status": "ok",
+   "result": "{\n  \"ready\": false,\n  \"grok_available\": false,\n  \"local_cli_available\": false,\n  \"grok_version\": null,\n  \"auth_ok\": false,\n  \"auth_status\": \"cli_unavailable\",\n  \"inspect_status\": \"not_run\",\n  \"requested_model\": null,\n  \"effective_model\": null,\n  \"model_alias_applied\": false,\n  \"default_model\": null,\n  \"available_models\": [],\n  \"model_available\": false,\n  \"model_ok\": false,\n  \"smoke_status\": \"not_run\",\n  \"model_results\": [],\n  \"source\": null,\n  \"local_ready\": false,\n  \"fallback_ready\": false,\n  \"",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/home/run/.local/state/grok-build-mcp/jobs/f53b52ad6d21cceb72dfa78fb67614fe/.write-probe-17-09d9c33a-bd88-4c0d-9284-6b63164dca0a",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_TRUNC",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "unlink",
+     "paths": [
+      "/home/run/.local/state/grok-build-mcp/jobs/f53b52ad6d21cceb72dfa78fb67614fe/.write-probe-17-09d9c33a-bd88-4c0d-9284-6b63164dca0a"
+     ],
+     "failed": false
+    }
+   ],
+   "coverage_files": [
+    "coverage-17-1796156593710-0.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 8,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 9,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 10,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 11,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 12,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 13,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 14,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 15,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "function"
+    }
+   ],
+   "duration_s": 0.55,
+   "coverage_s": 0.68
+  },
+  {
+   "args": {
+    "smoke_models": "default"
+   },
+   "status": "ok",
+   "result": "{\n  \"ready\": false,\n  \"grok_available\": false,\n  \"local_cli_available\": false,\n  \"grok_version\": null,\n  \"auth_ok\": false,\n  \"auth_status\": \"cli_unavailable\",\n  \"inspect_status\": \"not_run\",\n  \"requested_model\": null,\n  \"effective_model\": null,\n  \"model_alias_applied\": false,\n  \"default_model\": null,\n  \"available_models\": [],\n  \"model_available\": false,\n  \"model_ok\": false,\n  \"smoke_status\": \"not_run\",\n  \"model_results\": [],\n  \"source\": null,\n  \"local_ready\": false,\n  \"fallback_ready\": false,\n  \"",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/home/run/.local/state/grok-build-mcp/jobs/f53b52ad6d21cceb72dfa78fb67614fe/.write-probe-17-83b47998-c3e2-4ffd-ac35-2354c1416239",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_TRUNC",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "unlink",
+     "paths": [
+      "/home/run/.local/state/grok-build-mcp/jobs/f53b52ad6d21cceb72dfa78fb67614fe/.write-probe-17-83b47998-c3e2-4ffd-ac35-2354c1416239"
+     ],
+     "failed": false
+    }
+   ],
+   "coverage_files": [
+    "coverage-17-1796156595383-0.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 8,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 9,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 10,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 11,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 12,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 13,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 14,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 15,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "function"
+    }
+   ],
+   "duration_s": 0.57,
+   "coverage_s": 0.76
+  },
+  {
+   "args": {
+    "allow_api_fallback": false
+   },
+   "status": "ok",
+   "result": "{\n  \"ready\": false,\n  \"grok_available\": false,\n  \"local_cli_available\": false,\n  \"grok_version\": null,\n  \"auth_ok\": false,\n  \"auth_status\": \"cli_unavailable\",\n  \"inspect_status\": \"not_run\",\n  \"requested_model\": null,\n  \"effective_model\": null,\n  \"model_alias_applied\": false,\n  \"default_model\": null,\n  \"available_models\": [],\n  \"model_available\": false,\n  \"model_ok\": false,\n  \"smoke_status\": \"not_requested\",\n  \"model_results\": [],\n  \"source\": null,\n  \"local_ready\": false,\n  \"fallback_ready\": fals",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/home/run/.local/state/grok-build-mcp/jobs/f53b52ad6d21cceb72dfa78fb67614fe/.write-probe-17-05a15d89-38fd-4c3f-858b-b3c9df47cbc2",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_TRUNC",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "unlink",
+     "paths": [
+      "/home/run/.local/state/grok-build-mcp/jobs/f53b52ad6d21cceb72dfa78fb67614fe/.write-probe-17-05a15d89-38fd-4c3f-858b-b3c9df47cbc2"
+     ],
+     "failed": false
+    }
+   ],
+   "coverage_files": [
+    "coverage-17-1796156597088-0.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 8,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 9,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 10,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 11,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 12,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 13,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 14,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 15,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "function"
+    }
+   ],
+   "duration_s": 0.55,
+   "coverage_s": 0.63
+  },
+  {
+   "args": {
+    "allow_api_fallback": false
+   },
+   "status": "ok",
+   "result": "{\n  \"ready\": false,\n  \"grok_available\": false,\n  \"local_cli_available\": false,\n  \"grok_version\": null,\n  \"auth_ok\": false,\n  \"auth_status\": \"cli_unavailable\",\n  \"inspect_status\": \"not_run\",\n  \"requested_model\": null,\n  \"effective_model\": null,\n  \"model_alias_applied\": false,\n  \"default_model\": null,\n  \"available_models\": [],\n  \"model_available\": false,\n  \"model_ok\": false,\n  \"smoke_status\": \"not_requested\",\n  \"model_results\": [],\n  \"source\": null,\n  \"local_ready\": false,\n  \"fallback_ready\": fals",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "grok",
+      "--no-auto-update",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "rev-parse",
+      "--is-bare-repository"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/home/run/.local/state/grok-build-mcp/jobs/f53b52ad6d21cceb72dfa78fb67614fe/.write-probe-17-10f54a7b-64a4-4bc8-8729-9d6cfc0a4087",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_TRUNC",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "unlink",
+     "paths": [
+      "/home/run/.local/state/grok-build-mcp/jobs/f53b52ad6d21cceb72dfa78fb67614fe/.write-probe-17-10f54a7b-64a4-4bc8-8729-9d6cfc0a4087"
+     ],
+     "failed": false
+    }
+   ],
+   "coverage_files": [
+    "coverage-17-1796156598645-0.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 8,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 9,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 10,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 11,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 12,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 13,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 14,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 15,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "function"
+    }
+   ],
+   "duration_s": 0.56,
+   "coverage_s": 0.65
+  }
+ ],
+ "timing": {
+  "t0": 1796156573.4914246,
+  "init_timeout_s": 120,
+  "call_timeout_s": 60,
+  "initialize_s": 1.93,
+  "warmup_end_s": 1.94,
+  "saved_at_s": 25.87,
+  "total_s": 25.87
+ },
+ "tools_listed": [
+  "grok_build_setup",
+  "grok_build_prompt",
+  "grok_build_review",
+  "grok_build_task",
+  "grok_build_status",
+  "grok_build_result",
+  "grok_build_cancel"
+ ],
+ "annotations": {
+  "title": null,
+  "readOnlyHint": false,
+  "destructiveHint": false,
+  "idempotentHint": false,
+  "openWorldHint": true
+ },
+ "warmup": [],
+ "ids_captured": [],
+ "partial": false,
+ "chained": 0
+}
