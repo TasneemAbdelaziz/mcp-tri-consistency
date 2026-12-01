@@ -113,7 +113,7 @@ Inter-annotator agreement before adjudication, measured by Cohen's kappa (κ):
 | D | affirmed effects | 0.84 |
 | C | per column | 0.30 (network) – 0.77 (execute) |
 
-The disagreements led to the clarified rules C8–C11 and to the mapping. An LLM proposed adjudicated labels under these rules, and both annotators reviewed them [TBD: labels changed]. The 40 tools constitute a development set. Because the v2 corrections were derived from them, results on this set are reported as development results only.
+The disagreements led to the clarified rules C8–C11 and to the mapping. An LLM proposed adjudicated labels under these rules. These labels have not been reviewed by the annotators. The 40 tools constitute a development set. Because the v2 corrections were derived from them, results on this set are reported as development results only.
 
 **Evaluation set (Round 2, 20 tools).** The set was drawn after the rules were frozen:
 - five tools per stratum;
@@ -147,7 +147,7 @@ On the development set, the oracle executed four of the five tools. Its decision
 
 ## 6. Results (to fill)
 
-**RQ1.** [TBD: results on the evaluation set and the reviewed adjudication.]
+**RQ1.** [TBD: results on the evaluation set.]
 
 Development set, detector v1 → v2:
 
@@ -239,7 +239,7 @@ Reformatting check: we blamed all 452 drift cases again, ignoring whitespace cha
 - The detector was revised on the development set only.
 - Detectors v1 and v2 were run on identical commits.
 - The evaluation set is independent and was labeled under frozen rules.
-- Adjudication was proposed by an LLM and reviewed by both annotators.
+- Development-set adjudication was proposed by an LLM and not reviewed. Development results are therefore provisional. The independent evaluation set does not rely on it.
 
 **Limitations of the detector.**
 - Static analysis cannot observe run-time values.
