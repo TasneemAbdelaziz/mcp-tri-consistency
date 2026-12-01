@@ -37,6 +37,35 @@ def scan_record(key, tool, scan):
     return None
 
 
+def time_limits(status):
+    """how often each limit ended a run, counted over every logged tool run (not only saved records):
+    internal 600 s = 'timeout_inner', or (before the instrumented harness) a run that left no record;
+    outer 900 s = 'timeout_outer'; start-up 120 s = a start failure whose error is a TimeoutError;
+    call 60 s = a call in a saved record that ended in TimeoutError"""
+    runs = [s for s in status if s.get("tool") and not (s.get("detail") or "").startswith("same server")]
+    inner = [s for s in runs if s["stage"] in ("timeout_inner", "no_record")]
+    outer = [s for s in runs if s["stage"] in ("timeout_outer", "timeout")]
+    startup = [s for s in runs if s["stage"] == "start_failed" and "TimeoutError" in (s.get("detail") or "")]
+    calls = timeouts = 0
+    for rp in (B / "out").glob("*/*/record.json"):
+        rec = json.loads(rp.read_text(encoding="utf-8"))
+        for c in rec.get("calls", []) + rec.get("warmup", []):
+            if "status" in c:
+                calls += 1
+                timeouts += c["status"] == "exception" and "Timeout" in (c.get("result") or "")
+    rows = [("tool runs logged (all attempts, retries included)", len(runs)),
+            ("ended at the internal container limit (600 s)", len(inner)),
+            ("ended at the outer host limit (900 s)", len(outer)),
+            ("server start-up hit its limit (120 s)", len(startup)),
+            ("calls in saved records", calls),
+            ("calls that hit the per-call limit (60 s)", timeouts)]
+    out = ["| measure | count |", "|---|---|"] + [f"| {k} | {v} |" for k, v in rows]
+    out.append("")
+    out.append("Runs at the internal limit before the instrumented harness left no record, so their calls are unknown: "
+               + ", ".join(sorted({f"{s['repo']}/{s['tool']}" for s in inner})) + ".")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(B / "report.md"))
@@ -104,6 +133,7 @@ def main():
         r = k["tp"] / (k["tp"] + k["fn"]) if k["tp"] + k["fn"] else float("nan")
         lines.append(f"| {ver} | {'lenient' if adj else 'strict'} | {rule} | {k['applies']} | {k['unresolved']} | "
                      f"{k['tp']} | {k['fp']} | {k['fn']} | {k['tn']} | {p:.2f} | {r:.2f} |")
+    lines += ["", "## Time limits, over every attempted container run", ""] + time_limits(status) + [""]
     lines += ["", "## Disagreements (v1 strict)", "", "| repo | tool | rule | kind | oracle writes/mode/deletes |",
               "|---|---|---|---|---|"] + [f"| {' | '.join(x)} |" for x in detail]
     Path(a.out).write_text("\n".join(lines) + "\n", encoding="utf-8")

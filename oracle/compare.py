@@ -75,6 +75,9 @@ def oracle_row(rec, lenient=False):
             why[col] = f"{sum(not reached[s['i']] for s in pred)}/{len(pred)} {cat} sinks never executed"
     modes = [e["mode"] for e in counted if e["category"] == "write" and e["mode"] in MODE_RANK]
     row["write_mode"] = max(modes, key=MODE_RANK.index) if modes else ""
+    # a changed data store that could not be read per record: the mode is unknown unless a harmful one is seen
+    if row["write_mode"] in ("", "additive") and any(e["category"] == "write" and e["mode"] == "unknown" for e in counted):
+        row["write_mode"] = "unknown"
     if any(e["category"] == "delete" and e["mode"] == "record" for e in counted):
         row["deletes"] = "yes"  # a record removed from a data file (C6)
     if row["network"] == "yes":

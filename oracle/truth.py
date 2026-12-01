@@ -59,6 +59,8 @@ def effects(call):
             out += [("write", "modifying", f"{p}#{k}") for k in r["changed"]]
         else:
             mode = "overwrite" if among(p, trunc) or among(p, renamed_onto) else "additive" if among(p, appended) else "modifying"
+            if p.endswith((".db", ".sqlite", ".sqlite3", ".json", ".jsonl", ".ndjson")) and p not in recs:
+                mode = "unknown"  # a data store that changed but could not be read per record: the unit (C6) is unknown
             out.append(("write", mode, p))
     for p in fs["deleted"]:
         out.append(("delete", "", p))
