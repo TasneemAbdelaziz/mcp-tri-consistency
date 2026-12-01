@@ -139,6 +139,8 @@ The absence of an observed effect does not establish that the effect cannot occu
 
 On the development set, the oracle executed four of the five tools. Its decisions agreed with one annotator on three of three decided rules. They agreed with the other annotator on one of three. The oracle thus resolves annotator disagreements with execution evidence.
 
+**Reference benchmark.** We also evaluate the detector on servers written by the maintainers of MCP. The benchmark contains the seven official reference servers and the FastMCP examples, at pinned commits. Their annotations come from the authors of the hint definitions themselves. Their effects are real: files, a JSON Lines store and Git repositories. Most of them run without credentials, so the oracle can execute them. The set is small, so we also verify every disagreement by reading the code.
+
 **Measures.** Each pair of a tool and an applicable hint is classified as *inconsistent*, *consistent* or *unresolved*. Unresolved decisions are reported separately and excluded from precision and recall. Findings routed to review are reported as a review rate, together with the share confirmed as inconsistencies.
 
 ---
@@ -161,25 +163,53 @@ Execution oracle (321 tools in 120 repositories):
 - Precision and recall of v1 and v2 on M2 and M3, decided rules only: [TBD].
 - Unresolved decisions: [TBD].
 
-**RQ2.** Detector v1 on 33,021 tools:
+Reference benchmark (78 annotated tools in eight servers; 25 executed with accepted calls), detector v2 against the oracle, lenient:
 
-| Measure | Value |
-|---|---|
-| Tools with an inconsistency (lenient) | 11.2% (95% CI 10.9–11.5) |
-| Tools with an inconsistency (strict) | 13.9% |
-| Repositories with an inconsistency (lenient) | 24.6% |
+| Rule | tp | fp | fn | tn | unresolved |
+|---|---|---|---|---|---|
+| M3 (`readOnlyHint=true`) | 0 | 0 | 0 | 9 | 7 |
+| M2 (`destructiveHint=false`) | 0 | 4 | 0 | 0 | 0 |
 
-The rate ranges from 10.5% to 13.9% across the rule variants. [TBD: v2 results and the prevalence corrected for precision and recall.]
+The oracle confirmed the maintainers' hints in every decided case. The detector flagged 12 of the 78 tools. Under the lenient rules, all 12 flags are false positives. Execution confirmed four of them, and reading the code confirmed the other eight. The seven unresolved Git tools write only behind a guard that read-only calls never satisfy.
 
-**RQ3.** We analyzed detector v1 findings using the version history at the pinned commits (538 repositories, 3,675 tools):
+**Error analysis.** The detector errors on the development set and the reference benchmark have few causes:
 
-| Class | Share |
-|---|---|
-| inconsistent since the annotation was written | 88.5% |
-| code changed after the annotation (drift) | 11.5% |
-| drift older than one month | 106 tools in 26 repositories |
+| Cause | Example | Direction |
+|---|---|---|
+| Guard passed between functions | Git tools write only when a caller passes `writes=True` | false positive |
+| Descriptor opened in append mode | `append_file` opens with `O_APPEND`, then writes | false positive |
+| Whole-file rewrite that only adds records | the memory server rewrites its store to add entities | false positive |
+| Atomic replace through a temporary file | a note is written to a temporary file, then renamed over the original | false negative |
+| Sink missing from the catalog | an SQLite `PRAGMA` that changes persistent settings | false negative |
 
-Copy-and-paste signal: 25.3% of repositories with at least three annotated tools assign one annotation tuple to all of them. Only 10.8% (53 of 491) of repositories with an inconsistency do so. Copying therefore does not explain the inconsistencies. [TBD: rerun on v2 and manual check of 30 tools.]
+The first three require knowledge of call arguments, file flags or record semantics. A flow-insensitive analysis cannot see them. The last two are catalog gaps that a later version can close.
+
+**RQ2.** Detector v1 and v2 on the same pinned commits:
+
+| Measure | v1 | v2 |
+|---|---|---|
+| Annotated tools analyzed | 31,766 | 32,350 |
+| Tools with an inconsistency (lenient) | 11.0% (95% CI 10.7–11.4) | 9.8% (95% CI 9.5–10.1) |
+| Tools with an inconsistency (strict) | 13.6% | 12.6% |
+| Repositories with an inconsistency (lenient) | 24.6% | 23.3% |
+
+Across the rule variants, the v2 rate ranges from 9.0% to 12.6%. The v2 corrections turned 349 flagged tools clean and flagged no clean tool. Most changes concern `openWorldHint=false` (316 tools). Per hint, v2 flags 7.0% of `readOnlyHint=true`, 11.9% of `destructiveHint=false` and 7.4% of `openWorldHint=false`.
+
+Hints written in snake case (`read_only_hint`) were invisible to v1. A rescan of the 870 sample repositories without camelCase names found 189 such tools in 16 repositories. They are included in the v2 figures.
+
+Corrected for precision and recall (provisional, development labels only): `readOnlyHint` 8.5% (5.2–14.8%), `destructiveHint` 13.9% (5.5–35.5%), `openWorldHint` 7.4% (1.4–37.4%). [TBD: evaluation-set labels.]
+
+**RQ3.** Version history at the pinned commits, for the inconsistencies of v1 (538 repositories, 3,675 tools) and v2:
+
+| Class | v1 | v2 |
+|---|---|---|
+| inconsistent since the annotation was written | 88.5% | 86.5% |
+| code changed after the annotation (drift) | 11.5% | 13.5% |
+| drift older than one month | 106 tools in 26 repositories | [TBD] |
+
+The v2 shares cover 2,352 tool–hint pairs whose witness lines were already traced. [TBD: the remaining 933 pairs, being traced.]
+
+Copy-and-paste signal: 25.3% of repositories with at least three annotated tools assign one annotation tuple to all of them. Only 10.5% (48 of 458) of repositories with a v2 inconsistency do so (v1: 10.8%). Copying therefore does not explain the inconsistencies. [TBD: manual check of 30 tools.]
 
 **RQ4.** [Menna.]
 

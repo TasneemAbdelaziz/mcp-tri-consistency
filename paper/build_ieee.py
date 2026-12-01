@@ -31,10 +31,11 @@ against the code. This paper investigates whether the code and the annotations o
 consistent. We present a static detector for Python and TypeScript/JavaScript MCP servers. It traces
 each tool handler to file, process and network sinks. It then maps the detected effects to the hints
 under explicit, frozen rules. We evaluate the detector against human labels and against an execution
-oracle based on sandboxed runs. [TBD: precision and recall.] We analyze a random sample of 5,000
-repositories containing 33,021 annotated tools. Of these tools, [TBD: v2] exhibit at least one
-inconsistency (v1: 11.2%; 95% confidence interval: 10.9&ndash;11.5%). Inconsistencies affect 24.6% of
-repositories, and the rate remains between 10.5% and 13.9% across rule variants. Version-history
+oracle based on sandboxed runs. On servers written by the MCP maintainers, the detector misses no
+inconsistency, but all its flags are false positives. [TBD: precision and recall.] We sample 5,000
+repositories and analyze 32,350 annotated tools at pinned commits. Of these tools, 9.8% exhibit at least
+one inconsistency (95% confidence interval: 9.5&ndash;10.1%). Inconsistencies affect 23.3% of
+repositories, and the rate remains between 9.0% and 12.6% across rule variants. Version-history
 analysis shows that 88.5% of inconsistencies exist when the annotation is first written. Only 11.5%
 result from subsequent code changes. Copying annotation tuples across tools does not explain the
 inconsistencies. We release the dataset, detector, rules, labels and scripts. These artifacts enable
