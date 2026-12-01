@@ -38,7 +38,7 @@ def main():
     a = sections(HERE / "intro_background.md")
     b = sections(HERE / "draft_sections.md")
     pick = lambda d, prefix: next(v for k, v in d.items() if re.sub(r"^\d+\.\s*", "", k).startswith(prefix))
-    order = [(a, "Introduction"), (a, "Background"), (a, "Related work"), (b, "Dataset"), (b, "Approach"),
+    order = [(a, "Introduction"), (a, "Related work"), (b, "Dataset"), (b, "Approach"),
              (b, "Labeling"), (b, "Results"), (b, "Threats"), (a, "Discussion"), (a, "Conclusion")]
     body = [renumber(pick(d, p), i + 1) for i, (d, p) in enumerate(order)]
     body.append(pick(a, "References"))

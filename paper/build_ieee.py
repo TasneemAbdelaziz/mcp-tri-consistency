@@ -54,7 +54,7 @@ def main():
     a = sections(HERE / "intro_background.md")
     b = sections(HERE / "draft_sections.md")
     pick = lambda d, prefix: next(v for k, v in d.items() if re.sub(r"^\d+\.\s*", "", k).startswith(prefix))
-    order = [(a, "Introduction"), (a, "Background"), (a, "Related work"), (b, "Dataset"), (b, "Approach"),
+    order = [(a, "Introduction"), (a, "Related work"), (b, "Dataset"), (b, "Approach"),
              (b, "Labeling"), (b, "Results"), (b, "Threats"), (a, "Discussion"), (a, "Conclusion")]
     body = "\n\n".join(pick(d, p) for d, p in order)
     refs_block = pick(a, "References")
@@ -80,6 +80,9 @@ def main():
     body = re.sub(r"(?m)^\*\*\d+\.(\d+) ([^*]+?)\.?\*\*\s*",
                   lambda m: f"### {chr(64 + int(m.group(1)))}. {m.group(2).upper()}\n\n", body)
     body = re.sub(r"(?m)^---+\s*$", "", body)
+    # cross-references in IEEE form: 'Section 4' -> 'Section IV', 'Section 1.2' -> 'Section I-B'
+    body = re.sub(r"\bSection (\d+)\.(\d+)\b", lambda m: f"Section {ROMAN[int(m.group(1)) - 1]}-{chr(64 + int(m.group(2)))}", body)
+    body = re.sub(r"\bSection (\d+)\b", lambda m: f"Section {ROMAN[int(m.group(1)) - 1]}", body)
 
     # lists right under a sentence and 3-space nested items (Python-Markdown needs a blank line / 4 spaces)
     item = re.compile(r"^\s*([-*+]|\d+\.)\s")

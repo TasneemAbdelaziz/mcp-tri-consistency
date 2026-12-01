@@ -9,7 +9,7 @@ dataset `scripts/build_dataset.py`, `data/processed/dataset_repos.csv`; scan `sc
 
 ---
 
-## 4. Dataset
+## 3. Dataset
 
 **Sources.** We collected MCP server repositories from three sources:
 
@@ -35,24 +35,24 @@ The scan outcomes are as follows:
 | error | 16 |
 | partial (time budget exceeded) | 10 |
 
-**Unit of analysis.** The unit of analysis is a tool with at least one explicit hint (`true` or `false`) and statically readable annotations. The sample contains **33,021 such tools in 2,204 repositories**. Omitted hints take the SDK defaults (`readOnlyHint=false`, `destructiveHint=true`, `openWorldHint=true`). Such defaults cannot contradict the code and are therefore not analyzed. As explained in Section 2.2, `idempotentHint` is also excluded.
+**Unit of analysis.** The unit of analysis is a tool with at least one explicit hint (`true` or `false`) and statically readable annotations. The sample contains **33,021 such tools in 2,204 repositories**. Omitted hints take the SDK defaults (`readOnlyHint=false`, `destructiveHint=true`, `openWorldHint=true`). Such defaults cannot contradict the code and are therefore not analyzed. As explained in Section 1.2, `idempotentHint` is also excluded.
 
 ---
 
-## 5. Approach: a static C↔A detector
+## 4. Approach: a static C↔A detector
 
 The detector analyzes source code without executing it. Executing thousands of unknown servers is unsafe and impractical. Each server requires its own dependencies, credentials and services. We provide two implementations that share one design:
 - Python, based on the standard `ast` module;
 - TypeScript/JavaScript, based on the TypeScript compiler API.
 
-**5.1 Tools and annotations.** Each file is parsed into an abstract syntax tree (AST). The detector recognizes tool registrations in their common forms. These include FastMCP decorators, `add_tool`, and low-level `Tool(...)` declarations with a `call_tool` dispatcher. They also include `registerTool`, `tool` and `addTool` calls, decorators, and wrappers. A file is analyzed only if it imports an MCP SDK. Each hint takes one of four values:
+**4.1 Tools and annotations.** Each file is parsed into an abstract syntax tree (AST). The detector recognizes tool registrations in their common forms. These include FastMCP decorators, `add_tool`, and low-level `Tool(...)` declarations with a `call_tool` dispatcher. They also include `registerTool`, `tool` and `addTool` calls, decorators, and wrappers. A file is analyzed only if it imports an MCP SDK. Each hint takes one of four values:
 - `true` or `false`;
 - `omitted`, when the hint is absent;
 - `unresolved`, when its value is determined only at run time.
 
 The handler of each tool serves as the entry point of the effect analysis.
 
-**5.2 Effects.** Starting from the handler, the detector follows calls within the repository up to depth k = 3. It thereby builds an interprocedural call graph.
+**4.2 Effects.** Starting from the handler, the detector follows calls within the repository up to depth k = 3. It thereby builds an interprocedural call graph.
 - Call targets are resolved by a flow-insensitive analysis. The analysis covers absolute and relative imports, module functions, methods, constructors, `with ... as` bindings and type annotations.
 - In TypeScript, an untyped method call may match up to three same-named definitions in the repository. The detector then follows all of them, in the manner of class hierarchy analysis.
 - Repositories with more than 300 files are loaded lazily.
@@ -69,7 +69,7 @@ Each effect records its category (read, write, delete, execute or network) and t
 - for network calls, the target (`open`, `config`, `relative`, or a fixed host);
 - a *kind* that marks the labeling exceptions R1–R5. These are bookkeeping, cleanup, a fixed program, a read-like POST request and a diagnostic log.
 
-**5.3 Comparison.** Only explicit hints are compared, according to the MCP 2025-06-18 definitions:
+**4.3 Comparison.** Only explicit hints are compared, according to the MCP 2025-06-18 definitions:
 
 | Hint | Inconsistent with |
 |---|---|
@@ -83,7 +83,7 @@ Each effect records its category (read, write, delete, execute or network) and t
 
 The detector is covered by 60 unit tests (34 for Python, 26 for TypeScript).
 
-**5.4 Versions.** Detector v1 produced the initial scan. The development-set analysis (Section 6) motivated four corrections, which constitute v2:
+**4.4 Versions.** Detector v1 produced the initial scan. The development-set analysis (Section 5) motivated four corrections, which constitute v2:
 1. Execute: process-result methods, interpreters and `which` lookups.
 2. Write mode: write-if-missing operations and append or exclusive flags.
 3. Network target: deployer configuration, relative paths and open-domain services.
@@ -93,7 +93,7 @@ Detector v2 is applied to the **same pinned commits** as v1. Both versions are t
 
 ---
 
-## 6. Labeling and evaluation protocol
+## 5. Labeling and evaluation protocol
 
 **Rules.** The labeling rules operationalize the MCP definitions. They comprise:
 - principles P1–P3;
@@ -143,7 +143,7 @@ On the development set, the oracle executed four of the five tools. Its decision
 
 ---
 
-## 7. Results (to fill)
+## 6. Results (to fill)
 
 **RQ1.** [TBD: results on the evaluation set and the reviewed adjudication.]
 
@@ -185,7 +185,7 @@ Copy-and-paste signal: 25.3% of repositories with at least three annotated tools
 
 ---
 
-## 8. Threats to validity
+## 7. Threats to validity
 
 **Construct validity.**
 - The labels follow rules derived from the MCP specification, refined on a development set and then frozen.

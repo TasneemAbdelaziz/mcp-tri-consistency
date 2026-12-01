@@ -32,6 +32,42 @@ Annotations are written manually and maintained alongside code that evolves. No 
 
 This paper studies *tri-consistency*, that is, the agreement among C(t), D(t) and A(t). This manuscript examines the code–annotation dimension (C↔A) in depth. The description dimension (D↔A) and the effect of inconsistent tools on agents are covered in [Menna].
 
+### 1.1 MCP tools
+
+An MCP server exposes its tools through the `tools/list` request. Each tool comprises:
+- a name;
+- a description;
+- an input schema expressed in JavaScript Object Notation (JSON) Schema;
+- optional annotations.
+
+The client invokes a tool through the `tools/call` request, and the server executes the corresponding handler. Most servers are implemented with the official software development kits (SDKs):
+- Python: the `mcp` package, including FastMCP;
+- TypeScript: `@modelcontextprotocol/sdk`.
+
+These SDKs support several registration styles: decorators, `add_tool`, `registerTool`, and low-level handlers with a dispatcher. A static analysis must recognize all of them (Section 4).
+
+### 1.2 Tool annotations
+
+Annotations were introduced in the 2025-03-26 revision of the specification [MCP-Changelog]. They were retained in the 2025-06-18 revision. We adopt the 2025-06-18 definitions [MCP-Schema], summarized below.
+
+| Hint | Default | Meaning when true | Meaning when false |
+|---|---|---|---|
+| `readOnlyHint` | false | does not modify its environment | may modify it |
+| `destructiveHint` | true | may perform destructive updates | performs only additive updates |
+| `idempotentHint` | false | repeated calls with the same arguments have no additional effect | — |
+| `openWorldHint` | true | may interact with an open world of external entities (e.g. web search) | its domain of interaction is closed (e.g. a memory tool) |
+
+Three properties of these definitions shape our analysis:
+- `destructiveHint` and `idempotentHint` are meaningful only when `readOnlyHint` is false.
+- An *omitted* hint assumes its default value. The defaults are the conservative values: may write, may destroy, open world. Consequently, an omitted hint cannot overstate safety. We therefore analyze only *explicit* hints. An explicit `readOnlyHint=true`, `destructiveHint=false` or `openWorldHint=false` constitutes a claim that the code may violate.
+- We do not analyze `idempotentHint`, because idempotence depends on state observed at run time.
+
+### 1.3 Consequences of inconsistent annotations
+
+An annotation that overstates safety is the hazardous case. A client that trusts `readOnlyHint=true` may skip the confirmation for a tool that writes or deletes data. An agent that trusts `openWorldHint=false` may pass private data to a tool that transmits it externally. Whether agents actually rely on hints in this manner is examined in RQ4 [Menna]. Conversely, an annotation that understates safety merely causes an unnecessary prompt. An example is an explicit `readOnlyHint=false` on a read-only tool. We report both directions but focus on the former.
+
+### 1.4 Research questions and contributions
+
 **Research questions.** We address four research questions (RQs):
 - **RQ1 (detection).** Can code–annotation inconsistencies be detected statically, and with what accuracy? We implement a static detector for Python and TypeScript/JavaScript MCP servers. We evaluate it against human labels under frozen rules and against an execution oracle.
 - **RQ2 (prevalence).** How often do the code and the annotations of MCP tools disagree, and which hints are affected? We apply the detector to a random sample of 5,000 repositories with 33,021 annotated tools. We correct the observed rate for the detector's precision and recall.
@@ -53,45 +89,7 @@ This paper studies *tri-consistency*, that is, the agreement among C(t), D(t) an
 
 ---
 
-## 2. Background
-
-### 2.1 MCP tools
-
-An MCP server exposes its tools through the `tools/list` request. Each tool comprises:
-- a name;
-- a description;
-- an input schema expressed in JavaScript Object Notation (JSON) Schema;
-- optional annotations.
-
-The client invokes a tool through the `tools/call` request, and the server executes the corresponding handler. Most servers are implemented with the official software development kits (SDKs):
-- Python: the `mcp` package, including FastMCP;
-- TypeScript: `@modelcontextprotocol/sdk`.
-
-These SDKs support several registration styles: decorators, `add_tool`, `registerTool`, and low-level handlers with a dispatcher. A static analysis must recognize all of them (Section 5).
-
-### 2.2 Tool annotations
-
-Annotations were introduced in the 2025-03-26 revision of the specification [MCP-Changelog]. They were retained in the 2025-06-18 revision. We adopt the 2025-06-18 definitions [MCP-Schema], summarized below.
-
-| Hint | Default | Meaning when true | Meaning when false |
-|---|---|---|---|
-| `readOnlyHint` | false | does not modify its environment | may modify it |
-| `destructiveHint` | true | may perform destructive updates | performs only additive updates |
-| `idempotentHint` | false | repeated calls with the same arguments have no additional effect | — |
-| `openWorldHint` | true | may interact with an open world of external entities (e.g. web search) | its domain of interaction is closed (e.g. a memory tool) |
-
-Three properties of these definitions shape our analysis:
-- `destructiveHint` and `idempotentHint` are meaningful only when `readOnlyHint` is false.
-- An *omitted* hint assumes its default value. The defaults are the conservative values: may write, may destroy, open world. Consequently, an omitted hint cannot overstate safety. We therefore analyze only *explicit* hints. An explicit `readOnlyHint=true`, `destructiveHint=false` or `openWorldHint=false` constitutes a claim that the code may violate.
-- We do not analyze `idempotentHint`, because idempotence depends on state observed at run time.
-
-### 2.3 Consequences of inconsistent annotations
-
-An annotation that overstates safety is the hazardous case. A client that trusts `readOnlyHint=true` may skip the confirmation for a tool that writes or deletes data. An agent that trusts `openWorldHint=false` may pass private data to a tool that transmits it externally. Whether agents actually rely on hints in this manner is examined in RQ4 [Menna]. Conversely, an annotation that understates safety merely causes an unnecessary prompt. An example is an explicit `readOnlyHint=false` on a read-only tool. We report both directions but focus on the former.
-
----
-
-## 3. Related work
+## 2. Related work
 
 **Security and quality of MCP servers.** Hasan et al. [Hasan2026] analyzed 1,899 open-source MCP servers, of which 583 remained after filtering by popularity. Their analysis combined health metrics, SonarQube static analysis and an MCP-specific dynamic scanner (mcp-scan) on a sample. They found general vulnerabilities in 7.2% of servers and tool poisoning in 5.5%. Only the dynamic scanner detected tool poisoning. Our data collection follows their GitHub code search strategy but targets annotation names. Their study does not compare a tool's implementation with its declared behavior.
 
@@ -105,16 +103,16 @@ Other studies address threats and attacks against MCP. Tool poisoning hides inst
 
 ---
 
-## 9. Discussion (skeleton; fill when the numbers are final)
+## 8. Discussion (skeleton; fill when the numbers are final)
 
-**9.1 Nature of the inconsistencies.** [TBD: per-family table for v2.] The discussion will cover:
+**8.1 Nature of the inconsistencies.** [TBD: per-family table for v2.] The discussion will cover:
 - the hint most often violated (v1: `destructiveHint=false` in 12.2% of applicable tools, `openWorldHint=false` 9.5%, `readOnlyHint=true` 7.9%);
 - the typical effect behind each violation: writes behind `readOnlyHint=true`, modifying updates behind `destructiveHint=false`, and open services behind `openWorldHint=false`;
 - two illustrative examples from the labeled sets, with links to pinned commits.
 
-**9.2 Inconsistent at creation (RQ3).** Most inconsistencies exist from the moment the annotation is written (88.5% under v1). Frequently, the annotation and the conflicting code appear in the same commit (1,676 of 3,675 tools). The developer thus wrote both artifacts without noticing the conflict. Copy-and-paste does not account for this pattern. Uniform annotation tuples are rarer among repositories with inconsistencies (53 of 491; 10.8%). Among all repositories with at least three annotated tools, the proportion is 25.3% (460 of 1,815). [TBD: manual check of 30 tools for reformatting.]
+**8.2 Inconsistent at creation (RQ3).** Most inconsistencies exist from the moment the annotation is written (88.5% under v1). Frequently, the annotation and the conflicting code appear in the same commit (1,676 of 3,675 tools). The developer thus wrote both artifacts without noticing the conflict. Copy-and-paste does not account for this pattern. Uniform annotation tuples are rarer among repositories with inconsistencies (53 of 491; 10.8%). Among all repositories with at least three annotated tools, the proportion is 25.3% (460 of 1,815). [TBD: manual check of 30 tools for reformatting.]
 
-**9.3 Implications.**
+**8.3 Implications.**
 - *Server developers* should derive annotations from the handler's effects rather than copy them. A check such as ours can run in continuous integration on every change to a handler.
 - *Clients and registries* should treat an explicit safe hint as a claim that requires verification. A registry can apply a static check at publication time. It can then warn when the claim and the code disagree.
 - *The specification* leaves several cases undefined, which our rules had to resolve:
@@ -122,10 +120,10 @@ Other studies address threats and attacks against MCP. Tool poisoning hides inst
     - whether a configured host belongs to an open world (C1a/C1b);
     - whether starting a process constitutes a write (C11).
 
-    Our rules (Section 6) provide one explicit resolution. The sensitivity analyses quantify how prevalence depends on these choices (10.5–13.9%).
+    Our rules (Section 5) provide one explicit resolution. The sensitivity analyses quantify how prevalence depends on these choices (10.5–13.9%).
 - *Agents (RQ4):* [Menna].
 
-**9.4 Limits of static checking.** Some cases require run-time information or human judgment:
+**8.4 Limits of static checking.** Some cases require run-time information or human judgment:
 - run-time values, such as hosts from configuration or commands from input;
 - guards distributed across functions;
 - whether a record existed before the call.
@@ -134,7 +132,7 @@ The detector routes such cases to review instead of deciding them. [TBD: review 
 
 ---
 
-## 10. Conclusion (draft)
+## 9. Conclusion (draft)
 
 MCP tool annotations are manually written claims about a tool's side effects. In a random sample of 5,000 repositories, [TBD]% of annotated tools carry a claim that their code violates. Most of these claims are incorrect from the moment they are written. A static check detects them with [TBD] precision and [TBD] recall. We release the detector, its sink catalog, the frozen rules and the labels. These artifacts allow the check to run where annotations originate: in continuous integration and at registries.
 
