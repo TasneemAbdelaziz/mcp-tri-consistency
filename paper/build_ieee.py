@@ -18,8 +18,8 @@ from build_pdf import sections
 HERE = Path(__file__).resolve().parent
 
 TITLE = "When Read-Only Isn&rsquo;t: Side-Effect Annotations That Contradict the Code in MCP Servers"
-AUTHORS = "TASNEEM ABDELAZIZ<sup>1</sup>, MENNA SAMY<sup>1</sup>, AND MOHAMMED ELKHOLY<sup>1</sup>"
-AFFIL = "<sup>1</sup>[Department, University, City, Country]"
+AUTHORS = "TASNEEM ABDELAZIZ, MENNA SAMY, AND MOHAMMED ELKHOLY"
+AFFIL = "[Department, University, City, Country]"
 CORRESP = "Corresponding author: [Name] ([e-mail])"
 
 ABSTRACT = """Large language model (LLM) agents interact with their environment through tools. The Model Context
