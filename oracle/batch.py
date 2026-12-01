@@ -238,6 +238,8 @@ def adapt(detail, cmd, env):
 
 
 def log(row):
+    if row.get("tool") and LAST_RUN:
+        row = row | LAST_RUN
     with open(B / "status.jsonl", "a", encoding="utf-8") as f:
         f.write(json.dumps(row | {"time": time.strftime("%Y-%m-%d %H:%M:%S")}) + "\n")
     print(row.get("repo"), row.get("tool", ""), row["stage"], (row.get("detail") or "")[:120].replace("\n", " "), flush=True)
@@ -262,13 +264,19 @@ def build(spec, key):
     return img, out
 
 
+CONTAINER_TIMEOUT = 600   # seconds inside the container (coreutils timeout); the host waits 300 s longer
+INIT_TIMEOUT = 120        # seconds for the MCP initialize handshake
+LAST_RUN = {}             # exit code and wall time of the latest container, added to its status line
+
+
 def run_tool(spec, key, tool, img, command, env=None):
     out = B / "out" / key / safe(tool)
     out.mkdir(parents=True, exist_ok=True)
     s = {"command": command, "cwd": spec["cwd"], "tool": tool, "env": spec["env"] if env is None else env, "calls": None,
-         "sinks": R.sinks(key, tool)}
+         "sinks": R.sinks(key, tool), "init_timeout": INIT_TIMEOUT}
     (out / "spec.json").write_text(json.dumps(s), encoding="utf-8")
     name = f"oracle-run-{abs(hash((key, tool))) % 10**8}"
+    t_start = time.time()
     R.sh(["docker", "rm", "-f", name], 60)
     code, log_ = R.sh(["docker", "run", "--rm", "--name", name, "--network", "none", "--cap-add", "SYS_PTRACE",
                        "--security-opt", "seccomp=unconfined", "--memory", "3g", "--pids-limit", "512",
@@ -276,15 +284,20 @@ def run_tool(spec, key, tool, img, command, env=None):
                        "-v", f"{HERE / 'harness.py'}:/opt/harness/harness.py:ro",
                        "-v", f"{HERE / 'covhook.cjs'}:/opt/harness/covhook.cjs:ro",
                        "-v", f"{HERE / 'pycov.py'}:/opt/harness/pycov.py:ro",
-                       img, "timeout", "600", "/opt/harness/bin/python", "/opt/harness/harness.py",
-                       "--spec", "/spec.json", "--out", "/out"], 900)
+                       img, "timeout", str(CONTAINER_TIMEOUT), "/opt/harness/bin/python", "/opt/harness/harness.py",
+                       "--spec", "/spec.json", "--out", "/out"], CONTAINER_TIMEOUT + 300)
+    LAST_RUN.clear()
+    LAST_RUN.update({"exit_code": code, "container_s": round(time.time() - t_start, 1)})
     if code == 124 and "ORACLE_TIMEOUT" in log_:
         R.sh(["docker", "rm", "-f", name], 60)  # the hung container
-        return "timeout", "no answer within 900 s"
+        return "timeout_outer", f"no answer within {CONTAINER_TIMEOUT + 300} s (host limit)"
     rec_p = out / "record.json"
     if not rec_p.exists():
         return "no_record", log_[-400:]
     rec = json.loads(rec_p.read_text(encoding="utf-8"))
+    if rec.get("partial"):  # the harness was stopped before its final write: the internal limit
+        ok = sum(c["status"] == "ok" for c in rec.get("calls", []))
+        return "timeout_inner", f"stopped at {CONTAINER_TIMEOUT} s after {len(rec.get('calls', []))} calls ({ok} ok)"
     if rec.get("error"):
         return ("tool_not_listed" if "not listed" in rec["error"] else "start_failed"), rec["error"][:400]
     ok = sum(c["status"] == "ok" for c in rec.get("calls", []))

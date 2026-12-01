@@ -564,6 +564,16 @@ def syscalls(t0, t1):
     return events
 
 
+CURRENT = {}  # the record being built; saved after every call, so a killed container keeps what finished
+
+
+def save(out, record, partial=True):
+    """write record.json now; 'partial' stays true until the run ends normally"""
+    record["partial"] = partial
+    record.setdefault("timing", {"t0": time.time()})["saved_at_s"] = round(time.time() - record["timing"]["t0"], 2)
+    Path(out, "record.json").write_text(json.dumps(record, indent=1))
+
+
 async def run(spec, out):
     seed()
     import shutil
@@ -580,11 +590,15 @@ async def run(spec, out):
         command="strace",
         args=["-f", "-tt", "-s", "256", "-e", "trace=%file,%process,%network", "-o", str(TRACE), *command],
         cwd=spec["cwd"], env=env)
-    record = {"spec": spec, "calls": []}
+    record = CURRENT
+    record.update({"spec": spec, "calls": [], "timing": {"t0": time.time()}})
+    init_timeout, call_timeout = spec.get("init_timeout", 120), spec.get("call_timeout", 60)
+    record["timing"].update({"init_timeout_s": init_timeout, "call_timeout_s": call_timeout})
     errlog = open("/out/server_stderr.log", "w")
     async with stdio_client(params, errlog=errlog) as (r, w):
         async with ClientSession(r, w) as s:
-            await asyncio.wait_for(s.initialize(), 120)
+            await asyncio.wait_for(s.initialize(), init_timeout)
+            record["timing"]["initialize_s"] = round(time.time() - record["timing"]["t0"], 2)
             tools = (await s.list_tools()).tools
             record["tools_listed"] = [t.name for t in tools]
             tool = next((t for t in tools if t.name == spec["tool"]), None)
@@ -607,18 +621,22 @@ async def run(spec, out):
                     if t.name == tool.name:
                         continue
                     for args in inputs(t.inputSchema or {}):
+                        tw = time.time()
                         try:
-                            res = await asyncio.wait_for(s.call_tool(t.name, args), 60)
+                            res = await asyncio.wait_for(s.call_tool(t.name, args), call_timeout)
                             text = " ".join(getattr(c, "text", "") for c in res.content)
                             status = "error_result" if res.isError else "ok"
                         except Exception as e:  # noqa: BLE001
                             text, status = type(e).__name__, "exception"
                         capture_fields(text)
                         capture_ids(text, re.sub(r"^.*?(add|create|new|init|save|write|record|insert)_?", "", t.name.lower()).rstrip("s"))
-                        record["warmup"].append({"tool": t.name, "status": status, "result": text[:200]})
+                        record["warmup"].append({"tool": t.name, "status": status, "result": text[:200],
+                                                 "duration_s": round(time.time() - tw, 2)})
                         if not rejected(status, text) and '"success":false' not in text.replace(" ", ""):
                             break
             record["ids_captured"] = IDS[-5:]
+            record["timing"]["warmup_end_s"] = round(time.time() - record["timing"]["t0"], 2)
+            save(out, record)
             await asyncio.sleep(1)  # let start-up writes settle before the first snapshot
             done, record["chained"] = [], 0
             queue = list(spec.get("calls") or inputs(tool.inputSchema or {}))
@@ -630,7 +648,7 @@ async def run(spec, out):
                 views = data_views()
                 t0 = time.time()
                 try:
-                    res = await asyncio.wait_for(s.call_tool(tool.name, args), 60)
+                    res = await asyncio.wait_for(s.call_tool(tool.name, args), call_timeout)
                     full = " ".join(getattr(c, "text", "") for c in res.content)
                     status = "error_result" if res.isError else "ok"
                 except Exception as e:  # noqa: BLE001
@@ -639,11 +657,14 @@ async def run(spec, out):
                 await asyncio.sleep(0.5)
                 t1 = time.time()
                 after = snapshot()
+                tc = time.time()
                 cov_files = await take_coverage()
                 record["calls"].append({"args": args, "status": status, "result": text,
                                         "fs": diff(before, after, views), "syscalls": syscalls(t0, t1),
                                         "coverage_files": [Path(f).name for f in cov_files],
-                                        "reach": reach(spec.get("sinks"), [str(f) for f in cov_files])})
+                                        "reach": reach(spec.get("sinks"), [str(f) for f in cov_files]),
+                                        "duration_s": round(t1 - t0, 2), "coverage_s": round(time.time() - tc, 2)})
+                save(out, record)
                 capture_fields(full)
                 # chained calls: values the tool returned (a revision...) feed one more round of variants
                 if not queue and not spec.get("calls") and not record.get("chained"):
@@ -656,7 +677,7 @@ async def run(spec, out):
                                 TRUTHY[0] = truthy
                                 for a2 in inputs(t.inputSchema or {}):
                                     try:
-                                        res = await asyncio.wait_for(s.call_tool(t.name, a2), 60)
+                                        res = await asyncio.wait_for(s.call_tool(t.name, a2), call_timeout)
                                         rt = " ".join(getattr(c, "text", "") for c in res.content)
                                     except Exception as e:  # noqa: BLE001
                                         rt = type(e).__name__
@@ -685,8 +706,14 @@ def main():
             tail = Path("/out/server_stderr.log").read_text(errors="replace")[-600:]
         except OSError:
             pass
-        record = {"spec": spec, "error": f"{type(inner).__name__}: {inner}"[:400] + " | server stderr: " + tail}
-    Path(a.out, "record.json").write_text(json.dumps(record, indent=1))
+        msg = f"{type(inner).__name__}: {inner}"[:400] + " | server stderr: " + tail
+        record = CURRENT or {"spec": spec, "timing": {"t0": time.time()}}
+        if record.get("calls"):  # calls that finished before the failure stay usable
+            record["error_after_calls"] = msg
+        else:
+            record["error"] = msg
+    record.setdefault("timing", {"t0": time.time()})["total_s"] = round(time.time() - record["timing"]["t0"], 2)
+    save(a.out, record, partial=False)
     print(json.dumps({k: record.get(k) for k in ("error", "tools_listed")}))
 
 
