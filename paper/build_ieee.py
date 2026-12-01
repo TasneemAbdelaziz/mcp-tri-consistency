@@ -19,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 
 TITLE = "When Read-Only Isn&rsquo;t: Side-Effect Annotations That Contradict the Code in MCP Servers"
 AUTHORS = "TASNEEM ABDELAZIZ, MENNA SAMY, AND MOHAMMED ELKHOLY"
-AFFIL = "[Department, University, City, Country]"
+AFFIL = "Alamein International University, Matrouh Governorate, Egypt"
 CORRESP = "Corresponding author: [Name] ([e-mail])"
 
 ABSTRACT = """Large language model (LLM) agents interact with their environment through tools. The Model Context
