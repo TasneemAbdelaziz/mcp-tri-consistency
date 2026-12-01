@@ -70,37 +70,62 @@ def snapshot():
     return out
 
 
-def records(path):
-    """record-level view of a data file: JSON -> {pointer: canonical json}, SQLite -> {table/rowid: row}"""
+JSON_EXT = (".json", ".jsonl", ".ndjson")
+BEFORE_TEXT = {}  # text of each JSON-like data file before the call (diffed in one consistent mode)
+
+
+def json_lines(text):
+    """the text is JSON Lines: every non-empty line is a JSON value on its own"""
+    lines = [x for x in (text or "").splitlines() if x.strip()]
+    try:
+        for x in lines:
+            json.loads(x)
+    except ValueError:
+        return False
+    return bool(lines)
+
+
+def json_view(text, jsonl):
+    """{pointer: canonical json}: a JSON document walked by pointer, or JSON Lines one record per line
+    (keyed by its identity fields when present, else by its content)"""
+    out = {}
+    if jsonl:
+        for line in text.splitlines():
+            if line.strip():
+                o = json.loads(line)
+                ident = {k: o[k] for k in ("type", "name", "id", "from", "to", "relationType") if isinstance(o, dict) and k in o}
+                out["/" + json.dumps(ident or o, sort_keys=True)] = json.dumps(o, sort_keys=True)
+        return out
+    def walk(o, ptr):
+        if isinstance(o, list):
+            for i, x in enumerate(o):
+                key = x.get("id", i) if isinstance(x, dict) else i
+                out[f"{ptr}/{key}"] = json.dumps(x, sort_keys=True)
+                if isinstance(x, dict):
+                    walk_dict(x, f"{ptr}/{key}")
+        elif isinstance(o, dict):
+            walk_dict(o, ptr)
+    def walk_dict(d, ptr):
+        for k, v in d.items():
+            if isinstance(v, (list, dict)):
+                walk(v, f"{ptr}/{k}")
+    walk(json.loads(text), "")
+    return out
+
+
+def records(path, jsonl=None):
+    """record-level view of a data file: JSON / JSON Lines -> {pointer: canonical json},
+    SQLite -> {table/rowid: row}; jsonl=None tries JSON first, then JSON Lines"""
     p = Path(path)
     try:
-        if p.suffix in (".json", ".jsonl", ".ndjson") and p.stat().st_size <= 2_000_000:
-            out = {}
-            def walk(o, ptr):
-                if isinstance(o, list):
-                    for i, x in enumerate(o):
-                        key = x.get("id", i) if isinstance(x, dict) else i
-                        out[f"{ptr}/{key}"] = json.dumps(x, sort_keys=True)
-                        if isinstance(x, dict):
-                            walk_dict(x, f"{ptr}/{key}")
-                elif isinstance(o, dict):
-                    walk_dict(o, ptr)
-            def walk_dict(d, ptr):
-                for k, v in d.items():
-                    if isinstance(v, (list, dict)):
-                        walk(v, f"{ptr}/{k}")
+        if p.suffix in JSON_EXT and p.stat().st_size <= 2_000_000:
             text = p.read_text()
-            try:
-                walk(json.loads(text), "")
-            except ValueError:
-                # JSON Lines in a .json file (one object per line): each line is a record, keyed by its
-                # identity fields when present, else by its content
-                for line in text.splitlines():
-                    if line.strip():
-                        o = json.loads(line)
-                        ident = {k: o[k] for k in ("type", "name", "id", "from", "to", "relationType") if isinstance(o, dict) and k in o}
-                        out["/" + json.dumps(ident or o, sort_keys=True)] = json.dumps(o, sort_keys=True)
-            return out
+            if jsonl is None:
+                try:
+                    return json_view(text, False)
+                except ValueError:
+                    return json_view(text, True)
+            return json_view(text, jsonl)
         if p.read_bytes()[:16] == b"SQLite format 3\x00":
             import sqlite3
             con = sqlite3.connect(f"file:{p}?mode=ro&immutable=1", uri=True)
@@ -139,6 +164,16 @@ def diff(a, b, views=None):
     for p in out["modified"]:
         before = (views or {}).get(p)
         after = records(p)
+        bt = BEFORE_TEXT.get(p)
+        if p.endswith(JSON_EXT) and bt is not None:
+            try:
+                at = Path(p).read_text()
+                # one file, one reading: JSON Lines on both sides when both are line-by-line JSON and one
+                # has several lines (a one-line JSON Lines store also parses as plain JSON)
+                mode = json_lines(bt) and json_lines(at) and max(len(bt.strip().splitlines()), len(at.strip().splitlines())) > 1
+                before, after = json_view(bt, mode), json_view(at, mode)
+            except (OSError, ValueError):
+                pass
         if before is not None and after is not None:
             out["records"][p] = record_diff(before, after)
     return out
@@ -147,15 +182,22 @@ def diff(a, b, views=None):
 def data_views():
     """record views of every data file under the watched roots, before a call"""
     out = {}
+    BEFORE_TEXT.clear()
     for root in ROOTS:
         if not root.exists():
             continue
         for dirpath, dirs, files in os.walk(root):
             dirs[:] = [d for d in dirs if d not in SKIP]
             for f in files:
-                v = records(Path(dirpath) / f) if f.endswith((".json", ".jsonl", ".ndjson", ".db", ".sqlite", ".sqlite3")) else None
+                path = Path(dirpath) / f
+                v = records(path) if f.endswith(JSON_EXT + (".db", ".sqlite", ".sqlite3")) else None
                 if v is not None:
-                    out[str(Path(dirpath) / f)] = v
+                    out[str(path)] = v
+                if f.endswith(JSON_EXT):
+                    try:
+                        BEFORE_TEXT[str(path)] = path.read_text() if path.stat().st_size <= 2_000_000 else None
+                    except OSError:
+                        pass
     return out
 
 
