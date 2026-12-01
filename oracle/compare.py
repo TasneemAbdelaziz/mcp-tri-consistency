@@ -13,6 +13,7 @@ Usage: python oracle/compare.py [--annotator NAME X.xlsx ...] [--out oracle/out/
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -27,9 +28,31 @@ CATS = {"write": "writes", "delete": "deletes", "execute": "executes", "network"
 MODE_RANK = ["additive", "modifying", "overwrite"]
 
 
-def oracle_row(rec):
+ERROR_TEXT = re.compile(r"^\W*(error|failed|failure|could not|cannot|can't|unable|not installed|exception|traceback)\b", re.I)
+
+
+def accepted(call):
+    """the tool did its work: no protocol error and no error text in place of a result
+    ("Error: Taskwarrior is not installed", "Could not connect to Pure Data")"""
+    return call["status"] == "ok" and not ERROR_TEXT.search(call.get("result") or "")
+
+
+def missing_programs(calls):
+    """programs the server tried to start that are not in the sandbox (every execve of that name failed);
+    what they would have written or deleted cannot be observed"""
+    ok, failed = set(), set()
+    for c in calls:
+        for e in c["syscalls"]:
+            if e["call"] == "execve" and e.get("argv"):
+                (failed if e["failed"] else ok).add(Path(e["argv"][0]).name)
+    return sorted(failed - ok)
+
+
+def oracle_row(rec, lenient=False):
+    """strict: every effect counts except C9 (a boundary rule); lenient: the exceptions R1 / R2 are left out too"""
     calls = rec.get("calls", [])
-    counted = [e for c in calls for e in effects(c) if not e["rule"]]
+    counted = [e for c in calls for e in effects(c) if e["rule"] != "C9" and not (lenient and e["rule"])]
+    missing = missing_programs(calls)
     sinks = rec["spec"].get("sinks") or []
     reached = {s["i"]: False for s in sinks}
     for c in calls:
@@ -41,6 +64,9 @@ def oracle_row(rec):
         pred = [s for s in sinks if s["category"] == cat and s.get("kind") not in ("cleanup", "temp")]
         if obs:
             row[col] = "yes"
+        elif missing and cat in ("write", "delete"):
+            row[col] = "unsure"
+            why[col] = f"external program not in the sandbox: {', '.join(missing)[:80]}"
         elif all(reached[s["i"]] for s in pred):
             row[col] = "no"
         else:

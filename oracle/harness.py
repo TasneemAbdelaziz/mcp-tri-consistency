@@ -111,6 +111,13 @@ def diff(a, b, views=None):
            "deleted": sorted(set(a) - set(b)),
            "modified": sorted(p for p in set(a) & set(b) if a[p] != b[p])}
     out["records"] = {}
+    # a new data file with no records is an initialised store (schema / empty JSON): bookkeeping, rule R1
+    out["created_records"] = {}
+    for p in out["created"]:
+        if p.endswith((".json", ".db", ".sqlite", ".sqlite3")):
+            r = records(p)
+            if r is not None:
+                out["created_records"][p] = len(r)
     for p in out["modified"]:
         before = (views or {}).get(p)
         after = records(p)

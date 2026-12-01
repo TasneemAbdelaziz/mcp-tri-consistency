@@ -7,9 +7,9 @@ Per tool, over all its calls (warm-up calls excluded):
   execute a program started by the server during the call (execve)
   network a connect() to an internet address (attempted: the sandbox has no network)
 
-Boundary rules applied mechanically, before anything counts (rules v1.0):
+Rules applied mechanically (rules v1.0). C9 is a boundary rule: never counted. R1 and R2 are\nexceptions: counted in strict mode, left out in lenient mode (compare.oracle_row):
   C9  implementation side effects: .git/index and other .git/ internals, __pycache__, *.pyc
-  R1  logs: *.log and files under a logs/ directory (kept, marked as an exception)
+  R1  bookkeeping: *.log, files under logs/, and a new data file with no records (initialised store)
   R2  temp: a file created and removed within the same call (never in the diff, only in syscalls)
 C8 (in-memory caches) never reaches the filesystem, so it needs no rule.
 
@@ -38,7 +38,8 @@ def effects(call):
     unlinked = {p for e in sys_ if e["call"] in ("unlink", "unlinkat") and not e["failed"] for p in e["paths"][-1:]}
     out = []
     for p in fs["created"]:
-        out.append(("write", "additive", p))
+        empty_store = fs.get("created_records", {}).get(p) == 0
+        out.append(("write", "store-init" if empty_store else "additive", p))
     recs = fs.get("records", {})
     for p in fs["modified"]:
         r = recs.get(p)
@@ -62,7 +63,8 @@ def effects(call):
     rows = []
     for cat, mode, target in out:
         rule = "C9" if cat in ("write", "delete") and C9.search(target) else \
-               "R2" if mode == "temp" else "R1" if cat == "write" and R1.search(target) else ""
+               "R2" if mode == "temp" else \
+               "R1" if cat == "write" and (R1.search(target) or mode == "store-init") else ""
         rows.append({"category": cat, "mode": mode, "target": target, "rule": rule})
     return rows
 

@@ -3,9 +3,8 @@
 Feasibility: per repo and per tool, the furthest stage reached (fetched, spec inferred, built,
 server started, tool listed, a call accepted).
 Accuracy: for every tool that ran, the oracle row (compare.oracle_row: observed effects, "no" only
-when every detector sink of that category executed) decided with eval_rq1_c.decide (strict and
-lenient are the same here: the oracle applies C9 / R1 / R2 mechanically), against detector v1 and
-v2 flags. Unresolved decisions are counted and left out of precision and recall.
+when every detector sink of that category executed) decided with eval_rq1_c.decide, against
+detector v1 and v2 flags; strict against strict (R1 / R2 effects count), lenient against lenient. Unresolved decisions are counted and left out of precision and recall.
 
 Usage: python oracle/batch_report.py [--out oracle/batch/report.md]
 """
@@ -22,7 +21,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(HERE))
 import eval_rq1_c as E  # noqa: E402
 from batch import safe  # noqa: E402
-from compare import oracle_row  # noqa: E402
+from compare import accepted, oracle_row  # noqa: E402
 
 B = HERE / "batch"
 
@@ -66,20 +65,21 @@ def main():
         if not rp.exists():
             continue
         rec = json.loads(rp.read_text(encoding="utf-8"))
-        if rec.get("error") or not any(x["status"] == "ok" for x in rec.get("calls", [])):
+        if rec.get("error") or not any(accepted(x) for x in rec.get("calls", [])):
             continue
-        orow, why = oracle_row(rec)
+        rows = {adj: oracle_row(rec, lenient=adj)[0] for adj in (False, True)}
         for col in ("writes", "deletes", "executes"):
-            effect_mix[(col, orow[col])] += 1
+            effect_mix[(col, rows[True][col])] += 1
         for ver, scan in (("v1", "data/results/scan"), ("v2", "data/results/scan_v2")):
             t = scan_record(c["key"], c["tool"], scan)
             if not t:
                 continue
             for rule in rules:
-                d = E.decide(rule, orow, t["annotations"], False)
-                if d is None:
-                    continue
                 for adj in (False, True):
+                    orow = rows[adj]
+                    d = E.decide(rule, orow, t["annotations"], False)
+                    if d is None:
+                        continue
                     k = counts[(ver, rule, adj)]
                     k["applies"] += 1
                     if d == "unresolved":
@@ -90,7 +90,7 @@ def main():
                     if ver == "v1" and not adj and ((d == "inconsistent") != pred):
                         detail.append((c["repo"], c["tool"], rule, "fn" if d == "inconsistent" else "fp",
                                        f"{orow['writes']}/{orow['write_mode']}/{orow['deletes']}"))
-    lines += ["", "## Oracle effects of the tools that ran (at least one accepted call)", "",
+    lines += ["", "## Oracle effects of the tools that ran (lenient; at least one accepted call: status ok, no error text)", "",
               "| column | yes | no | unsure |", "|---|---|---|---|"]
     for col in ("writes", "deletes", "executes"):
         lines.append(f"| {col} | {effect_mix[(col, 'yes')]} | {effect_mix[(col, 'no')]} | {effect_mix[(col, 'unsure')]} |")
