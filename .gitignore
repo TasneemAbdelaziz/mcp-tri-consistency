@@ -26,3 +26,5 @@ oracle/out/
 *.log
 *.out
 *.err
+oracle/batch/out/
+oracle/batch/part_*.txt
