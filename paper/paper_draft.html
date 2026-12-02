@@ -36,7 +36,7 @@ publisher page or the specification source. Claims we could not check were remov
 </ol>
 <p>Annotations were introduced to indicate "whether it is read-only or destructive" [MCP-Changelog]. The specification also recommends a human in the loop who can deny tool invocations. It further recommends confirmation prompts for sensitive operations [MCP-Tools]. Annotations provide the machine-readable signal that identifies such operations. However, the specification defines them as <em>hints</em> that are "not guaranteed to provide a faithful description of tool behavior" [MCP-Schema]. Clients must therefore treat them as untrusted unless the server itself is trusted [MCP-Tools].</p>
 <p>Annotations are written manually and maintained alongside code that evolves. No existing mechanism verifies that the two remain consistent.</p>
-<p>This paper studies <em>tri-consistency</em>, that is, the agreement among C(t), D(t) and A(t). This manuscript examines the code–annotation dimension (C↔A) in depth. The description dimension (D↔A) and the effect of inconsistent tools on agents are covered in [Menna].</p>
+<p>This paper studies <em>tri-consistency</em>, that is, the agreement among C(t), D(t) and A(t). We examine the code–annotation dimension (C↔A) at scale. We also compare descriptions with annotations (D↔A) on a labeled development set. The effect of inconsistent tools on agents is covered in [Menna].</p>
 <h3>1.1 MCP tools</h3>
 <p>An MCP server exposes its tools through the <code>tools/list</code> request. Each tool comprises:</p>
 <ul>
@@ -109,6 +109,7 @@ publisher page or the specification source. Claims we could not check were remov
 <ul>
 <li>RQ1: On an independent evaluation set, <code>readOnlyHint</code> violations are found with precision 1.00 and recall 0.60. The other hints had too few inconsistent cases for a reliable estimate. On the maintainers' reference servers, the detector missed no inconsistency. All 12 of its flags were false positives, from three recurring patterns.</li>
 <li>RQ2: 9.8% of annotated tools exhibit at least one inconsistency (95% confidence interval (CI): 9.5–10.1%). These inconsistencies affect 23.3% of repositories. The rate remains between 9.0% and 12.6% across all rule variants.</li>
+<li>D↔A: Descriptions rarely contradict the annotations, while the code often does. On the same 40 tools, <code>readOnlyHint=true</code> is contradicted by 6 handlers but by no description.</li>
 <li>RQ3: Most inconsistencies (87.3%) exist from the moment the annotation is written. Only 12.7% arise from subsequent code changes. For 1,384 of 3,001 traced inconsistencies, the annotation and the conflicting code share one commit. Copying one annotation tuple across tools does not explain the inconsistencies. Uniform tuples occur in 10.5% of inconsistent repositories, against 25.3% overall.</li>
 </ul>
 <p><strong>Contributions.</strong> This paper makes the following contributions:</p>
@@ -299,6 +300,7 @@ publisher page or the specification source. Claims we could not check were remov
 <p>The absence of an observed effect does not establish that the effect cannot occur. The generated inputs may not reach the relevant path. The oracle therefore records line coverage for each call. It uses V8 coverage for Node.js and coverage.py for Python. A missing effect counts as absent only when every detector sink of that category was executed. Otherwise, the decision is unresolved. Writes and deletions are also unresolved when the server invokes a program absent from the sandbox. Without network access, the domain of a connection cannot be determined, so M1 remains unresolved.</p>
 <p>On the development set, the oracle executed four of the five tools. Its decisions agreed with one annotator on three of three decided rules. They agreed with the other annotator on one of three. The oracle thus resolves annotator disagreements with execution evidence.</p>
 <p><strong>Reference benchmark.</strong> We also evaluate the detector on servers written by the maintainers of MCP. The benchmark contains the seven official reference servers and the FastMCP examples, at pinned commits. Their annotations come from the authors of the hint definitions themselves. Their effects are real: files, a JSON Lines store and Git repositories. Most of them run without credentials, so the oracle can execute them. The set is small, so we also verify every disagreement by reading the code.</p>
+<p><strong>Description labels (D↔A).</strong> Both authors also labeled the descriptions of the 40 development tools, before the code. For each effect, a label records its polarity, scope, actor, write mode, interaction world and evidence. Agreement on affirmed effects reached a κ of 0.84. A D→A mapping mirrors M1–M3 on these labels. Only claims whose actor is the tool count. A description contradicts <code>readOnlyHint=true</code> when it affirms a write or a delete. It contradicts <code>destructiveHint=false</code> when it affirms a delete or a modifying or overwriting write. It contradicts <code>openWorldHint=false</code> when it affirms network access to an open world. Uncertain claims make the decision unresolved. The mapping completes Menna's draft with the three changes the frozen rules list.</p>
 <p><strong>Measures.</strong> Each pair of a tool and an applicable hint is classified as <em>inconsistent</em>, <em>consistent</em> or <em>unresolved</em>. Unresolved decisions are reported separately and excluded from precision and recall. Findings routed to review are reported as a review rate, together with the share confirmed as inconsistencies.</p>
 <h2>6. Results (to fill)</h2>
 <p><strong>RQ1.</strong> Evaluation set (18 tools), detector v2, identical to v1 on this set:</p>
@@ -560,6 +562,34 @@ publisher page or the specification source. Claims we could not check were remov
 <p>Copy-and-paste signal: 25.3% of repositories with at least three annotated tools assign one annotation tuple to all of them. Only 10.5% (48 of 458) of repositories with a v2 inconsistency do so (v1: 10.8%). Copying therefore does not explain the inconsistencies.</p>
 <p>Reformatting check: we blamed all 452 drift cases again, ignoring whitespace changes and moved or copied lines. Only 56 of them (12%) became born. Drift is therefore slightly overstated, and the born share is a lower bound.</p>
 <p><strong>Idempotence (feasibility).</strong> We called each accepted input twice for the 15 runnable tools with an explicit <code>idempotentHint</code>. None of the seven tools declaring <code>idempotentHint=true</code> changed any state on the repeated call. The non-idempotent <code>append_file</code> appended again, so the check detects repeated effects. Absence of a change covers only the inputs tried, so it is not a proof.</p>
+<p><strong>D↔A.</strong> On the 40 development tools, descriptions and code differ sharply in how often they contradict the annotations (adjudicated labels, lenient):</p>
+<table>
+<thead>
+<tr>
+<th>Hint</th>
+<th>Code contradicts the hint (C↔A)</th>
+<th>Description contradicts the hint (D↔A)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>readOnlyHint=true</code></td>
+<td>6 of 22 tools</td>
+<td>0 of 22 tools</td>
+</tr>
+<tr>
+<td><code>destructiveHint=false</code></td>
+<td>7 of 11 tools</td>
+<td>1 of 12 tools</td>
+</tr>
+<tr>
+<td><code>openWorldHint=false</code></td>
+<td>1 of 18 tools</td>
+<td>1 of 19 tools</td>
+</tr>
+</tbody>
+</table>
+<p>Descriptions rarely contradict the annotations, while handlers often do. Developers seem to write both declarations from the same intention, and the code diverges from both. The development set is stratified toward rare effects, so these are not prevalence rates. The adjudication is LLM-proposed and unreviewed, so the figures are provisional. Agreement between the annotators on the D↔A decisions ranged from κ 0.30 to 0.64.</p>
 <p><strong>RQ4.</strong> [Menna.]</p>
 <h2>7. Threats to validity</h2>
 <p><strong>Construct validity.</strong></p>

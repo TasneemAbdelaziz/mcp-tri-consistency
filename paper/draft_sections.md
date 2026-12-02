@@ -141,6 +141,8 @@ On the development set, the oracle executed four of the five tools. Its decision
 
 **Reference benchmark.** We also evaluate the detector on servers written by the maintainers of MCP. The benchmark contains the seven official reference servers and the FastMCP examples, at pinned commits. Their annotations come from the authors of the hint definitions themselves. Their effects are real: files, a JSON Lines store and Git repositories. Most of them run without credentials, so the oracle can execute them. The set is small, so we also verify every disagreement by reading the code.
 
+**Description labels (D↔A).** Both authors also labeled the descriptions of the 40 development tools, before the code. For each effect, a label records its polarity, scope, actor, write mode, interaction world and evidence. Agreement on affirmed effects reached a κ of 0.84. A D→A mapping mirrors M1–M3 on these labels. Only claims whose actor is the tool count. A description contradicts `readOnlyHint=true` when it affirms a write or a delete. It contradicts `destructiveHint=false` when it affirms a delete or a modifying or overwriting write. It contradicts `openWorldHint=false` when it affirms network access to an open world. Uncertain claims make the decision unresolved. The mapping completes Menna's draft with the three changes the frozen rules list.
+
 **Measures.** Each pair of a tool and an applicable hint is classified as *inconsistent*, *consistent* or *unresolved*. Unresolved decisions are reported separately and excluded from precision and recall. Findings routed to review are reported as a review rate, together with the share confirmed as inconsistencies.
 
 ---
@@ -233,6 +235,16 @@ Copy-and-paste signal: 25.3% of repositories with at least three annotated tools
 Reformatting check: we blamed all 452 drift cases again, ignoring whitespace changes and moved or copied lines. Only 56 of them (12%) became born. Drift is therefore slightly overstated, and the born share is a lower bound.
 
 **Idempotence (feasibility).** We called each accepted input twice for the 15 runnable tools with an explicit `idempotentHint`. None of the seven tools declaring `idempotentHint=true` changed any state on the repeated call. The non-idempotent `append_file` appended again, so the check detects repeated effects. Absence of a change covers only the inputs tried, so it is not a proof.
+
+**D↔A.** On the 40 development tools, descriptions and code differ sharply in how often they contradict the annotations (adjudicated labels, lenient):
+
+| Hint | Code contradicts the hint (C↔A) | Description contradicts the hint (D↔A) |
+|---|---|---|
+| `readOnlyHint=true` | 6 of 22 tools | 0 of 22 tools |
+| `destructiveHint=false` | 7 of 11 tools | 1 of 12 tools |
+| `openWorldHint=false` | 1 of 18 tools | 1 of 19 tools |
+
+Descriptions rarely contradict the annotations, while handlers often do. Developers seem to write both declarations from the same intention, and the code diverges from both. The development set is stratified toward rare effects, so these are not prevalence rates. The adjudication is LLM-proposed and unreviewed, so the figures are provisional. Agreement between the annotators on the D↔A decisions ranged from κ 0.30 to 0.64.
 
 **RQ4.** [Menna.]
 

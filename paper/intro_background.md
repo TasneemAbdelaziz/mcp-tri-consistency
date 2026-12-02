@@ -30,7 +30,7 @@ Annotations were introduced to indicate "whether it is read-only or destructive"
 
 Annotations are written manually and maintained alongside code that evolves. No existing mechanism verifies that the two remain consistent.
 
-This paper studies *tri-consistency*, that is, the agreement among C(t), D(t) and A(t). This manuscript examines the code–annotation dimension (C↔A) in depth. The description dimension (D↔A) and the effect of inconsistent tools on agents are covered in [Menna].
+This paper studies *tri-consistency*, that is, the agreement among C(t), D(t) and A(t). We examine the code–annotation dimension (C↔A) at scale. We also compare descriptions with annotations (D↔A) on a labeled development set. The effect of inconsistent tools on agents is covered in [Menna].
 
 ### 1.1 MCP tools
 
@@ -77,6 +77,7 @@ An annotation that overstates safety is the hazardous case. A client that trusts
 **Findings.** Our main results are as follows:
 - RQ1: On an independent evaluation set, `readOnlyHint` violations are found with precision 1.00 and recall 0.60. The other hints had too few inconsistent cases for a reliable estimate. On the maintainers' reference servers, the detector missed no inconsistency. All 12 of its flags were false positives, from three recurring patterns.
 - RQ2: 9.8% of annotated tools exhibit at least one inconsistency (95% confidence interval (CI): 9.5–10.1%). These inconsistencies affect 23.3% of repositories. The rate remains between 9.0% and 12.6% across all rule variants.
+- D↔A: Descriptions rarely contradict the annotations, while the code often does. On the same 40 tools, `readOnlyHint=true` is contradicted by 6 handlers but by no description.
 - RQ3: Most inconsistencies (87.3%) exist from the moment the annotation is written. Only 12.7% arise from subsequent code changes. For 1,384 of 3,001 traced inconsistencies, the annotation and the conflicting code share one commit. Copying one annotation tuple across tools does not explain the inconsistencies. Uniform tuples occur in 10.5% of inconsistent repositories, against 25.3% overall.
 
 **Contributions.** This paper makes the following contributions:
