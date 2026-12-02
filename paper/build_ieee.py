@@ -39,7 +39,9 @@ one inconsistency (95% confidence interval: 9.5&ndash;10.1%). Inconsistencies af
 repositories, and the rate remains between 9.0% and 12.6% across rule variants. Version-history
 analysis shows that 87.3% of inconsistencies exist when the annotation is first written. Only 12.7%
 result from subsequent code changes. Copying annotation tuples across tools does not explain the
-inconsistencies. We release the dataset, detector, rules, labels and scripts. These artifacts enable
+inconsistencies. On labeled tools, comparing code, descriptions and annotations together shows that the code
+diverges, not the declarations. Descriptions never contradict their annotations but omit most of the code's
+effects. We release the dataset, detector, rules, labels and scripts. These artifacts enable
 consistency checks in continuous integration and at registries."""
 
 # IEEE index terms: alphabetical, lower case except proper names
@@ -160,7 +162,7 @@ pre {{ font-size: 7.5pt; white-space: pre-wrap; }}
 <p><b class="lbl">KEYWORDS</b> {INDEX_TERMS}</p>
 </div>
 <p class="note">Draft.
-[Menna] marks the D(t), D&harr;A and RQ4 parts. The affiliation and the corresponding author are placeholders.</p>
+The corresponding author is a placeholder.</p>
 <div class="cols">
 {html_body}
 <h2>REFERENCES</h2>

@@ -5,7 +5,7 @@ Markers:
 - **[TBD]**: a number that changes after the v2 rescan, the execution oracle or the reviewed adjudication.
 - References in brackets ([MCP-Schema], [Hasan2026], ...) are listed at the end. Each was checked
   against its publisher page or the source file on 25 Nov 2026. Claims we could not check were removed.
-- **[Menna]**: her part (D(t), D↔A, RQ4).
+- RQ4 is the tri-consistency analysis; agent behavior is future work.
 - Style: American English, abbreviations defined at first use, no sentence over 20 words
   (`python paper/check_sentences.py`).
 
@@ -30,7 +30,7 @@ Annotations were introduced to indicate "whether it is read-only or destructive"
 
 Annotations are written manually and maintained alongside code that evolves. No existing mechanism verifies that the two remain consistent.
 
-This paper studies *tri-consistency*, that is, the agreement among C(t), D(t) and A(t). We examine the code–annotation dimension (C↔A) at scale. We also compare descriptions with annotations (D↔A) on a labeled development set. The effect of inconsistent tools on agents is covered in [Menna].
+This paper studies *tri-consistency*, that is, the agreement among C(t), D(t) and A(t). We examine the code–annotation dimension (C↔A) at scale. On a labeled development set, we compare all three artifacts together. The effect of inconsistent annotations on agent behavior is left to future work.
 
 ### 1.1 MCP tools
 
@@ -64,7 +64,7 @@ Three properties of these definitions shape our analysis:
 
 ### 1.3 Consequences of inconsistent annotations
 
-An annotation that overstates safety is the hazardous case. A client that trusts `readOnlyHint=true` may skip the confirmation for a tool that writes or deletes data. An agent that trusts `openWorldHint=false` may pass private data to a tool that transmits it externally. Whether agents actually rely on hints in this manner is examined in RQ4 [Menna]. Conversely, an annotation that understates safety merely causes an unnecessary prompt. An example is an explicit `readOnlyHint=false` on a read-only tool. We report both directions but focus on the former.
+An annotation that overstates safety is the hazardous case. A client that trusts `readOnlyHint=true` may skip the confirmation for a tool that writes or deletes data. An agent that trusts `openWorldHint=false` may pass private data to a tool that transmits it externally. Whether agents actually rely on hints in this manner is left to future work. Conversely, an annotation that understates safety merely causes an unnecessary prompt. An example is an explicit `readOnlyHint=false` on a read-only tool. We report both directions but focus on the former.
 
 ### 1.4 Research questions and contributions
 
@@ -72,12 +72,12 @@ An annotation that overstates safety is the hazardous case. A client that trusts
 - **RQ1 (detection).** Can code–annotation inconsistencies be detected statically, and with what accuracy? We implement a static detector for Python and TypeScript/JavaScript MCP servers. We evaluate it against human labels under frozen rules and against an execution oracle.
 - **RQ2 (prevalence).** How often do the code and the annotations of MCP tools disagree, and which hints are affected? We apply the detector to a random sample of 5,000 repositories with 33,021 annotated tools. We correct the observed rate for the detector's precision and recall.
 - **RQ3 (origin).** Are inconsistent annotations incorrect from the outset, or does the code diverge later? We trace each inconsistency through the version history. We also test whether annotation tuples are copied across a repository's tools.
-- **RQ4 (impact).** Do inconsistencies alter the behavior of LLM agents? [Menna]
+- **RQ4 (tri-consistency).** When code, description and annotations are compared together, which artifact diverges? We combine code and description labels on 39 development tools.
 
 **Findings.** Our main results are as follows:
 - RQ1: On an independent evaluation set, `readOnlyHint` violations are found with precision 1.00 and recall 0.60. The other hints had too few inconsistent cases for a reliable estimate. On the maintainers' reference servers, the detector missed no inconsistency. All 12 of its flags were false positives, from three recurring patterns.
 - RQ2: 9.8% of annotated tools exhibit at least one inconsistency (95% confidence interval (CI): 9.5–10.1%). These inconsistencies affect 23.3% of repositories. The rate remains between 9.0% and 12.6% across all rule variants.
-- D↔A: Descriptions rarely contradict the annotations, while the code often does. On the same 40 tools, `readOnlyHint=true` is contradicted by 6 handlers but by no description.
+- RQ4: Where the three artifacts disagree, the code diverges in 10 of 11 cases. Descriptions never contradict their annotations, but they omit 57% of the effects the code has.
 - RQ3: Most inconsistencies (87.3%) exist from the moment the annotation is written. Only 12.7% arise from subsequent code changes. For 1,384 of 3,001 traced inconsistencies, the annotation and the conflicting code share one commit. Copying one annotation tuple across tools does not explain the inconsistencies. Uniform tuples occur in 10.5% of inconsistent repositories, against 25.3% overall.
 
 **Contributions.** This paper makes the following contributions:
@@ -86,7 +86,8 @@ An annotation that overstates safety is the hazardous case. A client that trusts
 3. Labeling rules that operationalize the MCP hint definitions for source code. The rules were frozen before evaluation, and sensitivity analyses examine their open choices.
 4. An execution oracle that derives ground truth from sandboxed runs instead of human judgment.
 5. A version-history analysis of the origin of inconsistencies.
-6. A replication package with the dataset, pinned commits, detector, rules, labels and scripts.
+6. A three-way comparison of code, descriptions and annotations on labeled tools.
+7. A replication package with the dataset, pinned commits, detector, rules, labels and scripts.
 
 ---
 
@@ -129,7 +130,7 @@ A typical case is the `record_note` tool of one development-set server. It decla
     - whether starting a process constitutes a write (C11).
 
     Our rules (Section 5) provide one explicit resolution. The sensitivity analyses quantify how prevalence depends on these choices (10.5–13.9%).
-- *Agents (RQ4):* [Menna].
+- *Tri-consistency (RQ4):* Descriptions and annotations agree with each other, so checking one against the other finds little. Only a check against the code reveals the inconsistencies.
 
 **8.4 Limits of static checking.** Some cases require run-time information or human judgment:
 - run-time values, such as hosts from configuration or commands from input;

@@ -141,7 +141,7 @@ On the development set, the oracle executed four of the five tools. Its decision
 
 **Reference benchmark.** We also evaluate the detector on servers written by the maintainers of MCP. The benchmark contains the seven official reference servers and the FastMCP examples, at pinned commits. Their annotations come from the authors of the hint definitions themselves. Their effects are real: files, a JSON Lines store and Git repositories. Most of them run without credentials, so the oracle can execute them. The set is small, so we also verify every disagreement by reading the code.
 
-**Description labels (D↔A).** Both authors also labeled the descriptions of the 40 development tools, before the code. For each effect, a label records its polarity, scope, actor, write mode, interaction world and evidence. Agreement on affirmed effects reached a κ of 0.84. A D→A mapping mirrors M1–M3 on these labels. Only claims whose actor is the tool count. A description contradicts `readOnlyHint=true` when it affirms a write or a delete. It contradicts `destructiveHint=false` when it affirms a delete or a modifying or overwriting write. It contradicts `openWorldHint=false` when it affirms network access to an open world. Uncertain claims make the decision unresolved. The mapping completes Menna's draft with the three changes the frozen rules list.
+**Description labels (D↔A).** Both authors also labeled the descriptions of the 40 development tools, before the code. For each effect, a label records its polarity, scope, actor, write mode, interaction world and evidence. Agreement on affirmed effects reached a κ of 0.84. A D→A mapping mirrors M1–M3 on these labels. Only claims whose actor is the tool count. A description contradicts `readOnlyHint=true` when it affirms a write or a delete. It contradicts `destructiveHint=false` when it affirms a delete or a modifying or overwriting write. It contradicts `openWorldHint=false` when it affirms network access to an open world. Uncertain claims make the decision unresolved. The mapping completes our earlier draft with the three changes the frozen rules list.
 
 **Measures.** Each pair of a tool and an applicable hint is classified as *inconsistent*, *consistent* or *unresolved*. Unresolved decisions are reported separately and excluded from precision and recall. Findings routed to review are reported as a review rate, together with the share confirmed as inconsistencies.
 
@@ -236,7 +236,7 @@ Reformatting check: we blamed all 452 drift cases again, ignoring whitespace cha
 
 **Idempotence (feasibility).** We called each accepted input twice for the 15 runnable tools with an explicit `idempotentHint`. None of the seven tools declaring `idempotentHint=true` changed any state on the repeated call. The non-idempotent `append_file` appended again, so the check detects repeated effects. Absence of a change covers only the inputs tried, so it is not a proof.
 
-**D↔A.** On the 40 development tools, descriptions and code differ sharply in how often they contradict the annotations (adjudicated labels, lenient):
+**RQ4 (tri-consistency).** On the 39 development tools with code and description labels, we compare the three artifacts together. First, descriptions and code differ sharply in how often they contradict the annotations (adjudicated labels, lenient):
 
 | Hint | Code contradicts the hint (C↔A) | Description contradicts the hint (D↔A) |
 |---|---|---|
@@ -244,9 +244,30 @@ Reformatting check: we blamed all 452 drift cases again, ignoring whitespace cha
 | `destructiveHint=false` | 7 of 11 tools | 1 of 12 tools |
 | `openWorldHint=false` | 1 of 18 tools | 1 of 19 tools |
 
-Descriptions rarely contradict the annotations, while handlers often do. Developers seem to write both declarations from the same intention, and the code diverges from both. The development set is stratified toward rare effects, so these are not prevalence rates. The adjudication is LLM-proposed and unreviewed, so the figures are provisional. Agreement between the annotators on the D↔A decisions ranged from κ 0.30 to 0.64.
+Second, each pair of a tool and an applicable hint falls into one three-way pattern:
 
-**RQ4.** [Menna.]
+| Hint | Applies | Consistent | Code diverges | Description diverges | Annotation diverges | Unresolved |
+|---|---|---|---|---|---|---|
+| `readOnlyHint=true` | 22 | 12 | 5 | 0 | 0 | 5 |
+| `destructiveHint=false` | 11 | 4 | 5 | 0 | 0 | 2 |
+| `openWorldHint=false` | 18 | 17 | 0 | 0 | 1 | 0 |
+| all hints | 51 | 33 | 10 | 0 | 1 | 7 |
+
+Where the artifacts disagree, the code diverges in 10 of 11 cases. In the remaining case, code and description agree with each other against the annotation. No description contradicts its annotation while the code agrees with it.
+
+Third, descriptions disclose only part of what the code does:
+
+| Effect in the code | Tools | Described | Uncertain | Not mentioned | Denied |
+|---|---|---|---|---|---|
+| write | 20 | 10 | 3 | 7 | 0 |
+| delete | 7 | 3 | 0 | 4 | 0 |
+| execute | 2 | 1 | 0 | 1 | 0 |
+| network | 22 | 4 | 1 | 17 | 0 |
+| all effects | 51 | 18 | 4 | 29 | 0 |
+
+Descriptions state 35% of the code's effects and never mention 57%. Network access is the least disclosed (17 of 22). Two descriptions claim an execution that the code does not perform.
+
+Developers thus appear to write descriptions and annotations from the same intention, while the code diverges from both. The development set is stratified toward rare effects, so these are not prevalence rates. The adjudications are LLM-proposed and unreviewed, so the figures are provisional. Agreement between the annotators on the D↔A decisions ranged from κ 0.30 to 0.64.
 
 ---
 
