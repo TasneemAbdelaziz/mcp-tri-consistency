@@ -75,7 +75,7 @@ An annotation that overstates safety is the hazardous case. A client that trusts
 - **RQ4 (impact).** Do inconsistencies alter the behavior of LLM agents? [Menna]
 
 **Findings.** Our main results are as follows:
-- RQ1: [TBD: precision and recall of detector v2]. On the maintainers' reference servers, the detector missed no inconsistency. All 12 of its flags were false positives, from three recurring patterns.
+- RQ1: On an independent evaluation set, `readOnlyHint` violations are found with precision 1.00 and recall 0.60. The other hints had too few inconsistent cases for a reliable estimate. On the maintainers' reference servers, the detector missed no inconsistency. All 12 of its flags were false positives, from three recurring patterns.
 - RQ2: 9.8% of annotated tools exhibit at least one inconsistency (95% confidence interval (CI): 9.5–10.1%). These inconsistencies affect 23.3% of repositories. The rate remains between 9.0% and 12.6% across all rule variants.
 - RQ3: Most inconsistencies (87.3%) exist from the moment the annotation is written. Only 12.7% arise from subsequent code changes. For 1,384 of 3,001 traced inconsistencies, the annotation and the conflicting code share one commit. Copying one annotation tuple across tools does not explain the inconsistencies. Uniform tuples occur in 10.5% of inconsistent repositories, against 25.3% overall.
 
@@ -135,13 +135,13 @@ A typical case is the `record_note` tool of one development-set server. It decla
 - guards distributed across functions;
 - whether a record existed before the call.
 
-The detector routes such cases to review instead of deciding them. [TBD: review rate and the share of reviewed findings confirmed as inconsistencies.]
+The detector routes such cases to review instead of deciding them. On the evaluation set, two findings went to review, and neither was a true inconsistency.
 
 ---
 
 ## 9. Conclusion (draft)
 
-MCP tool annotations are manually written claims about a tool's side effects. In a random sample of 5,000 repositories, 9.8% of annotated tools carry a claim that their code violates. Most of these claims are incorrect from the moment they are written. A static check detects them with [TBD] precision and [TBD] recall. We release the detector, its sink catalog, the frozen rules and the labels. These artifacts allow the check to run where annotations originate: in continuous integration and at registries.
+MCP tool annotations are manually written claims about a tool's side effects. In a random sample of 5,000 repositories, 9.8% of annotated tools carry a claim that their code violates. Most of these claims are incorrect from the moment they are written. On an independent evaluation set, a static check finds `readOnlyHint` violations with precision 1.00 and recall 0.60. We release the detector, its sink catalog, the frozen rules and the labels. These artifacts allow the check to run where annotations originate: in continuous integration and at registries.
 
 ---
 

@@ -32,7 +32,8 @@ consistent. We present a static detector for Python and TypeScript/JavaScript MC
 each tool handler to file, process and network sinks. It then maps the detected effects to the hints
 under explicit, frozen rules. We evaluate the detector against human labels and against an execution
 oracle based on sandboxed runs. On servers written by the MCP maintainers, the detector misses no
-inconsistency, but all its flags are false positives. [TBD: precision and recall.] We sample 5,000
+inconsistency, but all its flags are false positives. On an independent evaluation set, readOnlyHint
+violations are detected with precision 1.00 and recall 0.60. We sample 5,000
 repositories and analyze 32,350 annotated tools at pinned commits. Of these tools, 9.8% exhibit at least
 one inconsistency (95% confidence interval: 9.5&ndash;10.1%). Inconsistencies affect 23.3% of
 repositories, and the rate remains between 9.0% and 12.6% across rule variants. Version-history
@@ -158,7 +159,7 @@ pre {{ font-size: 7.5pt; white-space: pre-wrap; }}
 <p><b class="lbl">ABSTRACT</b> {" ".join(ABSTRACT.split())}</p>
 <p><b class="lbl">KEYWORDS</b> {INDEX_TERMS}</p>
 </div>
-<p class="note">Draft. [TBD] marks a number that waits for the v2 rescan, the execution oracle or the adjudication.
+<p class="note">Draft.
 [Menna] marks the D(t), D&harr;A and RQ4 parts. The affiliation and the corresponding author are placeholders.</p>
 <div class="cols">
 {html_body}

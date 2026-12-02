@@ -1,0 +1,34 @@
+=========== data/results/scan
+detector output: data/results/scan
+tools: 20; final: 18; unresolved or not adjudicated: 2
+
+== strict (unadjusted)
+rule  applies incons. unres.  tp  fp  fn  tn  precision recall  review rev_true
+M1         11       0      2   0   2   0   7       0.00    nan       2        0
+M2          6       2      1   1   1   1   2       0.50   0.50       0        0
+M2b         6       1      2   0   1   1   2       0.00   0.00       0        0
+M3         10       5      2   4   1   1   2       0.80   0.80       0        0
+
+== lenient (exception-adjusted)
+rule  applies incons. unres.  tp  fp  fn  tn  precision recall  review rev_true
+M1         11       0      2   0   2   0   7       0.00    nan       2        0
+M2          6       2      1   0   1   2   2       0.00   0.00       0        0
+M2b         6       1      2   0   1   1   2       0.00   0.00       0        0
+M3         10       5      2   3   0   2   3       1.00   0.60       0        0
+=========== data/results/scan_v2
+detector output: data/results/scan_v2
+tools: 20; final: 18; unresolved or not adjudicated: 2
+
+== strict (unadjusted)
+rule  applies incons. unres.  tp  fp  fn  tn  precision recall  review rev_true
+M1         11       0      2   0   2   0   7       0.00    nan       2        0
+M2          6       2      1   1   1   1   2       0.50   0.50       0        0
+M2b         6       1      2   0   1   1   2       0.00   0.00       0        0
+M3         10       5      2   4   1   1   2       0.80   0.80       0        0
+
+== lenient (exception-adjusted)
+rule  applies incons. unres.  tp  fp  fn  tn  precision recall  review rev_true
+M1         11       0      2   0   2   0   7       0.00    nan       2        0
+M2          6       2      1   0   1   2   2       0.00   0.00       0        0
+M2b         6       1      2   0   1   1   2       0.00   0.00       0        0
+M3         10       5      2   3   0   2   3       1.00   0.60       0        0

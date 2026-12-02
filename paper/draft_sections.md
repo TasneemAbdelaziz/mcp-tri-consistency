@@ -121,7 +121,7 @@ The disagreements led to the clarified rules C8–C11 and to the mapping. An LLM
 - at most one tool per owner;
 - random seed 2026.
 
-The tools were labeled independently under the frozen rules. We report κ on the M1–M3 decisions [TBD], and the precision and recall of v1 and v2 [TBD].
+The first author labeled the code of each tool under the frozen rules, blind to the detector output. Two of the 20 repositories had been deleted after sampling, which leaves 18 tools. One annotator labeled this set, so it has no agreement measure.
 
 **Execution oracle.** Human labeling is expensive, and the two annotators disagreed on several effects. We therefore derive a second ground truth from execution. The oracle requires no human judgment:
 - **Sample.** We draw 120 repositories from the v1 scan, stratified by the v1 strict verdict. Half contain a flagged tool, and half contain none.
@@ -147,7 +147,17 @@ On the development set, the oracle executed four of the five tools. Its decision
 
 ## 6. Results (to fill)
 
-**RQ1.** [TBD: results on the evaluation set.]
+**RQ1.** Evaluation set (18 tools), detector v2, identical to v1 on this set:
+
+| Rule | Mode | tp | fp | fn | tn | unresolved | Precision | Recall |
+|---|---|---|---|---|---|---|---|---|
+| M3 (`readOnlyHint=true`) | lenient | 3 | 0 | 2 | 3 | 2 | 1.00 | 0.60 |
+| M3 (`readOnlyHint=true`) | strict | 4 | 1 | 1 | 2 | 2 | 0.80 | 0.80 |
+| M2 (`destructiveHint=false`) | lenient | 0 | 1 | 2 | 2 | 1 | 0.00 | 0.00 |
+| M2 (`destructiveHint=false`) | strict | 1 | 1 | 1 | 2 | 1 | 0.50 | 0.50 |
+| M1 (`openWorldHint=false`) | both | 0 | 2 | 0 | 7 | 2 | 0.00 | – |
+
+Pooled across the three hints, lenient precision is 0.50 (3 of 6 flags) and recall 0.43 (3 of 7). These figures rest on few inconsistent cases, so they are indicative rather than precise. The misses involve database writes behind service layers and persistent caches. The false alarms on `openWorldHint=false` concern hosts set by the deployer, which the annotator judged closed.
 
 Development set, detector v1 → v2:
 
@@ -206,7 +216,7 @@ Across the rule variants, the v2 rate ranges from 9.0% to 12.6%. The v2 correcti
 
 Hints written in snake case (`read_only_hint`) were invisible to v1. A rescan of the 870 sample repositories without camelCase names found 189 such tools in 16 repositories. They are included in the v2 figures.
 
-Corrected for precision and recall (provisional, development labels only): `readOnlyHint` 8.5% (5.2–14.8%), `destructiveHint` 13.9% (5.5–35.5%), `openWorldHint` 7.4% (1.4–37.4%). [TBD: evaluation-set labels.]
+We corrected the rates for precision and recall, pooling the evaluation set with the provisional development labels. The corrected rates are `readOnlyHint` 9.7% (6.7–15.5%), `destructiveHint` 15.3% (5.5–42.4%) and `openWorldHint` 2.5% (0.4–21.2%). The evaluation set alone supports only `readOnlyHint`: 11.7% (5.0–30.5%). The wide intervals reflect the small labeled sets.
 
 **RQ3.** Version history at the pinned commits, for the inconsistencies of v1 (538 repositories, 3,675 tools) and v2:
 
@@ -238,7 +248,7 @@ Reformatting check: we blamed all 452 drift cases again, ignoring whitespace cha
 **Internal validity.**
 - The detector was revised on the development set only.
 - Detectors v1 and v2 were run on identical commits.
-- The evaluation set is independent and was labeled under frozen rules.
+- The evaluation set is independent and was labeled under frozen rules. One annotator labeled it, and two of its 20 repositories had been deleted.
 - Development-set adjudication was proposed by an LLM and not reviewed. Development results are therefore provisional. The independent evaluation set does not rely on it.
 
 **Limitations of the detector.**

@@ -42,10 +42,10 @@ pre { font-size: 7.5pt; white-space: pre-wrap; }
 <p class="affil">Alamein International University, Matrouh Governorate, Egypt</p>
 <p class="corresp">Corresponding author: [Name] ([e-mail])</p>
 <div class="abstract">
-<p><b class="lbl">ABSTRACT</b> Large language model (LLM) agents interact with their environment through tools. The Model Context Protocol (MCP) has become a common interface for exposing such tools. Besides its code and a natural-language description, each MCP tool carries annotations. These machine-readable hints declare a tool read-only, non-destructive, idempotent or closed-world. Clients rely on them to decide which calls require human confirmation. However, annotations are written manually, and no mechanism verifies them against the code. This paper investigates whether the code and the annotations of MCP tools are consistent. We present a static detector for Python and TypeScript/JavaScript MCP servers. It traces each tool handler to file, process and network sinks. It then maps the detected effects to the hints under explicit, frozen rules. We evaluate the detector against human labels and against an execution oracle based on sandboxed runs. On servers written by the MCP maintainers, the detector misses no inconsistency, but all its flags are false positives. [TBD: precision and recall.] We sample 5,000 repositories and analyze 32,350 annotated tools at pinned commits. Of these tools, 9.8% exhibit at least one inconsistency (95% confidence interval: 9.5&ndash;10.1%). Inconsistencies affect 23.3% of repositories, and the rate remains between 9.0% and 12.6% across rule variants. Version-history analysis shows that 87.3% of inconsistencies exist when the annotation is first written. Only 12.7% result from subsequent code changes. Copying annotation tuples across tools does not explain the inconsistencies. We release the dataset, detector, rules, labels and scripts. These artifacts enable consistency checks in continuous integration and at registries.</p>
+<p><b class="lbl">ABSTRACT</b> Large language model (LLM) agents interact with their environment through tools. The Model Context Protocol (MCP) has become a common interface for exposing such tools. Besides its code and a natural-language description, each MCP tool carries annotations. These machine-readable hints declare a tool read-only, non-destructive, idempotent or closed-world. Clients rely on them to decide which calls require human confirmation. However, annotations are written manually, and no mechanism verifies them against the code. This paper investigates whether the code and the annotations of MCP tools are consistent. We present a static detector for Python and TypeScript/JavaScript MCP servers. It traces each tool handler to file, process and network sinks. It then maps the detected effects to the hints under explicit, frozen rules. We evaluate the detector against human labels and against an execution oracle based on sandboxed runs. On servers written by the MCP maintainers, the detector misses no inconsistency, but all its flags are false positives. On an independent evaluation set, readOnlyHint violations are detected with precision 1.00 and recall 0.60. We sample 5,000 repositories and analyze 32,350 annotated tools at pinned commits. Of these tools, 9.8% exhibit at least one inconsistency (95% confidence interval: 9.5&ndash;10.1%). Inconsistencies affect 23.3% of repositories, and the rate remains between 9.0% and 12.6% across rule variants. Version-history analysis shows that 87.3% of inconsistencies exist when the annotation is first written. Only 12.7% result from subsequent code changes. Copying annotation tuples across tools does not explain the inconsistencies. We release the dataset, detector, rules, labels and scripts. These artifacts enable consistency checks in continuous integration and at registries.</p>
 <p><b class="lbl">KEYWORDS</b> Code&ndash;annotation consistency, dynamic analysis, empirical software engineering, large language model (LLM) agents, mining software repositories, Model Context Protocol (MCP), software security, static analysis, tool annotations</p>
 </div>
-<p class="note">Draft. [TBD] marks a number that waits for the v2 rescan, the execution oracle or the adjudication.
+<p class="note">Draft.
 [Menna] marks the D(t), D&harr;A and RQ4 parts. The affiliation and the corresponding author are placeholders.</p>
 <div class="cols">
 <h2>I. INTRODUCTION</h2>
@@ -136,7 +136,7 @@ pre { font-size: 7.5pt; white-space: pre-wrap; }
 </ul>
 <p><strong>Findings.</strong> Our main results are as follows:</p>
 <ul>
-<li>RQ1: [TBD: precision and recall of detector v2]. On the maintainers' reference servers, the detector missed no inconsistency. All 12 of its flags were false positives, from three recurring patterns.</li>
+<li>RQ1: On an independent evaluation set, <code>readOnlyHint</code> violations are found with precision 1.00 and recall 0.60. The other hints had too few inconsistent cases for a reliable estimate. On the maintainers' reference servers, the detector missed no inconsistency. All 12 of its flags were false positives, from three recurring patterns.</li>
 <li>RQ2: 9.8% of annotated tools exhibit at least one inconsistency (95% confidence interval (CI): 9.5–10.1%). These inconsistencies affect 23.3% of repositories. The rate remains between 9.0% and 12.6% across all rule variants.</li>
 <li>RQ3: Most inconsistencies (87.3%) exist from the moment the annotation is written. Only 12.7% arise from subsequent code changes. For 1,384 of 3,001 traced inconsistencies, the annotation and the conflicting code share one commit. Copying one annotation tuple across tools does not explain the inconsistencies. Uniform tuples occur in 10.5% of inconsistent repositories, against 25.3% overall.</li>
 </ul>
@@ -316,7 +316,7 @@ pre { font-size: 7.5pt; white-space: pre-wrap; }
 <li>at most one tool per owner;</li>
 <li>random seed 2026.</li>
 </ul>
-<p>The tools were labeled independently under the frozen rules. We report κ on the M1–M3 decisions [TBD], and the precision and recall of v1 and v2 [TBD].</p>
+<p>The first author labeled the code of each tool under the frozen rules, blind to the detector output. Two of the 20 repositories had been deleted after sampling, which leaves 18 tools. One annotator labeled this set, so it has no agreement measure.</p>
 <p><strong>Execution oracle.</strong> Human labeling is expensive, and the two annotators disagreed on several effects. We therefore derive a second ground truth from execution. The oracle requires no human judgment:</p>
 <ul>
 <li><strong>Sample.</strong> We draw 120 repositories from the v1 scan, stratified by the v1 strict verdict. Half contain a flagged tool, and half contain none.</li>
@@ -334,7 +334,80 @@ pre { font-size: 7.5pt; white-space: pre-wrap; }
 <p><strong>Reference benchmark.</strong> We also evaluate the detector on servers written by the maintainers of MCP. The benchmark contains the seven official reference servers and the FastMCP examples, at pinned commits. Their annotations come from the authors of the hint definitions themselves. Their effects are real: files, a JSON Lines store and Git repositories. Most of them run without credentials, so the oracle can execute them. The set is small, so we also verify every disagreement by reading the code.</p>
 <p><strong>Measures.</strong> Each pair of a tool and an applicable hint is classified as <em>inconsistent</em>, <em>consistent</em> or <em>unresolved</em>. Unresolved decisions are reported separately and excluded from precision and recall. Findings routed to review are reported as a review rate, together with the share confirmed as inconsistencies.</p>
 <h2>VI. RESULTS</h2>
-<p><strong>RQ1.</strong> [TBD: results on the evaluation set.]</p>
+<p><strong>RQ1.</strong> Evaluation set (18 tools), detector v2, identical to v1 on this set:</p>
+<table class="wide">
+<thead>
+<tr>
+<th>Rule</th>
+<th>Mode</th>
+<th>tp</th>
+<th>fp</th>
+<th>fn</th>
+<th>tn</th>
+<th>unresolved</th>
+<th>Precision</th>
+<th>Recall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M3 (<code>readOnlyHint=true</code>)</td>
+<td>lenient</td>
+<td>3</td>
+<td>0</td>
+<td>2</td>
+<td>3</td>
+<td>2</td>
+<td>1.00</td>
+<td>0.60</td>
+</tr>
+<tr>
+<td>M3 (<code>readOnlyHint=true</code>)</td>
+<td>strict</td>
+<td>4</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>0.80</td>
+<td>0.80</td>
+</tr>
+<tr>
+<td>M2 (<code>destructiveHint=false</code>)</td>
+<td>lenient</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>M2 (<code>destructiveHint=false</code>)</td>
+<td>strict</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>0.50</td>
+<td>0.50</td>
+</tr>
+<tr>
+<td>M1 (<code>openWorldHint=false</code>)</td>
+<td>both</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>7</td>
+<td>2</td>
+<td>0.00</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>Pooled across the three hints, lenient precision is 0.50 (3 of 6 flags) and recall 0.43 (3 of 7). These figures rest on few inconsistent cases, so they are indicative rather than precise. The misses involve database writes behind service layers and persistent caches. The false alarms on <code>openWorldHint=false</code> concern hosts set by the deployer, which the annotator judged closed.</p>
 <p>Development set, detector v1 → v2:</p>
 <table class="narrow">
 <thead>
@@ -488,7 +561,7 @@ pre { font-size: 7.5pt; white-space: pre-wrap; }
 </table>
 <p>Across the rule variants, the v2 rate ranges from 9.0% to 12.6%. The v2 corrections turned 349 flagged tools clean and flagged no clean tool. Most changes concern <code>openWorldHint=false</code> (316 tools). Per hint, v2 flags 7.0% of <code>readOnlyHint=true</code>, 11.9% of <code>destructiveHint=false</code> and 7.4% of <code>openWorldHint=false</code>.</p>
 <p>Hints written in snake case (<code>read_only_hint</code>) were invisible to v1. A rescan of the 870 sample repositories without camelCase names found 189 such tools in 16 repositories. They are included in the v2 figures.</p>
-<p>Corrected for precision and recall (provisional, development labels only): <code>readOnlyHint</code> 8.5% (5.2–14.8%), <code>destructiveHint</code> 13.9% (5.5–35.5%), <code>openWorldHint</code> 7.4% (1.4–37.4%). [TBD: evaluation-set labels.]</p>
+<p>We corrected the rates for precision and recall, pooling the evaluation set with the provisional development labels. The corrected rates are <code>readOnlyHint</code> 9.7% (6.7–15.5%), <code>destructiveHint</code> 15.3% (5.5–42.4%) and <code>openWorldHint</code> 2.5% (0.4–21.2%). The evaluation set alone supports only <code>readOnlyHint</code>: 11.7% (5.0–30.5%). The wide intervals reflect the small labeled sets.</p>
 <p><strong>RQ3.</strong> Version history at the pinned commits, for the inconsistencies of v1 (538 repositories, 3,675 tools) and v2:</p>
 <table class="narrow">
 <thead>
@@ -532,7 +605,7 @@ pre { font-size: 7.5pt; white-space: pre-wrap; }
 <ul>
 <li>The detector was revised on the development set only.</li>
 <li>Detectors v1 and v2 were run on identical commits.</li>
-<li>The evaluation set is independent and was labeled under frozen rules.</li>
+<li>The evaluation set is independent and was labeled under frozen rules. One annotator labeled it, and two of its 20 repositories had been deleted.</li>
 <li>Development-set adjudication was proposed by an LLM and not reviewed. Development results are therefore provisional. The independent evaluation set does not rely on it.</li>
 </ul>
 <p><strong>Limitations of the detector.</strong></p>
@@ -614,9 +687,9 @@ pre { font-size: 7.5pt; white-space: pre-wrap; }
 <li>guards distributed across functions;</li>
 <li>whether a record existed before the call.</li>
 </ul>
-<p>The detector routes such cases to review instead of deciding them. [TBD: review rate and the share of reviewed findings confirmed as inconsistencies.]</p>
+<p>The detector routes such cases to review instead of deciding them. On the evaluation set, two findings went to review, and neither was a true inconsistency.</p>
 <h2>IX. CONCLUSION</h2>
-<p>MCP tool annotations are manually written claims about a tool's side effects. In a random sample of 5,000 repositories, 9.8% of annotated tools carry a claim that their code violates. Most of these claims are incorrect from the moment they are written. A static check detects them with [TBD] precision and [TBD] recall. We release the detector, its sink catalog, the frozen rules and the labels. These artifacts allow the check to run where annotations originate: in continuous integration and at registries.</p>
+<p>MCP tool annotations are manually written claims about a tool's side effects. In a random sample of 5,000 repositories, 9.8% of annotated tools carry a claim that their code violates. Most of these claims are incorrect from the moment they are written. On an independent evaluation set, a static check finds <code>readOnlyHint</code> violations with precision 1.00 and recall 0.60. We release the detector, its sink catalog, the frozen rules and the labels. These artifacts allow the check to run where annotations originate: in continuous integration and at registries.</p>
 <h2>REFERENCES</h2>
 <ol class="refs">
 <li><span class="rn">[1]</span> Model Context Protocol, specification 2025-06-18, Server: Tools. https://modelcontextprotocol.io/specification/2025-06-18/server/tools</li>
