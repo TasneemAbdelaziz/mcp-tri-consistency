@@ -1,7 +1,9 @@
 # MCP Tri-Consistency
 
 Code, descriptions and annotations of MCP tools: when do they disagree, and
-does it matter? Research code for the paper by Tasneem AbdElaziz and Menna Samy (AIU).
+does it matter? Research code for the paper by Tasneem AbdElaziz, Menna Samy and
+Mohammed Elkholy (Alamein International University). To reproduce the paper's results,
+see [REPLICATION.md](REPLICATION.md).
 
 - **C(t)** what the code does (static analysis, `detector/`)
 - **D(t)** what the description says (LLM extraction)
@@ -29,7 +31,9 @@ See `data/README.md` for where each data file comes from.
 ```
 scripts/     data collection
 detector/    sinks catalog, Python and TypeScript analyzers
-labeling/    ground-truth guide and labels
+labeling/    labeling rules (frozen v1.0) and labels
+oracle/      execution oracle (Docker sandbox)
+paper/       paper sources and builds
 data/        raw and processed data
 repos/       cloned server repos (not committed)
 ```
