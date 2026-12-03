@@ -119,6 +119,7 @@ class Repo:
         self.modules = {}    # module name -> info dict
         self.functions = {}  # qualified name -> (FunctionDef, module name, class name)
         self.by_suffix = {}  # dotted suffix -> module name (for absolute imports in src/ layouts)
+        self.classes = set()  # qualified names of module-level classes
         for path in files:
             rel = path.relative_to(self.root)
             try:
@@ -136,6 +137,7 @@ class Repo:
                 if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                     self.functions[f"{name}.{node.name}"] = (node, name, None)
                 elif isinstance(node, ast.ClassDef):
+                    self.classes.add(f"{name}.{node.name}")
                     for item in node.body:
                         if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)):
                             self.functions[f"{name}.{node.name}.{item.name}"] = (item, name, node.name)
@@ -242,6 +244,8 @@ class Context:
             if n == "self" and self.cls:
                 return f"{self.module}.{self.cls}"
             if f"{self.module}.{n}" in self.repo.functions:
+                return f"{self.module}.{n}"
+            if f"{self.module}.{n}" in self.repo.classes:  # a class of this module (v3): x = C(); x.m()
                 return f"{self.module}.{n}"
             if n in self.info["imports"]:
                 return self.info["imports"][n]

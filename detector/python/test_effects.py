@@ -369,3 +369,32 @@ def test_r6_checkout_branch_vs_force(tmp_path):
     ''')
     assert tools["switch"]["inconsistencies"] == []
     assert {v["rule"] for v in tools["restore"]["inconsistencies"]} == {"nondestructive_but_delete"}
+
+
+def test_method_of_same_module_class(tmp_path):
+    # found by mutation testing: methods of classes defined in the handler's module were not followed
+    tools = analyze(tmp_path, '''
+        import os
+        from mcp.server.fastmcp import FastMCP
+        mcp = FastMCP("x")
+
+        class Store:
+            def save(self):
+                os.remove("notes.txt")
+
+        @mcp.tool(annotations={"readOnlyHint": True})
+        def via_var():
+            s = Store()
+            s.save()
+
+        @mcp.tool(annotations={"readOnlyHint": True})
+        def chained():
+            Store().save()
+
+        @mcp.tool(annotations={"readOnlyHint": True})
+        def model_only():
+            return Store()
+    ''')
+    assert "readOnly_but_delete" in rules(tools["via_var"])
+    assert "readOnly_but_delete" in rules(tools["chained"])
+    assert tools["model_only"]["inconsistencies"] == []

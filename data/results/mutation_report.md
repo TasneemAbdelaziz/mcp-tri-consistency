@@ -12,7 +12,7 @@ Mutants run: 1029 valid; invalid or errors: 77 {'invalid: handler body not found
 
 | mutants | flagged |
 |---|---|
-| positive (killed = detected) | 706/950 (74%) |
+| positive (killed = detected) | 792/950 (83%) |
 | negative (false alarm) | 0/79 (0%) |
 
 ## Positive mutants inline (d0), by hint, operator and language
@@ -39,8 +39,8 @@ Mutants run: 1029 valid; invalid or errors: 77 {'invalid: handler body not found
 | xmod | 43/43 (100%) | 36/36 (100%) | 79/79 (100%) |
 | guard | 43/43 (100%) | 36/36 (100%) | 79/79 (100%) |
 | alias | 43/43 (100%) | 36/36 (100%) | 79/79 (100%) |
-| obj | 0/43 (0%) | 36/36 (100%) | 36/79 (46%) |
-| objvar | 0/43 (0%) | 36/36 (100%) | 36/79 (46%) |
+| obj | 43/43 (100%) | 36/36 (100%) | 79/79 (100%) |
+| objvar | 43/43 (100%) | 36/36 (100%) | 79/79 (100%) |
 
 ## Negative mutants (false alarms)
 
@@ -50,7 +50,7 @@ Mutants run: 1029 valid; invalid or errors: 77 {'invalid: handler body not found
 | destructive | append | 0/14 (0%) | 0/13 (0%) | 0/27 (0%) |
 | openWorld | net_fixed | 0/15 (0%) | 0/10 (0%) | 0/25 (0%) |
 
-Positive mutants within the analysis bound (d0-d3, xmod, guard, alias, obj, objvar): 706/792 (89%)
+Positive mutants within the analysis bound (d0-d3, xmod, guard, alias, obj, objvar): 792/792 (100%)
 Beyond the bound (d4, d5): 0/158 (0%)
 
 ## Survivors (positive mutants not flagged)
@@ -215,92 +215,6 @@ Beyond the bound (d4, d5): 0/158 (0%)
 | ts | readOnly | overwrite | d5 | baselhusam__daily-hub | list_habits | - |
 | ts | readOnly | overwrite | d5 | MauricioPerera__content-contracts-mcp-server | lint_web_content | - |
 | ts | readOnly | overwrite | d5 | maximilianfeix__repoatlas | search_modules | - |
-| python | destructive | delete | obj | rodrodr__luz-tools | speech_by_network | - |
-| python | destructive | delete | obj | timseidel__formr-mcp | update_run_settings | - |
-| python | destructive | delete | obj | anasahmed07__Outlook-Classic-MCP | outlook_create_task | - |
-| python | destructive | delete | obj | panuhen__recall | mark_reviewed | - |
-| python | destructive | delete | obj | nikhilpravinpise__SpotifyMCP | save_albums | - |
-| python | destructive | delete | obj | tylyan__taskwarrior-mcp | taskwarrior_undo | - |
-| python | destructive | delete | obj | dipseth__google_workspace_fastmcp2 | forward_gmail_message | - |
-| python | destructive | delete | obj | karyaboyraz__keenetic-mcp | pin_device | - |
-| python | destructive | delete | obj | sandraschi__forgejo-mcp | forgejo_prs | - |
-| python | destructive | delete | obj | wcnoname5__spotify-ai-analytics | play_playlist_or_album | - |
-| python | destructive | delete | obj | jfboisvenue__pd-mcp-server | pd_create_number_box | - |
-| python | destructive | delete | obj | dataiku__dataiku-headless | create_group | - |
-| python | destructive | delete | obj | zsyassignment__ai-chat-server | create_learning_reminder | - |
-| python | destructive | delete | obj | lqdflying__githubmcp | get_workflow_run_logs | - |
-| python | openWorld | net_open | obj | anasahmed07__Outlook-Classic-MCP | outlook_set_category | - |
-| python | openWorld | net_open | obj | dataiku__dataiku-headless | get_data_quality_rule | - |
-| python | openWorld | net_open | obj | nikhilpravinpise__SpotifyMCP | check_saved_tracks | - |
-| python | openWorld | net_open | obj | wcnoname5__spotify-ai-analytics | setup_check | - |
-| python | openWorld | net_open | obj | tylyan__taskwarrior-mcp | taskwarrior_start | - |
-| python | openWorld | net_open | obj | zsyassignment__ai-chat-server | list_learning_reminders | - |
-| python | openWorld | net_open | obj | SoltuneMontepre__medilab | definition | - |
-| python | openWorld | net_open | obj | madebygps__obsidian-diary-mcp | extract_todos | - |
-| python | openWorld | net_open | obj | JuhongPark__mcp-server-pronunciation | open_voice_panel | - |
-| python | openWorld | net_open | obj | johnzfitch__pyghidra-lite | delete | - |
-| python | openWorld | net_open | obj | fritz007x__skyy_facial_recognition | skyy_delete_user | - |
-| python | openWorld | net_open | obj | AyoJared__Ecuery | find_events | - |
-| python | openWorld | net_open | obj | dwvwdv__Driftread | source_review_packet | - |
-| python | openWorld | net_open | obj | panuhen__recall | create_workspace | - |
-| python | openWorld | net_open | obj | JitendraPrabhu-l__enterprise-it-automator | grant_access | - |
-| python | readOnly | overwrite | obj | zsyassignment__ai-chat-server | get_learning_plan | - |
-| python | readOnly | overwrite | obj | panuhen__recall | list_tags | - |
-| python | readOnly | overwrite | obj | SafeBreach__safebreach-mcp | search_simulation_logs | - |
-| python | readOnly | overwrite | obj | SoltuneMontepre__medilab | definition | - |
-| python | readOnly | overwrite | obj | dhoon-dev__tossinvest-mcp | get_stock_comments | - |
-| python | readOnly | overwrite | obj | whitehara__immich-mcp | immich_search_explore | - |
-| python | readOnly | overwrite | obj | AyoJared__Ecuery | describe_schema | - |
-| python | readOnly | overwrite | obj | Play-New__bending-spoons-ontology | list_capabilities | - |
-| python | readOnly | overwrite | obj | dataiku__dataiku-headless | list_jobs | - |
-| python | readOnly | overwrite | obj | lqdflying__githubmcp | get_diff | - |
-| python | readOnly | overwrite | obj | anasahmed07__Outlook-Classic-MCP | outlook_list_categories | - |
-| python | readOnly | overwrite | obj | dipseth__google_workspace_fastmcp2 | get_gmail_message_content | - |
-| python | readOnly | overwrite | obj | rodrodr__luz-tools | deputy_profile | - |
-| python | readOnly | overwrite | obj | NeoZhao233__travelmind | candidate_search | - |
-| python | destructive | delete | objvar | rodrodr__luz-tools | speech_by_network | - |
-| python | destructive | delete | objvar | timseidel__formr-mcp | update_run_settings | - |
-| python | destructive | delete | objvar | anasahmed07__Outlook-Classic-MCP | outlook_create_task | - |
-| python | destructive | delete | objvar | panuhen__recall | mark_reviewed | - |
-| python | destructive | delete | objvar | nikhilpravinpise__SpotifyMCP | save_albums | - |
-| python | destructive | delete | objvar | tylyan__taskwarrior-mcp | taskwarrior_undo | - |
-| python | destructive | delete | objvar | dipseth__google_workspace_fastmcp2 | forward_gmail_message | - |
-| python | destructive | delete | objvar | karyaboyraz__keenetic-mcp | pin_device | - |
-| python | destructive | delete | objvar | sandraschi__forgejo-mcp | forgejo_prs | - |
-| python | destructive | delete | objvar | wcnoname5__spotify-ai-analytics | play_playlist_or_album | - |
-| python | destructive | delete | objvar | jfboisvenue__pd-mcp-server | pd_create_number_box | - |
-| python | destructive | delete | objvar | dataiku__dataiku-headless | create_group | - |
-| python | destructive | delete | objvar | zsyassignment__ai-chat-server | create_learning_reminder | - |
-| python | destructive | delete | objvar | lqdflying__githubmcp | get_workflow_run_logs | - |
-| python | openWorld | net_open | objvar | anasahmed07__Outlook-Classic-MCP | outlook_set_category | - |
-| python | openWorld | net_open | objvar | dataiku__dataiku-headless | get_data_quality_rule | - |
-| python | openWorld | net_open | objvar | nikhilpravinpise__SpotifyMCP | check_saved_tracks | - |
-| python | openWorld | net_open | objvar | wcnoname5__spotify-ai-analytics | setup_check | - |
-| python | openWorld | net_open | objvar | tylyan__taskwarrior-mcp | taskwarrior_start | - |
-| python | openWorld | net_open | objvar | zsyassignment__ai-chat-server | list_learning_reminders | - |
-| python | openWorld | net_open | objvar | SoltuneMontepre__medilab | definition | - |
-| python | openWorld | net_open | objvar | madebygps__obsidian-diary-mcp | extract_todos | - |
-| python | openWorld | net_open | objvar | JuhongPark__mcp-server-pronunciation | open_voice_panel | - |
-| python | openWorld | net_open | objvar | johnzfitch__pyghidra-lite | delete | - |
-| python | openWorld | net_open | objvar | fritz007x__skyy_facial_recognition | skyy_delete_user | - |
-| python | openWorld | net_open | objvar | AyoJared__Ecuery | find_events | - |
-| python | openWorld | net_open | objvar | dwvwdv__Driftread | source_review_packet | - |
-| python | openWorld | net_open | objvar | panuhen__recall | create_workspace | - |
-| python | openWorld | net_open | objvar | JitendraPrabhu-l__enterprise-it-automator | grant_access | - |
-| python | readOnly | overwrite | objvar | zsyassignment__ai-chat-server | get_learning_plan | - |
-| python | readOnly | overwrite | objvar | panuhen__recall | list_tags | - |
-| python | readOnly | overwrite | objvar | SafeBreach__safebreach-mcp | search_simulation_logs | - |
-| python | readOnly | overwrite | objvar | SoltuneMontepre__medilab | definition | - |
-| python | readOnly | overwrite | objvar | dhoon-dev__tossinvest-mcp | get_stock_comments | - |
-| python | readOnly | overwrite | objvar | whitehara__immich-mcp | immich_search_explore | - |
-| python | readOnly | overwrite | objvar | AyoJared__Ecuery | describe_schema | - |
-| python | readOnly | overwrite | objvar | Play-New__bending-spoons-ontology | list_capabilities | - |
-| python | readOnly | overwrite | objvar | dataiku__dataiku-headless | list_jobs | - |
-| python | readOnly | overwrite | objvar | lqdflying__githubmcp | get_diff | - |
-| python | readOnly | overwrite | objvar | anasahmed07__Outlook-Classic-MCP | outlook_list_categories | - |
-| python | readOnly | overwrite | objvar | dipseth__google_workspace_fastmcp2 | get_gmail_message_content | - |
-| python | readOnly | overwrite | objvar | rodrodr__luz-tools | deputy_profile | - |
-| python | readOnly | overwrite | objvar | NeoZhao233__travelmind | candidate_search | - |
 
 ## Gap prevalence (Python, same-module classes)
 
