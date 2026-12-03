@@ -31,7 +31,8 @@ against the code. This paper investigates whether the code and the annotations o
 consistent. We present a static detector for Python and TypeScript/JavaScript MCP servers. It traces
 each tool handler to file, process and network sinks. It then maps the detected effects to the hints
 under explicit, frozen rules. We evaluate the detector against human labels and against an execution
-oracle based on sandboxed runs. On servers written by the MCP maintainers, the detector misses no
+oracle based on sandboxed runs. Mutation testing with 1,029 injected effects needs no human labels.
+Within the call depth, it finds 89% of contradicting effects and raises no false alarm. On servers written by the MCP maintainers, the detector misses no
 inconsistency, but all its flags are false positives. On an independent evaluation set, readOnlyHint
 violations are detected with precision 1.00 and recall 0.60. We sample 5,000
 repositories and analyze 32,350 annotated tools at pinned commits. Of these tools, 9.8% exhibit at least

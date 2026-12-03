@@ -34,6 +34,11 @@ CHECKS = [
     ("11.7% (5.0–30.5%)", "data/results/rq2_corrected_round2.md", "11.7% | 5.0-30.5%"),
     ("| all hints | 51 | 33 | 10 | 0 | 1 | 7 |", "data/results/rq_tri_40.md", "| all hints | 51 | 33 | 10 | 0 | 1 | 7 |"),
     ("| all effects | 51 | 18 | 4 | 29 | 0 |", "data/results/rq_tri_40.md", "| all effects | 51 | 18 | 4 | 29 | 0 |"),
+    ("706 of 792 positive mutants (89%)", "data/results/mutation_report.md", "706/792 (89%)"),
+    ("| negative mutants (false alarms) | 0 of 43 | 0 of 36 |", "data/results/mutation_report.md", "| negative (false alarm) | 0/79 (0%) |"),
+    ("1,029 valid mutants, 77 discarded", "data/results/mutation_report.md", "Mutants run: 1029 valid; invalid or errors: 77"),
+    ("| behind four or five helpers | 0 of 86 | 0 of 72 |", "data/results/mutation_report.md", "Beyond the bound (d4, d5): 0/158 (0%)"),
+    ("8 of 958 annotated Python handlers (0.8%)", "data/results/mutation_report.md", "958; handler instantiates a same-module class: 8 (0.8%)"),
 ]
 bad = 0
 for in_paper, src, in_src in CHECKS:

@@ -141,6 +141,8 @@ On the development set, the oracle executed four of the five tools. Its decision
 
 **Reference benchmark.** We also evaluate the detector on servers written by the maintainers of MCP. The benchmark contains the seven official reference servers and the FastMCP examples, at pinned commits. Their annotations come from the authors of the hint definitions themselves. Their effects are real: files, a JSON Lines store and Git repositories. Most of them run without credentials, so the oracle can execute them. The set is small, so we also verify every disagreement by reading the code.
 
+**Mutation testing.** Labels are costly, and few real servers run. Mutation testing measures recall without either. A mutant injects one known effect into the handler of a real annotated tool. The hosts come from the 133 repositories retrieved for the oracle, at their pinned commits. A host must set the hint and have no finding for it before mutation. We draw up to 15 hosts per hint and language, at most one per repository. Positive mutants contradict the hint. They append to, overwrite or delete a file, or query an open web-search API. Negative mutants respect the hint. They read a file, append under `destructiveHint=false`, or call one fixed host. For one positive operator per hint, we also vary the placement. The effect sits inline, behind one to five helper functions, in a new module, or inside a condition. It is also reached through an aliased import, or through a method of a class in the same module. A mutant is killed when the lenient rules flag the expected inconsistency. Mutants whose handler body could not be located are discarded.
+
 **Description labels (D↔A).** Both authors also labeled the descriptions of the 40 development tools, before the code. For each effect, a label records its polarity, scope, actor, write mode, interaction world and evidence. Agreement on affirmed effects reached a κ of 0.84. A D→A mapping mirrors M1–M3 on these labels. Only claims whose actor is the tool count. A description contradicts `readOnlyHint=true` when it affirms a write or a delete. It contradicts `destructiveHint=false` when it affirms a delete or a modifying or overwriting write. It contradicts `openWorldHint=false` when it affirms network access to an open world. Uncertain claims make the decision unresolved. The mapping completes our earlier draft with the three changes the frozen rules list.
 
 **Measures.** Each pair of a tool and an applicable hint is classified as *inconsistent*, *consistent* or *unresolved*. Unresolved decisions are reported separately and excluded from precision and recall. Findings routed to review are reported as a review rate, together with the share confirmed as inconsistencies.
@@ -193,6 +195,21 @@ Reference benchmark (78 annotated tools in eight servers; 25 executed with accep
 
 The oracle confirmed the maintainers' hints in every decided case. The detector flagged 12 of the 78 tools. Under the lenient rules, all 12 flags are false positives. Execution confirmed four of them, and reading the code confirmed the other eight. The seven unresolved Git tools write only behind a guard that read-only calls never satisfy.
 
+Mutation testing (79 hosts in 51 repositories; 1,029 valid mutants, 77 discarded), mutants flagged:
+
+| Mutant | Python | TS/JS |
+|---|---|---|
+| inline, all positive operators | 85 of 85 | 75 of 75 |
+| behind one to three helpers | 129 of 129 | 108 of 108 |
+| behind four or five helpers | 0 of 86 | 0 of 72 |
+| helper in a new module | 43 of 43 | 36 of 36 |
+| inside a condition | 43 of 43 | 36 of 36 |
+| through an aliased import | 43 of 43 | 36 of 36 |
+| method of a same-module class | 0 of 86 | 72 of 72 |
+| negative mutants (false alarms) | 0 of 43 | 0 of 36 |
+
+Within the call depth, the detector killed 706 of 792 positive mutants (89%). All 86 survivors are Python methods of classes defined in the handler's own module. The Python analysis resolves constructor types only for imported classes. In the oracle repositories, 8 of 958 annotated Python handlers (0.8%) instantiate such a class. The gap therefore barely affects the prevalence estimate. Effects behind four or more helpers are missed by design, since the analysis stops at depth 3. No negative mutant was flagged. Injected effects use plain, catalogued calls, so these rates are an upper bound for real code.
+
 **Error analysis.** The detector errors on the development set and the reference benchmark have few causes:
 
 | Cause | Example | Direction |
@@ -202,8 +219,9 @@ The oracle confirmed the maintainers' hints in every decided case. The detector 
 | Whole-file rewrite that only adds records | the memory server rewrites its store to add entities | false positive |
 | Atomic replace through a temporary file | a note is written to a temporary file, then renamed over the original | false negative |
 | Sink missing from the catalog | an SQLite `PRAGMA` that changes persistent settings | false negative |
+| Method of a same-module class (Python, mutation testing) | `store = Store(); store.save()` | false negative |
 
-The first three require knowledge of call arguments, file flags or record semantics. A flow-insensitive analysis cannot see them. The last two are catalog gaps that a later version can close.
+The first three require knowledge of call arguments, file flags or record semantics. A flow-insensitive analysis cannot see them. The fourth and fifth are catalog gaps that a later version can close. The last is a resolution gap, equally fixable.
 
 **RQ2.** Detector v1 and v2 on the same pinned commits:
 
@@ -276,7 +294,7 @@ Developers thus appear to write descriptions and annotations from the same inten
 **Construct validity.**
 - The labels follow rules derived from the MCP specification, refined on a development set and then frozen.
 - Agreement is reported before adjudication.
-- Decisions with defensible alternatives are examined through sensitivity analyses. These cover the exceptions (strict mode), modifying-as-destructive (M2b), configured hosts as open, and execution-only effects. They also cover writes guarded by existence checks, which are prone to time-of-check to time-of-use (TOCTOU) races. The RQ2 conclusion holds across all variants (10.5–13.9%).
+- Decisions with defensible alternatives are examined through sensitivity analyses. These cover the exceptions (strict mode), modifying-as-destructive (M2b), configured hosts as open, and execution-only effects. They also cover writes guarded by existence checks, which are prone to time-of-check to time-of-use (TOCTOU) races. The RQ2 conclusion holds across all variants (9.0–12.6%).
 
 **Internal validity.**
 - The detector was revised on the development set only.

@@ -69,20 +69,20 @@ An annotation that overstates safety is the hazardous case. A client that trusts
 ### 1.4 Research questions and contributions
 
 **Research questions.** We address four research questions (RQs):
-- **RQ1 (detection).** Can code–annotation inconsistencies be detected statically, and with what accuracy? We implement a static detector for Python and TypeScript/JavaScript MCP servers. We evaluate it against human labels under frozen rules and against an execution oracle.
+- **RQ1 (detection).** Can code–annotation inconsistencies be detected statically, and with what accuracy? We implement a static detector for Python and TypeScript/JavaScript MCP servers. We evaluate it against human labels under frozen rules, against an execution oracle and through mutation testing.
 - **RQ2 (prevalence).** How often do the code and the annotations of MCP tools disagree, and which hints are affected? We apply the detector to a random sample of 5,000 repositories with 33,021 annotated tools. We correct the observed rate for the detector's precision and recall.
 - **RQ3 (origin).** Are inconsistent annotations incorrect from the outset, or does the code diverge later? We trace each inconsistency through the version history. We also test whether annotation tuples are copied across a repository's tools.
 - **RQ4 (tri-consistency).** When code, description and annotations are compared together, which artifact diverges? We combine code and description labels on 39 development tools.
 
 **Findings.** Our main results are as follows:
-- RQ1: On an independent evaluation set, `readOnlyHint` violations are found with precision 1.00 and recall 0.60. The other hints had too few inconsistent cases for a reliable estimate. On the maintainers' reference servers, the detector missed no inconsistency. All 12 of its flags were false positives, from three recurring patterns.
+- RQ1: On an independent evaluation set, `readOnlyHint` violations are found with precision 1.00 and recall 0.60. The other hints had too few inconsistent cases for a reliable estimate. On the maintainers' reference servers, the detector missed no inconsistency. All 12 of its flags were false positives, from three recurring patterns. In mutation testing, every injected effect within the call depth was found, except Python methods of same-module classes. No mutant that respects its hint was flagged.
 - RQ2: 9.8% of annotated tools exhibit at least one inconsistency (95% confidence interval (CI): 9.5–10.1%). These inconsistencies affect 23.3% of repositories. The rate remains between 9.0% and 12.6% across all rule variants.
 - RQ4: Where the three artifacts disagree, the code diverges in 10 of 11 cases. Descriptions never contradict their annotations, but they omit 57% of the effects the code has.
 - RQ3: Most inconsistencies (87.3%) exist from the moment the annotation is written. Only 12.7% arise from subsequent code changes. For 1,384 of 3,001 traced inconsistencies, the annotation and the conflicting code share one commit. Copying one annotation tuple across tools does not explain the inconsistencies. Uniform tuples occur in 10.5% of inconsistent repositories, against 25.3% overall.
 
 **Contributions.** This paper makes the following contributions:
 1. The first large-scale measurement of code–annotation consistency in MCP servers, based on 5,000 randomly sampled repositories.
-2. A static detector of MCP tool side effects with a public sink catalog. It is evaluated on independent labels and an execution oracle.
+2. A static detector of MCP tool side effects with a public sink catalog. It is evaluated on independent labels, an execution oracle and mutation testing.
 3. Labeling rules that operationalize the MCP hint definitions for source code. The rules were frozen before evaluation, and sensitivity analyses examine their open choices.
 4. An execution oracle that derives ground truth from sandboxed runs instead of human judgment.
 5. A version-history analysis of the origin of inconsistencies.
@@ -129,7 +129,7 @@ A typical case is the `record_note` tool of one development-set server. It decla
     - whether a configured host belongs to an open world (C1a/C1b);
     - whether starting a process constitutes a write (C11).
 
-    Our rules (Section 5) provide one explicit resolution. The sensitivity analyses quantify how prevalence depends on these choices (10.5–13.9%).
+    Our rules (Section 5) provide one explicit resolution. The sensitivity analyses quantify how prevalence depends on these choices (9.0–12.6%).
 - *Tri-consistency (RQ4):* Descriptions and annotations agree with each other, so checking one against the other finds little. Only a check against the code reveals the inconsistencies.
 
 **8.4 Limits of static checking.** Some cases require run-time information or human judgment:
