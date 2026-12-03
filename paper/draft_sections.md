@@ -208,7 +208,7 @@ Mutation testing (79 hosts in 51 repositories; 1,029 valid mutants, 77 discarded
 | method of a same-module class | 0 of 86 | 72 of 72 |
 | negative mutants (false alarms) | 0 of 43 | 0 of 36 |
 
-Within the call depth, the detector killed 706 of 792 positive mutants (89%). All 86 survivors are Python methods of classes defined in the handler's own module. The Python analysis resolves constructor types only for imported classes. In the oracle repositories, 8 of 958 annotated Python handlers (0.8%) instantiate such a class. The gap therefore barely affects the prevalence estimate. Effects behind four or more helpers are missed by design, since the analysis stops at depth 3. No negative mutant was flagged. Injected effects use plain, catalogued calls, so these rates are an upper bound for real code.
+Within the call depth, the detector killed 706 of 792 positive mutants (89%). All 86 survivors are Python methods of classes defined in the handler's own module. The Python analysis resolves constructor types only for imported classes. In the oracle repositories, 8 of 958 annotated Python handlers (0.8%) instantiate such a class. We read all eight classes. They are data models, exceptions or in-memory records, and none has an effect. The gap thus hid no real effect in this sample. Effects behind four or more helpers are missed by design, since the analysis stops at depth 3. No negative mutant was flagged. Injected effects use plain, catalogued calls, so these rates are an upper bound for real code.
 
 **Error analysis.** The detector errors on the development set and the reference benchmark have few causes:
 

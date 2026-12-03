@@ -39,6 +39,7 @@ CHECKS = [
     ("1,029 valid mutants, 77 discarded", "data/results/mutation_report.md", "Mutants run: 1029 valid; invalid or errors: 77"),
     ("| behind four or five helpers | 0 of 86 | 0 of 72 |", "data/results/mutation_report.md", "Beyond the bound (d4, d5): 0/158 (0%)"),
     ("8 of 958 annotated Python handlers (0.8%)", "data/results/mutation_report.md", "958; handler instantiates a same-module class: 8 (0.8%)"),
+    ("none has an effect", "data/results/mutation_gap_review.md", "Result: 0 of 8 handlers have an effect hidden behind the gap."),
 ]
 bad = 0
 for in_paper, src, in_src in CHECKS:

@@ -545,7 +545,7 @@ The corresponding author is a placeholder.</p>
 </tr>
 </tbody>
 </table>
-<p>Within the call depth, the detector killed 706 of 792 positive mutants (89%). All 86 survivors are Python methods of classes defined in the handler's own module. The Python analysis resolves constructor types only for imported classes. In the oracle repositories, 8 of 958 annotated Python handlers (0.8%) instantiate such a class. The gap therefore barely affects the prevalence estimate. Effects behind four or more helpers are missed by design, since the analysis stops at depth 3. No negative mutant was flagged. Injected effects use plain, catalogued calls, so these rates are an upper bound for real code.</p>
+<p>Within the call depth, the detector killed 706 of 792 positive mutants (89%). All 86 survivors are Python methods of classes defined in the handler's own module. The Python analysis resolves constructor types only for imported classes. In the oracle repositories, 8 of 958 annotated Python handlers (0.8%) instantiate such a class. We read all eight classes. They are data models, exceptions or in-memory records, and none has an effect. The gap thus hid no real effect in this sample. Effects behind four or more helpers are missed by design, since the analysis stops at depth 3. No negative mutant was flagged. Injected effects use plain, catalogued calls, so these rates are an upper bound for real code.</p>
 <p><strong>Error analysis.</strong> The detector errors on the development set and the reference benchmark have few causes:</p>
 <table class="narrow">
 <thead>
