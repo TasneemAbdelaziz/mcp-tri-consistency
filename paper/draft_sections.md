@@ -89,7 +89,7 @@ The detector is covered by 60 unit tests (34 for Python, 26 for TypeScript).
 3. Network target: deployer configuration, relative paths and open-domain services.
 4. Remote-service SDKs.
 
-Detector v2 is applied to the **same pinned commits** as v1. Both versions are therefore compared on identical code.
+Detector v2 is applied to the **same pinned commits** as v1. Both versions are therefore compared on identical code. Mutation testing (Section 6) later revealed one Python resolution gap. Its fix constitutes v3, which we use as a robustness check.
 
 ---
 
@@ -205,10 +205,10 @@ Mutation testing (79 hosts in 51 repositories; 1,029 valid mutants, 77 discarded
 | helper in a new module | 43 of 43 | 36 of 36 |
 | inside a condition | 43 of 43 | 36 of 36 |
 | through an aliased import | 43 of 43 | 36 of 36 |
-| method of a same-module class | 0 of 86 | 72 of 72 |
+| method of a same-module class | 0 of 86 (v3: 86 of 86) | 72 of 72 |
 | negative mutants (false alarms) | 0 of 43 | 0 of 36 |
 
-Within the call depth, the detector killed 706 of 792 positive mutants (89%). All 86 survivors are Python methods of classes defined in the handler's own module. The Python analysis resolves constructor types only for imported classes. In the oracle repositories, 8 of 958 annotated Python handlers (0.8%) instantiate such a class. We read all eight classes. They are data models, exceptions or in-memory records, and none has an effect. The gap thus hid no real effect in this sample. Effects behind four or more helpers are missed by design, since the analysis stops at depth 3. No negative mutant was flagged. Injected effects use plain, catalogued calls, so these rates are an upper bound for real code.
+Within the call depth, detector v2 killed 706 of 792 positive mutants (89%). All 86 survivors are Python methods of classes defined in the handler's own module. The Python analysis resolved constructor types only for imported classes. Detector v3 fixes this resolution and kills all 792 mutants within the call depth. We rescanned the 675 available repositories with Python tools at their pinned commits. No lenient verdict changed, and three tools were newly flagged in strict mode only. RQ2 and RQ3 therefore report the v2 figures. In the oracle repositories, 8 of 958 annotated Python handlers (0.8%) instantiate such a class. We read all eight classes. They are data models, exceptions or in-memory records, and none has an effect. The gap thus hid no real effect in this sample. Effects behind four or more helpers are missed by design, since the analysis stops at depth 3. No negative mutant was flagged. Injected effects use plain, catalogued calls, so these rates are an upper bound for real code.
 
 **Error analysis.** The detector errors on the development set and the reference benchmark have few causes:
 
@@ -219,9 +219,9 @@ Within the call depth, the detector killed 706 of 792 positive mutants (89%). Al
 | Whole-file rewrite that only adds records | the memory server rewrites its store to add entities | false positive |
 | Atomic replace through a temporary file | a note is written to a temporary file, then renamed over the original | false negative |
 | Sink missing from the catalog | an SQLite `PRAGMA` that changes persistent settings | false negative |
-| Method of a same-module class (Python, mutation testing) | `store = Store(); store.save()` | false negative |
+| Method of a same-module class (Python, mutation testing; fixed in v3) | `store = Store(); store.save()` | false negative |
 
-The first three require knowledge of call arguments, file flags or record semantics. A flow-insensitive analysis cannot see them. The fourth and fifth are catalog gaps that a later version can close. The last is a resolution gap, equally fixable.
+The first three require knowledge of call arguments, file flags or record semantics. A flow-insensitive analysis cannot see them. The fourth and fifth are catalog gaps that a later version can close. The last is a resolution gap, fixed in v3.
 
 **RQ2.** Detector v1 and v2 on the same pinned commits:
 

@@ -42,7 +42,8 @@ except for repositories deleted since (reported as "gone").
 | RQ1, evaluation set | `python scripts/eval_rq1_c.py --workbook labeling/round2_v1/round2_eval_tasneem_only.xlsx --scan data/results/scan_v2` | `data/results/rq1_round2_eval_tasneem_only.txt` |
 | RQ1, execution oracle (sample) | `python oracle/select_tools.py`; `python oracle/batch.py`; `python oracle/batch_report.py` | `oracle/batch/report.md` |
 | RQ1, reference benchmark | `python oracle/reference.py scan`, `run`, `report` | `oracle/reference/report.md` |
-| RQ1, mutation testing | `python scripts/mutation_test.py --per 15`; then `python scripts/mutation_gap_check.py` | `data/results/mutation_report.md`, `data/results/mutation/mutants.jsonl`, manual review `data/results/mutation_gap_review.md` |
+| RQ1, mutation testing | `python scripts/mutation_test.py --per 15`; then `python scripts/mutation_gap_check.py` | `data/results/mutation_report.md`, `data/results/mutation/mutants.jsonl`, manual review `data/results/mutation_gap_review.md`; v2 run in `data/results/mutation_report_v2.md` |
+| Detector v3 robustness check (Python repos, same commits) | `python scripts/rescan_pinned.py --out data/results/scan_v3_py <repos in data/results/scan_v3_py_repos.txt>`; `python scripts/merge_v3.py`; `python scripts/rq2_prevalence.py --scan data/results/scan_v3 --out data/results/rq2_v3.md` | `data/results/rq2_v2_v3.md`, `data/results/rq2_v3.md` |
 | Idempotence feasibility | `python oracle/idempotence.py run` | `oracle/idempotence/report.md` |
 | Time-limit sensitivity | `python oracle/timeout_check.py run` | `oracle/timeout_check/report.md` |
 | RQ2, prevalence and variants | `python scripts/rq2_prevalence.py --scan data/results/scan_v2 --out data/results/rq2_v2.md` | `data/results/rq2_v2.md` |

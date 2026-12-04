@@ -42,7 +42,7 @@ pre { font-size: 7.5pt; white-space: pre-wrap; }
 <p class="affil">Alamein International University, Matrouh Governorate, Egypt</p>
 <p class="corresp">Corresponding author: [Name] ([e-mail])</p>
 <div class="abstract">
-<p><b class="lbl">ABSTRACT</b> Large language model (LLM) agents interact with their environment through tools. The Model Context Protocol (MCP) has become a common interface for exposing such tools. Besides its code and a natural-language description, each MCP tool carries annotations. These machine-readable hints declare a tool read-only, non-destructive, idempotent or closed-world. Clients rely on them to decide which calls require human confirmation. However, annotations are written manually, and no mechanism verifies them against the code. This paper investigates whether the code and the annotations of MCP tools are consistent. We present a static detector for Python and TypeScript/JavaScript MCP servers. It traces each tool handler to file, process and network sinks. It then maps the detected effects to the hints under explicit, frozen rules. We evaluate the detector against human labels and against an execution oracle based on sandboxed runs. Mutation testing with 1,029 injected effects needs no human labels. Within the call depth, it finds 89% of contradicting effects and raises no false alarm. On servers written by the MCP maintainers, the detector misses no inconsistency, but all its flags are false positives. On an independent evaluation set, readOnlyHint violations are detected with precision 1.00 and recall 0.60. We sample 5,000 repositories and analyze 32,350 annotated tools at pinned commits. Of these tools, 9.8% exhibit at least one inconsistency (95% confidence interval: 9.5&ndash;10.1%). Inconsistencies affect 23.3% of repositories, and the rate remains between 9.0% and 12.6% across rule variants. Version-history analysis shows that 87.3% of inconsistencies exist when the annotation is first written. Only 12.7% result from subsequent code changes. Copying annotation tuples across tools does not explain the inconsistencies. On labeled tools, comparing code, descriptions and annotations together shows that the code diverges, not the declarations. Descriptions never contradict their annotations but omit most of the code's effects. We release the dataset, detector, rules, labels and scripts. These artifacts enable consistency checks in continuous integration and at registries.</p>
+<p><b class="lbl">ABSTRACT</b> Large language model (LLM) agents interact with their environment through tools. The Model Context Protocol (MCP) has become a common interface for exposing such tools. Besides its code and a natural-language description, each MCP tool carries annotations. These machine-readable hints declare a tool read-only, non-destructive, idempotent or closed-world. Clients rely on them to decide which calls require human confirmation. However, annotations are written manually, and no mechanism verifies them against the code. This paper investigates whether the code and the annotations of MCP tools are consistent. We present a static detector for Python and TypeScript/JavaScript MCP servers. It traces each tool handler to file, process and network sinks. It then maps the detected effects to the hints under explicit, frozen rules. We evaluate the detector against human labels and against an execution oracle based on sandboxed runs. Mutation testing with 1,029 injected effects needs no human labels. It revealed one resolution gap. After its fix, every effect within the call depth is found, without false alarms. On servers written by the MCP maintainers, the detector misses no inconsistency, but all its flags are false positives. On an independent evaluation set, readOnlyHint violations are detected with precision 1.00 and recall 0.60. We sample 5,000 repositories and analyze 32,350 annotated tools at pinned commits. Of these tools, 9.8% exhibit at least one inconsistency (95% confidence interval: 9.5&ndash;10.1%). Inconsistencies affect 23.3% of repositories, and the rate remains between 9.0% and 12.6% across rule variants. Version-history analysis shows that 87.3% of inconsistencies exist when the annotation is first written. Only 12.7% result from subsequent code changes. Copying annotation tuples across tools does not explain the inconsistencies. On labeled tools, comparing code, descriptions and annotations together shows that the code diverges, not the declarations. Descriptions never contradict their annotations but omit most of the code's effects. We release the dataset, detector, rules, labels and scripts. These artifacts enable consistency checks in continuous integration and at registries.</p>
 <p><b class="lbl">KEYWORDS</b> Code&ndash;annotation consistency, dynamic analysis, empirical software engineering, large language model (LLM) agents, mining software repositories, Model Context Protocol (MCP), software security, static analysis, tool annotations</p>
 </div>
 <p class="note">Draft.
@@ -136,7 +136,7 @@ The corresponding author is a placeholder.</p>
 </ul>
 <p><strong>Findings.</strong> Our main results are as follows:</p>
 <ul>
-<li>RQ1: On an independent evaluation set, <code>readOnlyHint</code> violations are found with precision 1.00 and recall 0.60. The other hints had too few inconsistent cases for a reliable estimate. On the maintainers' reference servers, the detector missed no inconsistency. All 12 of its flags were false positives, from three recurring patterns. In mutation testing, every injected effect within the call depth was found, except Python methods of same-module classes. No mutant that respects its hint was flagged.</li>
+<li>RQ1: On an independent evaluation set, <code>readOnlyHint</code> violations are found with precision 1.00 and recall 0.60. The other hints had too few inconsistent cases for a reliable estimate. On the maintainers' reference servers, the detector missed no inconsistency. All 12 of its flags were false positives, from three recurring patterns. Mutation testing revealed one Python resolution gap. After its fix, every injected effect within the call depth was found. The fix changed no lenient verdict in RQ2. No mutant that respects its hint was flagged.</li>
 <li>RQ2: 9.8% of annotated tools exhibit at least one inconsistency (95% confidence interval (CI): 9.5–10.1%). These inconsistencies affect 23.3% of repositories. The rate remains between 9.0% and 12.6% across all rule variants.</li>
 <li>RQ4: Where the three artifacts disagree, the code diverges in 10 of 11 cases. Descriptions never contradict their annotations, but they omit 57% of the effects the code has.</li>
 <li>RQ3: Most inconsistencies (87.3%) exist from the moment the annotation is written. Only 12.7% arise from subsequent code changes. For 1,384 of 3,001 traced inconsistencies, the annotation and the conflicting code share one commit. Copying one annotation tuple across tools does not explain the inconsistencies. Uniform tuples occur in 10.5% of inconsistent repositories, against 25.3% overall.</li>
@@ -276,7 +276,7 @@ The corresponding author is a placeholder.</p>
 <li>Network target: deployer configuration, relative paths and open-domain services.</li>
 <li>Remote-service SDKs.</li>
 </ol>
-<p>Detector v2 is applied to the <strong>same pinned commits</strong> as v1. Both versions are therefore compared on identical code.</p>
+<p>Detector v2 is applied to the <strong>same pinned commits</strong> as v1. Both versions are therefore compared on identical code. Mutation testing (Section VI) later revealed one Python resolution gap. Its fix constitutes v3, which we use as a robustness check.</p>
 <h2>V. LABELING AND EVALUATION PROTOCOL</h2>
 <p><strong>Rules.</strong> The labeling rules operationalize the MCP definitions. They comprise:</p>
 <ul>
@@ -535,7 +535,7 @@ The corresponding author is a placeholder.</p>
 </tr>
 <tr>
 <td>method of a same-module class</td>
-<td>0 of 86</td>
+<td>0 of 86 (v3: 86 of 86)</td>
 <td>72 of 72</td>
 </tr>
 <tr>
@@ -545,7 +545,7 @@ The corresponding author is a placeholder.</p>
 </tr>
 </tbody>
 </table>
-<p>Within the call depth, the detector killed 706 of 792 positive mutants (89%). All 86 survivors are Python methods of classes defined in the handler's own module. The Python analysis resolves constructor types only for imported classes. In the oracle repositories, 8 of 958 annotated Python handlers (0.8%) instantiate such a class. We read all eight classes. They are data models, exceptions or in-memory records, and none has an effect. The gap thus hid no real effect in this sample. Effects behind four or more helpers are missed by design, since the analysis stops at depth 3. No negative mutant was flagged. Injected effects use plain, catalogued calls, so these rates are an upper bound for real code.</p>
+<p>Within the call depth, detector v2 killed 706 of 792 positive mutants (89%). All 86 survivors are Python methods of classes defined in the handler's own module. The Python analysis resolved constructor types only for imported classes. Detector v3 fixes this resolution and kills all 792 mutants within the call depth. We rescanned the 675 available repositories with Python tools at their pinned commits. No lenient verdict changed, and three tools were newly flagged in strict mode only. RQ2 and RQ3 therefore report the v2 figures. In the oracle repositories, 8 of 958 annotated Python handlers (0.8%) instantiate such a class. We read all eight classes. They are data models, exceptions or in-memory records, and none has an effect. The gap thus hid no real effect in this sample. Effects behind four or more helpers are missed by design, since the analysis stops at depth 3. No negative mutant was flagged. Injected effects use plain, catalogued calls, so these rates are an upper bound for real code.</p>
 <p><strong>Error analysis.</strong> The detector errors on the development set and the reference benchmark have few causes:</p>
 <table class="narrow">
 <thead>
@@ -582,13 +582,13 @@ The corresponding author is a placeholder.</p>
 <td>false negative</td>
 </tr>
 <tr>
-<td>Method of a same-module class (Python, mutation testing)</td>
+<td>Method of a same-module class (Python, mutation testing; fixed in v3)</td>
 <td><code>store = Store(); store.save()</code></td>
 <td>false negative</td>
 </tr>
 </tbody>
 </table>
-<p>The first three require knowledge of call arguments, file flags or record semantics. A flow-insensitive analysis cannot see them. The fourth and fifth are catalog gaps that a later version can close. The last is a resolution gap, equally fixable.</p>
+<p>The first three require knowledge of call arguments, file flags or record semantics. A flow-insensitive analysis cannot see them. The fourth and fifth are catalog gaps that a later version can close. The last is a resolution gap, fixed in v3.</p>
 <p><strong>RQ2.</strong> Detector v1 and v2 on the same pinned commits:</p>
 <table class="narrow">
 <thead>
