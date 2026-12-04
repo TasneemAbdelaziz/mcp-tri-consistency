@@ -18,8 +18,10 @@ Placement variants (for one positive operator per hint)
   xmod a helper in a new module; guard inside an if; alias an aliased import; obj a method called on a new object
   (C().m()); objvar the same through a variable (x = C(); x.m()).
 
-Usage: python scripts/mutation_test.py [--per 10] [--workers 7]
+Usage: python scripts/mutation_test.py [--per 10] [--workers 7] [--work DIR --tag NAME]
 Output: data/results/mutation/mutants.jsonl, data/results/mutation_report.md
+  (with --tag: data/results/mutation_<tag>/mutants.jsonl, data/results/mutation_report_<tag>.md)
+--work: source trees <DIR>/<key>/src (default oracle/work; scripts/fetch_mutation_repos.py makes another set)
 """
 import argparse
 import ast
@@ -391,7 +393,15 @@ def main():
     ap.add_argument("--per", type=int, default=10)
     ap.add_argument("--workers", type=int, default=7)
     ap.add_argument("--report-only", action="store_true")
+    ap.add_argument("--work", default=None)
+    ap.add_argument("--tag", default=None)
     a = ap.parse_args()
+    global WORK, OUT
+    if a.work:
+        WORK = ROOT / a.work
+    if a.tag:
+        OUT = ROOT / "data" / "results" / f"mutation_{a.tag}"
+    report_file = ROOT / "data/results" / (f"mutation_report_{a.tag}.md" if a.tag else "mutation_report.md")
     OUT.mkdir(parents=True, exist_ok=True)
     out = OUT / "mutants.jsonl"
     chosen, pool = hosts(a.per)
@@ -424,7 +434,7 @@ def main():
     else:
         rows = [json.loads(l) for l in out.open(encoding="utf-8")]
     text = report(rows, pool)
-    (ROOT / "data/results/mutation_report.md").write_text(text, encoding="utf-8")
+    report_file.write_text(text, encoding="utf-8")
     print(text)
 
 
