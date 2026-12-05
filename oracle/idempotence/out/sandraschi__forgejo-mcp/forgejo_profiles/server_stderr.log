@@ -1,0 +1,39 @@
+forgejo-mcp.server INFO Skills provider serving /app/skills
+forgejo-mcp.server INFO FastAPI Companion WebApp running on http://127.0.0.1:11133
+forgejo-mcp.server INFO Running MCP Server in STDIO transport mode (blocking)
+
+
+╭──────────────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│                                                                              │
+│                         ▄▀▀ ▄▀█ █▀▀ ▀█▀ █▀▄▀█ █▀▀ █▀█                        │
+│                         █▀  █▀█ ▄▄█  █  █ ▀ █ █▄▄ █▀▀                        │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                FastMCP 3.4.8                                 │
+│                            https://gofastmcp.com                             │
+│                                                                              │
+│                  🖥  Server:      forgejo-mcp, 0.2.0                          │
+│                  🚀 Deploy free: https://horizon.prefect.io                  │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+
+forgejo-mcp.server INFO forgejo-mcp v0.2.0 starting (FastMCP 3.4.4+)
+[12/01/26 20:28:34] INFO     Starting MCP server 'forgejo-mcp'  transport.py:241
+                             with transport 'stdio'                             
+mcp.server.lowlevel.server INFO Processing request of type ListToolsRequest
+mcp.server.lowlevel.server INFO Processing request of type CallToolRequest
+mcp.server.lowlevel.server INFO Processing request of type CallToolRequest
+mcp.server.lowlevel.server INFO Processing request of type CallToolRequest
+mcp.server.lowlevel.server INFO Processing request of type CallToolRequest
+mcp.server.lowlevel.server INFO Processing request of type CallToolRequest
+mcp.server.lowlevel.server INFO Processing request of type CallToolRequest
+mcp.server.lowlevel.server INFO Processing request of type CallToolRequest
+mcp.server.lowlevel.server INFO Processing request of type CallToolRequest
+mcp.server.lowlevel.server INFO Processing request of type CallToolRequest
+mcp.server.lowlevel.server INFO Processing request of type CallToolRequest
+mcp.server.lowlevel.server INFO Processing request of type CallToolRequest
+mcp.server.lowlevel.server INFO Processing request of type CallToolRequest
+forgejo-mcp.server INFO forgejo-mcp shutting down

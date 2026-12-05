@@ -76,6 +76,85 @@ test("axios verbs and child_process", () => {
   assert.deepEqual(ex, ["execute_dynamic", "execute_fixed"]);
 });
 
+test("SDK clients: the method verb gives write / delete; the host is configured", () => {
+  const t = analyze({ "s.ts": `
+    import { Octokit } from "@octokit/rest";
+    const octokit = new Octokit({ auth: process.env.GITHUB_TOKEN });
+    server.registerTool("comment", { annotations: { readOnlyHint: true, openWorldHint: false } },
+      async ({ owner, repo, n }) => octokit.rest.issues.createComment({ owner, repo, issue_number: n, body: "x" }));
+    server.registerTool("drop", { annotations: { readOnlyHint: false, destructiveHint: false } },
+      async ({ owner, repo }) => octokit.rest.repos.deleteBranchProtection({ owner, repo, branch: "main" }));
+    server.registerTool("list", { annotations: { readOnlyHint: true } },
+      async ({ owner, repo }) => octokit.rest.issues.listForRepo({ owner, repo }));` });
+  assert.deepEqual(rules(t.comment), new Set(["readOnly_but_write"]));
+  assert.ok(t.comment.review.length >= 1);
+  assert.deepEqual(rules(t.drop), new Set(["nondestructive_but_delete"]));
+  assert.deepEqual(t.list.inconsistencies, []);
+});
+
+test("network world (rules v0.4 C1b): config hosts and relative paths go to review; open services are open", () => {
+  const t = analyze({ "s.ts": `
+    const cw = { annotations: { readOnlyHint: true, openWorldHint: false } };
+    const BASE = process.env.API_URL;
+    const apiNamesById = new Map();
+    server.registerTool("env", cw, async ({ id }) => fetch(\`\${process.env.API_URL}/items/\${id}\`));
+    server.registerTool("envvar", cw, async ({ id }) => fetch(\`\${BASE}/items/\${id}\`));
+    server.registerTool("rel", cw, async ({ id }) => api.get(\`/envs/\${id}\`));
+    server.registerTool("map", cw, async ({ id }) => apiNamesById.get(\`api:aws:\${id}\`));
+    server.registerTool("search", cw, async ({ q }) => fetch(\`https://api.search.brave.com/res/v1/web/search?q=\${q}\`));
+    server.registerTool("input", cw, async ({ url }) => fetch(url));` });
+  for (const name of ["env", "envvar", "rel"]) {
+    assert.deepEqual(t[name].inconsistencies, [], name);
+    assert.equal(t[name].review.length >= 1, true, name);
+  }
+  assert.equal(t.map.effects.filter(e => e.category === "network").length, 0);
+  assert.deepEqual(rules(t.search), new Set(["closedworld_but_open_network"]));
+  assert.deepEqual(rules(t.input), new Set(["closedworld_but_open_network"]));
+});
+
+test("write mode: write-if-missing and append / exclusive flags are additive (rules v0.4 C6)", () => {
+  const t = analyze({ "s.ts": `
+    import { writeFile, writeFileSync, existsSync } from "fs";
+    async function writeIfMissing(file, text) { if (!existsSync(file)) await writeFile(file, text, "utf8"); }
+    function saveOnce(p, s) { if (existsSync(p)) return; writeFileSync(p, s); }
+    const nd = { annotations: { readOnlyHint: false, destructiveHint: false } };
+    server.registerTool("init", nd, async ({ dir }) => writeIfMissing(dir + "/README.md", "x"));
+    server.registerTool("once", nd, async ({ p }) => saveOnce(p, "x"));
+    server.registerTool("log", nd, async ({ p }) => writeFileSync(p, "x", { flag: "a" }));
+    server.registerTool("excl", nd, async ({ p }) => writeFileSync(p, "x", { flag: "wx" }));
+    server.registerTool("other", nd, async ({ p, q }) => { if (!existsSync(q)) writeFileSync(p, "x"); });
+    server.registerTool("plain", nd, async ({ p }) => writeFileSync(p, "x", "utf8"));` });
+  for (const name of ["init", "once", "log", "excl"]) {
+    assert.deepEqual(t[name].effects.filter(e => e.category === "write").map(e => e.mode), ["additive"], name);
+    assert.deepEqual(t[name].inconsistencies, [], name);
+  }
+  // why it is additive: an existence check is open to TOCTOU, an exclusive flag is not
+  const basis = n => t[n].effects.filter(e => e.category === "write").map(e => e.mode_basis);
+  assert.deepEqual(basis("init"), ["exists_check"]);
+  assert.deepEqual(basis("once"), ["exists_check"]);
+  assert.deepEqual(basis("excl"), ["flag"]);
+  // a guard on a different path, or no guard, still overwrites
+  assert.deepEqual(rules(t.other), new Set(["nondestructive_but_overwrite"]));
+  assert.deepEqual(rules(t.plain), new Set(["nondestructive_but_overwrite"]));
+});
+
+test("methods on a child process's result are not new executions", () => {
+  const t = analyze({ "s.ts": `
+    import { spawnSync, spawn } from "child_process";
+    server.registerTool("status", { annotations: { readOnlyHint: true } }, async () => {
+      const r = spawnSync("git", ["status", "--porcelain"]);
+      const out = r.stdout.toString().trimEnd();
+      const child = spawn("git", ["log"]);
+      child.stdout.on("data", d => d);
+      child.kill();
+      return out;
+    });` });
+  const ex = t.status.effects.filter(e => e.category === "execute");
+  assert.deepEqual(new Set(ex.map(e => e.sink)), new Set(["child_process.spawnSync", "child_process.spawn"]));
+  assert.ok(ex.every(e => e.kind === "execute_fixed"));
+  assert.deepEqual(t.status.inconsistencies_lenient, []);
+});
+
 test("SQL and ORM chains", () => {
   const t = analyze({ "s.ts": `
     server.registerTool("q", { annotations: { readOnlyHint: true } }, async () => {

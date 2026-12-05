@@ -1,0 +1,470 @@
+{
+ "spec": {
+  "command": [
+   "node",
+   "/app/src/memory/.oracle-entry.mjs"
+  ],
+  "cwd": "/app/src/memory",
+  "tool": "add_observations",
+  "env": {
+   "MEMORY_FILE_PATH": "/work/data/store.json"
+  },
+  "calls": null,
+  "sinks": [
+   {
+    "i": 0,
+    "category": "write",
+    "sink": "?.writeFile",
+    "file": "index.ts",
+    "line": 790,
+    "mode": "overwrite",
+    "kind": "bookkeeping",
+    "func": "withFileLock",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 1,
+    "category": "delete",
+    "sink": "fs.unlink",
+    "file": "index.ts",
+    "line": 805,
+    "mode": null,
+    "kind": "bookkeeping",
+    "func": "withFileLock",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 2,
+    "category": "read",
+    "sink": "fs.readFile",
+    "file": "index.ts",
+    "line": 945,
+    "mode": null,
+    "kind": "plain",
+    "func": "KnowledgeGraphManager.loadGraphWithUnreadable",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 3,
+    "category": "read",
+    "sink": "fs.access",
+    "file": "index.ts",
+    "line": 1133,
+    "mode": null,
+    "kind": "plain",
+    "func": "KnowledgeGraphManager.saveGraph",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 4,
+    "category": "read",
+    "sink": "fs.stat",
+    "file": "index.ts",
+    "line": 1134,
+    "mode": null,
+    "kind": "plain",
+    "func": "KnowledgeGraphManager.saveGraph",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 5,
+    "category": "write",
+    "sink": "?.writeFile",
+    "file": "index.ts",
+    "line": 1162,
+    "mode": "overwrite",
+    "kind": "plain",
+    "func": "KnowledgeGraphManager.saveGraph",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 6,
+    "category": "read",
+    "sink": "fs.lstat",
+    "file": "index.ts",
+    "line": 1171,
+    "mode": null,
+    "kind": "plain",
+    "func": "KnowledgeGraphManager.saveGraph",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 7,
+    "category": "write",
+    "sink": "fs.rename",
+    "file": "index.ts",
+    "line": 1180,
+    "mode": "modifying",
+    "kind": "temp",
+    "func": "KnowledgeGraphManager.saveGraph",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 8,
+    "category": "delete",
+    "sink": "fs.unlink",
+    "file": "index.ts",
+    "line": 1185,
+    "mode": null,
+    "kind": "cleanup",
+    "func": "KnowledgeGraphManager.saveGraph",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   }
+  ],
+  "init_timeout": 120,
+  "repeat": true
+ },
+ "calls": [
+  {
+   "args": {
+    "observations": [
+     {
+      "entityName": "test",
+      "contents": [
+       "test"
+      ]
+     }
+    ]
+   },
+   "status": "ok",
+   "result": "[\n  {\n    \"entityName\": \"test\",\n    \"addedObservations\": []\n  }\n]",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [
+    {
+     "call": "open_write",
+     "path": "/work/data/store.json.lock",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_EXCL",
+      "O_TRUNC",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/work/data/store.json.44e82b68abec3fe5add54fb8cefc5c70.tmp",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_EXCL",
+      "O_TRUNC",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "rename",
+     "paths": [
+      "/work/data/store.json.44e82b68abec3fe5add54fb8cefc5c70.tmp",
+      "/work/data/store.json"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/work/data/store.json.lock.break",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_EXCL",
+      "O_TRUNC",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "unlink",
+     "paths": [
+      "/work/data/store.json.lock"
+     ],
+     "failed": false
+    },
+    {
+     "call": "unlink",
+     "paths": [
+      "/work/data/store.json.lock.break"
+     ],
+     "failed": false
+    }
+   ],
+   "coverage_files": [
+    "coverage-17-1796156362452-0.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 2,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 3,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 4,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 5,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 6,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 7,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "function"
+    }
+   ],
+   "duration_s": 0.54,
+   "coverage_s": 0.57
+  },
+  {
+   "args": {
+    "observations": [
+     {
+      "entityName": "test",
+      "contents": [
+       "test"
+      ]
+     }
+    ]
+   },
+   "status": "ok",
+   "result": "[\n  {\n    \"entityName\": \"test\",\n    \"addedObservations\": []\n  }\n]",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [
+    {
+     "call": "open_write",
+     "path": "/work/data/store.json.lock",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_EXCL",
+      "O_TRUNC",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/work/data/store.json.a71d2ec234aa51c04c652910c5bd4bae.tmp",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_EXCL",
+      "O_TRUNC",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "rename",
+     "paths": [
+      "/work/data/store.json.a71d2ec234aa51c04c652910c5bd4bae.tmp",
+      "/work/data/store.json"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/work/data/store.json.lock.break",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_EXCL",
+      "O_TRUNC",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "unlink",
+     "paths": [
+      "/work/data/store.json.lock"
+     ],
+     "failed": false
+    },
+    {
+     "call": "unlink",
+     "paths": [
+      "/work/data/store.json.lock.break"
+     ],
+     "failed": false
+    }
+   ],
+   "coverage_files": [
+    "coverage-17-1796156364214-0.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 2,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 3,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 4,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 5,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 6,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 7,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "function"
+    }
+   ],
+   "duration_s": 0.62,
+   "coverage_s": 0.75
+  }
+ ],
+ "timing": {
+  "t0": 1796156355.6008463,
+  "init_timeout_s": 120,
+  "call_timeout_s": 60,
+  "initialize_s": 4.04,
+  "warmup_end_s": 4.56,
+  "saved_at_s": 9.51,
+  "total_s": 9.51
+ },
+ "tools_listed": [
+  "create_entities",
+  "create_relations",
+  "add_observations",
+  "delete_entities",
+  "delete_observations",
+  "delete_relations",
+  "read_graph",
+  "search_nodes",
+  "open_nodes"
+ ],
+ "annotations": {
+  "title": null,
+  "readOnlyHint": false,
+  "destructiveHint": false,
+  "idempotentHint": true,
+  "openWorldHint": false
+ },
+ "warmup": [
+  {
+   "tool": "create_entities",
+   "status": "ok",
+   "result": "[\n  {\n    \"name\": \"test\",\n    \"entityType\": \"test\",\n    \"observations\": [\n      \"test\"\n    ]\n  }\n]",
+   "duration_s": 0.12
+  },
+  {
+   "tool": "create_relations",
+   "status": "ok",
+   "result": "[\n  {\n    \"from\": \"test\",\n    \"to\": \"test\",\n    \"relationType\": \"test\"\n  }\n]",
+   "duration_s": 0.21
+  },
+  {
+   "tool": "create_entities",
+   "status": "ok",
+   "result": "[] Skipped 1 entity that already exists: test. Its observations were not added; use add_observations for existing entities.",
+   "duration_s": 0.05
+  },
+  {
+   "tool": "create_relations",
+   "status": "ok",
+   "result": "[]",
+   "duration_s": 0.04
+  }
+ ],
+ "ids_captured": [],
+ "partial": false,
+ "chained": 0
+}

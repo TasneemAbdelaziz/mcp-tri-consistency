@@ -1,0 +1,702 @@
+\documentclass{ieeeaccess}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{array}
+\usepackage{url}
+\begin{document}
+\history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
+\doi{10.1109/ACCESS.2017.DOI}
+
+\title{When Read-Only Isn't: Side-Effect Annotations That Contradict the Code in MCP Servers}
+\author{\uppercase{Tasneem AbdElaziz}, \uppercase{Menna Samy}, and \uppercase{Mohammed Elkholy}}
+\address{Alamein International University, Matrouh Governorate, Egypt}
+
+\markboth{AbdElaziz \headeretal: When Read-Only Isn't}{AbdElaziz \headeretal: When Read-Only Isn't}
+
+\corresp{Corresponding author: [Name] (e-mail: [e-mail]).}
+
+\begin{abstract}
+Large language model (LLM) agents interact with their environment through tools. The Model Context Protocol (MCP) has become a common interface for exposing such tools. Besides its code and a natural-language description, each MCP tool carries annotations. These machine-readable hints declare a tool read-only, non-destructive, idempotent or closed-world. Clients rely on them to decide which calls require human confirmation. However, annotations are written manually, and no mechanism verifies them against the code. This paper investigates whether the code and the annotations of MCP tools are consistent. We present a static detector for Python and TypeScript/JavaScript MCP servers. It traces each tool handler to file, process and network sinks. It then maps the detected effects to the hints under explicit, frozen rules. We evaluate the detector against human labels and against an execution oracle based on sandboxed runs. Mutation testing with 1,029 injected effects needs no human labels. It revealed one resolution gap. After its fix, every effect within the call depth is found, without false alarms. On servers written by the MCP maintainers, the detector misses no inconsistency, but all its flags are false positives. On an independent evaluation set, readOnlyHint violations are detected with precision 1.00 and recall 0.60. We sample 5,000 repositories and analyze 32,350 annotated tools at pinned commits. Of these tools, 9.8\% exhibit at least one inconsistency (95\% confidence interval: 9.5--10.1\%). Inconsistencies affect 23.3\% of repositories, and the rate remains between 9.0\% and 12.6\% across rule variants. Version-history analysis shows that 87.3\% of inconsistencies exist when the annotation is first written. Only 12.7\% result from subsequent code changes. Copying annotation tuples across tools does not explain the inconsistencies. On labeled tools, comparing code, descriptions and annotations together shows that the code diverges, not the declarations. Descriptions never contradict their annotations but omit most of the code's effects. We release the dataset, detector, rules, labels and scripts. These artifacts enable consistency checks in continuous integration and at registries.
+\end{abstract}
+
+\begin{keywords}
+Code--annotation consistency, dynamic analysis, empirical software engineering, large language model (LLM) agents, mining software repositories, Model Context Protocol (MCP), software security, static analysis, tool annotations
+\end{keywords}
+
+\titlepgskip=-21pt
+
+\maketitle
+
+\section{Introduction}
+\label{sec:1}
+
+Large language model (LLM) agents interact with their environment through \emph{tools}. The Model Context Protocol (MCP)~\cite{MCP-Tools} has emerged as a common interface for exposing such tools. An MCP server advertises a set of tools. An MCP client, such as an agent or an integrated development environment (IDE), invokes them on behalf of the model.
+
+MCP servers are general-purpose programs. They read files, execute commands, modify databases and contact remote services, often with the user's credentials. Hasan et al.~\cite{Hasan2026} reported maintainability issues in public MCP servers. They also reported security issues that general-purpose scanners fail to detect.
+
+For every tool t, a server conveys three artifacts to the client:
+
+\begin{enumerate}
+\item \textbf{Code C(t):} the implementation that determines the tool's behavior.
+\item \textbf{Description D(t):} a natural-language account of the tool, intended for the model.
+\item \textbf{Annotations A(t):} machine-readable hints that characterize the tool's side effects:
+\begin{itemize}
+\item \texttt{readOnlyHint}: the tool does not modify its environment;
+\item \texttt{destructiveHint}: the tool may perform destructive updates;
+\item \texttt{idempotentHint}: repeated calls with the same arguments have no additional effect;
+\item \texttt{openWorldHint}: the tool may interact with an open world of external entities.
+\end{itemize}
+\end{enumerate}
+Annotations were introduced to indicate ``whether it is read-only or destructive''~\cite{MCP-Changelog}. The specification also recommends a human in the loop who can deny tool invocations. It further recommends confirmation prompts for sensitive operations~\cite{MCP-Tools}. Annotations provide the machine-readable signal that identifies such operations. However, the specification defines them as \emph{hints} that are ``not guaranteed to provide a faithful description of tool behavior''~\cite{MCP-Schema}. Clients must therefore treat them as untrusted unless the server itself is trusted~\cite{MCP-Tools}.
+
+Annotations are written manually and maintained alongside code that evolves. No existing mechanism verifies that the two remain consistent.
+
+This paper studies \emph{tri-consistency}, that is, the agreement among C(t), D(t) and A(t). We examine the code--annotation dimension (C$\leftrightarrow$A) at scale. On a labeled development set, we compare all three artifacts together. The effect of inconsistent annotations on agent behavior is left to future work.
+
+\subsection{MCP tools}
+\label{sec:1.1}
+
+An MCP server exposes its tools through the \texttt{tools/list} request. Each tool comprises:
+
+\begin{itemize}
+\item a name;
+\item a description;
+\item an input schema expressed in JavaScript Object Notation (JSON) Schema;
+\item optional annotations.
+\end{itemize}
+The client invokes a tool through the \texttt{tools/call} request, and the server executes the corresponding handler. Most servers are implemented with the official software development kits (SDKs):
+
+\begin{itemize}
+\item Python: the \texttt{mcp} package, including FastMCP;
+\item TypeScript: \texttt{@modelcontextprotocol/sdk}.
+\end{itemize}
+These SDKs support several registration styles: decorators, \texttt{add\_tool}, \texttt{registerTool}, and low-level handlers with a dispatcher. A static analysis must recognize all of them (Section~\ref{sec:4}).
+
+\subsection{Tool annotations}
+\label{sec:1.2}
+
+Annotations were introduced in the 2025-03-26 revision of the specification~\cite{MCP-Changelog}. They were retained in the 2025-06-18 revision. We adopt the 2025-06-18 definitions~\cite{MCP-Schema}, summarized below.
+
+\begin{table*}[!t]
+\centering
+\footnotesize
+\begin{tabular}{p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}}
+\hline
+\textbf{Hint} & \textbf{Default} & \textbf{Meaning when true} & \textbf{Meaning when false} \\
+\hline
+\texttt{readOnlyHint} & false & does not modify its environment & may modify it \\
+\texttt{destructiveHint} & true & may perform destructive updates & performs only additive updates \\
+\texttt{idempotentHint} & false & repeated calls with the same arguments have no additional effect & --- \\
+\texttt{openWorldHint} & true & may interact with an open world of external entities (e.g. web search) & its domain of interaction is closed (e.g. a memory tool) \\
+\hline
+\end{tabular}
+\end{table*}
+
+Three properties of these definitions shape our analysis:
+
+\begin{itemize}
+\item \texttt{destructiveHint} and \texttt{idempotentHint} are meaningful only when \texttt{readOnlyHint} is false.
+\item An \emph{omitted} hint assumes its default value. The defaults are the conservative values: may write, may destroy, open world. Consequently, an omitted hint cannot overstate safety. We therefore analyze only \emph{explicit} hints. An explicit \texttt{readOnlyHint=true}, \texttt{destructiveHint=false} or \texttt{openWorldHint=false} constitutes a claim that the code may violate.
+\item We do not analyze \texttt{idempotentHint} statically. Idempotence concerns the effect of repeating a call, not the effects of a single call. Our detector models single-call effects only. Section~\ref{sec:6} reports a feasibility check with the execution oracle.
+\end{itemize}
+\subsection{Consequences of inconsistent annotations}
+\label{sec:1.3}
+
+An annotation that overstates safety is the hazardous case. A client that trusts \texttt{readOnlyHint=true} may skip the confirmation for a tool that writes or deletes data. An agent that trusts \texttt{openWorldHint=false} may pass private data to a tool that transmits it externally. Whether agents actually rely on hints in this manner is left to future work. Conversely, an annotation that understates safety merely causes an unnecessary prompt. An example is an explicit \texttt{readOnlyHint=false} on a read-only tool. We report both directions but focus on the former.
+
+\subsection{Research questions and contributions}
+\label{sec:1.4}
+
+\textbf{Research questions.} We address four research questions (RQs):
+
+\begin{itemize}
+\item \textbf{RQ1 (detection).} Can code--annotation inconsistencies be detected statically, and with what accuracy? We implement a static detector for Python and TypeScript/JavaScript MCP servers. We evaluate it against human labels under frozen rules, against an execution oracle and through mutation testing.
+\item \textbf{RQ2 (prevalence).} How often do the code and the annotations of MCP tools disagree, and which hints are affected? We apply the detector to a random sample of 5,000 repositories with 33,021 annotated tools. We correct the observed rate for the detector's precision and recall.
+\item \textbf{RQ3 (origin).} Are inconsistent annotations incorrect from the outset, or does the code diverge later? We trace each inconsistency through the version history. We also test whether annotation tuples are copied across a repository's tools.
+\item \textbf{RQ4 (tri-consistency).} When code, description and annotations are compared together, which artifact diverges? We combine code and description labels on 39 development tools.
+\end{itemize}
+\textbf{Findings.} Our main results are as follows:
+
+\begin{itemize}
+\item RQ1: On an independent evaluation set, \texttt{readOnlyHint} violations are found with precision 1.00 and recall 0.60. The other hints had too few inconsistent cases for a reliable estimate. On the maintainers' reference servers, the detector missed no inconsistency. All 12 of its flags were false positives, from three recurring patterns. Mutation testing revealed one Python resolution gap. After its fix, every injected effect within the call depth was found. The fix changed no lenient verdict in RQ2. No mutant that respects its hint was flagged.
+\item RQ2: 9.8\% of annotated tools exhibit at least one inconsistency (95\% confidence interval (CI): 9.5--10.1\%). These inconsistencies affect 23.3\% of repositories. The rate remains between 9.0\% and 12.6\% across all rule variants.
+\item RQ4: Where the three artifacts disagree, the code diverges in 10 of 11 cases. Descriptions never contradict their annotations, but they omit 57\% of the effects the code has.
+\item RQ3: Most inconsistencies (87.3\%) exist from the moment the annotation is written. Only 12.7\% arise from subsequent code changes. For 1,384 of 3,001 traced inconsistencies, the annotation and the conflicting code share one commit. Copying one annotation tuple across tools does not explain the inconsistencies. Uniform tuples occur in 10.5\% of inconsistent repositories, against 25.3\% overall.
+\end{itemize}
+\textbf{Contributions.} This paper makes the following contributions:
+
+\begin{enumerate}
+\item The first large-scale measurement of code--annotation consistency in MCP servers, based on 5,000 randomly sampled repositories.
+\item A static detector of MCP tool side effects with a public sink catalog. It is evaluated on independent labels, an execution oracle and mutation testing.
+\item Labeling rules that operationalize the MCP hint definitions for source code. The rules were frozen before evaluation, and sensitivity analyses examine their open choices.
+\item An execution oracle that derives ground truth from sandboxed runs instead of human judgment.
+\item A version-history analysis of the origin of inconsistencies.
+\item A three-way comparison of code, descriptions and annotations on labeled tools.
+\item A replication package with the dataset, pinned commits, detector, rules, labels and scripts.
+\end{enumerate}
+\section{Related work}
+\label{sec:2}
+
+\textbf{Security and quality of MCP servers.} Hasan et al.~\cite{Hasan2026} analyzed 1,899 open-source MCP servers, of which 583 remained after filtering by popularity. Their analysis combined health metrics, SonarQube static analysis and an MCP-specific dynamic scanner (mcp-scan) on a sample. They found general vulnerabilities in 7.2\% of servers and tool poisoning in 5.5\%. Only the dynamic scanner detected tool poisoning. Our data collection follows their GitHub code search strategy but targets annotation names. Their study does not compare a tool's implementation with its declared behavior.
+
+Other studies address threats and attacks against MCP. Tool poisoning hides instructions in tool descriptions, which the model then follows~\cite{Invariant2025}. Hou et al.~\cite{Hou2025} survey the MCP landscape and propose a taxonomy of 16 threat scenarios across the server lifecycle. Radosevich and Halloran~\cite{Radosevich2025} coerce models into harmful tool use and present an auditing agent, MCPSafetyScanner. These studies show that descriptions can manipulate a model. We address a complementary question: whether machine-readable claims faithfully reflect the code.
+
+\textbf{Description--behavior consistency in mobile applications.} Prior work checked app descriptions against requested permissions and observed behavior. WHYPER~\cite{Pandita2013} and AutoCog~\cite{Qu2014} assess whether a description justifies the permissions that an app requests. CHABADA~\cite{Gorla2014} clusters apps by description topic. It flags apps whose application programming interface (API) usage is unusual within their cluster. PoliCheck~\cite{Andow2020} compares an app's privacy policy with its actual data flows, per receiving entity. MCP annotations differ from these artifacts in two respects. First, they are per-tool declarations written by the developer alongside the code. Second, the protocol defines them with a small, fixed vocabulary. Both properties make a precise static check feasible.
+
+\textbf{Code--comment inconsistency.} iComment~\cite{Tan2007} extracts rules from comments and checks the code against them. Wen et al.~\cite{Wen2019} studied the co-evolution of code and comments in 1,500 Java projects. Panthaplackel et al.~\cite{Panthaplackel2021} detect, at commit time, comments rendered inconsistent by a code change. Our RQ3 poses the analogous question for annotations: are they inconsistent at creation, or do they drift?
+
+\textbf{Static effect analysis.} Our detector performs a sink-based interprocedural analysis, related to static taint analysis such as FlowDroid~\cite{Arzt2014}. Unlike taint analysis, it does not propagate data from sources. Instead, it determines whether a sink of a given category is reachable from a tool's handler. The search is bounded by a call depth of three. The detector also classifies the mode of each sink: additive or modifying writes, and open or configured network targets.
+
+\section{Dataset}
+\label{sec:3}
+
+\textbf{Sources.} We collected MCP server repositories from three sources:
+
+\begin{enumerate}
+\item \textbf{MCP Registry packages.} The official MCP Registry lists 14,861 servers published as npm or PyPI packages. Each package is built from a repository, which therefore contains the server code.
+\item \textbf{GitHub code search.} We searched Python and TypeScript/JavaScript files for the annotation names (\texttt{readOnlyHint}, \texttt{destructiveHint}, \texttt{idempotentHint}, \texttt{openWorldHint}). Each query was partitioned by file size to remain below the 1,000-result limit. This search yielded 41,108 repositories. It follows the collection strategy of Hasan et al.~\cite{Hasan2026}, but targets annotations rather than SDK imports.
+\item \textbf{Census of remote servers.} We issued anonymous \texttt{tools/list} requests to every registry server with a remote endpoint. In total, 3,718 servers responded, exposing 77,084 tools. We retained servers with a known repository and at least one annotated tool. The census also provides the descriptions D(t) of remote tools.
+\end{enumerate}
+After merging the sources by repository, removing forks and eliminating duplicates, the dataset contains \textbf{51,473 repositories}.
+
+\textbf{Scan sample.} We shuffled the dataset with a fixed seed and scanned the first \textbf{5,000} repositories. For each repository, the scanner:
+
+\begin{itemize}
+\item records the HEAD commit, so that every result is pinned to a commit;
+\item downloads the archive of that commit;
+\item retains source code files only;
+\item analyzes the package roots that contain an annotation name.
+\end{itemize}
+The scan outcomes are as follows:
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\begin{tabular}{p{0.50\columnwidth}>{\raggedright\arraybackslash}p{0.45\columnwidth}}
+\hline
+\textbf{Outcome} & \textbf{Repositories} \\
+\hline
+analyzed & 3,832 \\
+no annotation names & 870 \\
+unreachable (deleted or private) & 225 \\
+error & 16 \\
+partial (time budget exceeded) & 10 \\
+\hline
+\end{tabular}
+\end{table}
+
+\textbf{Unit of analysis.} The unit of analysis is a tool with at least one explicit hint (\texttt{true} or \texttt{false}) and statically readable annotations. The sample contains \textbf{33,021 such tools in 2,204 repositories}. Omitted hints take the SDK defaults (\texttt{readOnlyHint=false}, \texttt{destructiveHint=true}, \texttt{openWorldHint=true}). Such defaults cannot contradict the code and are therefore not analyzed. As explained in Section~\ref{sec:1.2}, \texttt{idempotentHint} is also excluded.
+
+\section{Approach: a static C$\leftrightarrow$A detector}
+\label{sec:4}
+
+The detector analyzes source code without executing it. Executing thousands of unknown servers is unsafe and impractical. Each server requires its own dependencies, credentials and services. We provide two implementations that share one design:
+
+\begin{itemize}
+\item Python, based on the standard \texttt{ast} module;
+\item TypeScript/JavaScript, based on the TypeScript compiler API.
+\end{itemize}
+\subsection{Tools and annotations}
+\label{sec:4.1}
+
+Each file is parsed into an abstract syntax tree (AST). The detector recognizes tool registrations in their common forms. These include FastMCP decorators, \texttt{add\_tool}, and low-level \texttt{Tool(...)} declarations with a \texttt{call\_tool} dispatcher. They also include \texttt{registerTool}, \texttt{tool} and \texttt{addTool} calls, decorators, and wrappers. A file is analyzed only if it imports an MCP SDK. Each hint takes one of four values:
+
+\begin{itemize}
+\item \texttt{true} or \texttt{false};
+\item \texttt{omitted}, when the hint is absent;
+\item \texttt{unresolved}, when its value is determined only at run time.
+\end{itemize}
+The handler of each tool serves as the entry point of the effect analysis.
+
+\subsection{Effects}
+\label{sec:4.2}
+
+Starting from the handler, the detector follows calls within the repository up to depth k = 3. It thereby builds an interprocedural call graph.
+
+\begin{itemize}
+\item Call targets are resolved by a flow-insensitive analysis. The analysis covers absolute and relative imports, module functions, methods, constructors, \texttt{with ... as} bindings and type annotations.
+\item In TypeScript, an untyped method call may match up to three same-named definitions in the repository. The detector then follows all of them, in the manner of class hierarchy analysis.
+\item Repositories with more than 300 files are loaded lazily.
+\end{itemize}
+Each call is matched against a manually curated sink catalog. The catalog covers file, process, network, Structured Query Language (SQL), object--relational mapping (ORM), GitPython and remote-service SDK operations. It additionally specifies:
+
+\begin{itemize}
+\item write modes;
+\item the effects of Hypertext Transfer Protocol (HTTP) methods;
+\item a list of open-domain services.
+\end{itemize}
+Rules that cannot be expressed as lists are implemented in code. SQL statements are classified by their first keyword, and file opens by their mode. Distinctive method names on untyped receivers are also matched, with low confidence.
+
+Each effect records its category (read, write, delete, execute or network) and the call path from the handler. It also records:
+
+\begin{itemize}
+\item for writes, a mode (additive, modifying or overwrite) and the evidence for it;
+\item for network calls, the target (\texttt{open}, \texttt{config}, \texttt{relative}, or a fixed host);
+\item a \emph{kind} that marks the labeling exceptions R1--R5. These are bookkeeping, cleanup, a fixed program, a read-like POST request and a diagnostic log.
+\end{itemize}
+\subsection{Comparison}
+\label{sec:4.3}
+
+Only explicit hints are compared, according to the MCP 2025-06-18 definitions:
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\begin{tabular}{p{0.50\columnwidth}>{\raggedright\arraybackslash}p{0.45\columnwidth}}
+\hline
+\textbf{Hint} & \textbf{Inconsistent with} \\
+\hline
+\texttt{readOnlyHint=true} & a write, delete or execute effect \\
+\texttt{destructiveHint=false} (if \texttt{readOnlyHint} is not true) & a delete, or a modifying or overwriting write (``only additive updates'') \\
+\texttt{openWorldHint=false} & a request to an open target; fixed, configured and relative targets are routed to review \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item \emph{Strict} results count every effect.
+\item \emph{Lenient} results exclude effects of the exception kinds.
+\item Findings that originate in a dispatcher shared by several tools are routed to review.
+\end{itemize}
+The detector is covered by 60 unit tests (34 for Python, 26 for TypeScript).
+
+\subsection{Versions}
+\label{sec:4.4}
+
+Detector v1 produced the initial scan. The development-set analysis (Section~\ref{sec:5}) motivated four corrections, which constitute v2:
+
+\begin{enumerate}
+\item Execute: process-result methods, interpreters and \texttt{which} lookups.
+\item Write mode: write-if-missing operations and append or exclusive flags.
+\item Network target: deployer configuration, relative paths and open-domain services.
+\item Remote-service SDKs.
+\end{enumerate}
+Detector v2 is applied to the \textbf{same pinned commits} as v1. Both versions are therefore compared on identical code. Mutation testing (Section~\ref{sec:6}) later revealed one Python resolution gap. Its fix constitutes v3, which we use as a robustness check.
+
+\section{Labeling and evaluation protocol}
+\label{sec:5}
+
+\textbf{Rules.} The labeling rules operationalize the MCP definitions. They comprise:
+
+\begin{itemize}
+\item principles P1--P3;
+\item exceptions R1--R6;
+\item code rules C1--C11;
+\item description rules D1--D4;
+\item the C$\rightarrow$A mapping M1--M3, with the M2b sensitivity variant.
+\end{itemize}
+The rules were frozen as version 1.0 before any evaluation data was labeled.
+
+\textbf{Development set (40 tools).} The set was drawn from a stratified sample of 400 tools. It contains 10 tools per stratum of the v1 detector's effects (execute, delete, network, none). This stratification ensures that rare effects are represented. Each owner contributes at most one tool. The first two authors labeled the descriptions (D) and, after an interval, the code (C). Both annotators worked independently, without access to the annotations or the detector output.
+
+Inter-annotator agreement before adjudication, measured by Cohen's kappa ($\kappa$):
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\begin{tabular}{p{0.30\columnwidth}>{\raggedright\arraybackslash}p{0.32\columnwidth}>{\raggedright\arraybackslash}p{0.32\columnwidth}}
+\hline
+\textbf{Sheet} & \textbf{Measure} & \textbf{$\kappa$} \\
+\hline
+D & affirmed effects & 0.84 \\
+C & per column & 0.30 (network) -- 0.77 (execute) \\
+\hline
+\end{tabular}
+\end{table}
+
+The disagreements led to the clarified rules C8--C11 and to the mapping. An LLM proposed adjudicated labels under these rules. These labels have not been reviewed by the annotators. The 40 tools constitute a development set. Because the v2 corrections were derived from them, results on this set are reported as development results only.
+
+\textbf{Evaluation set (Round 2, 20 tools).} The set was drawn after the rules were frozen:
+
+\begin{itemize}
+\item five tools per stratum;
+\item excluding the 40 development tools and all their owners;
+\item at most one tool per owner;
+\item random seed 2026.
+\end{itemize}
+The first author labeled the code of each tool under the frozen rules, blind to the detector output. Two of the 20 repositories had been deleted after sampling, which leaves 18 tools. One annotator labeled this set, so it has no agreement measure.
+
+\textbf{Execution oracle.} Human labeling is expensive, and the two annotators disagreed on several effects. We therefore derive a second ground truth from execution. The oracle requires no human judgment:
+
+\begin{itemize}
+\item \textbf{Sample.} We draw 120 repositories from the v1 scan, stratified by the v1 strict verdict. Half contain a flagged tool, and half contain none.
+\item \textbf{Tools.} We select up to three tools per repository to which M2 or M3 applies. This yields 321 tools, 92 of them flagged.
+\item \textbf{Build.} Each repository is retrieved at its pinned commit. Install and start commands are inferred from its manifests.
+\item \textbf{Dependencies.} Python dependencies are resolved as of the commit date. TypeScript entry points are bundled with esbuild.
+\item \textbf{Sandbox.} Each tool runs in a fresh Docker container without network access, traced by \texttt{strace}.
+\item \textbf{Inputs.} Inputs are generated from the tool's JSON Schema, using types, formats, patterns, enumerations and documented examples.
+\item \textbf{State.} Authentication-like and creation-like tools run first, so that the target tool finds data to operate on.
+\item \textbf{Chaining.} Identifiers and revisions returned by earlier calls are supplied to later calls.
+\end{itemize}
+For each call, the oracle records a file-system difference over the monitored directories. JSON and SQLite files are compared at record level (rule C6). The oracle also records spawned processes and attempted connections. Rule C9, covering version-control and bytecode files, is applied as a boundary rule. The exceptions R1 (bookkeeping) and R2 (temporary files) count in strict mode only. A call is accepted only if it returns a result rather than an error message.
+
+The absence of an observed effect does not establish that the effect cannot occur. The generated inputs may not reach the relevant path. The oracle therefore records line coverage for each call. It uses V8 coverage for Node.js and coverage.py for Python. A missing effect counts as absent only when every detector sink of that category was executed. Otherwise, the decision is unresolved. Writes and deletions are also unresolved when the server invokes a program absent from the sandbox. Without network access, the domain of a connection cannot be determined, so M1 remains unresolved.
+
+On the development set, the oracle executed four of the five tools. Its decisions agreed with one annotator on three of three decided rules. They agreed with the other annotator on one of three. The oracle thus resolves annotator disagreements with execution evidence.
+
+\textbf{Reference benchmark.} We also evaluate the detector on servers written by the maintainers of MCP. The benchmark contains the seven official reference servers and the FastMCP examples, at pinned commits. Their annotations come from the authors of the hint definitions themselves. Their effects are real: files, a JSON Lines store and Git repositories. Most of them run without credentials, so the oracle can execute them. The set is small, so we also verify every disagreement by reading the code.
+
+\textbf{Mutation testing.} Labels are costly, and few real servers run. Mutation testing measures recall without either. A mutant injects one known effect into the handler of a real annotated tool. The hosts come from the 133 repositories retrieved for the oracle, at their pinned commits. A host must set the hint and have no finding for it before mutation. We draw up to 15 hosts per hint and language, at most one per repository. Positive mutants contradict the hint. They append to, overwrite or delete a file, or query an open web-search API. Negative mutants respect the hint. They read a file, append under \texttt{destructiveHint=false}, or call one fixed host. For one positive operator per hint, we also vary the placement. The effect sits inline, behind one to five helper functions, in a new module, or inside a condition. It is also reached through an aliased import, or through a method of a class in the same module. A mutant is killed when the lenient rules flag the expected inconsistency. Mutants whose handler body could not be located are discarded.
+
+\textbf{Description labels (D$\leftrightarrow$A).} Both authors also labeled the descriptions of the 40 development tools, before the code. For each effect, a label records its polarity, scope, actor, write mode, interaction world and evidence. Agreement on affirmed effects reached a $\kappa$ of 0.84. A D$\rightarrow$A mapping mirrors M1--M3 on these labels. Only claims whose actor is the tool count. A description contradicts \texttt{readOnlyHint=true} when it affirms a write or a delete. It contradicts \texttt{destructiveHint=false} when it affirms a delete or a modifying or overwriting write. It contradicts \texttt{openWorldHint=false} when it affirms network access to an open world. Uncertain claims make the decision unresolved. The mapping completes our earlier draft with the three changes the frozen rules list.
+
+\textbf{Measures.} Each pair of a tool and an applicable hint is classified as \emph{inconsistent}, \emph{consistent} or \emph{unresolved}. Unresolved decisions are reported separately and excluded from precision and recall. Findings routed to review are reported as a review rate, together with the share confirmed as inconsistencies.
+
+\section{Results}
+\label{sec:6}
+
+\textbf{RQ1.} Evaluation set (18 tools), detector v2, identical to v1 on this set:
+
+\begin{table*}[!t]
+\centering
+\footnotesize
+\begin{tabular}{p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}}
+\hline
+\textbf{Rule} & \textbf{Mode} & \textbf{tp} & \textbf{fp} & \textbf{fn} & \textbf{tn} & \textbf{unresolved} & \textbf{Precision} & \textbf{Recall} \\
+\hline
+M3 (\texttt{readOnlyHint=true}) & lenient & 3 & 0 & 2 & 3 & 2 & 1.00 & 0.60 \\
+M3 (\texttt{readOnlyHint=true}) & strict & 4 & 1 & 1 & 2 & 2 & 0.80 & 0.80 \\
+M2 (\texttt{destructiveHint=false}) & lenient & 0 & 1 & 2 & 2 & 1 & 0.00 & 0.00 \\
+M2 (\texttt{destructiveHint=false}) & strict & 1 & 1 & 1 & 2 & 1 & 0.50 & 0.50 \\
+M1 (\texttt{openWorldHint=false}) & both & 0 & 2 & 0 & 7 & 2 & 0.00 & -- \\
+\hline
+\end{tabular}
+\end{table*}
+
+Pooled across the three hints, lenient precision is 0.50 (3 of 6 flags) and recall 0.43 (3 of 7). These figures rest on few inconsistent cases, so they are indicative rather than precise. The misses involve database writes behind service layers and persistent caches. The false alarms on \texttt{openWorldHint=false} concern hosts set by the deployer, which the annotator judged closed.
+
+Development set, detector v1 $\rightarrow$ v2:
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\begin{tabular}{p{0.30\columnwidth}>{\raggedright\arraybackslash}p{0.32\columnwidth}>{\raggedright\arraybackslash}p{0.32\columnwidth}}
+\hline
+\textbf{} & \textbf{Precision} & \textbf{Recall} \\
+\hline
+lenient & 0.56 $\rightarrow$ 0.83 & 0.71 $\rightarrow$ 0.71 \\
+strict & 0.57 $\rightarrow$ 0.65 & 0.81 $\rightarrow$ 0.81 \\
+\hline
+\end{tabular}
+\end{table}
+
+These figures are optimistic, because the v2 corrections were derived from the same tools.
+
+Execution oracle (321 tools in 120 repositories):
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\begin{tabular}{p{0.50\columnwidth}>{\raggedright\arraybackslash}p{0.45\columnwidth}}
+\hline
+\textbf{Stage} & \textbf{Tools} \\
+\hline
+installed & 242 (75\%) \\
+server started & 119 (37\%) \\
+at least one accepted call & 30 (9\%) \\
+\hline
+\end{tabular}
+\end{table}
+
+Most failures need credentials, external services, a browser or undeclared dependencies. Automatic execution thus reaches a small minority of real servers. This supports static analysis as the primary instrument.
+
+On the decided rules, detector v2 agreed with the oracle in every case. The lenient decisions were 19 true negatives for M3 and 4 for M2. No decided case was inconsistent, so precision and recall are undefined on this sample. Three M3 and four M2 decisions stayed unresolved.
+
+Time limits rarely ended a run. Of 240 container runs, 6 stopped at the 600-second container limit. Five stopped at the 120-second start-up limit. No call in a saved record reached the 60-second limit. Doubling the start-up limit changed none of the three servers concerned. All six container-limit stops came from one server that speaks MCP over HTTP, not standard input. It never answered and never exited. With an 1,800-second limit, its tools stopped the same way. No tool call was therefore cut short by a time limit.
+
+Reference benchmark (78 annotated tools in eight servers; 25 executed with accepted calls), detector v2 against the oracle, lenient:
+
+\begin{table*}[!t]
+\centering
+\footnotesize
+\begin{tabular}{p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}}
+\hline
+\textbf{Rule} & \textbf{tp} & \textbf{fp} & \textbf{fn} & \textbf{tn} & \textbf{unresolved} \\
+\hline
+M3 (\texttt{readOnlyHint=true}) & 0 & 0 & 0 & 9 & 7 \\
+M2 (\texttt{destructiveHint=false}) & 0 & 4 & 0 & 0 & 0 \\
+\hline
+\end{tabular}
+\end{table*}
+
+The oracle confirmed the maintainers' hints in every decided case. The detector flagged 12 of the 78 tools. Under the lenient rules, all 12 flags are false positives. Execution confirmed four of them, and reading the code confirmed the other eight. The seven unresolved Git tools write only behind a guard that read-only calls never satisfy.
+
+Mutation testing (79 hosts in 51 repositories; 1,029 valid mutants, 77 discarded), mutants flagged:
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\begin{tabular}{p{0.30\columnwidth}>{\raggedright\arraybackslash}p{0.32\columnwidth}>{\raggedright\arraybackslash}p{0.32\columnwidth}}
+\hline
+\textbf{Mutant} & \textbf{Python} & \textbf{TS/JS} \\
+\hline
+inline, all positive operators & 85 of 85 & 75 of 75 \\
+behind one to three helpers & 129 of 129 & 108 of 108 \\
+behind four or five helpers & 0 of 86 & 0 of 72 \\
+helper in a new module & 43 of 43 & 36 of 36 \\
+inside a condition & 43 of 43 & 36 of 36 \\
+through an aliased import & 43 of 43 & 36 of 36 \\
+method of a same-module class & 0 of 86 (v3: 86 of 86) & 72 of 72 \\
+negative mutants (false alarms) & 0 of 43 & 0 of 36 \\
+\hline
+\end{tabular}
+\end{table}
+
+Within the call depth, detector v2 killed 706 of 792 positive mutants (89\%). All 86 survivors are Python methods of classes defined in the handler's own module. The Python analysis resolved constructor types only for imported classes. Detector v3 fixes this resolution and kills all 792 mutants within the call depth. We rescanned the 675 available repositories with Python tools at their pinned commits. No lenient verdict changed, and three tools were newly flagged in strict mode only. RQ2 and RQ3 therefore report the v2 figures. In the oracle repositories, 8 of 958 annotated Python handlers (0.8\%) instantiate such a class. We read all eight classes. They are data models, exceptions or in-memory records, and none has an effect. The gap thus hid no real effect in this sample. Effects behind four or more helpers are missed by design, since the analysis stops at depth 3. No negative mutant was flagged. Injected effects use plain, catalogued calls, so these rates are an upper bound for real code.
+
+\textbf{Error analysis.} The detector errors on the development set and the reference benchmark have few causes:
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\begin{tabular}{p{0.30\columnwidth}>{\raggedright\arraybackslash}p{0.32\columnwidth}>{\raggedright\arraybackslash}p{0.32\columnwidth}}
+\hline
+\textbf{Cause} & \textbf{Example} & \textbf{Direction} \\
+\hline
+Guard passed between functions & Git tools write only when a caller passes \texttt{writes=True} & false positive \\
+Descriptor opened in append mode & \texttt{append\_file} opens with \texttt{O\_APPEND}, then writes & false positive \\
+Whole-file rewrite that only adds records & the memory server rewrites its store to add entities & false positive \\
+Atomic replace through a temporary file & a note is written to a temporary file, then renamed over the original & false negative \\
+Sink missing from the catalog & an SQLite \texttt{PRAGMA} that changes persistent settings & false negative \\
+Method of a same-module class (Python, mutation testing; fixed in v3) & \texttt{store = Store(); store.save()} & false negative \\
+\hline
+\end{tabular}
+\end{table}
+
+The first three require knowledge of call arguments, file flags or record semantics. A flow-insensitive analysis cannot see them. The fourth and fifth are catalog gaps that a later version can close. The last is a resolution gap, fixed in v3.
+
+\textbf{RQ2.} Detector v1 and v2 on the same pinned commits:
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\begin{tabular}{p{0.30\columnwidth}>{\raggedright\arraybackslash}p{0.32\columnwidth}>{\raggedright\arraybackslash}p{0.32\columnwidth}}
+\hline
+\textbf{Measure} & \textbf{v1} & \textbf{v2} \\
+\hline
+Annotated tools analyzed & 31,766 & 32,350 \\
+Tools with an inconsistency (lenient) & 11.0\% (95\% CI 10.7--11.4) & 9.8\% (95\% CI 9.5--10.1) \\
+Tools with an inconsistency (strict) & 13.6\% & 12.6\% \\
+Repositories with an inconsistency (lenient) & 24.6\% & 23.3\% \\
+\hline
+\end{tabular}
+\end{table}
+
+Across the rule variants, the v2 rate ranges from 9.0\% to 12.6\%. The v2 corrections turned 349 flagged tools clean and flagged no clean tool. Most changes concern \texttt{openWorldHint=false} (316 tools). Per hint, v2 flags 7.0\% of \texttt{readOnlyHint=true}, 11.9\% of \texttt{destructiveHint=false} and 7.4\% of \texttt{openWorldHint=false}.
+
+Hints written in snake case (\texttt{read\_only\_hint}) were invisible to v1. A rescan of the 870 sample repositories without camelCase names found 189 such tools in 16 repositories. They are included in the v2 figures.
+
+We corrected the rates for precision and recall, pooling the evaluation set with the provisional development labels. The corrected rates are \texttt{readOnlyHint} 9.7\% (6.7--15.5\%), \texttt{destructiveHint} 15.3\% (5.5--42.4\%) and \texttt{openWorldHint} 2.5\% (0.4--21.2\%). The evaluation set alone supports only \texttt{readOnlyHint}: 11.7\% (5.0--30.5\%). The wide intervals reflect the small labeled sets.
+
+\textbf{RQ3.} Version history at the pinned commits, for the inconsistencies of v1 (538 repositories, 3,675 tools) and v2:
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\begin{tabular}{p{0.30\columnwidth}>{\raggedright\arraybackslash}p{0.32\columnwidth}>{\raggedright\arraybackslash}p{0.32\columnwidth}}
+\hline
+\textbf{Class} & \textbf{v1} & \textbf{v2} \\
+\hline
+inconsistent since the annotation was written & 88.5\% & 87.3\% \\
+code changed after the annotation (drift) & 11.5\% & 12.7\% \\
+drift older than one month & 106 tools in 26 repositories & 84 tools in 24 repositories \\
+\hline
+\end{tabular}
+\end{table}
+
+The v2 shares cover 3,001 of 3,285 tool--hint pairs (91\%). For the rest, no annotation line could be located.
+
+Copy-and-paste signal: 25.3\% of repositories with at least three annotated tools assign one annotation tuple to all of them. Only 10.5\% (48 of 458) of repositories with a v2 inconsistency do so (v1: 10.8\%). Copying therefore does not explain the inconsistencies.
+
+Reformatting check: we blamed all 452 drift cases again, ignoring whitespace changes and moved or copied lines. Only 56 of them (12\%) became born. Drift is therefore slightly overstated, and the born share is a lower bound.
+
+\textbf{Idempotence (feasibility).} We called each accepted input twice for the 15 runnable tools with an explicit \texttt{idempotentHint}. None of the seven tools declaring \texttt{idempotentHint=true} changed any state on the repeated call. The non-idempotent \texttt{append\_file} appended again, so the check detects repeated effects. Absence of a change covers only the inputs tried, so it is not a proof.
+
+\textbf{RQ4 (tri-consistency).} On the 39 development tools with code and description labels, we compare the three artifacts together. First, descriptions and code differ sharply in how often they contradict the annotations (adjudicated labels, lenient):
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\begin{tabular}{p{0.30\columnwidth}>{\raggedright\arraybackslash}p{0.32\columnwidth}>{\raggedright\arraybackslash}p{0.32\columnwidth}}
+\hline
+\textbf{Hint} & \textbf{Code contradicts the hint (C$\leftrightarrow$A)} & \textbf{Description contradicts the hint (D$\leftrightarrow$A)} \\
+\hline
+\texttt{readOnlyHint=true} & 6 of 22 tools & 0 of 22 tools \\
+\texttt{destructiveHint=false} & 7 of 11 tools & 1 of 12 tools \\
+\texttt{openWorldHint=false} & 1 of 18 tools & 1 of 19 tools \\
+\hline
+\end{tabular}
+\end{table}
+
+Second, each pair of a tool and an applicable hint falls into one three-way pattern:
+
+\begin{table*}[!t]
+\centering
+\footnotesize
+\begin{tabular}{p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}}
+\hline
+\textbf{Hint} & \textbf{Applies} & \textbf{Consistent} & \textbf{Code diverges} & \textbf{Description diverges} & \textbf{Annotation diverges} & \textbf{Unresolved} \\
+\hline
+\texttt{readOnlyHint=true} & 22 & 12 & 5 & 0 & 0 & 5 \\
+\texttt{destructiveHint=false} & 11 & 4 & 5 & 0 & 0 & 2 \\
+\texttt{openWorldHint=false} & 18 & 17 & 0 & 0 & 1 & 0 \\
+all hints & 51 & 33 & 10 & 0 & 1 & 7 \\
+\hline
+\end{tabular}
+\end{table*}
+
+Where the artifacts disagree, the code diverges in 10 of 11 cases. In the remaining case, code and description agree with each other against the annotation. No description contradicts its annotation while the code agrees with it.
+
+Third, descriptions disclose only part of what the code does:
+
+\begin{table*}[!t]
+\centering
+\footnotesize
+\begin{tabular}{p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}}
+\hline
+\textbf{Effect in the code} & \textbf{Tools} & \textbf{Described} & \textbf{Uncertain} & \textbf{Not mentioned} & \textbf{Denied} \\
+\hline
+write & 20 & 10 & 3 & 7 & 0 \\
+delete & 7 & 3 & 0 & 4 & 0 \\
+execute & 2 & 1 & 0 & 1 & 0 \\
+network & 22 & 4 & 1 & 17 & 0 \\
+all effects & 51 & 18 & 4 & 29 & 0 \\
+\hline
+\end{tabular}
+\end{table*}
+
+Descriptions state 35\% of the code's effects and never mention 57\%. Network access is the least disclosed (17 of 22). Two descriptions claim an execution that the code does not perform.
+
+Developers thus appear to write descriptions and annotations from the same intention, while the code diverges from both. The development set is stratified toward rare effects, so these are not prevalence rates. The adjudications are LLM-proposed and unreviewed, so the figures are provisional. Agreement between the annotators on the D$\leftrightarrow$A decisions ranged from $\kappa$ 0.30 to 0.64.
+
+\section{Threats to validity}
+\label{sec:7}
+
+\textbf{Construct validity.}
+
+\begin{itemize}
+\item The labels follow rules derived from the MCP specification, refined on a development set and then frozen.
+\item Agreement is reported before adjudication.
+\item Decisions with defensible alternatives are examined through sensitivity analyses. These cover the exceptions (strict mode), modifying-as-destructive (M2b), configured hosts as open, and execution-only effects. They also cover writes guarded by existence checks, which are prone to time-of-check to time-of-use (TOCTOU) races. The RQ2 conclusion holds across all variants (9.0--12.6\%).
+\end{itemize}
+\textbf{Internal validity.}
+
+\begin{itemize}
+\item The detector was revised on the development set only.
+\item Detectors v1 and v2 were run on identical commits.
+\item The evaluation set is independent and was labeled under frozen rules. One annotator labeled it, and two of its 20 repositories had been deleted.
+\item Development-set adjudication was proposed by an LLM and not reviewed. Development results are therefore provisional. The independent evaluation set does not rely on it.
+\end{itemize}
+\textbf{Limitations of the detector.}
+
+\begin{itemize}
+\item Static analysis cannot observe run-time values.
+\item The detector does not follow calls beyond depth three, into packages absent from the catalog, or through dynamic dispatch.
+\item It cannot track guards across functions or the creation time of records.
+\item The interaction domain is approximated from uniform resource locators (URLs) and a host list.
+\item The sink catalog is manually curated. Its recall is therefore measured against human labels, and the catalog is released.
+\end{itemize}
+\textbf{Limitations of the execution oracle.}
+
+\begin{itemize}
+\item Only servers that install and start without credentials can be executed. The oracle sample is therefore biased toward self-contained servers.
+\item Generated inputs may not reach every path, so many decisions remain unresolved. Coverage keeps such decisions out of precision and recall.
+\item Without network access, the oracle observes connection attempts but not the domains of their destinations.
+\item The oracle derives effects from the operating system, independently of the sink catalog. The catalog enters only through the coverage of sink lines.
+\end{itemize}
+\textbf{External validity.}
+
+\begin{itemize}
+\item The study covers Python and TypeScript/JavaScript only.
+\item It covers open-source repositories hosted on GitHub. About 4.5\% of the sampled repositories had been deleted or made private.
+\item Remote-only servers enter the dataset through their descriptions, not their code.
+\end{itemize}
+\textbf{Validity of RQ3.} The \texttt{git blame} command reports the last change to each line, so reformatting inflates drift. Ignoring whitespace and moved lines reclassifies 12\% of the drift cases as born.
+
+\section{Discussion}
+\label{sec:8}
+
+\subsection{Nature of the inconsistencies}
+\label{sec:8.1}
+
+The hints differ in how often they are violated and by which effect (detector v2, lenient):
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\begin{tabular}{p{0.30\columnwidth}>{\raggedright\arraybackslash}p{0.32\columnwidth}>{\raggedright\arraybackslash}p{0.32\columnwidth}}
+\hline
+\textbf{Hint} & \textbf{Violated} & \textbf{Most frequent effect behind the violation} \\
+\hline
+\texttt{destructiveHint=false} & 11.9\% of 7,277 tools & overwrite (41\%), modifying write (35\%), delete (24\%) \\
+\texttt{openWorldHint=false} & 7.4\% of 14,400 tools & a request to an open target (100\%) \\
+\texttt{readOnlyHint=true} & 7.0\% of 19,142 tools & additive write (54\%), execution (17\%), overwrite (13\%), delete (9\%) \\
+\hline
+\end{tabular}
+\end{table}
+
+\texttt{destructiveHint=false} is the most fragile hint. A plausible explanation is that developers read it as ``does not delete''. The specification, however, allows only additive updates. Overwrites and in-place edits therefore break it most often. Behind \texttt{readOnlyHint=true}, the dominant effect is an additive write, such as a cache, an index or a log. Such writes look harmless to developers but contradict ``does not modify its environment''.
+
+A typical case is the \texttt{record\_note} tool of one development-set server. It declares \texttt{destructiveHint=false}, yet each call rewrites an index file in place. Execution in the sandbox confirmed the overwrite.
+
+\subsection{Inconsistent at creation (RQ3)}
+\label{sec:8.2}
+
+Most inconsistencies exist from the moment the annotation is written (87.3\%). Frequently, the annotation and the conflicting code appear in the same commit (1,384 of 3,001 traced pairs). The developer thus wrote both artifacts without noticing the conflict. Copy-and-paste does not account for this pattern. Uniform annotation tuples are rarer among repositories with inconsistencies (48 of 458; 10.5\%). Among all repositories with at least three annotated tools, the proportion is 25.3\% (409 of 1,618). Reformatting does not explain the drift cases either: ignoring whitespace and moved lines turns only 12\% of them into born.
+
+\subsection{Implications}
+\label{sec:8.3}
+
+\begin{itemize}
+\item \emph{Server developers} should derive annotations from the handler's effects rather than copy them. A check such as ours can run in continuous integration on every change to a handler.
+\item \emph{Clients and registries} should treat an explicit safe hint as a claim that requires verification. A registry can apply a static check at publication time. It can then warn when the claim and the code disagree.
+\item \emph{The specification} leaves several cases undefined, which our rules had to resolve:
+\begin{itemize}
+\item whether writing a cache or a log constitutes a modification (C8, R1);
+\item whether a configured host belongs to an open world (C1a/C1b);
+\item whether starting a process constitutes a write (C11).
+Our rules (Section~\ref{sec:5}) provide one explicit resolution. The sensitivity analyses quantify how prevalence depends on these choices (9.0--12.6\%).
+\end{itemize}
+\item \emph{Tri-consistency (RQ4):} Descriptions and annotations agree with each other, so checking one against the other finds little. Only a check against the code reveals the inconsistencies.
+\end{itemize}
+\subsection{Limits of static checking}
+\label{sec:8.4}
+
+Some cases require run-time information or human judgment:
+
+\begin{itemize}
+\item run-time values, such as hosts from configuration or commands from input;
+\item guards distributed across functions;
+\item whether a record existed before the call.
+\end{itemize}
+The detector routes such cases to review instead of deciding them. On the evaluation set, two findings went to review, and neither was a true inconsistency.
+
+\section{Conclusion}
+\label{sec:9}
+
+MCP tool annotations are manually written claims about a tool's side effects. In a random sample of 5,000 repositories, 9.8\% of annotated tools carry a claim that their code violates. Most of these claims are incorrect from the moment they are written. On an independent evaluation set, a static check finds \texttt{readOnlyHint} violations with precision 1.00 and recall 0.60. We release the detector, its sink catalog, the frozen rules and the labels. These artifacts allow the check to run where annotations originate: in continuous integration and at registries.
+
+
+\begin{thebibliography}{00}
+\bibitem{MCP-Tools} Model Context Protocol, specification 2025-06-18, Server: Tools. \url{https://modelcontextprotocol.io/specification/2025-06-18/server/tools}
+\bibitem{Hasan2026} M. M. Hasan, H. Li, E. Fallahzadeh, G. K. Rajbahadur, B. Adams, A. E. Hassan. Model Context Protocol (MCP) at First Glance: Studying the Security and Maintainability of MCP Servers. ACM TOSEM, 2026 (just accepted). doi:10.1145/3814959. arXiv:2506.13538.
+\bibitem{MCP-Changelog} Model Context Protocol, specification 2025-03-26, Key changes. \url{https://modelcontextprotocol.io/specification/2025-03-26/changelog}
+\bibitem{MCP-Schema} Model Context Protocol, specification 2025-06-18, schema.ts, ToolAnnotations. \url{https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/schema/2025-06-18/schema.ts}
+\bibitem{Invariant2025} Invariant Labs. MCP Security Notification: Tool Poisoning Attacks. Blog post, 1 Apr 2025. \url{https://invariantlabs.ai/blog/mcp-security-notification}
+\bibitem{Hou2025} X. Hou, Y. Zhao, S. Wang, H. Wang. Model Context Protocol (MCP): Landscape, Security Threats, and Future Research Directions. arXiv:2503.23278, 2025 (FSE 2026 journal-first).
+\bibitem{Radosevich2025} B. Radosevich, J. T. Halloran. MCP Safety Audit: LLMs with the Model Context Protocol Allow Major Security Exploits. arXiv:2504.03767, 2025.
+\bibitem{Pandita2013} R. Pandita, X. Xiao, W. Yang, W. Enck, T. Xie. WHYPER: Towards Automating Risk Assessment of Mobile Applications. USENIX Security 2013, pp. 527--542.
+\bibitem{Qu2014} Z. Qu, V. Rastogi, X. Zhang, Y. Chen, T. Zhu, Z. Chen. AutoCog: Measuring the Description-to-permission Fidelity in Android Applications. ACM CCS 2014, pp. 1354--1365.
+\bibitem{Gorla2014} A. Gorla, I. Tavecchia, F. Gross, A. Zeller. Checking App Behavior Against App Descriptions. ICSE 2014, pp. 1025--1035. doi:10.1145/2568225.2568276.
+\bibitem{Andow2020} B. Andow et al. Actions Speak Louder than Words: Entity-Sensitive Privacy Policy and Data Flow Analysis with PoliCheck. USENIX Security 2020, pp. 985--1002.
+\bibitem{Tan2007} L. Tan, D. Yuan, G. Krishna, Y. Zhou. /* iComment: Bugs or Bad Comments? */. SOSP 2007.
+\bibitem{Wen2019} F. Wen, C. Nagy, G. Bavota, M. Lanza. A Large-Scale Empirical Study on Code-Comment Inconsistencies. ICPC 2019, pp. 53--64.
+\bibitem{Panthaplackel2021} S. Panthaplackel, J. J. Li, M. Gligoric, R. J. Mooney. Deep Just-In-Time Inconsistency Detection Between Comments and Source Code. AAAI 2021, 35(1), pp. 427--435. doi:10.1609/aaai.v35i1.16119.
+\bibitem{Arzt2014} S. Arzt et al. FlowDroid: Precise Context, Flow, Field, Object-sensitive and Lifecycle-aware Taint Analysis for Android Apps. PLDI 2014, pp. 259--269. doi:10.1145/2594291.2594299.
+\end{thebibliography}
+
+\EOD
+
+\end{document}

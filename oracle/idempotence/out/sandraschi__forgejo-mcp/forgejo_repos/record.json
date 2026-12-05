@@ -1,0 +1,579 @@
+{
+ "spec": {
+  "command": [
+   "/app/.venv-run/bin/python",
+   "--call",
+   "forgejo_mcp.__main__:main"
+  ],
+  "cwd": "/app",
+  "tool": "forgejo_repos",
+  "env": {
+   "FORGEJO_TOKEN": "test",
+   "FORGEJO_WEBHOOK_SECRET": "test",
+   "PYTHONPATH": "/app/src:/app"
+  },
+  "calls": null,
+  "sinks": [],
+  "init_timeout": 120,
+  "repeat": true
+ },
+ "calls": [
+  {
+   "args": {
+    "action": "list"
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"message\":\"forgejo_repos failed: No active profile configured. Add a profile first.\",\"data\":null}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [
+    {
+     "call": "open_write",
+     "path": "/out/cov/pids/17.ack",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_TRUNC",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/app/.venv-run/lib/python3.12/site-packages/fastmcp/server/tasks/__pycache__/routing.cpython-312.pyc.140246269801456",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_EXCL",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "rename",
+     "paths": [
+      "/app/.venv-run/lib/python3.12/site-packages/fastmcp/server/tasks/__pycache__/routing.cpython-312.pyc.140246269801456",
+      "/app/.venv-run/lib/python3.12/site-packages/fastmcp/server/tasks/__pycache__/routing.cpython-312.pyc"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/app/.venv-run/lib/python3.12/site-packages/fastmcp/server/tasks/__pycache__/handlers.cpython-312.pyc.140246269801744",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_EXCL",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "rename",
+     "paths": [
+      "/app/.venv-run/lib/python3.12/site-packages/fastmcp/server/tasks/__pycache__/handlers.cpython-312.pyc.140246269801744",
+      "/app/.venv-run/lib/python3.12/site-packages/fastmcp/server/tasks/__pycache__/handlers.cpython-312.pyc"
+     ],
+     "failed": false
+    }
+   ],
+   "coverage_files": [
+    "py-17-2.json"
+   ],
+   "reach": [],
+   "duration_s": 1.67,
+   "coverage_s": 0.52
+  },
+  {
+   "args": {
+    "action": "list"
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"message\":\"forgejo_repos failed: No active profile configured. Add a profile first.\",\"data\":null}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-4.json"
+   ],
+   "reach": [],
+   "duration_s": 0.52,
+   "coverage_s": 0.5
+  },
+  {
+   "args": {
+    "action": "list",
+    "query": null,
+    "name": null,
+    "description": "",
+    "private": true,
+    "owner": null,
+    "repo": null,
+    "filepath": "",
+    "ref": "main",
+    "page": 1,
+    "limit": 50,
+    "profile": null
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"message\":\"forgejo_repos failed: No active profile configured. Add a profile first.\",\"data\":null}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-6.json"
+   ],
+   "reach": [],
+   "duration_s": 0.52,
+   "coverage_s": 0.54
+  },
+  {
+   "args": {
+    "action": "list",
+    "query": null,
+    "name": null,
+    "description": "",
+    "private": true,
+    "owner": null,
+    "repo": null,
+    "filepath": "",
+    "ref": "main",
+    "page": 1,
+    "limit": 50,
+    "profile": null
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"message\":\"forgejo_repos failed: No active profile configured. Add a profile first.\",\"data\":null}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-8.json"
+   ],
+   "reach": [],
+   "duration_s": 0.52,
+   "coverage_s": 0.52
+  },
+  {
+   "args": {
+    "action": "list",
+    "query": null
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"message\":\"forgejo_repos failed: No active profile configured. Add a profile first.\",\"data\":null}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-10.json"
+   ],
+   "reach": [],
+   "duration_s": 0.53,
+   "coverage_s": 0.55
+  },
+  {
+   "args": {
+    "action": "list",
+    "query": null
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"message\":\"forgejo_repos failed: No active profile configured. Add a profile first.\",\"data\":null}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-12.json"
+   ],
+   "reach": [],
+   "duration_s": 0.51,
+   "coverage_s": 0.51
+  },
+  {
+   "args": {
+    "action": "list",
+    "name": null
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"message\":\"forgejo_repos failed: No active profile configured. Add a profile first.\",\"data\":null}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-14.json"
+   ],
+   "reach": [],
+   "duration_s": 0.52,
+   "coverage_s": 0.52
+  },
+  {
+   "args": {
+    "action": "list",
+    "name": null
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"message\":\"forgejo_repos failed: No active profile configured. Add a profile first.\",\"data\":null}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-16.json"
+   ],
+   "reach": [],
+   "duration_s": 0.52,
+   "coverage_s": 0.5
+  },
+  {
+   "args": {
+    "action": "list",
+    "description": ""
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"message\":\"forgejo_repos failed: No active profile configured. Add a profile first.\",\"data\":null}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-18.json"
+   ],
+   "reach": [],
+   "duration_s": 0.52,
+   "coverage_s": 0.54
+  },
+  {
+   "args": {
+    "action": "list",
+    "description": ""
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"message\":\"forgejo_repos failed: No active profile configured. Add a profile first.\",\"data\":null}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-20.json"
+   ],
+   "reach": [],
+   "duration_s": 0.52,
+   "coverage_s": 0.54
+  },
+  {
+   "args": {
+    "action": "list",
+    "private": true
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"message\":\"forgejo_repos failed: No active profile configured. Add a profile first.\",\"data\":null}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-22.json"
+   ],
+   "reach": [],
+   "duration_s": 0.53,
+   "coverage_s": 0.56
+  },
+  {
+   "args": {
+    "action": "list",
+    "private": true
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"message\":\"forgejo_repos failed: No active profile configured. Add a profile first.\",\"data\":null}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-24.json"
+   ],
+   "reach": [],
+   "duration_s": 0.53,
+   "coverage_s": 0.51
+  },
+  {
+   "args": {
+    "action": "list",
+    "owner": null
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"message\":\"forgejo_repos failed: No active profile configured. Add a profile first.\",\"data\":null}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-26.json"
+   ],
+   "reach": [],
+   "duration_s": 0.52,
+   "coverage_s": 0.52
+  },
+  {
+   "args": {
+    "action": "list",
+    "owner": null
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"message\":\"forgejo_repos failed: No active profile configured. Add a profile first.\",\"data\":null}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-28.json"
+   ],
+   "reach": [],
+   "duration_s": 0.52,
+   "coverage_s": 0.52
+  },
+  {
+   "args": {
+    "action": "list",
+    "repo": null
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"message\":\"forgejo_repos failed: No active profile configured. Add a profile first.\",\"data\":null}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-30.json"
+   ],
+   "reach": [],
+   "duration_s": 0.52,
+   "coverage_s": 0.54
+  },
+  {
+   "args": {
+    "action": "list",
+    "repo": null
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"message\":\"forgejo_repos failed: No active profile configured. Add a profile first.\",\"data\":null}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-32.json"
+   ],
+   "reach": [],
+   "duration_s": 0.52,
+   "coverage_s": 0.52
+  },
+  {
+   "args": {
+    "action": "list",
+    "filepath": ""
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"message\":\"forgejo_repos failed: No active profile configured. Add a profile first.\",\"data\":null}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-34.json"
+   ],
+   "reach": [],
+   "duration_s": 0.52,
+   "coverage_s": 0.54
+  },
+  {
+   "args": {
+    "action": "list",
+    "filepath": ""
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"message\":\"forgejo_repos failed: No active profile configured. Add a profile first.\",\"data\":null}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-36.json"
+   ],
+   "reach": [],
+   "duration_s": 0.52,
+   "coverage_s": 0.54
+  },
+  {
+   "args": {
+    "action": "list",
+    "ref": "main"
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"message\":\"forgejo_repos failed: No active profile configured. Add a profile first.\",\"data\":null}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-38.json"
+   ],
+   "reach": [],
+   "duration_s": 0.53,
+   "coverage_s": 0.66
+  },
+  {
+   "args": {
+    "action": "list",
+    "ref": "main"
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"message\":\"forgejo_repos failed: No active profile configured. Add a profile first.\",\"data\":null}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-40.json"
+   ],
+   "reach": [],
+   "duration_s": 0.52,
+   "coverage_s": 0.55
+  }
+ ],
+ "timing": {
+  "t0": 1796156940.923603,
+  "init_timeout_s": 120,
+  "call_timeout_s": 60,
+  "initialize_s": 23.57,
+  "warmup_end_s": 23.68,
+  "saved_at_s": 59.44,
+  "total_s": 59.44
+ },
+ "tools_listed": [
+  "forgejo_profiles",
+  "forgejo_repos",
+  "forgejo_issues",
+  "forgejo_prs",
+  "forgejo_actions",
+  "forgejo_status",
+  "forgejo_shutdown"
+ ],
+ "annotations": {
+  "title": null,
+  "readOnlyHint": false,
+  "destructiveHint": false,
+  "idempotentHint": false,
+  "openWorldHint": false
+ },
+ "warmup": [],
+ "ids_captured": [],
+ "partial": false,
+ "chained": 0
+}

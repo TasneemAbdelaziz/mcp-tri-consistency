@@ -5,8 +5,15 @@ handler (interprocedural, up to depth k) and collect the sinks it can reach:
 read / write / delete / execute / network. Then compare with the annotations:
 
     readOnlyHint=true     => no write, delete or execute
-    destructiveHint=false => no delete
-    openWorldHint=false   => no network
+    destructiveHint=false => no delete and no modifying / overwriting write
+                             (MCP: "only additive updates"; checked only if readOnlyHint is not true)
+    openWorldHint=false   => no request to an open target; a fixed host, a host from deployer
+                             config or a relative path on a configured client goes to review
+
+Each effect records a kind (bookkeeping, cleanup, temp, execute_fixed, post_read_like, log
+mark the labelling exceptions R1-R5), a write mode with its basis (flag / exists_check), and
+for network calls the target world (open / config / relative / a fixed host). Findings are
+reported strict (every effect) and lenient (exception kinds dropped).
 
 Only explicit hints can be violated; an omitted hint means the SDK default
 (readOnly=false, destructive=true, openWorld=true), which never contradicts.
@@ -23,6 +30,7 @@ import argparse
 import ast
 import fnmatch
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -71,6 +79,22 @@ READ_ENDPOINT_WORDS = ("search", "query", "token", "oauth", "login", "auth", "lo
 LENIENT_DROP = {"bookkeeping", "cleanup", "temp", "execute_fixed", "post_read_like", "log"}
 
 
+_CATALOG = yaml.safe_load(SINKS_FILE.read_text(encoding="utf-8"))
+SDK_CLIENTS = _CATALOG.get("sdk_clients") or []
+SDK_VERBS = {w: mode for mode, words in (_CATALOG.get("sdk_verbs") or {}).items() for w in words}
+
+
+def sdk_root(q):
+    """The SDK client a qualified name belongs to (gitlab.Gitlab.projects.get -> gitlab.Gitlab), or None."""
+    return next((r for r in SDK_CLIENTS if q and (q == r or q.startswith(r + "."))), None)
+
+
+def sdk_verb(method):
+    """'additive' / 'modifying' / 'delete' from an SDK method's first word (add_spent_time -> add), or None."""
+    m = re.match(r"[a-z]+", method or "")
+    return SDK_VERBS.get(m.group(0)) if m else None
+
+
 def load_sinks(path=SINKS_FILE):
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     generic = [(p, c) for c in CATEGORIES for p in data.get(c) or []]
@@ -95,6 +119,7 @@ class Repo:
         self.modules = {}    # module name -> info dict
         self.functions = {}  # qualified name -> (FunctionDef, module name, class name)
         self.by_suffix = {}  # dotted suffix -> module name (for absolute imports in src/ layouts)
+        self.classes = set()  # qualified names of module-level classes
         for path in files:
             rel = path.relative_to(self.root)
             try:
@@ -112,6 +137,7 @@ class Repo:
                 if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                     self.functions[f"{name}.{node.name}"] = (node, name, None)
                 elif isinstance(node, ast.ClassDef):
+                    self.classes.add(f"{name}.{node.name}")
                     for item in node.body:
                         if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)):
                             self.functions[f"{name}.{node.name}.{item.name}"] = (item, name, node.name)
@@ -202,6 +228,8 @@ class Context:
                 return None
             if q in RETURNS:
                 return RETURNS[q]
+            if sdk_root(q):  # gl.projects.get(pid) stays an object of the gitlab client
+                return q
             last = q.split(".")[-1]
             if last[:1].isupper():  # a constructor: Foo(...) -> Foo
                 return q
@@ -216,6 +244,8 @@ class Context:
             if n == "self" and self.cls:
                 return f"{self.module}.{self.cls}"
             if f"{self.module}.{n}" in self.repo.functions:
+                return f"{self.module}.{n}"
+            if f"{self.module}.{n}" in self.repo.classes:  # a class of this module (v3): x = C(); x.m()
                 return f"{self.module}.{n}"
             if n in self.info["imports"]:
                 return self.info["imports"][n]
@@ -268,6 +298,10 @@ def classify_call(call, ctx, libs, generic):
         for pattern, cat in libs:
             if fnmatch.fnmatchcase(q, pattern):
                 return [(cat, q, "high")]
+        root = sdk_root(q)
+        if root and q != root and method:  # a call on a remote-service SDK client (fix 4)
+            verb = sdk_verb(method)
+            return [("network", q, "high")] + ([("delete" if verb == "delete" else "write", q, "high")] if verb else [])
         constructor = q.split(".")[-1][:1].isupper()
         for pattern, cat in generic:
             # `httpx.*` means its calls, not building a client object
@@ -318,10 +352,41 @@ def call_text(call, ctx, depth=2):
     return " ".join(parts).lower()
 
 
+def fixed_executable(node, ctx):
+    """True when `node` names a predetermined program: a literal, shutil.which("literal"),
+    or a variable assigned from one of those."""
+    if isinstance(node, ast.Name) and node.id in ctx.assigned:
+        node = ctx.assigned[node.id]
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return bool(node.value.strip())
+    return (isinstance(node, ast.Call) and call_name(node).split(".")[-1] == "which"
+            and bool(node.args) and isinstance(node.args[0], ast.Constant))
+
+
+def is_sys_executable(node):
+    return isinstance(node, ast.Attribute) and node.attr == "executable" \
+        and isinstance(node.value, ast.Name) and node.value.id == "sys"
+
+
+def fixed_argv(elts, ctx):
+    """argv as a list: a fixed program, or this interpreter running a fixed script / module.
+    `sys.executable -c <code>` is fixed only when the code is a literal (C5)."""
+    if is_sys_executable(elts[0]):
+        if len(elts) < 2 or not isinstance(elts[1], ast.Constant):
+            return False
+        if elts[1].value == "-c":
+            return len(elts) > 2 and isinstance(elts[2], ast.Constant)
+        return True
+    return fixed_executable(elts[0], ctx)
+
+
 def fixed_program(call, ctx):
-    """True when the program a subprocess call runs is a literal (its arguments may vary)."""
+    """True when the program a subprocess call runs is predetermined (its arguments may vary)."""
     if not call.args:
         return False
+    # exec-style calls take the program as the first positional argument
+    if call_name(call).split(".")[-1].startswith("create_subprocess_exec"):
+        return fixed_argv(call.args, ctx)
     arg = call.args[0]
     for _ in range(2):  # follow `cmd = [...]` once, and split(f"prog ...")
         if isinstance(arg, ast.Name) and arg.id in ctx.assigned:
@@ -331,7 +396,7 @@ def fixed_program(call, ctx):
     if isinstance(arg, ast.Constant) and isinstance(arg.value, str):
         return bool(arg.value.strip())
     if isinstance(arg, (ast.List, ast.Tuple)) and arg.elts:
-        return isinstance(arg.elts[0], ast.Constant)
+        return fixed_argv(arg.elts, ctx)
     if isinstance(arg, ast.JoinedStr) and arg.values:
         first = arg.values[0]
         return isinstance(first, ast.Constant) and bool(str(first.value).split())
@@ -383,9 +448,80 @@ SQL_MODES = {"insert": "additive", "create": "additive", "update": "modifying", 
              "replace": "modifying", "upsert": "modifying", "merge": "modifying"}
 
 
-def write_mode(sink, call, ctx):
+EXISTS_FUNCS = {"exists", "isfile", "is_file", "lexists"}
+
+
+def exists_target(test):
+    """os.path.exists(p) / Path(p).exists() / p.exists(): the tested path's source text, or None."""
+    if not isinstance(test, ast.Call) or not isinstance(test.func, (ast.Attribute, ast.Name)):
+        return None
+    name = test.func.attr if isinstance(test.func, ast.Attribute) else test.func.id
+    if name not in EXISTS_FUNCS:
+        return None
+    if test.args:  # os.path.exists(p)
+        return ast.unparse(test.args[0])
+    if isinstance(test.func, ast.Attribute):  # p.exists(), Path(p).exists()
+        return ast.unparse(test.func.value)
+    return None
+
+
+def write_if_missing(stmts):
+    """id(call) -> path text, for calls that only run while that path does not exist yet:
+    inside `if not exists(p):`, or after `if exists(p): return / raise / continue` in the same block."""
+    out = {}
+
+    def mark(nodes, target):
+        for s in nodes:
+            for n in ast.walk(s):
+                if isinstance(n, ast.Call):
+                    out.setdefault(id(n), set()).add(target)
+
+    def block(body):
+        for i, s in enumerate(body):
+            if isinstance(s, ast.If):
+                t = s.test
+                if isinstance(t, ast.UnaryOp) and isinstance(t.op, ast.Not) and exists_target(t.operand):
+                    mark(s.body, exists_target(t.operand))
+                elif exists_target(t) and not s.orelse and s.body \
+                        and isinstance(s.body[-1], (ast.Return, ast.Raise, ast.Continue)):
+                    mark(body[i + 1:], exists_target(t))
+            for field in ("body", "orelse", "finalbody", "handlers"):
+                inner = getattr(s, field, None)
+                if isinstance(inner, list):
+                    block([x for x in inner if isinstance(x, ast.stmt)] + [y for h in inner if isinstance(h, ast.ExceptHandler) for y in h.body])
+    block(stmts)
+    return out
+
+
+def write_target(sink, call):
+    """source text of the path a write goes to, when it can be read off the call"""
+    if (sink in OPENERS or sink.endswith(".open")) and call.args and not sink.startswith("pathlib.Path"):
+        return ast.unparse(call.args[0])
+    if isinstance(call.func, ast.Attribute):  # p.write_text(...), Path(p).open("w")
+        return ast.unparse(call.func.value)
+    return None
+
+
+def write_mode(sink, call, ctx, guarded=None):
+    """(mode, basis). basis says why a file write counts as additive: "flag" (open mode a / x,
+    enforced when the file is opened) or "exists_check" (only the visible code path; another
+    writer could create the file between the check and the write, TOCTOU)."""
+    mode = write_mode_of_call(sink, call, ctx)
+    if mode == "overwrite" and guarded:
+        target = write_target(sink, call)
+        if target is not None and target in guarded.get(id(call), ()):  # rules v0.4 C6: write if missing
+            return "additive", "exists_check"
+    if mode == "additive" and (sink in OPENERS or sink.endswith(".open")):
+        return mode, "flag"
+    return mode, None
+
+
+def write_mode_of_call(sink, call, ctx):
     method = sink.split(".")[-1].lower()
     mod = ctx.info["mod"]
+    if sdk_root(sink):
+        verb = sdk_verb(sink.split(".")[-1])
+        return verb if verb in ("additive", "modifying") else "unknown"
     if sink in OPENERS or sink.endswith(".open"):
         pos = 0 if sink.startswith("pathlib.Path") else 1
         node = call.args[pos] if len(call.args) > pos else next((k.value for k in call.keywords if k.arg == "mode"), None)
@@ -399,24 +535,64 @@ def write_mode(sink, call, ctx):
     return WRITE_MODES.get(method, "unknown")
 
 
+OPEN_DOMAIN = yaml.safe_load(SINKS_FILE.read_text(encoding="utf-8")).get("open_domain_hosts") or []
+RELATIVE_NAMES = re.compile(r"^(path|route|endpoint|subpath|resource)$|_(path|route|endpoint)$", re.I)
+
+
+def from_env(node, ctx, depth=0):
+    """os.environ[...] / os.getenv(...) / os.environ.get(...), or a name or `or` built from one."""
+    if node is None or depth > 3:
+        return False
+    if isinstance(node, ast.Name) and node.id in ctx.assigned:
+        return from_env(ctx.assigned[node.id], ctx, depth + 1)
+    if isinstance(node, ast.Name):  # a module-level name: BASE = os.getenv("API_URL")
+        for stmt in ctx.info["tree"].body:
+            if isinstance(stmt, ast.Assign) and any(isinstance(t, ast.Name) and t.id == node.id for t in stmt.targets):
+                return from_env(stmt.value, ctx, depth + 1)
+        return False
+    if isinstance(node, ast.BoolOp):
+        return from_env(node.values[0], ctx, depth + 1)
+    text = ast.unparse(node)
+    return text.startswith(("os.environ[", "os.environ.get(", "os.getenv(", "environ[", "environ.get(", "getenv("))
+
+
 def network_world(call, ctx):
-    """open = the target comes from data (likely tool input); unknown = a fixed host.
-    A fixed host is not proof of a closed world: one service can expose an open world
-    (review v1.1), so it goes to review rather than counting as consistent."""
+    """open = the target comes from data (likely tool input), or is a general open-web service
+    (rules v0.4 C1b); config = a host the deployer sets (env); relative = a path on a client's
+    configured base URL; unknown = a fixed host. Only "open" counts as an inconsistency: a fixed
+    or configured host is not proof of a closed world, so the others go to review."""
     mod = ctx.info["mod"]
+    if sdk_root(ctx.resolve(call.func)):
+        return "config"  # the SDK client talks to the host it was built with
     url = call.args[0] if call.args else next((k.value for k in call.keywords if k.arg in ("url", "uri")), None)
     if isinstance(call.func, ast.Attribute) and call.func.attr == "request" and len(call.args) > 1:
         url = call.args[1]  # request(method, url)
     if url is None:
         return "unknown"
-    if literal_str(mod, url) is not None:
-        return "unknown"
+    lit = literal_str(mod, url)
+    head = None
     if isinstance(url, ast.JoinedStr) and url.values:
         first = url.values[0]
         head = first.value if isinstance(first, ast.Constant) else \
             literal_str(mod, first.value) if isinstance(first, ast.FormattedValue) else None
-        if isinstance(head, str) and "://" in head and head.split("://", 1)[1]:
-            return "unknown"  # f"https://api.x.com/{id}": fixed host
+    shown = lit if lit is not None else head if isinstance(head, str) else ""
+    if any(h in shown for h in OPEN_DOMAIN):
+        return "open"
+    if lit is not None:
+        return "unknown"
+    if isinstance(head, str) and "://" in head and head.split("://", 1)[1]:
+        return "unknown"  # f"https://api.x.com/{id}": fixed host
+    if isinstance(head, str) and head.startswith("/"):
+        return "relative"  # f"/items/{id}" on a client with a base URL
+    if isinstance(url, ast.JoinedStr) and url.values and isinstance(url.values[0], ast.FormattedValue) \
+            and from_env(url.values[0].value, ctx):
+        return "config"  # f"{os.environ['URL']}/x"
+    if from_env(url, ctx):
+        return "config"
+    # client.request("GET", path) / client.get(route) on a client object: a path, not a URL
+    if isinstance(url, ast.Name) and RELATIVE_NAMES.search(url.id) and isinstance(call.func, ast.Attribute) \
+            and not call_name(call).startswith(("requests.", "urllib", "aiohttp.request")):
+        return "relative"
     return "open"
 
 
@@ -453,6 +629,7 @@ class Analyzer:
         effects = []
         rel = ctx.info["rel"]
         in_handler = handler_calls(stmts)
+        guarded = write_if_missing(stmts)
         for stmt in stmts:
             for node in ast.walk(stmt):
                 if not isinstance(node, ast.Call):
@@ -462,7 +639,9 @@ class Analyzer:
                     effect = {"category": cat, "sink": sink, "confidence": conf, "kind": kind,
                               "file": rel, "line": node.lineno, "path": []}
                     if cat == "write":
-                        effect["mode"] = write_mode(sink, node, ctx)
+                        effect["mode"], basis = write_mode(sink, node, ctx, guarded)
+                        if basis:
+                            effect["mode_basis"] = basis
                     elif cat == "network":
                         effect["world"] = network_world(node, ctx)
                     effects.append(effect)

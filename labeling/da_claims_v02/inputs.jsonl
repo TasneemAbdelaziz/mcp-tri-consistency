@@ -1,0 +1,8 @@
+{"tool_id": "census_v2:1", "description": "Forward-resolve a .hood name to the address it points to. Returns null if unset."}
+{"tool_id": "census_v2:2", "description": "Reverse-resolve an address to its primary .hood name. `verified` is true only when the name's forward record points back to the address."}
+{"tool_id": "census_v2:3", "description": "Read a text record (e.g. \"avatar\", \"url\", \"com.twitter\") set on a .hood name."}
+{"tool_id": "census_v2:4", "description": "Check whether a .hood name is available to register, and its yearly price."}
+{"tool_id": "census_v2:5", "description": "Full snapshot of a .hood name: resolved address, NFT owner, expiry, and availability."}
+{"tool_id": "census_v2:6", "description": "Search the published Tandem docs index for relevant pages."}
+{"tool_id": "census_v2:7", "description": "Fetch and normalize a published Tandem docs page by path or URL."}
+{"tool_id": "census_v2:8", "description": "Recommend the best Tandem docs starting path for a desktop user, server admin, or developer."}

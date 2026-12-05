@@ -1,0 +1,1 @@
+{"command": ["/app/.venv-run/bin/python", "--call", "spotify_mcp.cli:app"], "cwd": "/app/apps/mcp", "tool": "sync_history", "env": {"APPDATA": "/work", "TOKEN_ENCRYPT_KEY": "test", "PYTHONPATH": "/app/apps/mcp"}, "calls": null, "sinks": [], "init_timeout": 240}

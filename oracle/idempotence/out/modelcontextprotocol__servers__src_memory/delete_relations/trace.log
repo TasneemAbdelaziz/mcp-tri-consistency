@@ -1,0 +1,945 @@
+17    20:19:55.934739 execve("/usr/local/bin/node", ["node", "/app/src/memory/.oracle-entry.mjs"], 0x7fff49ee95e8 /* 8 vars */) = 0
+17    20:19:55.936090 access("/etc/ld.so.preload", R_OK) = -1 ENOENT (No such file or directory)
+17    20:19:55.937712 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+17    20:19:55.938300 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=23467, ...}, AT_EMPTY_PATH) = 0
+17    20:19:55.939058 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libdl.so.2", O_RDONLY|O_CLOEXEC) = 3
+17    20:19:55.939841 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=14480, ...}, AT_EMPTY_PATH) = 0
+17    20:19:55.941323 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libstdc++.so.6", O_RDONLY|O_CLOEXEC) = 3
+17    20:19:55.942264 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=2190440, ...}, AT_EMPTY_PATH) = 0
+17    20:19:55.943737 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libm.so.6", O_RDONLY|O_CLOEXEC) = 3
+17    20:19:55.945615 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=911904, ...}, AT_EMPTY_PATH) = 0
+17    20:19:55.946828 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libgcc_s.so.1", O_RDONLY|O_CLOEXEC) = 3
+17    20:19:55.947385 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=125312, ...}, AT_EMPTY_PATH) = 0
+17    20:19:55.948413 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libpthread.so.0", O_RDONLY|O_CLOEXEC) = 3
+17    20:19:55.949019 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=14480, ...}, AT_EMPTY_PATH) = 0
+17    20:19:55.950246 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+17    20:19:55.950923 newfstatat(3, "", {st_mode=S_IFREG|0755, st_size=1926232, ...}, AT_EMPTY_PATH) = 0
+17    20:19:55.979887 openat(AT_FDCWD, "/etc/ssl/openssl.cnf", O_RDONLY) = 3
+17    20:19:55.980633 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=12332, ...}, AT_EMPTY_PATH) = 0
+17    20:19:55.989811 openat(AT_FDCWD, "/proc/version_signature", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+17    20:19:55.992962 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7f927a733990, parent_tid=0x7f927a733990, exit_signal=0, stack=0x7f9279f33000, stack_size=0x7ffe40, tls=0x7f927a7336c0} => {parent_tid=[18]}, 88) = 18
+17    20:19:55.999768 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7f9279f2e990, parent_tid=0x7f9279f2e990, exit_signal=0, stack=0x7f927972e000, stack_size=0x7ffe40, tls=0x7f9279f2e6c0} => {parent_tid=[19]}, 88) = 19
+17    20:19:56.002429 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7f927972d990, parent_tid=0x7f927972d990, exit_signal=0, stack=0x7f9278f2d000, stack_size=0x7ffe40, tls=0x7f927972d6c0} => {parent_tid=[20]}, 88) = 20
+17    20:19:56.004766 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7f9278f2c990, parent_tid=0x7f9278f2c990, exit_signal=0, stack=0x7f927872c000, stack_size=0x7ffe40, tls=0x7f9278f2c6c0} => {parent_tid=[21]}, 88) = 21
+17    20:19:56.009587 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7f9273fff990, parent_tid=0x7f9273fff990, exit_signal=0, stack=0x7f92737ff000, stack_size=0x7ffe40, tls=0x7f9273fff6c0} => {parent_tid=[22]}, 88) = 22
+17    20:19:56.021297 openat(AT_FDCWD, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.022851 openat(AT_FDCWD, "/sys/fs/cgroup/memory/docker/57de9134eca3663213a0ab9677b1e1c08d9c4742fdddb4683e2fa52f07bdf5c8/memory.soft_limit_in_bytes", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+17    20:19:56.032040 openat(AT_FDCWD, "/sys/fs/cgroup/memory/docker/57de9134eca3663213a0ab9677b1e1c08d9c4742fdddb4683e2fa52f07bdf5c8/memory.limit_in_bytes", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+17    20:19:56.037971 openat(AT_FDCWD, "/sys/fs/cgroup/memory/memory.soft_limit_in_bytes", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.041170 openat(AT_FDCWD, "/sys/fs/cgroup/memory/memory.limit_in_bytes", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.042793 openat(AT_FDCWD, "/proc/meminfo", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.044454 openat(AT_FDCWD, "/proc/self/maps", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.045514 newfstatat(20, "", {st_mode=S_IFREG|0444, st_size=0, ...}, AT_EMPTY_PATH) = 0
+17    20:19:56.057113 openat(AT_FDCWD, "/proc/self/maps", O_RDONLY) = 20
+17    20:19:56.057753 newfstatat(20, "", {st_mode=S_IFREG|0444, st_size=0, ...}, AT_EMPTY_PATH) = 0
+17    20:19:56.101160 readlink("/proc/self/exe", "/usr/local/bin/node", 8191) = 19
+17    20:19:56.113398 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7f9278683990, parent_tid=0x7f9278683990, exit_signal=0, stack=0x7f927867b000, stack_size=0x7e40, tls=0x7f92786836c0} => {parent_tid=[23]}, 88) = 23
+17    20:19:56.129891 getcwd("/app/src/memory", 4096) = 16
+17    20:19:56.132772 getcwd("/app/src/memory", 4096) = 16
+17    20:19:56.133681 statx(AT_FDCWD, "/app/src/memory/package.json", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0777, stx_size=1646, ...}) = 0
+17    20:19:56.134328 openat(AT_FDCWD, "/app/src/memory/package.json", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.135622 statx(AT_FDCWD, "/opt/harness/covhook.cjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=STATX_ATTR_MOUNT_ROOT, stx_mode=S_IFREG|0777, stx_size=664, ...}) = 0
+17    20:19:56.136604 statx(AT_FDCWD, "/opt", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.137218 statx(AT_FDCWD, "/opt/harness", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.137786 statx(AT_FDCWD, "/opt/harness/covhook.cjs", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=STATX_ATTR_MOUNT_ROOT, stx_mode=S_IFREG|0777, stx_size=664, ...}) = 0
+17    20:19:56.138809 openat(AT_FDCWD, "/opt/harness/covhook.cjs", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.148890 mkdir("/out/cov/pids", 0777) = 0
+17    20:19:56.153315 openat(AT_FDCWD, "/out/cov/pids/17", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0666) = 20
+17    20:19:56.160669 statx(AT_FDCWD, "/app/src/memory/.oracle-entry.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0755, stx_size=55680, ...}) = 0
+17    20:19:56.161522 statx(AT_FDCWD, "/app", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0777, stx_size=4096, ...}) = 0
+17    20:19:56.162288 statx(AT_FDCWD, "/app/src", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0777, stx_size=4096, ...}) = 0
+17    20:19:56.162967 statx(AT_FDCWD, "/app/src/memory", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0777, stx_size=4096, ...}) = 0
+17    20:19:56.163572 statx(AT_FDCWD, "/app/src/memory/.oracle-entry.mjs", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0755, stx_size=55680, ...}) = 0
+17    20:19:56.168720 statx(AT_FDCWD, "/app/src/memory/.oracle-entry.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0755, stx_size=55680, ...}) = 0
+17    20:19:56.169482 statx(AT_FDCWD, "/app", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0777, stx_size=4096, ...}) = 0
+17    20:19:56.170161 statx(AT_FDCWD, "/app/src", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0777, stx_size=4096, ...}) = 0
+17    20:19:56.170745 statx(AT_FDCWD, "/app/src/memory", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0777, stx_size=4096, ...}) = 0
+17    20:19:56.171596 statx(AT_FDCWD, "/app/src/memory/.oracle-entry.mjs", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0755, stx_size=55680, ...}) = 0
+17    20:19:56.174346 openat(AT_FDCWD, "/app/src/memory/.oracle-entry.mjs", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.175209 statx(20, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0755, stx_size=55680, ...}) = 0
+17    20:19:56.183415 statx(AT_FDCWD, "/app/src/memory/node_modules/@modelcontextprotocol/server", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.184335 statx(AT_FDCWD, "/app/src/node_modules/@modelcontextprotocol/server", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.186198 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.187061 openat(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/package.json", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.191543 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/index.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=70276, ...}) = 0
+17    20:19:56.192628 statx(AT_FDCWD, "/app/node_modules", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=12288, ...}) = 0
+17    20:19:56.193290 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.193853 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.194457 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.195068 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/index.mjs", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=70276, ...}) = 0
+17    20:19:56.196046 statx(AT_FDCWD, "/app/src/memory/node_modules/@modelcontextprotocol/node", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.196854 statx(AT_FDCWD, "/app/src/node_modules/@modelcontextprotocol/node", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.197498 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/node", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.198213 openat(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/node/package.json", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.200832 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/node/dist/index.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=16019, ...}) = 0
+17    20:19:56.202571 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/node", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.203299 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/node/dist", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.203877 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/node/dist/index.mjs", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=16019, ...}) = 0
+17    20:19:56.204763 statx(AT_FDCWD, "/app/src/memory/node_modules/@modelcontextprotocol/server", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.205417 statx(AT_FDCWD, "/app/src/node_modules/@modelcontextprotocol/server", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.206154 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.207968 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/stdio.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=22199, ...}) = 0
+17    20:19:56.208695 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/stdio.mjs", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=22199, ...}) = 0
+17    20:19:56.209719 statx(AT_FDCWD, "/app/src/memory/node_modules/zod", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.210314 statx(AT_FDCWD, "/app/src/node_modules/zod", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.210957 statx(AT_FDCWD, "/app/node_modules/zod", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.211739 openat(AT_FDCWD, "/app/node_modules/zod/package.json", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.213146 statx(AT_FDCWD, "/app/node_modules/zod/index.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=422, ...}) = 0
+17    20:19:56.214034 statx(AT_FDCWD, "/app/node_modules/zod", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.214751 statx(AT_FDCWD, "/app/node_modules/zod/index.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=422, ...}) = 0
+17    20:19:56.279428 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7f92537bf990, parent_tid=0x7f92537bf990, exit_signal=0, stack=0x7f9252fbf000, stack_size=0x7ffe40, tls=0x7f92537bf6c0} => {parent_tid=[24]}, 88) = 24
+24    20:19:56.364404 exit(0)           = ?
+24    20:19:56.368842 +++ exited with 0 +++
+17    20:19:56.382410 openat(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/index.mjs", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.383216 statx(20, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=70276, ...}) = 0
+17    20:19:56.396766 openat(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/node/dist/index.mjs", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.398364 statx(20, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=16019, ...}) = 0
+17    20:19:56.400690 openat(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/stdio.mjs", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.401532 statx(20, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=22199, ...}) = 0
+17    20:19:56.404944 openat(AT_FDCWD, "/app/node_modules/zod/index.js", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.405677 statx(20, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=422, ...}) = 0
+17    20:19:56.413297 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/mcp-oHn3ureC.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=100559, ...}) = 0
+17    20:19:56.415630 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/mcp-oHn3ureC.mjs", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=100559, ...}) = 0
+17    20:19:56.418170 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/src-DdvbAHrR.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=337797, ...}) = 0
+17    20:19:56.421379 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/src-DdvbAHrR.mjs", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=337797, ...}) = 0
+17    20:19:56.431044 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/listenRouter-Bartj63y.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=15767, ...}) = 0
+17    20:19:56.432971 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/listenRouter-Bartj63y.mjs", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=15767, ...}) = 0
+17    20:19:56.445112 openat(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+17    20:19:56.447736 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/shimsNode.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=184, ...}) = 0
+17    20:19:56.449905 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/shimsNode.mjs", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=184, ...}) = 0
+17    20:19:56.462192 openat(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/node/dist/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+17    20:19:56.474323 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/node/dist/node_modules/@modelcontextprotocol/server", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.477489 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/node/node_modules/@modelcontextprotocol/server", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.478202 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/node_modules/@modelcontextprotocol/server", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.482605 statx(AT_FDCWD, "/app/node_modules/node_modules/@modelcontextprotocol/server", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.483715 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.490192 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/index.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=70276, ...}) = 0
+17    20:19:56.494740 openat(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/node/dist/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+17    20:19:56.495547 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/node/dist/node_modules/@hono/node-server", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.496365 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/node/node_modules/@hono/node-server", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.498077 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/node_modules/@hono/node-server", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.499660 statx(AT_FDCWD, "/app/node_modules/node_modules/@hono/node-server", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.501193 statx(AT_FDCWD, "/app/node_modules/@hono/node-server", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.501884 openat(AT_FDCWD, "/app/node_modules/@hono/node-server/package.json", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.503092 statx(AT_FDCWD, "/app/node_modules/@hono/node-server/dist/index.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=47409, ...}) = 0
+17    20:19:56.505176 statx(AT_FDCWD, "/app/node_modules/@hono", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.508784 statx(AT_FDCWD, "/app/node_modules/@hono/node-server", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.509958 statx(AT_FDCWD, "/app/node_modules/@hono/node-server/dist", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.510542 statx(AT_FDCWD, "/app/node_modules/@hono/node-server/dist/index.mjs", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=47409, ...}) = 0
+17    20:19:56.511407 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/mcp-oHn3ureC.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=100559, ...}) = 0
+17    20:19:56.512207 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/src-DdvbAHrR.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=337797, ...}) = 0
+17    20:19:56.512911 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/listenRouter-Bartj63y.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=15767, ...}) = 0
+17    20:19:56.513705 openat(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+17    20:19:56.515390 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/shimsNode.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=184, ...}) = 0
+17    20:19:56.517290 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/external.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1101, ...}) = 0
+17    20:19:56.518071 statx(AT_FDCWD, "/app/node_modules/zod/v4", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.518647 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.519200 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/external.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1101, ...}) = 0
+17    20:19:56.519990 openat(AT_FDCWD, "/app/node_modules/zod/v4/classic/package.json", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.522189 openat(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/mcp-oHn3ureC.mjs", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.522865 statx(20, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=100559, ...}) = 0
+17    20:19:56.528660 openat(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/src-DdvbAHrR.mjs", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.529328 statx(20, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=337797, ...}) = 0
+17    20:19:56.550460 openat(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/listenRouter-Bartj63y.mjs", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.551152 statx(20, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=15767, ...}) = 0
+17    20:19:56.553257 openat(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/shimsNode.mjs", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.554084 statx(20, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=184, ...}) = 0
+17    20:19:56.556038 openat(AT_FDCWD, "/app/node_modules/@hono/node-server/dist/index.mjs", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.557008 statx(20, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=47409, ...}) = 0
+17    20:19:56.562084 openat(AT_FDCWD, "/app/node_modules/zod/v4/classic/external.js", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.575179 statx(20, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1101, ...}) = 0
+17    20:19:56.578973 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/src-DdvbAHrR.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=337797, ...}) = 0
+17    20:19:56.586016 openat(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+17    20:19:56.602510 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/shimsNode.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=184, ...}) = 0
+17    20:19:56.611260 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/chunk-vYduTEsO.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1426, ...}) = 0
+17    20:19:56.638781 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/chunk-vYduTEsO.mjs", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1426, ...}) = 0
+17    20:19:56.648119 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/dialects-CDpMbily.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=2107, ...}) = 0
+17    20:19:56.666058 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/dialects-CDpMbily.mjs", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=2107, ...}) = 0
+17    20:19:56.676227 openat(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+17    20:19:56.682281 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/node_modules/@modelcontextprotocol/core", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.683588 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/node_modules/@modelcontextprotocol/core", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.692490 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/node_modules/@modelcontextprotocol/core", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.710627 statx(AT_FDCWD, "/app/node_modules/node_modules/@modelcontextprotocol/core", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.745726 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/core", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.758296 openat(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/core/package.json", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.762335 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/core/dist/internal.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=11461, ...}) = 0
+17    20:19:56.763894 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/core", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.765604 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/core/dist", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.771923 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/core/dist/internal.mjs", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=11461, ...}) = 0
+17    20:19:56.777911 openat(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+17    20:19:56.779877 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/node_modules/zod", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.780518 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/node_modules/zod", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.781057 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/node_modules/zod", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.782332 statx(AT_FDCWD, "/app/node_modules/node_modules/zod", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.785666 statx(AT_FDCWD, "/app/node_modules/zod", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.789524 statx(AT_FDCWD, "/app/node_modules/zod/v4/index.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=351, ...}) = 0
+17    20:19:56.792630 statx(AT_FDCWD, "/app/node_modules/zod/v4/index.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=351, ...}) = 0
+17    20:19:56.793498 openat(AT_FDCWD, "/app/node_modules/zod/v4/package.json", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.795476 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/mcp-oHn3ureC.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=100559, ...}) = 0
+17    20:19:56.796463 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/src-DdvbAHrR.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=337797, ...}) = 0
+17    20:19:56.798890 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/ajvProvider-DyjnscPj.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=294862, ...}) = 0
+17    20:19:56.799868 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/ajvProvider-DyjnscPj.mjs", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=294862, ...}) = 0
+17    20:19:56.800650 statx(AT_FDCWD, "/app/node_modules/@hono/node-server/dist/constants-BLSFu_RU.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=133, ...}) = 0
+17    20:19:56.801613 statx(AT_FDCWD, "/app/node_modules/@hono/node-server/dist/constants-BLSFu_RU.mjs", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=133, ...}) = 0
+17    20:19:56.802478 openat(AT_FDCWD, "/app/node_modules/@hono/node-server/dist/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+17    20:19:56.806469 statx(AT_FDCWD, "/app/node_modules/@hono/node-server/dist/node_modules/hono", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.811711 statx(AT_FDCWD, "/app/node_modules/@hono/node-server/node_modules/hono", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.812656 statx(AT_FDCWD, "/app/node_modules/@hono/node_modules/hono", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.813589 statx(AT_FDCWD, "/app/node_modules/node_modules/hono", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:56.815531 statx(AT_FDCWD, "/app/node_modules/hono", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.816237 openat(AT_FDCWD, "/app/node_modules/hono/package.json", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.818115 statx(AT_FDCWD, "/app/node_modules/hono/dist/helper/websocket/index.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1306, ...}) = 0
+17    20:19:56.820954 statx(AT_FDCWD, "/app/node_modules/hono", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.828106 statx(AT_FDCWD, "/app/node_modules/hono/dist", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.829197 statx(AT_FDCWD, "/app/node_modules/hono/dist/helper", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.829715 statx(AT_FDCWD, "/app/node_modules/hono/dist/helper/websocket", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.830520 statx(AT_FDCWD, "/app/node_modules/hono/dist/helper/websocket/index.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1306, ...}) = 0
+17    20:19:56.831097 openat(AT_FDCWD, "/app/node_modules/hono/dist/helper/websocket/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+17    20:19:56.833388 openat(AT_FDCWD, "/app/node_modules/hono/dist/helper/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+17    20:19:56.834053 openat(AT_FDCWD, "/app/node_modules/hono/dist/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+17    20:19:56.835881 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/index.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=690, ...}) = 0
+17    20:19:56.837102 statx(AT_FDCWD, "/app/node_modules/zod/v4/core", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:56.840442 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/index.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=690, ...}) = 0
+17    20:19:56.842898 openat(AT_FDCWD, "/app/node_modules/zod/v4/core/package.json", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.844888 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/schemas.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=53354, ...}) = 0
+17    20:19:56.845566 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/schemas.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=53354, ...}) = 0
+17    20:19:56.847811 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/checks.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=690, ...}) = 0
+17    20:19:56.849305 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/checks.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=690, ...}) = 0
+17    20:19:56.852040 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/errors.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=2532, ...}) = 0
+17    20:19:56.853295 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/errors.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=2532, ...}) = 0
+17    20:19:56.854029 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/parse.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1057, ...}) = 0
+17    20:19:56.854647 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/parse.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1057, ...}) = 0
+17    20:19:56.855408 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/compat.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1090, ...}) = 0
+17    20:19:56.856121 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/compat.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1090, ...}) = 0
+17    20:19:56.856883 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/json-schema-processors.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34985, ...}) = 0
+17    20:19:56.858166 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/json-schema-processors.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34985, ...}) = 0
+17    20:19:56.864574 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/from-json-schema.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=38171, ...}) = 0
+17    20:19:56.868161 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/from-json-schema.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=38171, ...}) = 0
+17    20:19:56.872909 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/deep-partial.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=543, ...}) = 0
+17    20:19:56.875476 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/deep-partial.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=543, ...}) = 0
+17    20:19:56.881489 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/in-out.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=2190, ...}) = 0
+17    20:19:56.886254 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/in-out.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=2190, ...}) = 0
+17    20:19:56.887725 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/index.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=2607, ...}) = 0
+17    20:19:56.895788 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=12288, ...}) = 0
+17    20:19:56.899259 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/index.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=2607, ...}) = 0
+17    20:19:56.905632 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/package.json", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.910096 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/iso.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=556, ...}) = 0
+17    20:19:56.912238 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/iso.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=556, ...}) = 0
+17    20:19:56.920302 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/coerce.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=550, ...}) = 0
+17    20:19:56.921987 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/coerce.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=550, ...}) = 0
+17    20:19:56.922859 openat(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/chunk-vYduTEsO.mjs", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.935181 statx(20, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1426, ...}) = 0
+17    20:19:56.939238 openat(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/dialects-CDpMbily.mjs", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.943197 statx(20, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=2107, ...}) = 0
+17    20:19:56.951421 openat(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/core/dist/internal.mjs", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.955611 statx(20, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=11461, ...}) = 0
+17    20:19:56.960692 openat(AT_FDCWD, "/app/node_modules/zod/v4/index.js", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.966780 statx(20, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=351, ...}) = 0
+17    20:19:56.969220 openat(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/ajvProvider-DyjnscPj.mjs", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:56.970360 statx(20, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=294862, ...}) = 0
+17    20:19:57.011111 openat(AT_FDCWD, "/dev/null", O_RDONLY|O_CLOEXEC) = 20
+17    20:19:57.014622 openat(AT_FDCWD, "/app/node_modules/@hono/node-server/dist/constants-BLSFu_RU.mjs", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.027260 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=133, ...}) = 0
+17    20:19:57.031817 openat(AT_FDCWD, "/app/node_modules/hono/dist/helper/websocket/index.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.032524 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1306, ...}) = 0
+17    20:19:57.033886 openat(AT_FDCWD, "/app/node_modules/zod/v4/core/index.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.034825 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=690, ...}) = 0
+17    20:19:57.039391 openat(AT_FDCWD, "/app/node_modules/zod/v4/classic/schemas.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.046225 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=53354, ...}) = 0
+17    20:19:57.054049 openat(AT_FDCWD, "/app/node_modules/zod/v4/classic/checks.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.071160 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=690, ...}) = 0
+17    20:19:57.074550 openat(AT_FDCWD, "/app/node_modules/zod/v4/classic/errors.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.085412 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=2532, ...}) = 0
+17    20:19:57.093060 openat(AT_FDCWD, "/app/node_modules/zod/v4/classic/parse.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.103350 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1057, ...}) = 0
+17    20:19:57.117748 openat(AT_FDCWD, "/app/node_modules/zod/v4/classic/compat.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.119398 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1090, ...}) = 0
+17    20:19:57.122116 openat(AT_FDCWD, "/app/node_modules/zod/v4/core/json-schema-processors.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.132519 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34985, ...}) = 0
+17    20:19:57.136261 openat(AT_FDCWD, "/app/node_modules/zod/v4/classic/from-json-schema.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.137829 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=38171, ...}) = 0
+17    20:19:57.140209 openat(AT_FDCWD, "/app/node_modules/zod/v4/classic/deep-partial.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.142141 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=543, ...}) = 0
+17    20:19:57.144545 openat(AT_FDCWD, "/app/node_modules/zod/v4/classic/in-out.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.146327 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=2190, ...}) = 0
+17    20:19:57.148297 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/index.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.149913 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=2607, ...}) = 0
+17    20:19:57.151468 openat(AT_FDCWD, "/app/node_modules/zod/v4/classic/iso.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.152031 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=556, ...}) = 0
+17    20:19:57.155691 openat(AT_FDCWD, "/app/node_modules/zod/v4/classic/coerce.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.157130 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=550, ...}) = 0
+17    20:19:57.161472 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/core/dist/schemas-DscsoNZN.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=59614, ...}) = 0
+17    20:19:57.177004 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/core/dist/schemas-DscsoNZN.mjs", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=59614, ...}) = 0
+17    20:19:57.180836 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/core/dist/auth-UMQCo-ad.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=9103, ...}) = 0
+17    20:19:57.182991 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/core/dist/auth-UMQCo-ad.mjs", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=9103, ...}) = 0
+17    20:19:57.185033 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/external.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1101, ...}) = 0
+17    20:19:57.188133 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/index.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=177, ...}) = 0
+17    20:19:57.190405 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/index.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=177, ...}) = 0
+17    20:19:57.194586 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/chunk-vYduTEsO.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1426, ...}) = 0
+17    20:19:57.195705 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/server/dist/dialects-CDpMbily.mjs", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=2107, ...}) = 0
+17    20:19:57.196617 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/core.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6642, ...}) = 0
+17    20:19:57.197543 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/core.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6642, ...}) = 0
+17    20:19:57.198340 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/parse.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=8267, ...}) = 0
+17    20:19:57.199023 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/parse.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=8267, ...}) = 0
+17    20:19:57.199855 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/errors.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=10871, ...}) = 0
+17    20:19:57.202922 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/errors.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=10871, ...}) = 0
+17    20:19:57.204752 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/schemas.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=107291, ...}) = 0
+17    20:19:57.205503 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/schemas.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=107291, ...}) = 0
+17    20:19:57.206376 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/memoizer.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=12517, ...}) = 0
+17    20:19:57.209677 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/memoizer.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=12517, ...}) = 0
+17    20:19:57.210549 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/checks.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=19491, ...}) = 0
+17    20:19:57.211588 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/checks.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=19491, ...}) = 0
+17    20:19:57.212364 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/versions.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=70, ...}) = 0
+17    20:19:57.212994 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/versions.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=70, ...}) = 0
+17    20:19:57.213804 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:57.214515 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:57.215190 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/regexes.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=11818, ...}) = 0
+17    20:19:57.215729 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/regexes.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=11818, ...}) = 0
+17    20:19:57.216476 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/index.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=2607, ...}) = 0
+17    20:19:57.217086 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/registries.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1540, ...}) = 0
+17    20:19:57.217801 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/registries.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1540, ...}) = 0
+17    20:19:57.218462 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/doc.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1290, ...}) = 0
+17    20:19:57.221975 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/doc.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1290, ...}) = 0
+17    20:19:57.223247 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/compile.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=92003, ...}) = 0
+17    20:19:57.227638 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/compile.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=92003, ...}) = 0
+17    20:19:57.231074 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/api.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=28953, ...}) = 0
+17    20:19:57.237934 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/api.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=28953, ...}) = 0
+17    20:19:57.239056 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/to-json-schema.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=29029, ...}) = 0
+17    20:19:57.240325 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/to-json-schema.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=29029, ...}) = 0
+17    20:19:57.244591 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/json-schema-processors.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34985, ...}) = 0
+17    20:19:57.248553 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/json-schema-generator.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=3857, ...}) = 0
+17    20:19:57.250276 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/json-schema-generator.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=3857, ...}) = 0
+17    20:19:57.251337 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/json-schema.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=11, ...}) = 0
+17    20:19:57.263758 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/json-schema.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=11, ...}) = 0
+17    20:19:57.271784 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/index.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=690, ...}) = 0
+17    20:19:57.273015 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/json-schema-processors.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34985, ...}) = 0
+17    20:19:57.274063 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/regexes.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=11818, ...}) = 0
+17    20:19:57.276107 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/to-json-schema.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=29029, ...}) = 0
+17    20:19:57.277414 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/en.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5302, ...}) = 0
+17    20:19:57.278142 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/en.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5302, ...}) = 0
+17    20:19:57.278862 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/checks.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=690, ...}) = 0
+17    20:19:57.279564 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/parse.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1057, ...}) = 0
+17    20:19:57.280292 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/index.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=690, ...}) = 0
+17    20:19:57.281179 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/index.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=690, ...}) = 0
+17    20:19:57.282086 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:57.283019 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/index.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=690, ...}) = 0
+17    20:19:57.285347 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/errors.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=2532, ...}) = 0
+17    20:19:57.286324 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/index.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=690, ...}) = 0
+17    20:19:57.287312 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/regexes.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=11818, ...}) = 0
+17    20:19:57.288034 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/schemas.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=107291, ...}) = 0
+17    20:19:57.288977 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/to-json-schema.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=29029, ...}) = 0
+17    20:19:57.289749 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:57.290646 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/registries.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1540, ...}) = 0
+17    20:19:57.291856 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:57.292731 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/checks.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=690, ...}) = 0
+17    20:19:57.293443 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/iso.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=556, ...}) = 0
+17    20:19:57.294276 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/schemas.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=53354, ...}) = 0
+17    20:19:57.295529 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/visit.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6643, ...}) = 0
+17    20:19:57.297647 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/visit.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6643, ...}) = 0
+17    20:19:57.298621 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/schemas.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=53354, ...}) = 0
+17    20:19:57.301627 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:57.302524 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/visit.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6643, ...}) = 0
+17    20:19:57.303778 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/schemas.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=53354, ...}) = 0
+17    20:19:57.304769 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ar.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5404, ...}) = 0
+17    20:19:57.305324 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ar.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5404, ...}) = 0
+17    20:19:57.306046 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/az.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4703, ...}) = 0
+17    20:19:57.306971 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/az.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4703, ...}) = 0
+17    20:19:57.308214 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/be.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6998, ...}) = 0
+17    20:19:57.308877 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/be.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6998, ...}) = 0
+17    20:19:57.309800 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/bg.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6029, ...}) = 0
+17    20:19:57.310425 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/bg.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6029, ...}) = 0
+17    20:19:57.311138 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/bn.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5757, ...}) = 0
+17    20:19:57.311707 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/bn.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5757, ...}) = 0
+17    20:19:57.312495 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ca.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4908, ...}) = 0
+17    20:19:57.313216 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ca.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4908, ...}) = 0
+17    20:19:57.313994 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ckb.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5948, ...}) = 0
+17    20:19:57.314543 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ckb.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5948, ...}) = 0
+17    20:19:57.317369 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/cs.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4953, ...}) = 0
+17    20:19:57.318053 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/cs.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4953, ...}) = 0
+17    20:19:57.318723 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/da.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4987, ...}) = 0
+17    20:19:57.319232 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/da.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4987, ...}) = 0
+17    20:19:57.319912 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/de.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4774, ...}) = 0
+17    20:19:57.320473 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/de.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4774, ...}) = 0
+17    20:19:57.321125 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/el.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5701, ...}) = 0
+17    20:19:57.321913 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/el.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5701, ...}) = 0
+17    20:19:57.322788 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/en.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5302, ...}) = 0
+17    20:19:57.323772 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/eo.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4784, ...}) = 0
+17    20:19:57.324547 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/eo.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4784, ...}) = 0
+17    20:19:57.328052 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/es.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5591, ...}) = 0
+17    20:19:57.328943 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/es.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5591, ...}) = 0
+17    20:19:57.331492 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/fa.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5343, ...}) = 0
+17    20:19:57.333220 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/fa.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5343, ...}) = 0
+17    20:19:57.338053 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/fi.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5007, ...}) = 0
+17    20:19:57.347725 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/fi.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5007, ...}) = 0
+17    20:19:57.357777 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/fr.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5414, ...}) = 0
+17    20:19:57.363609 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/fr.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5414, ...}) = 0
+17    20:19:57.370885 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/fr-CA.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4749, ...}) = 0
+17    20:19:57.377765 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/fr-CA.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4749, ...}) = 0
+17    20:19:57.379106 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/gu.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5930, ...}) = 0
+17    20:19:57.380003 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/gu.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5930, ...}) = 0
+17    20:19:57.381563 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/he.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=12411, ...}) = 0
+17    20:19:57.382708 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/he.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=12411, ...}) = 0
+17    20:19:57.385352 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/hi.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5940, ...}) = 0
+17    20:19:57.391534 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/hi.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5940, ...}) = 0
+17    20:19:57.393085 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/hr.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5184, ...}) = 0
+17    20:19:57.397999 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/hr.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5184, ...}) = 0
+17    20:19:57.410646 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/hu.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4871, ...}) = 0
+17    20:19:57.418426 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/hu.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4871, ...}) = 0
+17    20:19:57.435406 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/hy.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6720, ...}) = 0
+17    20:19:57.436194 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/hy.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6720, ...}) = 0
+17    20:19:57.445514 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/id.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4759, ...}) = 0
+17    20:19:57.448110 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/id.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4759, ...}) = 0
+17    20:19:57.449431 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/is.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4822, ...}) = 0
+17    20:19:57.450148 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/is.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4822, ...}) = 0
+17    20:19:57.451099 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/it.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4775, ...}) = 0
+17    20:19:57.453122 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/it.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4775, ...}) = 0
+17    20:19:57.454980 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ja.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5054, ...}) = 0
+17    20:19:57.459259 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ja.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5054, ...}) = 0
+17    20:19:57.460991 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ka.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6527, ...}) = 0
+17    20:19:57.461908 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ka.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6527, ...}) = 0
+17    20:19:57.463818 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/kh.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=111, ...}) = 0
+17    20:19:57.465131 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/kh.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=111, ...}) = 0
+17    20:19:57.466128 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/km.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6509, ...}) = 0
+17    20:19:57.467962 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/km.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6509, ...}) = 0
+17    20:19:57.470433 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/kn.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6512, ...}) = 0
+17    20:19:57.475015 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/kn.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6512, ...}) = 0
+17    20:19:57.479666 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ko.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5109, ...}) = 0
+17    20:19:57.483055 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ko.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5109, ...}) = 0
+17    20:19:57.486377 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/lt.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=8223, ...}) = 0
+17    20:19:57.494493 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/lt.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=8223, ...}) = 0
+17    20:19:57.503155 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/mk.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5399, ...}) = 0
+17    20:19:57.507121 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/mk.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5399, ...}) = 0
+17    20:19:57.522012 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ms.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4674, ...}) = 0
+17    20:19:57.526109 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ms.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4674, ...}) = 0
+17    20:19:57.538117 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ne.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5819, ...}) = 0
+17    20:19:57.539571 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ne.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5819, ...}) = 0
+17    20:19:57.540813 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/nl.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4939, ...}) = 0
+17    20:19:57.542549 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/nl.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4939, ...}) = 0
+17    20:19:57.545865 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/nn.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4678, ...}) = 0
+17    20:19:57.548072 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/nn.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4678, ...}) = 0
+17    20:19:57.549423 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/no.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4693, ...}) = 0
+17    20:19:57.550485 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/no.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4693, ...}) = 0
+17    20:19:57.551566 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ota.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4723, ...}) = 0
+17    20:19:57.559001 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ota.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4723, ...}) = 0
+17    20:19:57.561334 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ps.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5123, ...}) = 0
+17    20:19:57.562792 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ps.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5123, ...}) = 0
+17    20:19:57.568049 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/pl.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5150, ...}) = 0
+17    20:19:57.569386 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/pl.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5150, ...}) = 0
+17    20:19:57.570832 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/pt.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=7024, ...}) = 0
+17    20:19:57.571977 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/pt.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=7024, ...}) = 0
+17    20:19:57.582355 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/pt-BR.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=7024, ...}) = 0
+17    20:19:57.587478 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/pt-BR.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=7024, ...}) = 0
+17    20:19:57.590303 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ro.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4883, ...}) = 0
+17    20:19:57.592192 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ro.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4883, ...}) = 0
+17    20:19:57.592905 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ru.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=7095, ...}) = 0
+17    20:19:57.593457 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ru.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=7095, ...}) = 0
+17    20:19:57.594170 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/sk.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4949, ...}) = 0
+17    20:19:57.594869 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/sk.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4949, ...}) = 0
+17    20:19:57.595507 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/sl.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4756, ...}) = 0
+17    20:19:57.596126 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/sl.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4756, ...}) = 0
+17    20:19:57.597030 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/sv.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4841, ...}) = 0
+17    20:19:57.597724 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/sv.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4841, ...}) = 0
+17    20:19:57.598450 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ta.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6688, ...}) = 0
+17    20:19:57.599133 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ta.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6688, ...}) = 0
+17    20:19:57.599856 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/tg.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5647, ...}) = 0
+17    20:19:57.600526 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/tg.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5647, ...}) = 0
+17    20:19:57.601072 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/th.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6563, ...}) = 0
+17    20:19:57.601761 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/th.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6563, ...}) = 0
+17    20:19:57.602454 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/tk.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4458, ...}) = 0
+17    20:19:57.602978 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/tk.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4458, ...}) = 0
+17    20:19:57.604026 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/tr.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4642, ...}) = 0
+17    20:19:57.604669 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/tr.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4642, ...}) = 0
+17    20:19:57.605338 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ua.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=111, ...}) = 0
+17    20:19:57.606296 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ua.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=111, ...}) = 0
+17    20:19:57.607080 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/uk.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5665, ...}) = 0
+17    20:19:57.607698 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/uk.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5665, ...}) = 0
+17    20:19:57.608773 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ur.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5491, ...}) = 0
+17    20:19:57.609680 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/ur.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5491, ...}) = 0
+17    20:19:57.610386 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/uz.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4844, ...}) = 0
+17    20:19:57.612023 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/uz.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4844, ...}) = 0
+17    20:19:57.617483 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/vi.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4967, ...}) = 0
+17    20:19:57.618892 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/vi.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4967, ...}) = 0
+17    20:19:57.621720 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/zh-CN.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4622, ...}) = 0
+17    20:19:57.623165 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/zh-CN.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4622, ...}) = 0
+17    20:19:57.624707 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/zh-TW.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4672, ...}) = 0
+17    20:19:57.625462 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/zh-TW.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4672, ...}) = 0
+17    20:19:57.626386 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/yo.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4847, ...}) = 0
+17    20:19:57.630518 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/yo.js", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4847, ...}) = 0
+17    20:19:57.631507 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/index.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=690, ...}) = 0
+17    20:19:57.633855 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/schemas.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=53354, ...}) = 0
+17    20:19:57.638390 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/index.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=690, ...}) = 0
+17    20:19:57.639842 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/schemas.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=53354, ...}) = 0
+17    20:19:57.640919 openat(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/core/dist/schemas-DscsoNZN.mjs", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.642590 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=59614, ...}) = 0
+17    20:19:57.658536 openat(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/core/dist/auth-UMQCo-ad.mjs", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.661276 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=9103, ...}) = 0
+17    20:19:57.665593 openat(AT_FDCWD, "/app/node_modules/zod/v4/classic/index.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.666114 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=177, ...}) = 0
+17    20:19:57.667898 openat(AT_FDCWD, "/app/node_modules/zod/v4/core/core.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.668835 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6642, ...}) = 0
+17    20:19:57.670858 openat(AT_FDCWD, "/app/node_modules/zod/v4/core/parse.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.676428 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=8267, ...}) = 0
+17    20:19:57.679179 openat(AT_FDCWD, "/app/node_modules/zod/v4/core/errors.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.683906 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=10871, ...}) = 0
+17    20:19:57.693447 openat(AT_FDCWD, "/app/node_modules/zod/v4/core/schemas.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.700497 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=107291, ...}) = 0
+17    20:19:57.709668 openat(AT_FDCWD, "/app/node_modules/zod/v4/core/memoizer.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.711549 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=12517, ...}) = 0
+17    20:19:57.716252 openat(AT_FDCWD, "/app/node_modules/zod/v4/core/checks.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.719114 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=19491, ...}) = 0
+17    20:19:57.722035 openat(AT_FDCWD, "/app/node_modules/zod/v4/core/versions.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.722987 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=70, ...}) = 0
+17    20:19:57.727737 openat(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.728484 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:57.734852 openat(AT_FDCWD, "/app/node_modules/zod/v4/core/regexes.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.739172 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=11818, ...}) = 0
+17    20:19:57.749788 openat(AT_FDCWD, "/app/node_modules/zod/v4/core/registries.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.751282 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1540, ...}) = 0
+17    20:19:57.756699 openat(AT_FDCWD, "/app/node_modules/zod/v4/core/doc.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.760369 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1290, ...}) = 0
+17    20:19:57.762122 openat(AT_FDCWD, "/app/node_modules/zod/v4/core/compile.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.766171 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=92003, ...}) = 0
+17    20:19:57.770637 openat(AT_FDCWD, "/app/node_modules/zod/v4/core/api.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.771497 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=28953, ...}) = 0
+17    20:19:57.773896 openat(AT_FDCWD, "/app/node_modules/zod/v4/core/to-json-schema.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.775511 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=29029, ...}) = 0
+17    20:19:57.778224 openat(AT_FDCWD, "/app/node_modules/zod/v4/core/json-schema-generator.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.779586 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=3857, ...}) = 0
+17    20:19:57.786861 openat(AT_FDCWD, "/app/node_modules/zod/v4/core/json-schema.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.798042 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=11, ...}) = 0
+17    20:19:57.799518 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/en.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.800137 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5302, ...}) = 0
+17    20:19:57.809086 openat(AT_FDCWD, "/app/node_modules/zod/v4/core/visit.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.810817 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6643, ...}) = 0
+17    20:19:57.812986 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/ar.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.816269 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5404, ...}) = 0
+17    20:19:57.823142 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/az.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.826187 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4703, ...}) = 0
+17    20:19:57.831459 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/be.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.838624 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6998, ...}) = 0
+17    20:19:57.840697 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/bg.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.844544 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6029, ...}) = 0
+17    20:19:57.850551 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/bn.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.854139 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5757, ...}) = 0
+17    20:19:57.856601 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/ca.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.859374 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4908, ...}) = 0
+17    20:19:57.861597 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/ckb.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.869235 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5948, ...}) = 0
+17    20:19:57.871126 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/cs.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.873117 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4953, ...}) = 0
+17    20:19:57.877693 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/da.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.878288 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4987, ...}) = 0
+17    20:19:57.880904 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/de.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.881507 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4774, ...}) = 0
+17    20:19:57.882936 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/el.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.883403 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5701, ...}) = 0
+17    20:19:57.884831 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/eo.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.894999 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4784, ...}) = 0
+17    20:19:57.897078 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/es.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.916250 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5591, ...}) = 0
+17    20:19:57.919449 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/fa.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.925953 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5343, ...}) = 0
+17    20:19:57.930461 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/fi.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.933255 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5007, ...}) = 0
+17    20:19:57.958059 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/fr.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.972362 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5414, ...}) = 0
+17    20:19:57.997591 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/fr-CA.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:57.998914 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4749, ...}) = 0
+17    20:19:58.001073 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/gu.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.003686 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5930, ...}) = 0
+17    20:19:58.005774 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/he.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.037199 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=12411, ...}) = 0
+17    20:19:58.062729 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/hi.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.086143 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5940, ...}) = 0
+17    20:19:58.114504 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/hr.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.116111 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5184, ...}) = 0
+17    20:19:58.121140 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/hu.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.141974 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4871, ...}) = 0
+17    20:19:58.162292 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/hy.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.175680 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6720, ...}) = 0
+17    20:19:58.178765 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/id.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.209390 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4759, ...}) = 0
+17    20:19:58.223649 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/is.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.231636 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4822, ...}) = 0
+17    20:19:58.249820 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/it.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.261443 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4775, ...}) = 0
+17    20:19:58.275665 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/ja.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.287123 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5054, ...}) = 0
+17    20:19:58.291697 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/ka.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.311607 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6527, ...}) = 0
+17    20:19:58.329350 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/kh.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.337266 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=111, ...}) = 0
+17    20:19:58.338900 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/km.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.352359 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6509, ...}) = 0
+17    20:19:58.354598 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/kn.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.355959 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6512, ...}) = 0
+17    20:19:58.366630 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/ko.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.378519 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5109, ...}) = 0
+17    20:19:58.381332 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/lt.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.398734 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=8223, ...}) = 0
+17    20:19:58.427403 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/mk.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.428241 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5399, ...}) = 0
+17    20:19:58.443838 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/ms.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.455901 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4674, ...}) = 0
+17    20:19:58.478494 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/ne.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.494404 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5819, ...}) = 0
+17    20:19:58.511574 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/nl.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.514715 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4939, ...}) = 0
+17    20:19:58.528036 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/nn.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.570757 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4678, ...}) = 0
+17    20:19:58.588636 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/no.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.603694 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4693, ...}) = 0
+17    20:19:58.614272 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/ota.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.639964 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4723, ...}) = 0
+17    20:19:58.664622 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/ps.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.665195 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5123, ...}) = 0
+17    20:19:58.666878 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/pl.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.667473 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5150, ...}) = 0
+17    20:19:58.669040 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/pt.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.669764 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=7024, ...}) = 0
+17    20:19:58.671824 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/pt-BR.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.672402 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=7024, ...}) = 0
+17    20:19:58.678302 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/ro.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.681937 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4883, ...}) = 0
+17    20:19:58.695621 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/ru.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.701333 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=7095, ...}) = 0
+17    20:19:58.721857 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/sk.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.733961 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4949, ...}) = 0
+17    20:19:58.757626 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/sl.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.759421 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4756, ...}) = 0
+17    20:19:58.761433 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/sv.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.762002 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4841, ...}) = 0
+17    20:19:58.766433 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/ta.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.786505 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6688, ...}) = 0
+17    20:19:58.804526 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/tg.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.821615 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5647, ...}) = 0
+17    20:19:58.826996 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/th.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.830922 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6563, ...}) = 0
+17    20:19:58.837394 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/tk.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.847107 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4458, ...}) = 0
+17    20:19:58.863838 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/tr.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.885011 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4642, ...}) = 0
+17    20:19:58.905419 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/ua.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.906393 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=111, ...}) = 0
+17    20:19:58.926426 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/uk.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.937502 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5665, ...}) = 0
+17    20:19:58.940768 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/ur.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.944951 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5491, ...}) = 0
+17    20:19:58.950430 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/uz.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.956261 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4844, ...}) = 0
+17    20:19:58.963383 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/vi.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.965309 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4967, ...}) = 0
+17    20:19:58.967356 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/zh-CN.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.968303 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4622, ...}) = 0
+17    20:19:58.969805 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/zh-TW.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.972298 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4672, ...}) = 0
+17    20:19:58.974381 openat(AT_FDCWD, "/app/node_modules/zod/v4/locales/yo.js", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:58.975165 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=4847, ...}) = 0
+17    20:19:58.977904 openat(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/core/dist/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+17    20:19:58.979520 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/core/dist/node_modules/zod", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:58.980180 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/core/node_modules/zod", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:58.985100 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/node_modules/zod", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:58.986684 statx(AT_FDCWD, "/app/node_modules/node_modules/zod", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:58.990363 statx(AT_FDCWD, "/app/node_modules/zod", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:59.002820 statx(AT_FDCWD, "/app/node_modules/zod/v4/index.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=351, ...}) = 0
+17    20:19:59.030494 openat(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/core/dist/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+17    20:19:59.051125 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/core/dist/node_modules/zod", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:59.052704 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/core/node_modules/zod", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:59.053920 statx(AT_FDCWD, "/app/node_modules/@modelcontextprotocol/node_modules/zod", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:59.055672 statx(AT_FDCWD, "/app/node_modules/node_modules/zod", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff5b1984a0) = -1 ENOENT (No such file or directory)
+17    20:19:59.057851 statx(AT_FDCWD, "/app/node_modules/zod", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=4096, ...}) = 0
+17    20:19:59.059532 statx(AT_FDCWD, "/app/node_modules/zod/v4/index.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=351, ...}) = 0
+17    20:19:59.068376 statx(AT_FDCWD, "/app/node_modules/zod/v4/classic/external.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1101, ...}) = 0
+17    20:19:59.071132 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.075242 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/core.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6642, ...}) = 0
+17    20:19:59.082665 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/errors.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=10871, ...}) = 0
+17    20:19:59.088323 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.090371 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/core.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6642, ...}) = 0
+17    20:19:59.091796 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.110742 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/checks.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=19491, ...}) = 0
+17    20:19:59.117033 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/core.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6642, ...}) = 0
+17    20:19:59.155376 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/doc.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1290, ...}) = 0
+17    20:19:59.172899 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/parse.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=8267, ...}) = 0
+17    20:19:59.180675 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/regexes.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=11818, ...}) = 0
+17    20:19:59.183166 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.185080 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/versions.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=70, ...}) = 0
+17    20:19:59.197702 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.200431 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/core.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6642, ...}) = 0
+17    20:19:59.206310 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/regexes.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=11818, ...}) = 0
+17    20:19:59.223054 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.230379 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/core.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6642, ...}) = 0
+17    20:19:59.233653 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.243559 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/core.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6642, ...}) = 0
+17    20:19:59.270677 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/doc.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1290, ...}) = 0
+17    20:19:59.283530 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/memoizer.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=12517, ...}) = 0
+17    20:19:59.295001 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/regexes.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=11818, ...}) = 0
+17    20:19:59.303414 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/schemas.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=107291, ...}) = 0
+17    20:19:59.312822 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.319149 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/checks.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=19491, ...}) = 0
+17    20:19:59.321514 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/registries.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1540, ...}) = 0
+17    20:19:59.328507 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/schemas.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=107291, ...}) = 0
+17    20:19:59.334950 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.335941 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/registries.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=1540, ...}) = 0
+17    20:19:59.338734 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.340350 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/json-schema-processors.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34985, ...}) = 0
+17    20:19:59.342224 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/to-json-schema.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=29029, ...}) = 0
+17    20:19:59.343872 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.349937 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/schemas.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=107291, ...}) = 0
+17    20:19:59.351369 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.353722 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.357250 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.364323 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.366003 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.367982 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.369214 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.388626 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.391729 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.398250 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.400407 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.401834 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.403941 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.410946 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.415903 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.419134 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.427622 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.428754 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.429599 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.430276 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.431068 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.431748 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.432445 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.433142 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.434288 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.436252 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.437341 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.438437 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.439094 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.440096 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/km.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=6509, ...}) = 0
+17    20:19:59.440977 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.442488 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.443271 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.444135 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.446838 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.449973 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.451270 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.453530 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.454483 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.455478 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.456193 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.456858 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.457567 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.461636 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.463002 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.464970 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.469058 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.472141 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.474576 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.478298 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.479429 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.480422 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.481344 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.482241 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.482997 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.483762 statx(AT_FDCWD, "/app/node_modules/zod/v4/locales/uk.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=5665, ...}) = 0
+17    20:19:59.484697 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.486214 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.488214 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.489222 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.490080 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.490913 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.492285 statx(AT_FDCWD, "/app/node_modules/zod/v4/core/util.js", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=34840, ...}) = 0
+17    20:19:59.654029 statx(AT_FDCWD, "/app/src/memory/package.json", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0777, stx_size=1646, ...}) = 0
+17    20:19:59.655848 statx(AT_FDCWD, "/app/src/memory/package.json", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0777, stx_size=1646, ...}) = 0
+17    20:19:59.657302 statx(AT_FDCWD, "/app/src/memory/package.json", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0777, stx_size=1646, ...}) = 0
+17    20:19:59.658163 openat(AT_FDCWD, "/app/src/memory/package.json", O_RDONLY|O_CLOEXEC) = 21
+17    20:19:59.662588 statx(AT_FDCWD, "/app", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0777, stx_size=4096, ...}) = 0
+17    20:19:59.663277 statx(AT_FDCWD, "/app/src", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0777, stx_size=4096, ...}) = 0
+17    20:19:59.663947 statx(AT_FDCWD, "/app/src/memory", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0777, stx_size=4096, ...}) = 0
+17    20:19:59.664940 statx(AT_FDCWD, "/app/src/memory/.oracle-entry.mjs", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0755, stx_size=55680, ...}) = 0
+17    20:19:59.665771 statx(AT_FDCWD, "/app", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0777, stx_size=4096, ...}) = 0
+17    20:19:59.666613 statx(AT_FDCWD, "/app/src", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0777, stx_size=4096, ...}) = 0
+17    20:19:59.667107 statx(AT_FDCWD, "/app/src/memory", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0777, stx_size=4096, ...}) = 0
+17    20:19:59.667766 statx(AT_FDCWD, "/app/src/memory/.oracle-entry.mjs", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0755, stx_size=55680, ...}) = 0
+17    20:19:59.864553 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7f9252fbe990, parent_tid=0x7f9252fbe990, exit_signal=0, stack=0x7f92527be000, stack_size=0x7ffe40, tls=0x7f9252fbe6c0} => {parent_tid=[25]}, 88) = 25
+17    20:19:59.865764 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7f92527bd990, parent_tid=0x7f92527bd990, exit_signal=0, stack=0x7f9251fbd000, stack_size=0x7ffe40, tls=0x7f92527bd6c0} => {parent_tid=[26]}, 88) = 26
+17    20:19:59.867020 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7f9251fbc990, parent_tid=0x7f9251fbc990, exit_signal=0, stack=0x7f92517bc000, stack_size=0x7ffe40, tls=0x7f9251fbc6c0} => {parent_tid=[27]}, 88) = 27
+17    20:19:59.868416 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7f92517bb990, parent_tid=0x7f92517bb990, exit_signal=0, stack=0x7f9250fbb000, stack_size=0x7ffe40, tls=0x7f92517bb6c0} => {parent_tid=[28]}, 88) = 28
+28    20:19:59.870201 openat(AT_FDCWD, "/work/data/store.json.lock", O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC, 0666) = 21
+25    20:19:59.874780 openat(AT_FDCWD, "/work/data/store.json.lock.break", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+28    20:19:59.876451 openat(AT_FDCWD, "/work/data/store.json.lock", O_RDONLY|O_CLOEXEC) = 21
+26    20:19:59.878628 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=79, ...}) = 0
+28    20:19:59.881787 openat(AT_FDCWD, "/work/data/store.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+26    20:19:59.884003 access("/work/data/store.json", W_OK) = -1 ENOENT (No such file or directory)
+27    20:19:59.885491 openat(AT_FDCWD, "/work/data/store.json.76a267677ece121730a66b79e27dbc74.tmp", O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC, 0666) = 21
+28    20:19:59.888095 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=76, ...}) = 0
+26    20:19:59.889766 statx(AT_FDCWD, "/work/data/store.json.76a267677ece121730a66b79e27dbc74.tmp", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=76, ...}) = 0
+25    20:19:59.891980 rename("/work/data/store.json.76a267677ece121730a66b79e27dbc74.tmp", "/work/data/store.json") = 0
+28    20:19:59.893707 openat(AT_FDCWD, "/work/data/store.json.lock.break", O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC, 0666) = 21
+27    20:19:59.895843 openat(AT_FDCWD, "/work/data/store.json.lock", O_RDONLY|O_CLOEXEC) = 21
+25    20:19:59.897128 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=79, ...}) = 0
+27    20:19:59.900752 unlink("/work/data/store.json.lock") = 0
+17    20:19:59.901992 unlink("/work/data/store.json.lock.break") = 0
+25    20:19:59.917659 openat(AT_FDCWD, "/work/data/store.json.lock", O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC, 0666) = 21
+27    20:19:59.920678 openat(AT_FDCWD, "/work/data/store.json.lock.break", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+25    20:19:59.922597 openat(AT_FDCWD, "/work/data/store.json.lock", O_RDONLY|O_CLOEXEC) = 21
+28    20:19:59.924063 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=79, ...}) = 0
+25    20:19:59.927763 openat(AT_FDCWD, "/work/data/store.json", O_RDONLY|O_CLOEXEC) = 21
+28    20:19:59.931022 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=76, ...}) = 0
+25    20:19:59.934597 access("/work/data/store.json", W_OK) = 0
+28    20:19:59.935821 statx(AT_FDCWD, "/work/data/store.json", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=76, ...}) = 0
+26    20:19:59.937536 openat(AT_FDCWD, "/work/data/store.json.6173b17fc5a17a69506446671876caa0.tmp", O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC, 0644) = 21
+28    20:19:59.940859 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=144, ...}) = 0
+26    20:19:59.942199 statx(AT_FDCWD, "/work/data/store.json.6173b17fc5a17a69506446671876caa0.tmp", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=144, ...}) = 0
+25    20:19:59.944077 rename("/work/data/store.json.6173b17fc5a17a69506446671876caa0.tmp", "/work/data/store.json") = 0
+28    20:19:59.945735 openat(AT_FDCWD, "/work/data/store.json.lock.break", O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC, 0666) = 21
+27    20:19:59.947914 openat(AT_FDCWD, "/work/data/store.json.lock", O_RDONLY|O_CLOEXEC) = 21
+25    20:19:59.949104 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=79, ...}) = 0
+27    20:19:59.951512 unlink("/work/data/store.json.lock") = 0
+17    20:19:59.952488 unlink("/work/data/store.json.lock.break") = 0
+25    20:19:59.959145 openat(AT_FDCWD, "/work/data/store.json.lock", O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC, 0666) = 21
+27    20:19:59.961964 openat(AT_FDCWD, "/work/data/store.json.lock.break", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+25    20:19:59.963352 openat(AT_FDCWD, "/work/data/store.json.lock", O_RDONLY|O_CLOEXEC) = 21
+28    20:19:59.964633 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=79, ...}) = 0
+25    20:19:59.967785 openat(AT_FDCWD, "/work/data/store.json", O_RDONLY|O_CLOEXEC) = 21
+28    20:19:59.969147 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=144, ...}) = 0
+25    20:19:59.972048 access("/work/data/store.json", W_OK) = 0
+28    20:19:59.973255 statx(AT_FDCWD, "/work/data/store.json", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=144, ...}) = 0
+26    20:19:59.975280 openat(AT_FDCWD, "/work/data/store.json.5851702b73109398c26714b1007faf7f.tmp", O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC, 0644) = 21
+28    20:19:59.978443 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=144, ...}) = 0
+26    20:19:59.979593 statx(AT_FDCWD, "/work/data/store.json.5851702b73109398c26714b1007faf7f.tmp", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=144, ...}) = 0
+25    20:19:59.981484 rename("/work/data/store.json.5851702b73109398c26714b1007faf7f.tmp", "/work/data/store.json") = 0
+28    20:19:59.983010 openat(AT_FDCWD, "/work/data/store.json.lock.break", O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC, 0666) = 21
+27    20:19:59.984807 openat(AT_FDCWD, "/work/data/store.json.lock", O_RDONLY|O_CLOEXEC) = 21
+25    20:19:59.986091 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=79, ...}) = 0
+27    20:19:59.988841 unlink("/work/data/store.json.lock") = 0
+17    20:19:59.990711 unlink("/work/data/store.json.lock.break") = 0
+25    20:19:59.997804 openat(AT_FDCWD, "/work/data/store.json.lock", O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC, 0666) = 21
+27    20:20:00.001185 openat(AT_FDCWD, "/work/data/store.json.lock.break", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+25    20:20:00.002490 openat(AT_FDCWD, "/work/data/store.json.lock", O_RDONLY|O_CLOEXEC) = 21
+28    20:20:00.003757 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=79, ...}) = 0
+25    20:20:00.006749 openat(AT_FDCWD, "/work/data/store.json", O_RDONLY|O_CLOEXEC) = 21
+28    20:20:00.018815 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=144, ...}) = 0
+25    20:20:00.024400 access("/work/data/store.json", W_OK) = 0
+28    20:20:00.027575 statx(AT_FDCWD, "/work/data/store.json", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=144, ...}) = 0
+26    20:20:00.029762 openat(AT_FDCWD, "/work/data/store.json.e0e08813a8a01d6c077e25819473b688.tmp", O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC, 0644) = 21
+28    20:20:00.033470 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=144, ...}) = 0
+26    20:20:00.034976 statx(AT_FDCWD, "/work/data/store.json.e0e08813a8a01d6c077e25819473b688.tmp", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=144, ...}) = 0
+25    20:20:00.036901 rename("/work/data/store.json.e0e08813a8a01d6c077e25819473b688.tmp", "/work/data/store.json") = 0
+28    20:20:00.038348 openat(AT_FDCWD, "/work/data/store.json.lock.break", O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC, 0666) = 21
+27    20:20:00.040175 openat(AT_FDCWD, "/work/data/store.json.lock", O_RDONLY|O_CLOEXEC) = 21
+25    20:20:00.041315 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=79, ...}) = 0
+27    20:20:00.044538 unlink("/work/data/store.json.lock") = 0
+17    20:20:00.045437 unlink("/work/data/store.json.lock.break") = 0
+25    20:20:00.050514 openat(AT_FDCWD, "/work/data/store.json.lock", O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC, 0666) = 21
+27    20:20:00.053616 openat(AT_FDCWD, "/work/data/store.json.lock.break", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+25    20:20:00.055166 openat(AT_FDCWD, "/work/data/store.json.lock", O_RDONLY|O_CLOEXEC) = 21
+28    20:20:00.056718 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=79, ...}) = 0
+25    20:20:00.059295 openat(AT_FDCWD, "/work/data/store.json", O_RDONLY|O_CLOEXEC) = 21
+28    20:20:00.060308 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=144, ...}) = 0
+25    20:20:00.063194 access("/work/data/store.json", W_OK) = 0
+28    20:20:00.064539 statx(AT_FDCWD, "/work/data/store.json", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=144, ...}) = 0
+26    20:20:00.066513 openat(AT_FDCWD, "/work/data/store.json.960ede91dfb6a45fc8b48ec185b67a2f.tmp", O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC, 0644) = 21
+28    20:20:00.070009 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=144, ...}) = 0
+26    20:20:00.071221 statx(AT_FDCWD, "/work/data/store.json.960ede91dfb6a45fc8b48ec185b67a2f.tmp", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=144, ...}) = 0
+25    20:20:00.073090 rename("/work/data/store.json.960ede91dfb6a45fc8b48ec185b67a2f.tmp", "/work/data/store.json") = 0
+28    20:20:00.075116 openat(AT_FDCWD, "/work/data/store.json.lock.break", O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC, 0666) = 21
+27    20:20:00.078254 openat(AT_FDCWD, "/work/data/store.json.lock", O_RDONLY|O_CLOEXEC) = 21
+25    20:20:00.079860 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=79, ...}) = 0
+27    20:20:00.082472 unlink("/work/data/store.json.lock") = 0
+17    20:20:00.083356 unlink("/work/data/store.json.lock.break") = 0
+25    20:20:00.088916 openat(AT_FDCWD, "/work/data/store.json.lock", O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC, 0666) = 21
+27    20:20:00.092036 openat(AT_FDCWD, "/work/data/store.json.lock.break", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+25    20:20:00.093458 openat(AT_FDCWD, "/work/data/store.json.lock", O_RDONLY|O_CLOEXEC) = 21
+28    20:20:00.094649 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=79, ...}) = 0
+25    20:20:00.097356 openat(AT_FDCWD, "/work/data/store.json", O_RDONLY|O_CLOEXEC) = 21
+28    20:20:00.098634 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=144, ...}) = 0
+25    20:20:00.101506 access("/work/data/store.json", W_OK) = 0
+28    20:20:00.102714 statx(AT_FDCWD, "/work/data/store.json", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=144, ...}) = 0
+26    20:20:00.104465 openat(AT_FDCWD, "/work/data/store.json.c324289eed452a2fc74201c5915185cb.tmp", O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC, 0644) = 21
+28    20:20:00.107327 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=144, ...}) = 0
+26    20:20:00.108477 statx(AT_FDCWD, "/work/data/store.json.c324289eed452a2fc74201c5915185cb.tmp", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=144, ...}) = 0
+25    20:20:00.110800 rename("/work/data/store.json.c324289eed452a2fc74201c5915185cb.tmp", "/work/data/store.json") = 0
+28    20:20:00.112236 openat(AT_FDCWD, "/work/data/store.json.lock.break", O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC, 0666) = 21
+27    20:20:00.114514 openat(AT_FDCWD, "/work/data/store.json.lock", O_RDONLY|O_CLOEXEC) = 21
+25    20:20:00.115638 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=79, ...}) = 0
+27    20:20:00.118335 unlink("/work/data/store.json.lock") = 0
+17    20:20:00.119157 unlink("/work/data/store.json.lock.break") = 0
+17    20:20:01.146299 --- SIGUSR2 {si_signo=SIGUSR2, si_code=SI_USER, si_pid=8, si_uid=0} ---
+17    20:20:01.205673 mkdir("/out/cov/node", 0777) = 0
+17    20:20:01.214169 openat(AT_FDCWD, "/out/cov/node/coverage-17-1796156401213-0.json", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0600) = 21
+17    20:20:01.227943 openat(AT_FDCWD, "/out/cov/pids/17.ack", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0666) = 21
+25    20:20:01.635233 openat(AT_FDCWD, "/work/data/store.json.lock", O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC, 0666) = 21
+27    20:20:01.639661 openat(AT_FDCWD, "/work/data/store.json.lock.break", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+25    20:20:01.645256 openat(AT_FDCWD, "/work/data/store.json.lock", O_RDONLY|O_CLOEXEC) = 21
+28    20:20:01.647131 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=79, ...}) = 0
+25    20:20:01.650212 openat(AT_FDCWD, "/work/data/store.json", O_RDONLY|O_CLOEXEC) = 21
+28    20:20:01.651442 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=144, ...}) = 0
+25    20:20:01.654525 access("/work/data/store.json", W_OK) = 0
+28    20:20:01.656064 statx(AT_FDCWD, "/work/data/store.json", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=144, ...}) = 0
+26    20:20:01.659336 openat(AT_FDCWD, "/work/data/store.json.8af459888108d4b1bddeb868c63e9ab4.tmp", O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC, 0644) = 21
+28    20:20:01.662258 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=76, ...}) = 0
+26    20:20:01.664691 statx(AT_FDCWD, "/work/data/store.json.8af459888108d4b1bddeb868c63e9ab4.tmp", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=76, ...}) = 0
+25    20:20:01.670033 rename("/work/data/store.json.8af459888108d4b1bddeb868c63e9ab4.tmp", "/work/data/store.json") = 0
+28    20:20:01.672907 openat(AT_FDCWD, "/work/data/store.json.lock.break", O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC, 0666) = 21
+27    20:20:01.675319 openat(AT_FDCWD, "/work/data/store.json.lock", O_RDONLY|O_CLOEXEC) = 21
+25    20:20:01.677090 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=79, ...}) = 0
+27    20:20:01.680713 unlink("/work/data/store.json.lock") = 0
+17    20:20:01.681676 unlink("/work/data/store.json.lock.break") = 0
+17    20:20:02.321045 --- SIGUSR2 {si_signo=SIGUSR2, si_code=SI_USER, si_pid=8, si_uid=0} ---
+17    20:20:02.329537 mkdir("/out/cov/node", 0777) = -1 EEXIST (File exists)
+17    20:20:02.331821 statx(AT_FDCWD, "/out/cov/node", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=512, ...}) = 0
+17    20:20:02.334892 openat(AT_FDCWD, "/out/cov/node/coverage-17-1796156402334-0.json", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0600) = 21
+17    20:20:02.341763 openat(AT_FDCWD, "/out/cov/pids/17.ack", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0666) = 21
+17    20:20:03.328894 --- SIGUSR2 {si_signo=SIGUSR2, si_code=SI_USER, si_pid=8, si_uid=0} ---
+17    20:20:03.335042 mkdir("/out/cov/node", 0777) = -1 EEXIST (File exists)
+17    20:20:03.337602 statx(AT_FDCWD, "/out/cov/node", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=512, ...}) = 0
+17    20:20:03.339903 openat(AT_FDCWD, "/out/cov/node/coverage-17-1796156403339-0.json", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0600) = 21
+17    20:20:03.349382 openat(AT_FDCWD, "/out/cov/pids/17.ack", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0666) = 21
+25    20:20:03.793413 openat(AT_FDCWD, "/work/data/store.json.lock", O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC, 0666) = 21
+27    20:20:03.798607 openat(AT_FDCWD, "/work/data/store.json.lock.break", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+25    20:20:03.799931 openat(AT_FDCWD, "/work/data/store.json.lock", O_RDONLY|O_CLOEXEC) = 21
+28    20:20:03.801337 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=79, ...}) = 0
+25    20:20:03.804124 openat(AT_FDCWD, "/work/data/store.json", O_RDONLY|O_CLOEXEC) = 21
+28    20:20:03.806890 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=76, ...}) = 0
+25    20:20:03.811791 access("/work/data/store.json", W_OK) = 0
+28    20:20:03.813293 statx(AT_FDCWD, "/work/data/store.json", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=76, ...}) = 0
+26    20:20:03.814948 openat(AT_FDCWD, "/work/data/store.json.11f7f3b9e73afb6c46f95a02ffdb5816.tmp", O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC, 0644) = 21
+28    20:20:03.823451 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=76, ...}) = 0
+26    20:20:03.835009 statx(AT_FDCWD, "/work/data/store.json.11f7f3b9e73afb6c46f95a02ffdb5816.tmp", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=76, ...}) = 0
+25    20:20:03.851968 rename("/work/data/store.json.11f7f3b9e73afb6c46f95a02ffdb5816.tmp", "/work/data/store.json") = 0
+28    20:20:03.856882 openat(AT_FDCWD, "/work/data/store.json.lock.break", O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC, 0666) = 21
+27    20:20:03.865029 openat(AT_FDCWD, "/work/data/store.json.lock", O_RDONLY|O_CLOEXEC) = 21
+25    20:20:03.867191 statx(21, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=79, ...}) = 0
+27    20:20:03.870490 unlink("/work/data/store.json.lock") = 0
+17    20:20:03.873018 unlink("/work/data/store.json.lock.break") = 0
+17    20:20:04.501146 --- SIGUSR2 {si_signo=SIGUSR2, si_code=SI_USER, si_pid=8, si_uid=0} ---
+17    20:20:04.507895 mkdir("/out/cov/node", 0777) = -1 EEXIST (File exists)
+17    20:20:04.511278 statx(AT_FDCWD, "/out/cov/node", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=512, ...}) = 0
+17    20:20:04.513460 openat(AT_FDCWD, "/out/cov/node/coverage-17-1796156404513-0.json", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0600) = 21
+17    20:20:04.521761 openat(AT_FDCWD, "/out/cov/pids/17.ack", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0666) = 21
+17    20:20:05.078568 mkdir("/out/cov/node", 0777) = -1 EEXIST (File exists)
+17    20:20:05.082860 statx(AT_FDCWD, "/out/cov/node", AT_STATX_SYNC_AS_STAT, STATX_ALL, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=512, ...}) = 0
+17    20:20:05.087331 openat(AT_FDCWD, "/out/cov/node/coverage-17-1796156405087-0.json", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0600) = 21
+21    20:20:05.219215 exit(0)           = ?
+21    20:20:05.220382 +++ exited with 0 +++
+19    20:20:05.220844 exit(0)           = ?
+19    20:20:05.221631 +++ exited with 0 +++
+20    20:20:05.222280 exit(0)           = ?
+20    20:20:05.223194 +++ exited with 0 +++
+22    20:20:05.223972 exit(0)           = ?
+22    20:20:05.227286 +++ exited with 0 +++
+18    20:20:05.232057 exit(0)           = ?
+18    20:20:05.233446 +++ exited with 0 +++
+25    20:20:05.241144 exit(0 <unfinished ...>
+28    20:20:05.243662 exit(0)           = ?
+25    20:20:05.248803 <... exit resumed>) = ?
+28    20:20:05.249307 +++ exited with 0 +++
+25    20:20:05.249706 +++ exited with 0 +++
+27    20:20:05.249982 exit(0)           = ?
+26    20:20:05.250994 exit(0 <unfinished ...>
+27    20:20:05.251464 +++ exited with 0 +++
+26    20:20:05.252167 <... exit resumed>) = ?
+26    20:20:05.255400 +++ exited with 0 +++
+17    20:20:05.259719 exit_group(0)     = ?
+23    20:20:05.263174 +++ exited with 0 +++
+17    20:20:05.266328 +++ exited with 0 +++

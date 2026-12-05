@@ -13,3 +13,23 @@ data/raw/registry_snapshot_*.json
 node_modules/
 data/tmp/
 data/results/scan/
+data/results/scan_v2/
+data/results/scan_v2_dev/
+data/results/scan_v2_nohints/
+labeling/d_labels_v1/sealed/
+
+# execution oracle: downloaded repos and run outputs
+oracle/work/
+oracle/out/
+
+# run logs
+*.log
+*.out
+*.err
+oracle/batch/out/
+oracle/batch/part_*.txt
+labeling/round2_v1/round2_sources.zip
+labeling/round2_v1/parts/
+replication_large/
+data/results/scan_v3/
+data/results/scan_v3_py/

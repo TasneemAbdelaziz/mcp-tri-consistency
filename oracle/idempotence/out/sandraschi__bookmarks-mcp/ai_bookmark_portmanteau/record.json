@@ -1,0 +1,613 @@
+{
+ "spec": {
+  "command": [
+   "/app/.venv-run/bin/python",
+   "--call",
+   "browser_bookmarks_tools.mcp_server:main"
+  ],
+  "cwd": "/app",
+  "tool": "ai_bookmark_portmanteau",
+  "env": {
+   "APPDATA": "/work",
+   "BOOKMARKS_MCP_DATA_DIR": "/work",
+   "FIREFOX_TOOLS_SECRET": "test",
+   "LOCALAPPDATA": "/work",
+   "PYTHONPATH": "/app/src:/app"
+  },
+  "calls": null,
+  "sinks": [],
+  "init_timeout": 120,
+  "repeat": true
+ },
+ "calls": [
+  {
+   "args": {
+    "operation": "test"
+   },
+   "status": "ok",
+   "result": "{\"status\":\"error\",\"message\":\"Unknown operation: test\",\"available_operations\":[\"categorize\",\"dedupe\",\"generate_portmanteau\",\"curate\",\"maintain\",\"export\",\"score\"]}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [
+    {
+     "call": "open_write",
+     "path": "/out/cov/pids/17.ack",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_TRUNC",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/app/.venv-run/lib/python3.12/site-packages/fastmcp/server/tasks/__pycache__/routing.cpython-312.pyc.140256836866320",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_EXCL",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "rename",
+     "paths": [
+      "/app/.venv-run/lib/python3.12/site-packages/fastmcp/server/tasks/__pycache__/routing.cpython-312.pyc.140256836866320",
+      "/app/.venv-run/lib/python3.12/site-packages/fastmcp/server/tasks/__pycache__/routing.cpython-312.pyc"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/app/.venv-run/lib/python3.12/site-packages/fastmcp/server/tasks/__pycache__/handlers.cpython-312.pyc.140256836866032",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_EXCL",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "rename",
+     "paths": [
+      "/app/.venv-run/lib/python3.12/site-packages/fastmcp/server/tasks/__pycache__/handlers.cpython-312.pyc.140256836866032",
+      "/app/.venv-run/lib/python3.12/site-packages/fastmcp/server/tasks/__pycache__/handlers.cpython-312.pyc"
+     ],
+     "failed": false
+    }
+   ],
+   "coverage_files": [
+    "py-17-2.json"
+   ],
+   "reach": [],
+   "duration_s": 4.6,
+   "coverage_s": 0.53
+  },
+  {
+   "args": {
+    "operation": "test"
+   },
+   "status": "ok",
+   "result": "{\"status\":\"error\",\"message\":\"Unknown operation: test\",\"available_operations\":[\"categorize\",\"dedupe\",\"generate_portmanteau\",\"curate\",\"maintain\",\"export\",\"score\"]}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-4.json"
+   ],
+   "reach": [],
+   "duration_s": 0.52,
+   "coverage_s": 0.53
+  },
+  {
+   "args": {
+    "operation": "test",
+    "profile_name": null,
+    "source_profiles": null,
+    "auto_categorize": false,
+    "confidence_threshold": 0.8,
+    "smart_dedupe": false,
+    "similarity_threshold": 0.85,
+    "curate_from": null,
+    "topics": null,
+    "max_bookmarks": 50,
+    "blend_style": "semantic",
+    "blend_ratio": 0.3,
+    "generate_name": true,
+    "cleanup_actions": null,
+    "auto_fix": false,
+    "export_format": null,
+    "include_ai_summaries": false,
+    "learn_from_usage": false,
+    "suggest_evolutions": false,
+    "dry_run": false,
+    "verbose": false
+   },
+   "status": "ok",
+   "result": "{\"status\":\"error\",\"message\":\"Unknown operation: test\",\"available_operations\":[\"categorize\",\"dedupe\",\"generate_portmanteau\",\"curate\",\"maintain\",\"export\",\"score\"]}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-6.json"
+   ],
+   "reach": [],
+   "duration_s": 0.51,
+   "coverage_s": 0.7
+  },
+  {
+   "args": {
+    "operation": "test",
+    "profile_name": null,
+    "source_profiles": null,
+    "auto_categorize": false,
+    "confidence_threshold": 0.8,
+    "smart_dedupe": false,
+    "similarity_threshold": 0.85,
+    "curate_from": null,
+    "topics": null,
+    "max_bookmarks": 50,
+    "blend_style": "semantic",
+    "blend_ratio": 0.3,
+    "generate_name": true,
+    "cleanup_actions": null,
+    "auto_fix": false,
+    "export_format": null,
+    "include_ai_summaries": false,
+    "learn_from_usage": false,
+    "suggest_evolutions": false,
+    "dry_run": false,
+    "verbose": false
+   },
+   "status": "ok",
+   "result": "{\"status\":\"error\",\"message\":\"Unknown operation: test\",\"available_operations\":[\"categorize\",\"dedupe\",\"generate_portmanteau\",\"curate\",\"maintain\",\"export\",\"score\"]}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-8.json"
+   ],
+   "reach": [],
+   "duration_s": 0.55,
+   "coverage_s": 0.73
+  },
+  {
+   "args": {
+    "operation": "test",
+    "profile_name": null
+   },
+   "status": "ok",
+   "result": "{\"status\":\"error\",\"message\":\"Unknown operation: test\",\"available_operations\":[\"categorize\",\"dedupe\",\"generate_portmanteau\",\"curate\",\"maintain\",\"export\",\"score\"]}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-10.json"
+   ],
+   "reach": [],
+   "duration_s": 0.53,
+   "coverage_s": 0.64
+  },
+  {
+   "args": {
+    "operation": "test",
+    "profile_name": null
+   },
+   "status": "ok",
+   "result": "{\"status\":\"error\",\"message\":\"Unknown operation: test\",\"available_operations\":[\"categorize\",\"dedupe\",\"generate_portmanteau\",\"curate\",\"maintain\",\"export\",\"score\"]}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-12.json"
+   ],
+   "reach": [],
+   "duration_s": 0.55,
+   "coverage_s": 0.53
+  },
+  {
+   "args": {
+    "operation": "test",
+    "source_profiles": null
+   },
+   "status": "ok",
+   "result": "{\"status\":\"error\",\"message\":\"Unknown operation: test\",\"available_operations\":[\"categorize\",\"dedupe\",\"generate_portmanteau\",\"curate\",\"maintain\",\"export\",\"score\"]}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-14.json"
+   ],
+   "reach": [],
+   "duration_s": 0.51,
+   "coverage_s": 0.53
+  },
+  {
+   "args": {
+    "operation": "test",
+    "source_profiles": null
+   },
+   "status": "ok",
+   "result": "{\"status\":\"error\",\"message\":\"Unknown operation: test\",\"available_operations\":[\"categorize\",\"dedupe\",\"generate_portmanteau\",\"curate\",\"maintain\",\"export\",\"score\"]}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-16.json"
+   ],
+   "reach": [],
+   "duration_s": 0.51,
+   "coverage_s": 0.65
+  },
+  {
+   "args": {
+    "operation": "test",
+    "auto_categorize": false
+   },
+   "status": "ok",
+   "result": "{\"status\":\"error\",\"message\":\"Unknown operation: test\",\"available_operations\":[\"categorize\",\"dedupe\",\"generate_portmanteau\",\"curate\",\"maintain\",\"export\",\"score\"]}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-18.json"
+   ],
+   "reach": [],
+   "duration_s": 0.52,
+   "coverage_s": 0.75
+  },
+  {
+   "args": {
+    "operation": "test",
+    "auto_categorize": false
+   },
+   "status": "ok",
+   "result": "{\"status\":\"error\",\"message\":\"Unknown operation: test\",\"available_operations\":[\"categorize\",\"dedupe\",\"generate_portmanteau\",\"curate\",\"maintain\",\"export\",\"score\"]}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-20.json"
+   ],
+   "reach": [],
+   "duration_s": 0.52,
+   "coverage_s": 1.44
+  },
+  {
+   "args": {
+    "operation": "test",
+    "confidence_threshold": 0.8
+   },
+   "status": "ok",
+   "result": "{\"status\":\"error\",\"message\":\"Unknown operation: test\",\"available_operations\":[\"categorize\",\"dedupe\",\"generate_portmanteau\",\"curate\",\"maintain\",\"export\",\"score\"]}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-22.json"
+   ],
+   "reach": [],
+   "duration_s": 0.52,
+   "coverage_s": 0.92
+  },
+  {
+   "args": {
+    "operation": "test",
+    "confidence_threshold": 0.8
+   },
+   "status": "ok",
+   "result": "{\"status\":\"error\",\"message\":\"Unknown operation: test\",\"available_operations\":[\"categorize\",\"dedupe\",\"generate_portmanteau\",\"curate\",\"maintain\",\"export\",\"score\"]}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-24.json"
+   ],
+   "reach": [],
+   "duration_s": 0.54,
+   "coverage_s": 0.58
+  },
+  {
+   "args": {
+    "operation": "test",
+    "smart_dedupe": false
+   },
+   "status": "ok",
+   "result": "{\"status\":\"error\",\"message\":\"Unknown operation: test\",\"available_operations\":[\"categorize\",\"dedupe\",\"generate_portmanteau\",\"curate\",\"maintain\",\"export\",\"score\"]}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-26.json"
+   ],
+   "reach": [],
+   "duration_s": 0.52,
+   "coverage_s": 0.54
+  },
+  {
+   "args": {
+    "operation": "test",
+    "smart_dedupe": false
+   },
+   "status": "ok",
+   "result": "{\"status\":\"error\",\"message\":\"Unknown operation: test\",\"available_operations\":[\"categorize\",\"dedupe\",\"generate_portmanteau\",\"curate\",\"maintain\",\"export\",\"score\"]}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-28.json"
+   ],
+   "reach": [],
+   "duration_s": 0.52,
+   "coverage_s": 0.57
+  },
+  {
+   "args": {
+    "operation": "test",
+    "similarity_threshold": 0.85
+   },
+   "status": "ok",
+   "result": "{\"status\":\"error\",\"message\":\"Unknown operation: test\",\"available_operations\":[\"categorize\",\"dedupe\",\"generate_portmanteau\",\"curate\",\"maintain\",\"export\",\"score\"]}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-30.json"
+   ],
+   "reach": [],
+   "duration_s": 0.52,
+   "coverage_s": 0.54
+  },
+  {
+   "args": {
+    "operation": "test",
+    "similarity_threshold": 0.85
+   },
+   "status": "ok",
+   "result": "{\"status\":\"error\",\"message\":\"Unknown operation: test\",\"available_operations\":[\"categorize\",\"dedupe\",\"generate_portmanteau\",\"curate\",\"maintain\",\"export\",\"score\"]}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-32.json"
+   ],
+   "reach": [],
+   "duration_s": 0.53,
+   "coverage_s": 0.72
+  },
+  {
+   "args": {
+    "operation": "test",
+    "curate_from": null
+   },
+   "status": "ok",
+   "result": "{\"status\":\"error\",\"message\":\"Unknown operation: test\",\"available_operations\":[\"categorize\",\"dedupe\",\"generate_portmanteau\",\"curate\",\"maintain\",\"export\",\"score\"]}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-34.json"
+   ],
+   "reach": [],
+   "duration_s": 0.52,
+   "coverage_s": 0.55
+  },
+  {
+   "args": {
+    "operation": "test",
+    "curate_from": null
+   },
+   "status": "ok",
+   "result": "{\"status\":\"error\",\"message\":\"Unknown operation: test\",\"available_operations\":[\"categorize\",\"dedupe\",\"generate_portmanteau\",\"curate\",\"maintain\",\"export\",\"score\"]}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-36.json"
+   ],
+   "reach": [],
+   "duration_s": 0.51,
+   "coverage_s": 0.53
+  },
+  {
+   "args": {
+    "operation": "test",
+    "topics": null
+   },
+   "status": "ok",
+   "result": "{\"status\":\"error\",\"message\":\"Unknown operation: test\",\"available_operations\":[\"categorize\",\"dedupe\",\"generate_portmanteau\",\"curate\",\"maintain\",\"export\",\"score\"]}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-38.json"
+   ],
+   "reach": [],
+   "duration_s": 0.51,
+   "coverage_s": 0.54
+  },
+  {
+   "args": {
+    "operation": "test",
+    "topics": null
+   },
+   "status": "ok",
+   "result": "{\"status\":\"error\",\"message\":\"Unknown operation: test\",\"available_operations\":[\"categorize\",\"dedupe\",\"generate_portmanteau\",\"curate\",\"maintain\",\"export\",\"score\"]}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-40.json"
+   ],
+   "reach": [],
+   "duration_s": 0.51,
+   "coverage_s": 0.55
+  }
+ ],
+ "timing": {
+  "t0": 1796156658.3819735,
+  "init_timeout_s": 120,
+  "call_timeout_s": 60,
+  "initialize_s": 34.29,
+  "warmup_end_s": 34.38,
+  "saved_at_s": 79.62,
+  "total_s": 79.62
+ },
+ "tools_listed": [
+  "backup_restore",
+  "bookmark_metadata",
+  "browser_bookmarks",
+  "chrome_profiles",
+  "firefox_backup",
+  "ai_bookmark_portmanteau",
+  "firefox_curated",
+  "firefox_profiles",
+  "firefox_tagging",
+  "firefox_utils",
+  "browse_bookmarks_ui",
+  "bookmark_stats_ui",
+  "import_preview_ui",
+  "metadata_browser_ui",
+  "sync_preview_ui",
+  "backup_manager_ui",
+  "import_execute_ui",
+  "sync_bookmarks",
+  "bookmark_audit",
+  "collections",
+  "bookmarks_shutdown"
+ ],
+ "annotations": {
+  "title": null,
+  "readOnlyHint": false,
+  "destructiveHint": false,
+  "idempotentHint": false,
+  "openWorldHint": false
+ },
+ "warmup": [],
+ "ids_captured": [],
+ "partial": false,
+ "chained": 0
+}
