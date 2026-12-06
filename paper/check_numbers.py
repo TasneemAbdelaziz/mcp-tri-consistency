@@ -44,6 +44,11 @@ CHECKS = [
     ("0 of 86 (v3: 86 of 86)", "data/results/mutation_report.md", "| obj | 43/43 (100%)"),
     ("675 available repositories with Python tools", "data/results/rq2_v2_v3.md", "675 rescanned"),
     ("No lenient verdict changed", "data/results/rq2_v2_v3.md", "lenient verdicts changed: 0"),
+    ("first 81 census descriptions", "data/results/d_pilot_81.txt", "Pilot: 81 tools"),
+    ("112 claims and flagged 24 tools", "data/results/d_pilot_81.txt", "112 first-run claims"),
+    ("67 of 81 tools (82.7%)", "data/results/d_pilot_81.txt", "agreement 67/81 (effect, polarity)"),
+    ("60 of 81 (74.1%)", "data/results/d_pilot_81.txt", "60/81 (structured)"),
+    ("flagged 24 tools for review", "data/results/d_pilot_81.txt", "needs_review 24/81 first run"),
 ]
 bad = 0
 for in_paper, src, in_src in CHECKS:

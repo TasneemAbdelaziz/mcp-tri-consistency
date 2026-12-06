@@ -1,0 +1,7 @@
+# Description-only extraction, December 4
+
+assistant_81.jsonl contains the assistant's second coding of the original 81 descriptions with the frozen guide and schema. The stored Claude output was opened for comparison after the assistant file was written. Prior conversation exposed pilot examples and aggregate statistics, so this was not a fully blinded evaluation. The sample is the first 81 census records.
+
+comparison.csv retains both sets of claims and evidence. Each match flag compares one entire tool. Effect/polarity and structured matches use sets, ignoring claim multiplicity. Structured matches add actor, mode, target, interaction_domain and execution_mode. Scope wording, conditions and evidence boundaries remain available in the raw columns and are not included in either match rate. Review compares the boolean flag separately. Agreement does not establish accuracy. Both files pass JSON schema validation and exact quotation checks.
+
+The full census has 77,047 records. id_map.csv maps exact description strings to representative IDs. Only the 81 pilot IDs have this assistant's labels. The remaining 76,966 records contain 56,552 distinct pending texts. full_run_inputs contains these texts in batches of up to 500. No full model inference was performed on those batches. When using exact-text reuse, preserve each original tool ID and attach annotations only after restoring IDs.
