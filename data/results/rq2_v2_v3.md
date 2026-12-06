@@ -1,30 +1,47 @@
-# Detector v2 vs v3 (same pinned commits)
+# Detector v2 vs v3 (RQ2 robustness check)
 
-v3 changes only the Python analysis: methods of classes defined in the handler's own module are
-followed (`x = C(); x.m()`, `C().m()`). The gap was found by mutation testing
-(`data/results/mutation_report_v2.md` -> `data/results/mutation_report.md`).
+v3 adds three fixes found by mutation testing: Python methods of same-module classes,
+Python functions inside module-level if/try/with blocks, and TS registration wrappers.
 
-Rescan: the 680 repositories with Python tools (`data/results/scan_v3_py_repos.txt`), at the same
-pinned commits; 675 rescanned, 4 deleted upstream and 1 failed download (these keep v2 records).
-Merge: `python scripts/merge_v3.py`; prevalence: `python scripts/rq2_prevalence.py --scan data/results/scan_v3 --out data/results/rq2_v3.md`.
+## v2
 
-| Measure | v2 | v3 |
-|---|---|---|
-| Annotated tools | 32,350 | 32,353 |
-| Inconsistent, lenient | 3,176 (9.8%, CI 9.5-10.1) | 3,179 (9.8%, CI 9.5-10.2) |
-| Inconsistent, strict | 4,080 (12.6%) | 4,086 (12.6%) |
-| Repositories with one (lenient) | 503 (23.3%) | 504 (23.3%) |
-| readOnlyHint=true flagged | 1,349/19,142 (7.0%) | 1,350/19,143 (7.1%) |
-| destructiveHint=false flagged | 867/7,277 (11.9%) | 867/7,279 (11.9%) |
-| openWorldHint=false flagged | 1,069/14,400 (7.4%) | 1,072/14,403 (7.4%) |
-| Range across rule variants | 9.0-12.6% | 9.0-12.6% |
+- tools: 32,350; analyzed (handler resolved): 28,999; unanalyzed: 3,351 (10.4%)
+- lenient, all tools (lower bound): 3,176/32,350 = 9.8% (95% CI 9.5-10.1)
+- lenient, analyzed tools: 3,176/28,999 = 11.0% (95% CI 10.6-11.3)
+- strict, all tools: 4,080/32,350 = 12.6% (95% CI 12.3-13.0)
+- strict, analyzed tools: 4,080/28,999 = 14.1% (95% CI 13.7-14.5)
+- repositories with a lenient inconsistency: 503/2,163 (23.3%); over repositories with an analyzed tool: 503/1,998 (25.2%)
 
-On the 17,617 Python tools present in both versions:
-- lenient verdicts changed: 0 (689 flagged in both);
-- strict rule sets changed: 5 tools; 3 tools newly flagged in strict mode only, through bookkeeping
-  writes (R1) inside class methods (ocm-mcp-server); 2 already-flagged tools gained further rules;
-- tools with additional detected effects: 47.
+## v3
 
-The 3 tools found only by v3 (RishiMadhavan-ui/hackmidwest-2026, services/mcp-store) are not due to
-the fix: that folder uses snake_case hints, while the repository's other folder uses camelCase, so the
-v2 snake_case rescan (repositories without camelCase hints only) skipped it. All 3 are flagged.
+- tools: 32,353; analyzed (handler resolved): 29,464; unanalyzed: 2,889 (8.9%)
+- lenient, all tools (lower bound): 3,218/32,353 = 9.9% (95% CI 9.6-10.3)
+- lenient, analyzed tools: 3,218/29,464 = 10.9% (95% CI 10.6-11.3)
+- strict, all tools: 4,163/32,353 = 12.9% (95% CI 12.5-13.2)
+- strict, analyzed tools: 4,163/29,464 = 14.1% (95% CI 13.7-14.5)
+- repositories with a lenient inconsistency: 509/2,163 (23.5%); over repositories with an analyzed tool: 509/2,010 (25.3%)
+
+## Changes (tools present in both scans)
+
+- tools in both: 32,350; only v2: 0; only v3: 3
+- entry newly analyzed: 462
+- entry same: 31,888
+- lenient new: 39
+- lenient same: 32,311
+- strict new: 80
+- strict same: 32,270
+
+### Lenient verdict changes by repository
+
+- hamzakammar/mcp-workspace: 23
+- Coly010/rtistree: 7
+- ayzekhdawy/turkiye-mcp: 4
+- borgels/mcp-server-intempus: 2
+- kathw3881/chicplanetbykatwells: 1
+- denvey/ai-todos: 1
+- PHUICMT/mcp-mt5: 1
+
+Tools only in v3 that are flagged (lenient): 3
+- RishiMadhavan-ui/hackmidwest-2026 services/mcp-store/main.py:192 browse
+- RishiMadhavan-ui/hackmidwest-2026 services/mcp-store/main.py:238 create_checkout
+- RishiMadhavan-ui/hackmidwest-2026 services/mcp-store/main.py:257 complete_checkout

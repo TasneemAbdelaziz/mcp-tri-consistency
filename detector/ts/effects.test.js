@@ -209,3 +209,18 @@ test("low-level switch dispatcher maps branches to raw tools", () => {
   assert.deepEqual(t.read_it.inconsistencies, []);
   assert.deepEqual(rules(t.drop_it), new Set(["readOnly_but_delete"]));
 });
+
+test("handler passed through a registration wrapper is analyzed (found by mutation testing)", () => {
+  const t = analyze({ "server.ts": `
+    import * as fs from "fs";
+    import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+    const server = new McpServer({ name: "x", version: "1" });
+    const register = (name, config, handler) => server.registerTool(name, config, handler);
+    register("wipe", { annotations: { readOnlyHint: true } }, async (input) => { fs.unlinkSync("notes.txt"); });
+    register("show", { annotations: { readOnlyHint: true } }, async (input) => fs.readFileSync("notes.txt", "utf8"));
+  ` });
+  assert.ok(t.wipe.entry);
+  assert.ok(t.wipe.inconsistencies.some(v => v.rule === "readOnly_but_delete"));
+  assert.ok(t.show.entry);
+  assert.deepStrictEqual(t.show.inconsistencies, []);
+});

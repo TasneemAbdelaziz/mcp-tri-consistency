@@ -709,7 +709,10 @@ class Analyzer {
       const { handler, ctx, params } = t._ast;
       const info = this.repo.files.get(t.file);
       let effects = [], entry = null;
-      const h = handler && unwrap(handler);
+      let h = handler && unwrap(handler);
+      // v3: a wrapper's handler parameter stands for the argument of each wrapper call
+      // (register(name, config, async (input) => ...)); found by mutation testing
+      for (let i = 0; i < 3 && h && params && ts.isIdentifier(h) && params.has(h.text); i++) h = unwrap(params.get(h.text));
       if (h && isFn(h)) {
         entry = `${t.file}:${line(info.sf, h)}`;
         effects = this.bodyEffects(h, new Scope(this.repo, info, h, params), 0);

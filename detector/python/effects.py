@@ -109,6 +109,17 @@ def module_name(rel):
     return ".".join(parts)
 
 
+def module_level(stmts):
+    """Module-level statements, including those inside module-level if / try / with blocks
+    (conditional registration: `if AVAILABLE: @mcp.tool() def f(): ...`). v3, found by mutation testing."""
+    for s in stmts:
+        yield s
+        if isinstance(s, (ast.If, ast.Try, ast.With, ast.AsyncWith)):
+            for block in (s.body, getattr(s, "orelse", []), getattr(s, "finalbody", []),
+                          *[h.body for h in getattr(s, "handlers", [])]):
+                yield from module_level(block)
+
+
 class Repo:
     """All modules of a repo, their functions, classes and imports."""
 
@@ -133,7 +144,7 @@ class Repo:
             for i in range(len(parts)):
                 suffix = ".".join(parts[i:])
                 self.by_suffix[suffix] = name if suffix not in self.by_suffix else None
-            for node in tree.body:
+            for node in module_level(tree.body):
                 if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                     self.functions[f"{name}.{node.name}"] = (node, name, None)
                 elif isinstance(node, ast.ClassDef):

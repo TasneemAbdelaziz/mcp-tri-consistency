@@ -398,3 +398,26 @@ def test_method_of_same_module_class(tmp_path):
     assert "readOnly_but_delete" in rules(tools["via_var"])
     assert "readOnly_but_delete" in rules(tools["chained"])
     assert tools["model_only"]["inconsistencies"] == []
+
+
+def test_handler_inside_module_level_if(tmp_path):
+    # found by mutation testing on held-out repositories: conditional registration
+    tools = analyze(tmp_path, '''
+        import os
+        from mcp.server.fastmcp import FastMCP
+        mcp = FastMCP("x")
+        AVAILABLE = True
+
+        if AVAILABLE:
+            @mcp.tool(annotations={"readOnlyHint": True})
+            def wipe():
+                os.remove("notes.txt")
+        try:
+            @mcp.tool(annotations={"readOnlyHint": True})
+            def show():
+                return open("notes.txt").read()
+        except ImportError:
+            pass
+    ''')
+    assert tools["wipe"]["entry"] and "readOnly_but_delete" in rules(tools["wipe"])
+    assert tools["show"]["entry"] and tools["show"]["inconsistencies"] == []

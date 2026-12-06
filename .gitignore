@@ -27,9 +27,12 @@ oracle/out/
 *.out
 *.err
 oracle/batch/out/
+oracle/batch/status.jsonl
+oracle/reference/out/
 oracle/batch/part_*.txt
 labeling/round2_v1/round2_sources.zip
 labeling/round2_v1/parts/
 replication_large/
 data/results/scan_v3/
 data/results/scan_v3_py/
+data/results/scan_v3_rescan/
