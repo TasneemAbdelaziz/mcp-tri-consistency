@@ -7,7 +7,8 @@ import re
 import sys
 from pathlib import Path
 
-t = (Path(__file__).resolve().parent / "latex" / "main.tex").read_text(encoding="utf-8")
+import sys
+t = (Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent / "latex" / "main.tex").read_text(encoding="utf-8")
 problems = []
 envs = sorted(set(re.findall(r"\\begin\{(\w+\*?)\}", t)))
 for env in envs:

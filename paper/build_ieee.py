@@ -50,7 +50,25 @@ INDEX_TERMS = ("Code&ndash;annotation consistency, dynamic analysis, empirical s
                "large language model (LLM) agents, mining software repositories, Model Context Protocol (MCP), "
                "software security, static analysis, tool annotations")
 
-ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
+# sources, section order and outputs (build_tri.py overrides these for the tri-consistency version)
+SOURCES = [HERE / "intro_background.md", HERE / "draft_sections.md"]
+ORDER = ["Introduction", "Related work", "Dataset", "Approach", "Labeling", "Results", "Threats",
+         "Discussion", "Conclusion"]
+OUT_HTML = HERE / "paper_ieee.html"
+OUT_PDF = HERE / "paper_ieee.pdf"
+
+
+def load_body():
+    """body (sections in ORDER) and the References block, from all SOURCES"""
+    secs = {}
+    for src in SOURCES:
+        secs.update(sections(src))
+    pick = lambda prefix: next(v for k, v in secs.items() if re.sub(r"^\d+\.\s*", "", k).startswith(prefix))
+    return "\n\n".join(pick(p) for p in ORDER), pick("References")
+
+
+ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI",
+         "XVII", "XVIII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV"]
 
 
 def clean_title(t):
@@ -58,13 +76,14 @@ def clean_title(t):
 
 
 def main():
-    a = sections(HERE / "intro_background.md")
-    b = sections(HERE / "draft_sections.md")
-    pick = lambda d, prefix: next(v for k, v in d.items() if re.sub(r"^\d+\.\s*", "", k).startswith(prefix))
-    order = [(a, "Introduction"), (a, "Related work"), (b, "Dataset"), (b, "Approach"),
-             (b, "Labeling"), (b, "Results"), (b, "Threats"), (a, "Discussion"), (a, "Conclusion")]
-    body = "\n\n".join(pick(d, p) for d, p in order)
-    refs_block = pick(a, "References")
+    body, refs_block = load_body()
+    ncap = [0]
+
+    def caption(m):  # "Table: caption" before a table -> IEEE caption "TABLE N" + text
+        ncap[0] += 1
+        text = re.sub(r"`([^`]*)`", r"<code>\1</code>", m.group(1).strip())
+        return f'<p class="tcap">TABLE {ROMAN[ncap[0] - 1]}<br>{text}</p>\n\n'
+    body = re.sub(r"(?m)^Table: (.*)\n", caption, body)
 
     # references: key -> text; numbered by first citation in the body (uncited ones at the end)
     entries = re.findall(r"(?ms)^- \*\*\[([^\]]+)\]\*\*\s*(.*?)(?=^- \*\*\[|\Z)", refs_block)
@@ -134,6 +153,7 @@ h1.title {{ font-family: Arial, Helvetica, sans-serif; font-size: 20pt; font-wei
 .note {{ font-size: 8pt; color: #555; margin: 0 0 12px; }}
 .cols {{ column-count: 2; column-gap: 0.25in; text-align: justify; hyphens: auto; }}
 .cols p {{ margin: 0 0 5px; text-indent: 1em; }}
+.tcap {{ text-align: center; font-size: 8pt; text-indent: 0 !important; margin: 8px 0 3px; font-variant: small-caps; }}
 .cols h2 + p, .cols h3 + p, .cols ul + p, .cols ol + p, .cols table + p {{ text-indent: 0; }}
 h2 {{ font-family: Arial, Helvetica, sans-serif; font-size: 9pt; font-weight: bold; color: var(--accent);
   margin: 12px 0 5px; letter-spacing: .2px; break-after: avoid; }}
@@ -172,11 +192,11 @@ The corresponding author is a placeholder.</p>
 </ol>
 </div>
 </body></html>"""
-    out_html = HERE / "paper_ieee.html"
+    out_html = OUT_HTML
     out_html.write_text(html, encoding="utf-8")
     browser = next(p for p in [r"C:\Program Files\Google\Chrome\Application\chrome.exe",
                                r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"] if Path(p).exists())
-    pdf = HERE / "paper_ieee.pdf"
+    pdf = OUT_PDF
     subprocess.run([browser, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                     f"--print-to-pdf={pdf}", out_html.as_uri()], check=True, timeout=120, capture_output=True)
     print(pdf, pdf.stat().st_size, "refs:", len(order_keys))

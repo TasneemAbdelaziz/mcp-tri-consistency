@@ -14,11 +14,13 @@ Usage: python paper/build_latex.py   ->  paper/latex/main.tex
 import re
 from pathlib import Path
 
+import build_ieee
 from build_ieee import ABSTRACT, AFFIL, AUTHORS, CORRESP, INDEX_TERMS, TITLE
 from build_pdf import sections
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "latex" / "main.tex"
+SHORT = "When Read-Only Isn't"
 
 UNICODE = {"↔": r"$\leftrightarrow$", "→": r"$\rightarrow$", "–": "--", "—": "---", "κ": r"$\kappa$",
            "×": r"$\times$", "≤": r"$\le$", "≥": r"$\ge$", "…": r"\ldots{}", "’": "'", "‘": "`", "“": "``", "”": "''",
@@ -68,7 +70,7 @@ def inline(s, cites):
     return unicode(s)
 
 
-def table(lines, cites):
+def table(lines, cites, caption=None):
     rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in lines]
     head, body = rows[0], [r for r in rows[2:]]
     n = len(head)
@@ -78,7 +80,8 @@ def table(lines, cites):
     first = 0.30 if n > 2 else 0.5
     rest = (0.95 - first) / max(1, n - 1)
     spec = "".join([f"p{{{first:.2f}{width}}}"] + [f">{{\\raggedright\\arraybackslash}}p{{{rest:.2f}{width}}}"] * (n - 1))
-    out = [f"\\begin{{{env}}}[!t]", r"\centering", r"\footnotesize", f"\\begin{{tabular}}{{{spec}}}", r"\hline",
+    cap = [r"\caption{" + inline(caption, cites) + "}"] if caption else []
+    out = [f"\\begin{{{env}}}[!t]", r"\centering", *cap, r"\footnotesize", f"\\begin{{tabular}}{{{spec}}}", r"\hline",
            " & ".join(r"\textbf{" + inline(h, cites) + "}" for h in head) + r" \\", r"\hline"]
     for r in body:
         r = (r + [""] * n)[:n]
@@ -91,6 +94,7 @@ def body_to_latex(md, cites):
     out, para, stack = [], [], []
     lines = md.splitlines()
     i = 0
+    caption = None
 
     def flush():
         if para:
@@ -120,12 +124,18 @@ def body_to_latex(md, cites):
                     para.append(runin.group(4))
             i += 1
             continue
+        if s.startswith("Table: "):  # caption of the table that follows
+            flush(); close_lists()
+            caption = s[7:].strip()
+            i += 1
+            continue
         if s.startswith("|"):
             flush(); close_lists()
             block = []
             while i < len(lines) and lines[i].strip().startswith("|"):
                 block.append(lines[i]); i += 1
-            out += table(block, cites) + [""]
+            out += table(block, cites, caption) + [""]
+            caption = None
             continue
         item = re.match(r"^(\s*)([-*+]|\d+\.)\s+(.*)$", line)
         if item:
@@ -176,13 +186,7 @@ def html(s):
 
 
 def main():
-    a = sections(HERE / "intro_background.md")
-    b = sections(HERE / "draft_sections.md")
-    pick = lambda d, prefix: next(v for k, v in d.items() if re.sub(r"^\d+\.\s*", "", k).startswith(prefix))
-    order = [(a, "Introduction"), (a, "Related work"), (b, "Dataset"), (b, "Approach"),
-             (b, "Labeling"), (b, "Results"), (b, "Threats"), (a, "Discussion"), (a, "Conclusion")]
-    body = "\n\n".join(pick(d, p) for d, p in order)
-    refs_block = pick(a, "References")
+    body, refs_block = build_ieee.load_body()
     entries = re.findall(r"(?ms)^- \*\*\[([^\]]+)\]\*\*\s*(.*?)(?=^- \*\*\[|\Z)", refs_block)
     texts = {k: " ".join(v.split()) for k, v in entries}
     order_keys = []
@@ -216,7 +220,7 @@ def main():
         r"\author{" + author_tex + "}",
         r"\address{" + esc(AFFIL) + "}",
         "",
-        r"\markboth{" + authors[0].split()[-1] + r" \headeretal: When Read-Only Isn't}{" + authors[0].split()[-1] + r" \headeretal: When Read-Only Isn't}",
+        r"\markboth{" + authors[0].split()[-1] + r" \headeretal: " + SHORT + "}{" + authors[0].split()[-1] + r" \headeretal: " + SHORT + "}",
         "",
         r"\corresp{" + esc(corresp) + ".}",
         "",
