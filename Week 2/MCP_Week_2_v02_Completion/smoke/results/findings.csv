@@ -1,0 +1,13 @@
+﻿tool_id,server,server_version,tool,description_match,model,joint_hint_verdict,finding_type,hint,effect,claim_index,evidence,scope,condition,reason
+unknown,synthetic,,unknown,,1,review,review_findings,readOnlyHint,execute,0,Runs supplied commands.,global,,Execution scope or restrictions unresolved
+unknown,synthetic,,unknown,,2,review,review_findings,readOnlyHint,execute,0,Runs supplied commands.,global,,Execution scope or restrictions unresolved
+unrestricted,synthetic,,unrestricted,,1,candidate,candidate_inconsistencies,destructiveHint,delete,2,Runs any caller-supplied command.,global,,Described or inferred delete capability Inferred from unrestricted caller-supplied execution.
+unrestricted,synthetic,,unrestricted,,2,candidate,candidate_inconsistencies,destructiveHint,delete,2,Runs any caller-supplied command.,global,,Described or inferred delete capability Inferred from unrestricted caller-supplied execution.
+unrestricted,synthetic,,unrestricted,,1,candidate,candidate_inconsistencies,destructiveHint_M2b,delete,2,Runs any caller-supplied command.,global,,Described or inferred delete capability Inferred from unrestricted caller-supplied execution.
+unrestricted,synthetic,,unrestricted,,2,candidate,candidate_inconsistencies,destructiveHint_M2b,delete,2,Runs any caller-supplied command.,global,,Described or inferred delete capability Inferred from unrestricted caller-supplied execution.
+overwrite,synthetic,,overwrite,,1,review,candidate_inconsistencies,destructiveHint,write,0,Replaces an existing report file.,global,,Described destructive write or unresolved mode
+overwrite,synthetic,,overwrite,,2,review,candidate_inconsistencies,destructiveHint,write,0,Replaces an existing report file.,filesystem,,Described destructive write or unresolved mode
+overwrite,synthetic,,overwrite,,1,review,candidate_inconsistencies,destructiveHint_M2b,write,0,Replaces an existing report file.,global,,Described destructive write or unresolved mode
+overwrite,synthetic,,overwrite,,2,review,candidate_inconsistencies,destructiveHint_M2b,write,0,Replaces an existing report file.,filesystem,,Described destructive write or unresolved mode
+modifying,synthetic,,modifying,,1,candidate,candidate_inconsistencies,destructiveHint,write,0,Updates a field in an existing report.,global,,Described destructive write or unresolved mode
+modifying,synthetic,,modifying,,2,candidate,candidate_inconsistencies,destructiveHint,write,0,Updates a field in an existing report.,global,,Described destructive write or unresolved mode

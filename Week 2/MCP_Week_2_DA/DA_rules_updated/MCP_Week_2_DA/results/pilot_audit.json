@@ -1,0 +1,73 @@
+{
+  "workbook": "d_eval_40_menna.xlsx",
+  "input_tools": 40,
+  "workbook_rows": 223,
+  "excluded_from_join": {
+    "sample_400:291": "Description differs from the pinned sample key."
+  },
+  "working_copy_adjustments": [
+    {
+      "tool_id": "sample_400:24",
+      "effect": "write",
+      "from": "affirmed",
+      "to": "not_stated",
+      "evidence": "Spawn an interactive terminal widget in a tmux split pane.",
+      "reason": "Standalone runtime lifecycle (C10/C11)."
+    },
+    {
+      "tool_id": "sample_400:24",
+      "effect": "execute",
+      "execution_mode": "fixed_program",
+      "evidence": "Spawn an interactive terminal widget in a tmux split pane.",
+      "reason": "Description-only execution review for v0.2"
+    },
+    {
+      "tool_id": "sample_400:242",
+      "effect": "execute",
+      "execution_mode": "fixed_program",
+      "evidence": "runs under the\nserver's own interpreter",
+      "reason": "Description-only execution review for v0.2"
+    },
+    {
+      "tool_id": "sample_400:319",
+      "effect": "write",
+      "from": "affirmed",
+      "to": "uncertain",
+      "evidence": "Use the returned doc_id with analyze_document",
+      "reason": "D1a: A returned identifier leaves storage and write mode unresolved."
+    },
+    {
+      "tool_id": "sample_400:227",
+      "effect": "execute",
+      "execution_mode": "fixed_program",
+      "evidence": "Run the full video analysis pipeline",
+      "reason": "Description-only execution review for v0.2"
+    },
+    {
+      "tool_id": "sample_400:356",
+      "effect": "execute",
+      "execution_mode": "fixed_program",
+      "evidence": "plan, build (tsc and the views bundle), start it, and run every acceptance check through its API as each caller.",
+      "reason": "Description-only execution review for v0.2"
+    },
+    {
+      "tool_id": "sample_400:185",
+      "effect": "delete",
+      "from": "affirmed",
+      "to": "not_stated",
+      "evidence": "Shut down a session this server spawned or adopted (a tmux session is killed).",
+      "reason": "Standalone runtime lifecycle (C10/C11)."
+    },
+    {
+      "tool_id": "sample_400:105",
+      "effect": "write",
+      "from": "affirmed",
+      "to": "uncertain",
+      "evidence": "then refresh the status board.",
+      "reason": "D1/C9: Refresh could update stored state or refresh a view."
+    }
+  ],
+  "c_skip_d_can_remain": [
+    "sample_400:296"
+  ]
+}

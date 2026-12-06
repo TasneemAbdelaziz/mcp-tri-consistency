@@ -1,0 +1,8 @@
+{"tool_id": "fixed", "tool": "fixed", "server": "synthetic", "annotations": {"readOnlyHint": true}}
+{"tool_id": "unknown", "tool": "unknown", "server": "synthetic", "annotations": {"readOnlyHint": true}}
+{"tool_id": "unrestricted", "tool": "unrestricted", "server": "synthetic", "annotations": {"destructiveHint": false}}
+{"tool_id": "restricted", "tool": "restricted", "server": "synthetic", "annotations": {"readOnlyHint": true}}
+{"tool_id": "overwrite", "tool": "overwrite", "server": "synthetic", "annotations": {"destructiveHint": false}}
+{"tool_id": "modifying", "tool": "modifying", "server": "synthetic", "annotations": {"destructiveHint": false}}
+{"tool_id": "additive", "tool": "additive", "server": "synthetic", "annotations": {"destructiveHint": false}}
+{"tool_id": "omitted", "tool": "omitted", "server": "synthetic", "annotations": {}}

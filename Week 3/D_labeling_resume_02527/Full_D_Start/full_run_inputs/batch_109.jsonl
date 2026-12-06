@@ -1,0 +1,500 @@
+{"tool_id": "census_v2:74533", "description": "UUID: Crypto-random UUIDs. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74534", "description": "Abbreviation: Look up common abbreviations and their meanings."}
+{"tool_id": "census_v2:74535", "description": "ABI Decode: Decode ABI-encoded calldata into human-readable arguments."}
+{"tool_id": "census_v2:74536", "description": "ABI Encode: Encode function arguments into ABI calldata."}
+{"tool_id": "census_v2:74537", "description": "Search: Cross-directory x402 service search."}
+{"tool_id": "census_v2:74538", "description": "Sentiment: Lexicon-based analysis."}
+{"tool_id": "census_v2:74539", "description": "x402-bounties: Cross-platform bounty aggregator. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74540", "description": "Fear Greed: Crypto market sentiment: Fear-and-Greed index (0-100) with classification from alternative.me."}
+{"tool_id": "census_v2:74541", "description": "Token Security: ERC-20 risk on Base. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74542", "description": "Base64: Encode/decode base64 strings."}
+{"tool_id": "census_v2:74543", "description": "x402-mime-type: Detect MIME type from filename extension. FREE utility. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74544", "description": "x402-funding-rate: Perpetual funding rates. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74545", "description": "Random: Crypto-secure random. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74546", "description": "AI Ask: Ask a general question to an AI assistant."}
+{"tool_id": "census_v2:74547", "description": "x402-email: Validate an email address: format check, domain MX-record presence and disposable-email detection. Free — no key or SMTP needed."}
+{"tool_id": "census_v2:74548", "description": "x402-fetch: Fetch a page safely: returns raw HTML, HTTP status and extracted links with SSRF protection. Not a rendered browser view."}
+{"tool_id": "census_v2:74549", "description": "ABI Lookup: Contract ABI lookup via 4byte.directory. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74550", "description": "Chain Info: Live block height + gas for ETH/Base/Polygon. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74551", "description": "x402-polymarket-scan: Scan live Polymarket events ranked by volume, each with its markets inside — one call shows a whole topic rather than a single question. The cheapest entry point in this family: use it to see what is worth looking at, then x402-polymarket-odds for the specific market you pick."}
+{"tool_id": "census_v2:74552", "description": "Swap Safety: Pre-swap risk analysis. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74553", "description": "Web Retrieve: Fetch a webpage safely with SSRF protection and extract its clean text content plus title and meta tags."}
+{"tool_id": "census_v2:74554", "description": "Dex Price: Token price from GeckoTerminal. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74555", "description": "JSON Validate: Validate + pretty-print JSON. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74556", "description": "Ecosystem Health: Live ecosystem metrics. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74557", "description": "x402-ens-resolve: ENS to ETH address. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74558", "description": "Account Age: Blockchain account age lookup. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74559", "description": "Email Verify: Verify email validity. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74560", "description": "Text To JSON: Structured text to JSON. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74561", "description": "Address Parse: Parse blockchain addresses. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74562", "description": "Hash: Compute hash digests (SHA256, MD5, etc.)."}
+{"tool_id": "census_v2:74563", "description": "API Review: Review API design. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74564", "description": "x402-trading-signal: On-chain signals. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74565", "description": "Pdf Text: Extract text from PDF files. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74566", "description": "x402-agent-skill-pack: Packaged agent skills."}
+{"tool_id": "census_v2:74567", "description": "AI Blog Outline: Generate a blog post outline with an AI."}
+{"tool_id": "census_v2:74568", "description": "Wallet: Single-chain wallet overview. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74569", "description": "Price Oracle: Multi-source price oracle. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74570", "description": "Math: Safe math expressions. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74571", "description": "AI Changelog: Generate a changelog from git commits using AI."}
+{"tool_id": "census_v2:74572", "description": "AI Grammar: Check and fix grammar with AI."}
+{"tool_id": "census_v2:74573", "description": "x402-dns: A, AAAA, MX, TXT, NS, CNAME. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74574", "description": "Accessibility Check: Check a web page for accessibility issues."}
+{"tool_id": "census_v2:74575", "description": "Allowance Scan: Scan token allowances and approvals."}
+{"tool_id": "census_v2:74576", "description": "x402-markdown: Markdown to text or HTML. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74577", "description": "Acronym Find: Find the meaning of an acronym."}
+{"tool_id": "census_v2:74578", "description": "JWT Decode: Decode a JWT token — header, payload, and expiry."}
+{"tool_id": "census_v2:74579", "description": "x402-event-decode: Decode ERC20 Transfer/Approval events from an Ethereum transaction receipt into readable entries (from, to, amount). Provide a txHash."}
+{"tool_id": "census_v2:74580", "description": "Domain Intel: Combined domain check: SSL cert validity (issuer, expiry, days remaining) + HTTP headers. Two checks, one call. $0.005/call, 5 free trials."}
+{"tool_id": "census_v2:74581", "description": "Fee History: Last N blocks base fee + priority fee. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74582", "description": "x402-ip-lookup: IP: country, city, ISP. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74583", "description": "Text Scrape: Extract text from URL. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74584", "description": "Tx Decode: Decode EVM calldata. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74585", "description": "Abundant Numbers: Check if a number is abundant."}
+{"tool_id": "census_v2:74586", "description": "BIC Lookup: Look up a bank BIC/SWIFT code."}
+{"tool_id": "census_v2:74587", "description": "Color: Color utilities — convert, blend, and manipulate colors."}
+{"tool_id": "census_v2:74588", "description": "Text Stats: Text statistics — word count, readability, sentiment."}
+{"tool_id": "census_v2:74589", "description": "AI Briefing: Generate a concise briefing on a topic using AI."}
+{"tool_id": "census_v2:74590", "description": "Analogous: Check if two ratios are proportional."}
+{"tool_id": "census_v2:74591", "description": "BIN Lookup: Look up a bank card BIN (issuer, type, country)."}
+{"tool_id": "census_v2:74592", "description": "Wallet Intel: Multi-chain wallet profile. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74593", "description": "Validate: Validate input data against rules."}
+{"tool_id": "census_v2:74594", "description": "Amicable Pair: Check if two numbers are an amicable pair."}
+{"tool_id": "census_v2:74595", "description": "x402-http-analyze: HTTP header analysis. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74596", "description": "x402-multi-balance: Check an Ethereum wallet balance across multiple chains in parallel via direct RPC (ethereum, base, optimism, arbitrum and more)."}
+{"tool_id": "census_v2:74597", "description": "Bfs: Breadth-first search on a graph."}
+{"tool_id": "census_v2:74598", "description": "Binary Search: Binary search a sorted array."}
+{"tool_id": "census_v2:74599", "description": "Date Math: Date arithmetic and formatting. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74600", "description": "DEFI Directory: Curated DeFi protocols. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74601", "description": "x402-prompt-templates: AI prompt template library."}
+{"tool_id": "census_v2:74602", "description": "x402-mythos-ekg: Mythos heartbeat. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74603", "description": "URL Codec: URL encode/decode strings."}
+{"tool_id": "census_v2:74604", "description": "Crypto Price: Current crypto price (CoinGecko)."}
+{"tool_id": "census_v2:74605", "description": "x402-chain-registry: Chain metadata registry. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74606", "description": "x402-summarize: Concise text summarization via DeepSeek LLM. Provide text; returns a short summary of the key points."}
+{"tool_id": "census_v2:74607", "description": "QR: Generate a QR code for text or a URL."}
+{"tool_id": "census_v2:74608", "description": "x402-keywords: Extract keywords from text. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74609", "description": "Data Enrich: Enrich company/domain/person with web data + AI."}
+{"tool_id": "census_v2:74610", "description": "Emoji: Emoji utilities — lookup, convert, and search."}
+{"tool_id": "census_v2:74611", "description": "Web Search: Web search via the Brave Search API. Requires BRAVE_SEARCH_KEY to be configured."}
+{"tool_id": "census_v2:74612", "description": "Token Search: Search tokens by symbol or name via GeckoTerminal, returning matching pools and metadata."}
+{"tool_id": "census_v2:74613", "description": "Color Palette: Generate color palettes. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74614", "description": "Preview: Preview a URL (title, image, description)."}
+{"tool_id": "census_v2:74615", "description": "x402-country: Country by ISO code. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74616", "description": "Ping: HTTP ping a URL: returns status code and latency with SSRF protection."}
+{"tool_id": "census_v2:74617", "description": "Chain Compare: Compare live gas price and block height across multiple chains (base, ethereum, optimism, arbitrum) in one call via public RPC."}
+{"tool_id": "census_v2:74618", "description": "Sentiment Fast: Fast sentiment analysis of text."}
+{"tool_id": "census_v2:74619", "description": "CIDR: Compute network, broadcast, netmask and usable-host count from a CIDR block (e.g. 192.168.1.0/24) with validation."}
+{"tool_id": "census_v2:74620", "description": "Ua Parser: Parse a User-Agent string — browser, OS, device."}
+{"tool_id": "census_v2:74621", "description": "IP Geo: IP geolocation — country, city, and coordinates."}
+{"tool_id": "census_v2:74622", "description": "x402-pip-audit: Python package security audit. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74623", "description": "Web2md: Convert a web page to Markdown."}
+{"tool_id": "census_v2:74624", "description": "AI Summarize: Summarize a text with AI."}
+{"tool_id": "census_v2:74625", "description": "Market Pulse: Crypto market overview: prices with 24h change for top coins (optional custom list) plus the fear-and-greed index."}
+{"tool_id": "census_v2:74626", "description": "Gas Now: Current gas price (gwei) for a chain (default base) via direct RPC with timestamp."}
+{"tool_id": "census_v2:74627", "description": "Cron: Cron expression utilities — parse and describe schedules."}
+{"tool_id": "census_v2:74628", "description": "Crypto: Crypto market data."}
+{"tool_id": "census_v2:74629", "description": "Data Size: Convert between data size units (KB, MB, GB)."}
+{"tool_id": "census_v2:74630", "description": "x402-guardian: Security guardian service. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74631", "description": "Age: Calculate age from a date of birth."}
+{"tool_id": "census_v2:74632", "description": "x402-npm-audit: NPM package security audit. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74633", "description": "A-share Billboard: Returns the day's A-share dragon-tiger details: listed stocks, top-5 buy/sell seats, institution/hot-money net, listing reason (limit-up/down/turnover/amplitude). Full seat-game panorama.\n\n-- English --\n返回当日 A股龙虎榜明细：上榜个股、买卖前五席位、机构/游资净额、上榜原因（涨停/跌停/换手/振幅）。席位博弈全景。 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74634", "description": "IP Info: IP geolocation and validation via ipwho.is: country, city, region, ISP, timezone, plus version and private/reserved detection."}
+{"tool_id": "census_v2:74635", "description": "JSON Format: Format and pretty-print JSON."}
+{"tool_id": "census_v2:74636", "description": "Markdown Table: Extract tables from Markdown into structured JSON — list of tables, each with headers and row objects."}
+{"tool_id": "census_v2:74637", "description": "Text Diff: Compute text differences. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74638", "description": "CSV JSON: Convert CSV data to JSON. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74639", "description": "HTML Entity: Encode/decode HTML entities."}
+{"tool_id": "census_v2:74640", "description": "Morse: Encode/decode Morse code."}
+{"tool_id": "census_v2:74641", "description": "Regex Explain: Explain regex in plain English. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74642", "description": "x402-bridge-quote: Estimate a cross-chain bridge fee from gas costs (honest gas-based estimate, not a live protocol quote). Provide fromChain, toChain, optional amount."}
+{"tool_id": "census_v2:74643", "description": "Mime: Look up MIME types by extension."}
+{"tool_id": "census_v2:74644", "description": "RPC: eth_call + RPC reads on 8 chains. Chain, method, params in/out. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74645", "description": "Slug: Generate a URL slug from a string."}
+{"tool_id": "census_v2:74646", "description": "Stats: Statistical utilities — mean, median, variance."}
+{"tool_id": "census_v2:74647", "description": "Card Validator: Validate a credit card number (Luhn)."}
+{"tool_id": "census_v2:74648", "description": "Duration: Format and parse time durations."}
+{"tool_id": "census_v2:74649", "description": "Nanoid: Generate a NanoID."}
+{"tool_id": "census_v2:74650", "description": "x402-onchain-reads-v1: Multi-chain onchain reads. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74651", "description": "Poly Markets: The busiest Polymarket markets right now, with the full tradable record — conditionId, CLOB token ids, outcome names and prices, bid/ask, 24h volume, liquidity, end date and minimum price tick. Use x402-poly-volume to rank by activity rather than size, or x402-polymarket-odds to look up a market you already know."}
+{"tool_id": "census_v2:74652", "description": "Prime: Prime number utilities — check, generate, factorize."}
+{"tool_id": "census_v2:74653", "description": "XML JSON: Convert between XML and JSON."}
+{"tool_id": "census_v2:74654", "description": "Extract Emails: Extract email addresses from text."}
+{"tool_id": "census_v2:74655", "description": "Github Trending: GitHub trending repositories."}
+{"tool_id": "census_v2:74656", "description": "Password: Generate strong passwords."}
+{"tool_id": "census_v2:74657", "description": "AI Code Review: Review code for bugs with AI."}
+{"tool_id": "census_v2:74658", "description": "AI Language: Language detection and translation with AI."}
+{"tool_id": "census_v2:74659", "description": "Barcode: Generate a barcode image URL from text via the tec-it renderer. Provide text plus optional format (default code128) and size; returns a PNG render URL."}
+{"tool_id": "census_v2:74660", "description": "Fibonacci: Fibonacci numbers."}
+{"tool_id": "census_v2:74661", "description": "ISBN: Validate ISBN numbers."}
+{"tool_id": "census_v2:74662", "description": "Levenshtein: Compute Levenshtein edit distance between strings."}
+{"tool_id": "census_v2:74663", "description": "Palindrome: Check if a string is a palindrome."}
+{"tool_id": "census_v2:74664", "description": "Poly Price: Search Polymarket by keyword and get the matching markets with their prices. Uses a real search endpoint, so a term with no matches comes back as an explicit no-match answer rather than an unrelated default list. Use x402-polymarket to browse by tag instead."}
+{"tool_id": "census_v2:74665", "description": "x402-report: Generate a structured research report on any topic via DeepSeek — Markdown or JSON with title and sections, factual with no invented data."}
+{"tool_id": "census_v2:74666", "description": "Sort Lines: Sort lines of text (alpha, numeric, reverse)."}
+{"tool_id": "census_v2:74667", "description": "Speed: Convert between speed units."}
+{"tool_id": "census_v2:74668", "description": "Truncate: Truncate a string to a length."}
+{"tool_id": "census_v2:74669", "description": "Word Frequency: Count word frequency in text."}
+{"tool_id": "census_v2:74670", "description": "AI Classify: Classify text into one of your labels (default: spam/urgent/technical/finance/general) via AI. Pass text plus optional labels array; returns the best single label."}
+{"tool_id": "census_v2:74671", "description": "AI Regex: Generate a regex from a natural-language description."}
+{"tool_id": "census_v2:74672", "description": "AI Translate: Translate text with AI."}
+{"tool_id": "census_v2:74673", "description": "Block Explorer: Blockchain block and transaction explorer."}
+{"tool_id": "census_v2:74674", "description": "Case: Convert string case — camel, snake, kebab, title."}
+{"tool_id": "census_v2:74675", "description": "Contract Scan: Scan a smart contract for vulnerabilities."}
+{"tool_id": "census_v2:74676", "description": "Discount: Discount and percentage calculators."}
+{"tool_id": "census_v2:74677", "description": "Loan: Loan calculator — monthly payment, amortization."}
+{"tool_id": "census_v2:74678", "description": "Lorem: Generate Lorem Ipsum placeholder text."}
+{"tool_id": "census_v2:74679", "description": "Semver: Semantic versioning utilities."}
+{"tool_id": "census_v2:74680", "description": "Uptime: Uptime and restart count. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74681", "description": "AI Cold Outreach: Draft cold outreach emails with AI."}
+{"tool_id": "census_v2:74682", "description": "AI Data: Analyze data: trends, outliers, insights."}
+{"tool_id": "census_v2:74683", "description": "Crypto Trending: Trending cryptocurrencies."}
+{"tool_id": "census_v2:74684", "description": "HTTP Status: Look up HTTP status codes."}
+{"tool_id": "census_v2:74685", "description": "Stock Price: Stock price quotes."}
+{"tool_id": "census_v2:74686", "description": "Strip HTML: Strip HTML tags from text."}
+{"tool_id": "census_v2:74687", "description": "Tip: Calculate tips and bill splits."}
+{"tool_id": "census_v2:74688", "description": "Crypto Brief: Crypto brief in one call: coin prices (optional), fear-and-greed index and gas. Provide optional coins list (default bitcoin,ethereum)."}
+{"tool_id": "census_v2:74689", "description": "Dex Scanner: Scan DEXes for new pairs and liquidity."}
+{"tool_id": "census_v2:74690", "description": "EAN: Validate EAN barcodes."}
+{"tool_id": "census_v2:74691", "description": "Extract Urls: Extract URLs from text."}
+{"tool_id": "census_v2:74692", "description": "Gas Time: Current gas price and latest block timestamp for a chain (default base) via direct RPC."}
+{"tool_id": "census_v2:74693", "description": "x402-liveness-check-v1: Service liveness probe. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74694", "description": "OSINT Pack: OSINT toolkit — domain, IP, email, and social recon."}
+{"tool_id": "census_v2:74695", "description": "Poly Signals: The touch for one Polymarket outcome token: best bid, best ask, midpoint, spread in absolute and relative terms, and whether the book is one-sided. Use x402-poly-clob when you need the full book rather than the top of it."}
+{"tool_id": "census_v2:74696", "description": "Poly Volume: Polymarket activity screen — ranks markets by turnover (24h volume divided by resting liquidity) and reports the round-trip cost, so you can tell a market that is genuinely busy from one that is merely large. Filter with minVolumeUsd and maxSpreadBps to get only markets worth trading. Use x402-poly-markets for a plain list; use this when the question is \"where is there real activity I can actually participate in\"."}
+{"tool_id": "census_v2:74697", "description": "Roman: Convert between Roman and Arabic numerals."}
+{"tool_id": "census_v2:74698", "description": "Unix Perms: Parse Unix file permissions."}
+{"tool_id": "census_v2:74699", "description": "x402-url-expand: Follow redirects to expand shortened URLs"}
+{"tool_id": "census_v2:74700", "description": "AI Compare: Compare two items with AI."}
+{"tool_id": "census_v2:74701", "description": "AI Contract: Analyze a smart contract with AI."}
+{"tool_id": "census_v2:74702", "description": "AI Meeting Notes: Generate meeting notes with AI."}
+{"tool_id": "census_v2:74703", "description": "AI Naming: Generate names with AI."}
+{"tool_id": "census_v2:74704", "description": "AI Product Desc: Generate product descriptions with AI."}
+{"tool_id": "census_v2:74705", "description": "AI Web Analyze: Analyze a web page with AI."}
+{"tool_id": "census_v2:74706", "description": "BMI: Calculate Body Mass Index."}
+{"tool_id": "census_v2:74707", "description": "Data Agent: AI data lookup: ask any question, get facts + sources."}
+{"tool_id": "census_v2:74708", "description": "Domain Report: Domain report — WHOIS, DNS, SSL, and reputation."}
+{"tool_id": "census_v2:74709", "description": "Email Security: Email security checks — spoofing, DMARC, SPF."}
+{"tool_id": "census_v2:74710", "description": "Gravatar: Generate Gravatar URLs from email."}
+{"tool_id": "census_v2:74711", "description": "Hn Top: Hacker News top stories."}
+{"tool_id": "census_v2:74712", "description": "Markdown HTML: Convert Markdown to HTML."}
+{"tool_id": "census_v2:74713", "description": "Reverse: Reverse a string."}
+{"tool_id": "census_v2:74714", "description": "Site Audit: Audit a website — SEO, performance, security."}
+{"tool_id": "census_v2:74715", "description": "Temp: Convert between temperature units."}
+{"tool_id": "census_v2:74716", "description": "Timezone: Timezone conversion and lookup."}
+{"tool_id": "census_v2:74717", "description": "URL Parse: Parse a URL into components."}
+{"tool_id": "census_v2:74718", "description": "AI Code Explain: Explain code in plain English with AI."}
+{"tool_id": "census_v2:74719", "description": "AI Commit Msg: Generate a commit message with AI."}
+{"tool_id": "census_v2:74720", "description": "AI Email Draft: Draft an email with AI."}
+{"tool_id": "census_v2:74721", "description": "AI FAQ: Generate FAQ from a topic with AI."}
+{"tool_id": "census_v2:74722", "description": "AI SEO Meta: Generate SEO meta tags with AI."}
+{"tool_id": "census_v2:74723", "description": "AI SQL: Generate SQL from natural language with AI."}
+{"tool_id": "census_v2:74724", "description": "Date: Date utilities — format, parse, and compare."}
+{"tool_id": "census_v2:74725", "description": "x402-defi-tvl: Top 20 DeFi chains by total value locked (TVL) from DefiLlama — chain name, TVL, and token symbol."}
+{"tool_id": "census_v2:74726", "description": "Distance: Convert between distance units."}
+{"tool_id": "census_v2:74727", "description": "Domain Due Diligence: Domain due diligence — ownership, reputation, risk."}
+{"tool_id": "census_v2:74728", "description": "Ecb Rates: European Central Bank exchange rates."}
+{"tool_id": "census_v2:74729", "description": "HTTP Headers: Parse and analyze HTTP headers."}
+{"tool_id": "census_v2:74730", "description": "Mask: Mask sensitive data (emails, cards, keys)."}
+{"tool_id": "census_v2:74731", "description": "Poly CLOB: Raw Polymarket CLOB order book for one outcome token — every resting bid and ask exactly as the exchange returns it. Needs a token id from x402-poly-markets or x402-polymarket. For derived views use x402-poly-depth (cumulative), x402-poly-walls (large clusters) or x402-poly-signals (just the touch)."}
+{"tool_id": "census_v2:74732", "description": "Poly Depth: Cumulative Polymarket order-book depth for one outcome token, walking outward from the touch — how much size it takes to move the price. Built from the same book as x402-poly-clob; x402-poly-walls shows the largest individual price clusters instead."}
+{"tool_id": "census_v2:74733", "description": "SSL Check: Check a domain SSL certificate."}
+{"tool_id": "census_v2:74734", "description": "AI Diff Review: Review a code diff with AI."}
+{"tool_id": "census_v2:74735", "description": "AI Email Writer: Generate a full email in any tone (professional, casual, persuasive...) with subject line via AI. Provide topic and optional subject/tone."}
+{"tool_id": "census_v2:74736", "description": "AI Headline: Generate a headline with AI."}
+{"tool_id": "census_v2:74737", "description": "AI Mock: Generate mock data with AI."}
+{"tool_id": "census_v2:74738", "description": "AI Readme: Generate a README with AI."}
+{"tool_id": "census_v2:74739", "description": "AI Rewrite: Rewrite in any tone: professional, casual, concise."}
+{"tool_id": "census_v2:74740", "description": "AI Tweet Thread: Generate a tweet thread with AI."}
+{"tool_id": "census_v2:74741", "description": "Byte Count: Count bytes in a string."}
+{"tool_id": "census_v2:74742", "description": "Content Studio: Summarize+SEO+grammar+stats+slug. 5-in-1."}
+{"tool_id": "census_v2:74743", "description": "Crypto Pack: Crypto data pack — prices, on-chain, and market signals."}
+{"tool_id": "census_v2:74744", "description": "DNS All: Full DNS lookup — all record types."}
+{"tool_id": "census_v2:74745", "description": "Email Report: Email address report — verification and reputation."}
+{"tool_id": "census_v2:74746", "description": "Eu Data Check: GDPR, EU AI Act, DMA, DSA quick assessment."}
+{"tool_id": "census_v2:74747", "description": "Eu Indices: EU stock indices."}
+{"tool_id": "census_v2:74748", "description": "Forex: Forex exchange rates."}
+{"tool_id": "census_v2:74749", "description": "IP Report: IP address report — geo, ASN, and threat intel."}
+{"tool_id": "census_v2:74750", "description": "Market Terminal: Market terminal — real-time prices and analysis."}
+{"tool_id": "census_v2:74751", "description": "Percent: Percentage calculators."}
+{"tool_id": "census_v2:74752", "description": "Validator Suite: Validate a value against eight formats in one call: email, URL, UUID, IP, credit card (Luhn), IBAN, ISBN and hex color."}
+{"tool_id": "census_v2:74753", "description": "Weight: Convert between weight units."}
+{"tool_id": "census_v2:74754", "description": "Acceleration: Convert between acceleration units."}
+{"tool_id": "census_v2:74755", "description": "AI Cite: Generate citations with AI."}
+{"tool_id": "census_v2:74756", "description": "AI Error Explain: Explain an error message with AI."}
+{"tool_id": "census_v2:74757", "description": "AI Interview Q: Generate interview questions with AI."}
+{"tool_id": "census_v2:74758", "description": "AI JSON Schema: Generate JSON Schema from plain description."}
+{"tool_id": "census_v2:74759", "description": "AI Outline: Generate an outline with AI."}
+{"tool_id": "census_v2:74760", "description": "AI Social Bio: Generate a social bio with AI."}
+{"tool_id": "census_v2:74761", "description": "AI Tagline: Creative taglines & slogans for any product."}
+{"tool_id": "census_v2:74762", "description": "AI Tweet: Generate a tweet with AI."}
+{"tool_id": "census_v2:74763", "description": "BOM Check: Check for a UTF-8 BOM in text."}
+{"tool_id": "census_v2:74764", "description": "Celo: Celo blockchain data."}
+{"tool_id": "census_v2:74765", "description": "Compound: Compound interest calculator."}
+{"tool_id": "census_v2:74766", "description": "Dev Pack: Architecture plan+GitHub repos. AI-augmented."}
+{"tool_id": "census_v2:74767", "description": "Dex Arb: Scan DEXes for arbitrage opportunities."}
+{"tool_id": "census_v2:74768", "description": "Eu Brief: EU market brief — 4 European equity indices (price + % change), the ECB's daily reference rates for USD, GBP, CHF, JPY and CNY, and the latest ECB press releases, speeches and interviews. No inputs, one call."}
+{"tool_id": "census_v2:74769", "description": "Number Base: Convert between number bases (binary, hex, decimal)."}
+{"tool_id": "census_v2:74770", "description": "Poly Walls: The largest resting price clusters in a Polymarket order book — the prices where the most size is stacked, which is where a move tends to stall. minSize tunes the threshold. Siblings: x402-poly-clob (raw book), x402-poly-depth (cumulative depth)."}
+{"tool_id": "census_v2:74771", "description": "Startup Kit: Startup toolkit — validation, planning, and research."}
+{"tool_id": "census_v2:74772", "description": "A-share Valuation: Pass a code; returns the stock's PE/PB historical percentile (where it sits in history), percentile value, historical range and peer comparison. See cheap-or-expensive at a glance.\n\n-- English --\n传入代码，返回该股的 PE/PB 历史分位（当前处于历史的百分之多少）、分位值、历史区间与同行对比。一眼看清贵不贵。 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74773", "description": "Add Business Days: Add business days to a date."}
+{"tool_id": "census_v2:74774", "description": "AI Extract: Extract entities, keywords and a summary from text via AI, returned as structured JSON."}
+{"tool_id": "census_v2:74775", "description": "x402-ai-name-gen: [下架·不上架] 重复服务 Brand/project name ideas."}
+{"tool_id": "census_v2:74776", "description": "Code Pipeline: Code pipeline — build, test, and deploy helpers."}
+{"tool_id": "census_v2:74777", "description": "DNS Lookup: Resolve DNS records: A, AAAA, MX, TXT, NS, CNAME, SOA, PTR. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74778", "description": "Sec Suite: Security suite — audits, scans, and intel."}
+{"tool_id": "census_v2:74779", "description": "Text Intel: Text intelligence — entities, sentiment, and topics."}
+{"tool_id": "census_v2:74780", "description": "Text Toolkit: Text toolkit — clean, transform, and analyze."}
+{"tool_id": "census_v2:74781", "description": "x402-ua-parse: Parse User-Agent string. FREE utility. 🆓 5 free trial calls per signed wallet"}
+{"tool_id": "census_v2:74782", "description": "Wallet Balance: Check a wallet balance across chains."}
+{"tool_id": "census_v2:74783", "description": "AI Prompt Optimize: Improve your AI prompts for better output."}
+{"tool_id": "census_v2:74784", "description": "Cert Expiry: Check SSL certificate expiry date."}
+{"tool_id": "census_v2:74785", "description": "Initialism: Initialism"}
+{"tool_id": "census_v2:74786", "description": "Is Palindromic Num: Is Palindromic Num"}
+{"tool_id": "census_v2:74787", "description": "x402 Payment Endpoint Trust Check: Black-box check: does the x402 endpoint verify payment (reject forged txHash/signature/replay) before delivering? Buyer-side trust check before you pay. Returns SAFE/RISK/NOT_X402."}
+{"tool_id": "census_v2:74788", "description": "Verify: Verify a signature or proof."}
+{"tool_id": "census_v2:74789", "description": "Web Search Deep: Deep web search: Brave Search results combined with a DeepSeek AI synthesis. Requires BRAVE_SEARCH_KEY."}
+{"tool_id": "census_v2:74790", "description": "Accounting Format: Format a number as currency (accounting)."}
+{"tool_id": "census_v2:74791", "description": "Add Commas: Add thousands separators to a number."}
+{"tool_id": "census_v2:74792", "description": "x402-ai-tests: Unit tests from code."}
+{"tool_id": "census_v2:74793", "description": "Gas Price: Gas price across chains."}
+{"tool_id": "census_v2:74794", "description": "Insert Newlines: Insert Newlines"}
+{"tool_id": "census_v2:74795", "description": "Interior Angle Sum: Sum of interior angle."}
+{"tool_id": "census_v2:74796", "description": "Interpolate: Interpolate"}
+{"tool_id": "census_v2:74797", "description": "Is Mac Address: Is Mac Address"}
+{"tool_id": "census_v2:74798", "description": "Is Morning: Is Morning"}
+{"tool_id": "census_v2:74799", "description": "Is Narcissistic: Is Narcissistic"}
+{"tool_id": "census_v2:74800", "description": "Is Narcissistic Number: Is Narcissistic Number"}
+{"tool_id": "census_v2:74801", "description": "Is Night: Check whether a given time or the current local time falls in night hours (21:00-05:00). Returns true if it is nighttime."}
+{"tool_id": "census_v2:74802", "description": "Is Numeric: Is Numeric"}
+{"tool_id": "census_v2:74803", "description": "Is Octagonal: Is Octagonal"}
+{"tool_id": "census_v2:74804", "description": "Is Octal: Validate whether a string consists only of octal digits (0-7). Returns true for valid octal notation like '755'."}
+{"tool_id": "census_v2:74805", "description": "Is Palindromic Number: Is Palindromic Number"}
+{"tool_id": "census_v2:74806", "description": "Is Passport: Is Passport"}
+{"tool_id": "census_v2:74807", "description": "Is Past: Check whether a given date or timestamp is in the past relative to now. Useful for deadline or expiry checks."}
+{"tool_id": "census_v2:74808", "description": "Acronym Expand: Expand an acronym to its full form."}
+{"tool_id": "census_v2:74809", "description": "Address Normalize: Address Normalize"}
+{"tool_id": "census_v2:74810", "description": "Adjusted R Squared: Adjusted R Squared"}
+{"tool_id": "census_v2:74811", "description": "Advice Slip: Advice Slip"}
+{"tool_id": "census_v2:74812", "description": "Aliquot Sequence: Aliquot sequence of a number."}
+{"tool_id": "census_v2:74813", "description": "API Key Detect: Detect exposed API keys in text."}
+{"tool_id": "census_v2:74814", "description": "Changelog Gen: Generate a changelog."}
+{"tool_id": "census_v2:74815", "description": "Charset Detect: Detect text character encoding."}
+{"tool_id": "census_v2:74816", "description": "Chess Move: Compute a chess move for a given board."}
+{"tool_id": "census_v2:74817", "description": "Distance2d: Distance2d"}
+{"tool_id": "census_v2:74818", "description": "Ean13 Check: Ean13 Check"}
+{"tool_id": "census_v2:74819", "description": "Easter Date: Compute the Easter date for a year."}
+{"tool_id": "census_v2:74820", "description": "Editorconfig: Generate an EditorConfig file."}
+{"tool_id": "census_v2:74821", "description": "Effect Size: Effect size (Cohen d)."}
+{"tool_id": "census_v2:74822", "description": "Efficiency: Efficiency calculation."}
+{"tool_id": "census_v2:74823", "description": "Ends With Any: Ends With Any"}
+{"tool_id": "census_v2:74824", "description": "Insertion Sort: Insertion Sort"}
+{"tool_id": "census_v2:74825", "description": "Intersect: Intersect"}
+{"tool_id": "census_v2:74826", "description": "Inventory Turnover: Inventory Turnover"}
+{"tool_id": "census_v2:74827", "description": "Is Mersenne: Is Mersenne"}
+{"tool_id": "census_v2:74828", "description": "Is Mersenne Prime: Is Mersenne Prime"}
+{"tool_id": "census_v2:74829", "description": "Is Palindromic Prime: Is Palindromic Prime"}
+{"tool_id": "census_v2:74830", "description": "Market Overview: Major token snapshot with 24h sentiment."}
+{"tool_id": "census_v2:74831", "description": "Adversarial Claim Verifier: Before you pay an agent, verify the claim it made about itself. Does the seller's x402 payTo match what it advertises? Is that treasury balance real? Does the contract have the owner it says? Send POST {\"claim\":\"...\",\"checks\":[...]} and each check is probed against the primary source, never against the claimant: http (status / body / JSON path), evm_balance (native or ERC-20 via asset, asserted against expect), evm_call (ownerOf / symbol / any view function), evm_tx (receipt status + Transfer log sender, recipient, amount), dns, x402 (does the payTo and price in the live 402 challenge match the seller's advertised price), x402_enforce (does the paywall actually hold when re-requested with no payment, a forged tx hash or a malformed header), hash (sha256 of an input). Returns per-check PASS / FAIL / UNVERIFIABLE with raw evidence and a copy-paste reproduce command, plus an overall CONFIRMED / REFUTED / PARTIALLY_VERIFIED. UNVERIFIABLE means the claim as stated cannot be probed and is therefore not evidence, and it is never reported as PASS. Use it on a stated number, a payout address, a contract ownership claim or an x402 price before you transact with that counterparty.\n\n在付款给任何 agent 之前，先验证它自称的东西：x402 的 payTo 是否与它宣传的一致、金库余额是否真实、合约 owner 是否是它说的那个。每条 check 都打向一手来源，而不是打向声称方；不可验证的一律不报 PASS。"}
+{"tool_id": "census_v2:74832", "description": "x402-token-price: x402-token-price — utility service"}
+{"tool_id": "census_v2:74833", "description": "x402-token-risk-report: On-chain token risk score (0-100) from GoPlus security signals + DexScreener liquidity; optional AI narrative."}
+{"tool_id": "census_v2:74834", "description": "x402-whois: WHOIS domain registration lookup via RDAP (registrar, dates, nameservers)."}
+{"tool_id": "census_v2:74835", "description": "Acres To Hectares: Convert acres to hectares."}
+{"tool_id": "census_v2:74836", "description": "Add Days: Add days to a date."}
+{"tool_id": "census_v2:74837", "description": "Add Months: Add Months"}
+{"tool_id": "census_v2:74838", "description": "Add Years: Add Years"}
+{"tool_id": "census_v2:74839", "description": "Address Validate: Address Validate"}
+{"tool_id": "census_v2:74840", "description": "AI Chat: Chat with an AI assistant."}
+{"tool_id": "census_v2:74841", "description": "Aliquot Sum: Sum of proper divisors (aliquot sum)."}
+{"tool_id": "census_v2:74842", "description": "Annulus Area: Area of an annulus (ring)."}
+{"tool_id": "census_v2:74843", "description": "Answer Score: Score an answer against expected keywords."}
+{"tool_id": "census_v2:74844", "description": "Aspect Ratio: Aspect ratio calculation."}
+{"tool_id": "census_v2:74845", "description": "Aspect Ratio Calc: Aspect Ratio Calc"}
+{"tool_id": "census_v2:74846", "description": "Asset Turnover: Asset Turnover"}
+{"tool_id": "census_v2:74847", "description": "Astronomical Unit: Astronomical Unit"}
+{"tool_id": "census_v2:74848", "description": "Atom Parse: Atom Parse"}
+{"tool_id": "census_v2:74849", "description": "Atr: Calculate Average True Range (ATR), a volatility indicator. Provide high/low/close price arrays and an optional period (default 14)."}
+{"tool_id": "census_v2:74850", "description": "Avatar Generate: Avatar Generate"}
+{"tool_id": "census_v2:74851", "description": "Avg Sentence Length: Length of avg sentence."}
+{"tool_id": "census_v2:74852", "description": "Avogadro: Return Avogadro's constant (6.02214076 x 10^23), the number of constituent particles in one mole of a substance."}
+{"tool_id": "census_v2:74853", "description": "Bar To Psi: Convert bar to PSI."}
+{"tool_id": "census_v2:74854", "description": "Base32: Base32 encode/decode."}
+{"tool_id": "census_v2:74855", "description": "Base58: Base58 encode/decode."}
+{"tool_id": "census_v2:74856", "description": "Base64 Decode: Base64 Decode"}
+{"tool_id": "census_v2:74857", "description": "Base64url: Base64url"}
+{"tool_id": "census_v2:74858", "description": "Bearing: Calculate the initial bearing (compass direction in degrees 0-360) between two GPS coordinates given lat1/lon1 and lat2/lon2."}
+{"tool_id": "census_v2:74859", "description": "Bell Number: Bell Number"}
+{"tool_id": "census_v2:74860", "description": "Beta Unlevered: Beta Unlevered"}
+{"tool_id": "census_v2:74861", "description": "Bias Detect: Detect bias in text."}
+{"tool_id": "census_v2:74862", "description": "Binomial Pascal Row: Binomial Pascal Row"}
+{"tool_id": "census_v2:74863", "description": "Bit And: Perform a bitwise AND operation between two integers. Provide a and b; returns a & b."}
+{"tool_id": "census_v2:74864", "description": "Bit Not: Perform a bitwise NOT operation on an integer. Provide value; returns the bitwise complement (~value)."}
+{"tool_id": "census_v2:74865", "description": "Bit Or: Perform a bitwise OR operation between two integers. Provide a and b; returns a | b."}
+{"tool_id": "census_v2:74866", "description": "Bit Shift Right: Bit Shift Right"}
+{"tool_id": "census_v2:74867", "description": "Bit Toggle: Bit Toggle"}
+{"tool_id": "census_v2:74868", "description": "Block Number: Block Number"}
+{"tool_id": "census_v2:74869", "description": "Bollinger Bands: Bollinger Bands"}
+{"tool_id": "census_v2:74870", "description": "Box Volume: Volume of box."}
+{"tool_id": "census_v2:74871", "description": "Bytecode Size: Bytecode Size"}
+{"tool_id": "census_v2:74872", "description": "Calendar Weeks: Calendar Weeks"}
+{"tool_id": "census_v2:74873", "description": "Camel Split: Camel Split"}
+{"tool_id": "census_v2:74874", "description": "Cap Rate: Calculate the capitalization rate (cap rate) for real estate: NOI divided by property value, as a percentage. Provide noi and value."}
+{"tool_id": "census_v2:74875", "description": "Capacitance: Capacitance"}
+{"tool_id": "census_v2:74876", "description": "Capacitance Energy: Energy of capacitance."}
+{"tool_id": "census_v2:74877", "description": "Capacitive Reactance: Capacitive Reactance"}
+{"tool_id": "census_v2:74878", "description": "Cat Fact: Fetch a random cat fact from the catfact.ninja API. No input needed; returns a fun fact and its length."}
+{"tool_id": "census_v2:74879", "description": "Celsius To Kelvin: Convert Celsius to Kelvin."}
+{"tool_id": "census_v2:74880", "description": "Chain ID: Look up a blockchain chain ID."}
+{"tool_id": "census_v2:74881", "description": "Char Count: Count characters in a string."}
+{"tool_id": "census_v2:74882", "description": "Charles Law: Charles law (gas volume vs temperature)."}
+{"tool_id": "census_v2:74883", "description": "Chebyshev: Chebyshev polynomials."}
+{"tool_id": "census_v2:74884", "description": "Chebyshev Distance: Chebyshev distance between points."}
+{"tool_id": "census_v2:74885", "description": "Chi Square Stat: Chi Square Stat"}
+{"tool_id": "census_v2:74886", "description": "Chinese Zodiac: Chinese Zodiac"}
+{"tool_id": "census_v2:74887", "description": "Chuck Norris: Chuck Norris"}
+{"tool_id": "census_v2:74888", "description": "Circle Arc Length: Length of circle arc."}
+{"tool_id": "census_v2:74889", "description": "Circle Circumference: Circle Circumference"}
+{"tool_id": "census_v2:74890", "description": "Circle Sector Area: Area of circle sector."}
+{"tool_id": "census_v2:74891", "description": "Clamp: Clamp a numeric value to a range. Provide value plus min and/or max; returns the value bounded within [min, max]."}
+{"tool_id": "census_v2:74892", "description": "Coeff Variation: Coeff Variation"}
+{"tool_id": "census_v2:74893", "description": "Cohens D: Calculate Cohen's d effect size between two groups. Provide group1 and group2 arrays; measures how far two means differ in standard deviations."}
+{"tool_id": "census_v2:74894", "description": "Collapse Spaces: Collapse Spaces"}
+{"tool_id": "census_v2:74895", "description": "Collatz: Generate the Collatz sequence for a positive integer n. Provide n; returns the sequence until it reaches 1."}
+{"tool_id": "census_v2:74896", "description": "Color Temperature: Temperature of color."}
+{"tool_id": "census_v2:74897", "description": "Common Prefix: Common Prefix"}
+{"tool_id": "census_v2:74898", "description": "Common Suffix: Common Suffix"}
+{"tool_id": "census_v2:74899", "description": "Complex Angle: Complex Angle"}
+{"tool_id": "census_v2:74900", "description": "Complex Conjugate: Complex Conjugate"}
+{"tool_id": "census_v2:74901", "description": "Complex Div: Complex Div"}
+{"tool_id": "census_v2:74902", "description": "Complex Magnitude: Complex Magnitude"}
+{"tool_id": "census_v2:74903", "description": "Compound Interest: Compound Interest"}
+{"tool_id": "census_v2:74904", "description": "Concentration: Concentration"}
+{"tool_id": "census_v2:74905", "description": "Cone Frustum Volume: Volume of cone frustum."}
+{"tool_id": "census_v2:74906", "description": "Cone Volume: Volume of cone."}
+{"tool_id": "census_v2:74907", "description": "Confidence Interval Mean: Mean of confidence interval."}
+{"tool_id": "census_v2:74908", "description": "Constant Time Equal: Constant time equal."}
+{"tool_id": "census_v2:74909", "description": "Contains Any: Contains Any"}
+{"tool_id": "census_v2:74910", "description": "Content Word Ratio: Ratio of content word."}
+{"tool_id": "census_v2:74911", "description": "Continued Fraction: Continued Fraction"}
+{"tool_id": "census_v2:74912", "description": "Contrast Ratio: Ratio of contrast."}
+{"tool_id": "census_v2:74913", "description": "Coreference: Coreference"}
+{"tool_id": "census_v2:74914", "description": "Cors Check: Cors Check"}
+{"tool_id": "census_v2:74915", "description": "Count By: Count occurrences of each distinct value in an array. Provide values; returns a frequency map of value to count."}
+{"tool_id": "census_v2:74916", "description": "Counting Sort: Counting Sort"}
+{"tool_id": "census_v2:74917", "description": "Credit Card Type: Credit Card Type"}
+{"tool_id": "census_v2:74918", "description": "Cron Humanize: Cron Humanize"}
+{"tool_id": "census_v2:74919", "description": "Cross Product2d: Cross Product2d"}
+{"tool_id": "census_v2:74920", "description": "Csp Parse: Csp Parse"}
+{"tool_id": "census_v2:74921", "description": "CSV Stats: Compute statistics on CSV data."}
+{"tool_id": "census_v2:74922", "description": "Cum Sum Array: Cumulative sum array."}
+{"tool_id": "census_v2:74923", "description": "Cumulative Max: Cumulative maximum of an array."}
+{"tool_id": "census_v2:74924", "description": "Day Of Week: Get the day of week for a date."}
+{"tool_id": "census_v2:74925", "description": "Days In Quarter: Days In Quarter"}
+{"tool_id": "census_v2:74926", "description": "Days In Year: Days In Year"}
+{"tool_id": "census_v2:74927", "description": "Debt Service Coverage: Debt Service Coverage"}
+{"tool_id": "census_v2:74928", "description": "Decimal To Dms: Convert decimal to dms."}
+{"tool_id": "census_v2:74929", "description": "Dedent: Remove common leading whitespace from every line of multi-line text. Provide text or input; useful for cleaning indented code blocks."}
+{"tool_id": "census_v2:74930", "description": "Derangement Count: Derangement Count"}
+{"tool_id": "census_v2:74931", "description": "Dkim Check: Dkim Check"}
+{"tool_id": "census_v2:74932", "description": "Dms To Decimal: Convert dms to decimal."}
+{"tool_id": "census_v2:74933", "description": "Doppler Frequency: Frequency of doppler."}
+{"tool_id": "census_v2:74934", "description": "Doubling Time: Doubling Time"}
+{"tool_id": "census_v2:74935", "description": "Duration Human: Format a duration in human terms."}
+{"tool_id": "census_v2:74936", "description": "EAN Validate: Validate an EAN barcode."}
+{"tool_id": "census_v2:74937", "description": "Earth Gravity: Earth gravitational constant."}
+{"tool_id": "census_v2:74938", "description": "Elapsed Time: Elapsed time between two moments."}
+{"tool_id": "census_v2:74939", "description": "Engineering Notation: Engineering Notation"}
+{"tool_id": "census_v2:74940", "description": "x402-erc8004: ERC-8004 agent identity (registration-v1) + onchain nonce query"}
+{"tool_id": "census_v2:74941", "description": "Euler: Return Euler's number e (2.71828...), the base of natural logarithms. No input needed."}
+{"tool_id": "census_v2:74942", "description": "Expected Value: Expected Value"}
+{"tool_id": "census_v2:74943", "description": "Extract Numbers: Extract numbers."}
+{"tool_id": "census_v2:74944", "description": "Faraday Constant: Constant faraday."}
+{"tool_id": "census_v2:74945", "description": "Feet To Meters: Convert feet to meters."}
+{"tool_id": "census_v2:74946", "description": "Frequency: Frequency and period calculation."}
+{"tool_id": "census_v2:74947", "description": "From Binary: From Binary"}
+{"tool_id": "census_v2:74948", "description": "Future Value: Future Value"}
+{"tool_id": "census_v2:74949", "description": "Geocode: Geocode a place name or address to coordinates using OpenStreetMap Nominatim. Provide query or address; returns latitude and longitude."}
+{"tool_id": "census_v2:74950", "description": "Gradient Generate: Gradient Generate"}
+{"tool_id": "census_v2:74951", "description": "Grayscale: Grayscale"}
+{"tool_id": "census_v2:74952", "description": "Hamming: Calculate the Hamming distance between two equal-length strings (number of positions where characters differ). Provide a (or text) and b (or other)."}
+{"tool_id": "census_v2:74953", "description": "Highest Bit: Highest Bit"}
+{"tool_id": "census_v2:74954", "description": "Implementation Address: Implementation Address"}
+{"tool_id": "census_v2:74955", "description": "Impulse: Calculate impulse in physics: force multiplied by time. Provide force and time values."}
+{"tool_id": "census_v2:74956", "description": "Infinite Geometric Sum: Sum of infinite geometric."}
+{"tool_id": "census_v2:74957", "description": "Inflation Adj: Deflate: convert a FUTURE nominal amount into today's purchasing power (value / (1+rate)^years). Opposite of x402-inflation-adjust. Returns direction=deflate."}
+{"tool_id": "census_v2:74958", "description": "Initials Avatar: Initials Avatar"}
+{"tool_id": "census_v2:74959", "description": "Int To IP: Convert int to ip."}
+{"tool_id": "census_v2:74960", "description": "Interest Coverage: Interest Coverage"}
+{"tool_id": "census_v2:74961", "description": "Interpolation: Interpolation"}
+{"tool_id": "census_v2:74962", "description": "Interquartile Mean: Mean of interquartile."}
+{"tool_id": "census_v2:74963", "description": "Is Alphanumeric: Is Alphanumeric"}
+{"tool_id": "census_v2:74964", "description": "Is Automorphic: Is Automorphic"}
+{"tool_id": "census_v2:74965", "description": "Is Pentagonal: Is Pentagonal"}
+{"tool_id": "census_v2:74966", "description": "x402-news: x402-news — service"}
+{"tool_id": "census_v2:74967", "description": "x402-token-arbitrage-spot: Cross-DEX/chain price spread scanner: highest vs lowest pair price -> spread % (arbitrage signal)."}
+{"tool_id": "census_v2:74968", "description": "Token Intelligence: Aggregated token price/liquidity/volume risk report."}
+{"tool_id": "census_v2:74969", "description": "Watt To Kilowatt: Convert watt to kilowatt."}
+{"tool_id": "census_v2:74970", "description": "Watts To Horsepower: Convert watts to horsepower."}
+{"tool_id": "census_v2:74971", "description": "Wave Speed: Speed of wave."}
+{"tool_id": "census_v2:74972", "description": "Wavelength: Wavelength"}
+{"tool_id": "census_v2:74973", "description": "Week Of Year: Week Of Year"}
+{"tool_id": "census_v2:74974", "description": "Weekdays Between: Weekdays Between"}
+{"tool_id": "census_v2:74975", "description": "Weekend Or Weekday: Weekend Or Weekday"}
+{"tool_id": "census_v2:74976", "description": "Weeks In Year: Weeks In Year"}
+{"tool_id": "census_v2:74977", "description": "Word Vector: Word Vector"}
+{"tool_id": "census_v2:74978", "description": "XML To JSON: Convert xml to json."}
+{"tool_id": "census_v2:74979", "description": "Adjacency Matrix: Adjacency Matrix"}
+{"tool_id": "census_v2:74980", "description": "Age Calculate: Age Calculate"}
+{"tool_id": "census_v2:74981", "description": "Agent Toolkit: Composite transformation: extracts structured data, entities, tables, and stats from text. One call replaces 4 endpoints."}
+{"tool_id": "census_v2:74982", "description": "Angle Unit: Convert between angle units."}
+{"tool_id": "census_v2:74983", "description": "Angular Velocity: Angular velocity calculation."}
+{"tool_id": "census_v2:74984", "description": "Annualized Return: Annualized return calculation."}
+{"tool_id": "census_v2:74985", "description": "Annuity Fv: Future value of an annuity."}
+{"tool_id": "census_v2:74986", "description": "Annuity Pv: Annuity Pv"}
+{"tool_id": "census_v2:74987", "description": "Area: Convert an area value between square meters, square kilometers, hectares, acres, and square feet. Provide value and from/to units (e.g. from=ha,to=m2)."}
+{"tool_id": "census_v2:74988", "description": "Area Size: Convert between area units."}
+{"tool_id": "census_v2:74989", "description": "Arithmetic Series: Arithmetic series terms."}
+{"tool_id": "census_v2:74990", "description": "Arithmetic Series Sum: Sum of an arithmetic series."}
+{"tool_id": "census_v2:74991", "description": "Atm To Pascal: Convert atm to pascal."}
+{"tool_id": "census_v2:74992", "description": "Autocorrelation: Autocorrelation"}
+{"tool_id": "census_v2:74993", "description": "Avg Word Length: Length of avg word."}
+{"tool_id": "census_v2:74994", "description": "Barcode Generate: Barcode Generate"}
+{"tool_id": "census_v2:74995", "description": "Beta Levered: Beta Levered"}
+{"tool_id": "census_v2:74996", "description": "Bigram Similarity: Bigram Similarity"}
+{"tool_id": "census_v2:74997", "description": "Bigrams: Split text into consecutive two-word pairs (bigrams), lowercased. Provide text or input; returns the list of bigrams."}
+{"tool_id": "census_v2:74998", "description": "Binomial Coefficient: Binomial Coefficient"}
+{"tool_id": "census_v2:74999", "description": "Binomial Pmf: Binomial Pmf"}
+{"tool_id": "census_v2:75000", "description": "Bisection Method: Bisection Method"}
+{"tool_id": "census_v2:75001", "description": "Bit Clear: Bit Clear"}
+{"tool_id": "census_v2:75002", "description": "Bit Count: Count set bits in a number."}
+{"tool_id": "census_v2:75003", "description": "Bit Length: Length of bit."}
+{"tool_id": "census_v2:75004", "description": "Bit Set: Set a specific bit in an integer to 1. Provide value and bit index; returns the integer with that bit set."}
+{"tool_id": "census_v2:75005", "description": "Bit Shift Left: Bit Shift Left"}
+{"tool_id": "census_v2:75006", "description": "Bit Unsigned Shift Right: Bit Unsigned Shift Right"}
+{"tool_id": "census_v2:75007", "description": "Bit Xor: Perform a bitwise XOR operation between two integers. Provide a and b; returns a ^ b."}
+{"tool_id": "census_v2:75008", "description": "Black Scholes Call: Black Scholes Call"}
+{"tool_id": "census_v2:75009", "description": "Black Scholes Put: Black Scholes Put"}
+{"tool_id": "census_v2:75010", "description": "Boltzmann: Boltzmann"}
+{"tool_id": "census_v2:75011", "description": "Bond Convexity: Bond Convexity"}
+{"tool_id": "census_v2:75012", "description": "Bond Duration: Bond Duration"}
+{"tool_id": "census_v2:75013", "description": "Bond Price: Bond Price"}
+{"tool_id": "census_v2:75014", "description": "Bond Yield: Bond Yield"}
+{"tool_id": "census_v2:75015", "description": "Book Value Per Share: Book Value Per Share"}
+{"tool_id": "census_v2:75016", "description": "Boyle Law: Law of boyle."}
+{"tool_id": "census_v2:75017", "description": "Bubble Sort: Bubble Sort"}
+{"tool_id": "census_v2:75018", "description": "Cagr: Calculate Compound Annual Growth Rate (CAGR) as a percentage. Provide start value, end value, and number of years."}
+{"tool_id": "census_v2:75019", "description": "Calories To Joules: Convert calories to joules."}
+{"tool_id": "census_v2:75020", "description": "Capital City: Capital City"}
+{"tool_id": "census_v2:75021", "description": "Carmichael Function: Carmichael Function"}
+{"tool_id": "census_v2:75022", "description": "Cartesian Product: Product of cartesian."}
+{"tool_id": "census_v2:75023", "description": "Cash Conversion Cycle: Cash Conversion Cycle"}
+{"tool_id": "census_v2:75024", "description": "Catalan Number: Catalan Number"}
+{"tool_id": "census_v2:75025", "description": "Catalan Series: Catalan number series."}
+{"tool_id": "census_v2:75026", "description": "Celsius To Fahrenheit: Convert Celsius to Fahrenheit."}
+{"tool_id": "census_v2:75027", "description": "Centripetal Force: Centripetal force calculation."}
+{"tool_id": "census_v2:75028", "description": "Char Codes: Character codes (ASCII/Unicode)."}
+{"tool_id": "census_v2:75029", "description": "Char Diversity: Character diversity of a string."}
+{"tool_id": "census_v2:75030", "description": "Character Count: Count characters in a string."}
+{"tool_id": "census_v2:75031", "description": "Chebyshev Inequality: Chebyshev Inequality"}
+{"tool_id": "census_v2:75032", "description": "Chinese New Year: Chinese New Year"}

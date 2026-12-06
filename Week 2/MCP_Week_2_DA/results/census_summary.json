@@ -1,0 +1,42 @@
+{
+  "unit": "census snapshot rows with 1-based line IDs",
+  "source": "data/raw/census_v2/tools_full.jsonl.gz",
+  "tool_rows": 77084,
+  "with_description": 77047,
+  "any_applicable_restrictive_hint": 52137,
+  "any_applicable_restrictive_hint_with_description": 52135,
+  "blank_or_missing_description": 37,
+  "distinct_servers": 3718,
+  "distinct_server_version_tool_keys": 77077,
+  "hint_states": {
+    "readOnlyHint": {
+      "true": 43309,
+      "false": 9756,
+      "omitted": 24019
+    },
+    "destructiveHint": {
+      "true": 2874,
+      "false": 42345,
+      "omitted": 31865
+    },
+    "openWorldHint": {
+      "true": 27880,
+      "false": 19284,
+      "omitted": 29920
+    }
+  },
+  "applicable_restrictive_hint": {
+    "readOnlyHint": {
+      "all": 43309,
+      "with_description": 43307
+    },
+    "destructiveHint": {
+      "all": 7376,
+      "with_description": 7376
+    },
+    "openWorldHint": {
+      "all": 19284,
+      "with_description": 19283
+    }
+  }
+}

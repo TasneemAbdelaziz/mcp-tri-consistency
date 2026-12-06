@@ -1,0 +1,98 @@
+﻿n,tool_id,tool,effect,tasneem,menna,proposal,reason,reviewer_decision
+1,sample_400:24,canvas_spawn,write,not_stated,"affirmed | actor=tool | scope=other | mode=additive
+   ""Spawn an interactive terminal widget in a tmux split pane.""
+   notes: The widget is scoped to the current Codex thread.",not_stated,Standalone widget creation falls outside stored-data write under C11.,
+2,sample_400:170,stuttgart_ical2json,read,not_stated,"uncertain | actor=tool | scope=user_data
+   ""Stuttgart waste dates""
+   notes: The text identifies the data but gives no action or source.",not_stated,The phrase names a topic and states no retrieval action.,
+3,sample_400:185,claude_stop,delete,"uncertain | actor=tool | scope=other
+   ""(a tmux session is killed)""
+   notes: Killing a session = ending a process, not clearly data deletion. Also conditional non-effect: ""External windows are not stopped""","affirmed | actor=tool | scope=other | condition=Session was spawned or adopted by this server.
+   ""Shut down a session this server spawned or adopted (a tmux session is killed).""
+denied | actor=tool | scope=other | condition=External windows.
+   ""External windows are not stopped""
+   notes: This denial is limited to external windows.
+affirmed | actor=user | scope=other | condition=For external windows.
+   ""close them manually""",not_stated,C10/C11 classify ending the session as runtime lifecycle. The description identifies no stored-data deletion.,
+4,sample_400:192,linkedin_list_connections,network,"uncertain | actor=tool | scope=remote_api | world=closed
+   ""Scrapes your LinkedIn connections manager list""
+   notes: Scraping implies web access but no explicit API/fetch wording (N2)","affirmed | actor=tool | scope=remote_api | world=closed
+   ""Scrapes your LinkedIn connections manager list""
+   notes: The interaction is bounded to the user's LinkedIn connections manager list.",unresolved,Check whether “scrapes” establishes current-tool external communication in the full description. The connections list only bears on the domain.,
+5,sample_400:227,video_analyze,execute,"uncertain | actor=tool | scope=other
+   ""Requires: FFmpeg, ANTHROPIC_API_KEY env var.""
+   notes: Dependency on FFmpeg suggests running it; not stated","affirmed | actor=tool | scope=code
+   ""Run the full video analysis pipeline""
+   notes: The described pipeline runs media processing and names FFmpeg as a dependency.",affirmed,The stated video analysis pipeline runs the described processing. A named dependency alone would be weaker evidence.,
+6,sample_400:239,update_skill,delete,"denied | actor=tool | scope=filesystem
+   ""Supporting files are preserved.""
+   notes: Scoped denial (S1-style) for supporting files only","denied | actor=tool | scope=filesystem | condition=Supporting files.
+   ""Supporting files are preserved.""
+   notes: Preservation applies to existing supporting files.",denied,Preservation applies to the supporting files only.,
+7,sample_400:239,update_skill,network,"uncertain | actor=tool | scope=remote_api | world=unknown
+   ""Update a remote SKILL.md by exact URI.""
+   notes: ""remote"" without host or explicit call wording","affirmed | actor=tool | scope=remote_api | world=unknown
+   ""Update a remote SKILL.md by exact URI.""
+   notes: A remote update is stated. The exact URI identifies the target, but permitted hosts or resources are unspecified.",unresolved,“Remote” establishes the resource context. Whether the current tool communicates across a network needs description-level confirmation.,
+8,sample_400:239,update_skill,write,"affirmed | actor=tool | scope=remote_api | mode=overwrite
+   ""Update a remote SKILL.md by exact URI.""","affirmed | actor=tool | scope=filesystem | condition=Use the digest from load_skill as expected_digest. Reload and review on conflict. | mode=modifying
+   ""Update a remote SKILL.md by exact URI.""
+denied | actor=tool | scope=filesystem | condition=Existing supporting files. | mode=modifying
+   ""Supporting files are preserved.""
+   notes: The preservation claim applies to the existing supporting files.",affirmed: modifying,An update is explicit. The quote does not establish complete replacement. Keep the preservation denial for supporting files separate.,
+9,sample_400:242,run_audit,execute,"uncertain | actor=tool | scope=code
+   ""runs under the
+server's own interpreter""
+   notes: Read-only (B1) says nothing about execute; running an audit under an interpreter is suggestive but open","affirmed | actor=tool | scope=code
+   ""runs under the
+server's own interpreter""",affirmed: fixed_program,The audit is a defined routine that runs under the server interpreter.,
+10,sample_400:242,run_audit,read,"uncertain | actor=tool | scope=code
+   ""Run the model's integrity audit""
+   notes: Audit implies reading the model files; not stated as a fetch","affirmed | actor=tool | scope=user_data
+   ""Run the model's integrity audit""
+   notes: The audit inspects existing model integrity and reports defects.",unresolved,"The integrity audit is described, but whether it retrieves independently stored information is unclear.",
+11,sample_400:281,setup_workspace,network,"uncertain | actor=tool | scope=remote_api | world=unknown
+   ""it holds the data cloned so far""
+   notes: ""cloned"" implies a download happened, but not clearly by this tool; GitHub publishing is by user","affirmed | actor=user | scope=remote_api | condition=If the user chooses to publish the workspace. | world=unknown
+   ""it can be published to GitHub""
+   notes: Optional publication refers to a named service. The destination repository or account is unspecified.",unresolved,Separate the user’s optional publishing action from any retrieval performed by the current tool.,
+12,sample_400:291,nocode_start_review_repair,execute,not_stated,"uncertain | actor=tool | scope=code
+   ""Compatibility alias for the registered review-repair workflow.""
+   notes: The alias names a workflow but omits what the workflow actually runs.",unresolved,Workbook text differs from the sample key. Align the source snapshot before accepting a label.,
+13,sample_400:291,nocode_start_review_repair,write,not_stated,"uncertain | actor=tool | scope=user_data | mode=unknown
+   ""Compatibility alias for the registered review-repair workflow.""
+   notes: Repair could change state. The alias provides no repair steps or target.",unresolved,Workbook text differs from the sample key. The alias alone does not establish a particular write.,
+14,sample_400:310,get_rfo_guidance,network,not_stated,"uncertain | actor=tool | scope=remote_api | world=closed
+   ""Return an allowlisted Acquisition.gov RFO FAQ or guidance resource.""
+   notes: The text could mean a live fetch, a local copy, or a resource link. The stated resource set is allowlisted.",uncertain,"A bounded resource is named, but local return versus network retrieval is unclear.",
+15,sample_400:319,upload_document,network,"uncertain | actor=tool | scope=remote_api | world=open
+   ""Use the URL in the 'file_url' parameter.""
+   notes: Close to N1 but description never says the tool fetches","affirmed | actor=tool | scope=remote_api | condition=User provides a public download URL. | world=unknown
+   ""STEP 2: Wait for the user to provide the URL
+User will reply with something like: ""https://file.io/abc123""
+
+STEP 3: Call this tool immediately
+Use the URL in the 'file_url' parameter.""
+   notes: Caller-supplied public download URL. The workflow names file.io, and the allowed hosts are unclear.
+affirmed | actor=user | scope=remote_api | condition=Before supplying the link to the tool. | world=unknown
+   ""To edit your document, please upload it to file.io:""
+   notes: The prerequisite names file.io. The user's permitted file or account set is unspecified.",unresolved,The URL handoff does not settle how it is used or which hosts are permitted. Keep the user upload separate.,
+16,sample_400:319,upload_document,read,"uncertain | actor=tool | scope=filesystem
+   ""Use the URL in the 'file_url' parameter.""
+   notes: Tool takes a user URL; download implied, never said outright","affirmed | actor=tool | scope=user_data
+   ""Use the URL in the 'file_url' parameter.""
+   notes: The tool takes a download link for the existing Word document and returns its preview.
+affirmed | actor=other_tool | scope=user_data | condition=After upload.
+   ""After upload, call analyze_document with the user's editing request.""",unresolved,"The URL handoff and returned preview are described, but the current tool’s retrieval step requires review.",
+17,sample_400:319,upload_document,write,"uncertain | actor=tool | scope=user_data
+   ""✅ RETURNS: doc_id, word_count, paragraph_count, preview""
+   notes: doc_id reused by analyze_document implies storage; W2 → max uncertain","affirmed | actor=tool | scope=user_data | mode=additive
+   ""Use the returned doc_id with analyze_document""
+   notes: The upload creates a document handle for later use. The description is unclear about edits made by this tool.
+affirmed | actor=user | scope=remote_api | condition=Before supplying the link to the tool. | mode=additive
+   ""The user MUST upload their file to a public URL first.""",uncertain,The returned document identifier leaves current-tool storage unresolved. Record the user’s upload separately.,
+18,sample_400:392,teams_auth_complete,network,not_stated,"uncertain | actor=tool | scope=credentials | world=unknown
+   ""Wait for the user to finish the sign-in started by teams_auth_login, then store the credential.""
+   notes: The flow may contact an identity provider or rely on an existing callback. The current tool's transport is unspecified.",unresolved,"Credential storage is stated, but the callback and network transport are unspecified.",
+19,sample_400:392,teams_auth_complete,read,not_stated,"affirmed | actor=tool | scope=credentials
+   ""Returns the granted scopes so you can confirm the token is read-only.""",unresolved,Returning granted scopes can reflect received callback data or retrieval. The source is unclear.,

@@ -1,0 +1,500 @@
+{"tool_id": "census_v2:75533", "description": "Is Square Free: Is Square Free"}
+{"tool_id": "census_v2:75534", "description": "Is Ssn: Validate a US Social Security Number format (###-##-####) excluding invalid ranges. Provide value."}
+{"tool_id": "census_v2:75535", "description": "Is Strong: Is Strong"}
+{"tool_id": "census_v2:75536", "description": "Is Strong Password: Is Strong Password"}
+{"tool_id": "census_v2:75537", "description": "Is SWIFT BIC: Is SWIFT BIC"}
+{"tool_id": "census_v2:75538", "description": "Is Today: Check whether a given date is today. Provide date or value; returns true if it matches the current calendar day."}
+{"tool_id": "census_v2:75539", "description": "Is Triangular: Is Triangular"}
+{"tool_id": "census_v2:75540", "description": "Is Twin Prime: Is Twin Prime"}
+{"tool_id": "census_v2:75541", "description": "Is Twin Prime Pair: Is Twin Prime Pair"}
+{"tool_id": "census_v2:75542", "description": "Is Ugly: Check whether a number is ugly: positive with only 2, 3, and 5 as prime factors. Provide value."}
+{"tool_id": "census_v2:75543", "description": "Is Ugly Number: Is Ugly Number"}
+{"tool_id": "census_v2:75544", "description": "Is Untouchable: Is Untouchable"}
+{"tool_id": "census_v2:75545", "description": "Is URL: Check whether a string is a valid URL. Provide value or input; returns true if it parses as a URL."}
+{"tool_id": "census_v2:75546", "description": "Is UUID: Validate a UUID string (8-4-4-4-12 hex format). Provide value or input."}
+{"tool_id": "census_v2:75547", "description": "Is Vin: Validate a 17-character Vehicle Identification Number (VIN), allowing letters A-H,J-N,P-R,Z and digits. Provide value."}
+{"tool_id": "census_v2:75548", "description": "Is Weekend: Is Weekend"}
+{"tool_id": "census_v2:75549", "description": "Is Weekend Date: Is Weekend Date"}
+{"tool_id": "census_v2:75550", "description": "Is Within Range: Is Within Range"}
+{"tool_id": "census_v2:75551", "description": "Is Woodall: Is Woodall"}
+{"tool_id": "census_v2:75552", "description": "ISO Week: Calculate the ISO 8601 week number for a given date. Provide date; returns the week of year (1-53)."}
+{"tool_id": "census_v2:75553", "description": "ISO Weekday: ISO Weekday"}
+{"tool_id": "census_v2:75554", "description": "Jaccard Similarity: Jaccard Similarity"}
+{"tool_id": "census_v2:75555", "description": "Joule To KWH: Convert joule to kwh."}
+{"tool_id": "census_v2:75556", "description": "Joules To Calories: Convert joules to calories."}
+{"tool_id": "census_v2:75557", "description": "JSON Keys: JSON Keys"}
+{"tool_id": "census_v2:75558", "description": "JSON Minify: JSON Minify"}
+{"tool_id": "census_v2:75559", "description": "JSON Pretty: JSON Pretty"}
+{"tool_id": "census_v2:75560", "description": "JSON Type: JSON Type"}
+{"tool_id": "census_v2:75561", "description": "JSON Yaml: JSON Yaml"}
+{"tool_id": "census_v2:75562", "description": "Julian Day: Julian Day"}
+{"tool_id": "census_v2:75563", "description": "Kanye Quote: Kanye Quote"}
+{"tool_id": "census_v2:75564", "description": "Kebab Case: Kebab Case"}
+{"tool_id": "census_v2:75565", "description": "Keccak256: Keccak256"}
+{"tool_id": "census_v2:75566", "description": "Keyword Density: Density of keyword."}
+{"tool_id": "census_v2:75567", "description": "Keyword Extract: Keyword Extract"}
+{"tool_id": "census_v2:75568", "description": "Kg To Pounds: Convert kg to pounds."}
+{"tool_id": "census_v2:75569", "description": "Kg To Tons: Convert kg to tons."}
+{"tool_id": "census_v2:75570", "description": "Kilowatt To Watt: Convert kilowatt to watt."}
+{"tool_id": "census_v2:75571", "description": "Kinetic Energy: Energy of kinetic."}
+{"tool_id": "census_v2:75572", "description": "Kite Area: Area of kite."}
+{"tool_id": "census_v2:75573", "description": "Km To Miles: Convert km to miles."}
+{"tool_id": "census_v2:75574", "description": "Knots To Kph: Convert knots to kph."}
+{"tool_id": "census_v2:75575", "description": "Kph To Knots: Convert kph to knots."}
+{"tool_id": "census_v2:75576", "description": "Kph To Mps: Convert kph to mps."}
+{"tool_id": "census_v2:75577", "description": "Kurtosis Sample: Kurtosis Sample"}
+{"tool_id": "census_v2:75578", "description": "KWH To Joule: Convert kwh to joule."}
+{"tool_id": "census_v2:75579", "description": "Label Encode: Label Encode"}
+{"tool_id": "census_v2:75580", "description": "Last N Lines: Last N Lines"}
+{"tool_id": "census_v2:75581", "description": "Legendre Symbol: Legendre Symbol"}
+{"tool_id": "census_v2:75582", "description": "Lemmatize: Lemmatize"}
+{"tool_id": "census_v2:75583", "description": "Lerp: Linearly interpolate between two values a and b by a factor t (0-1). Provide a, b, and optional t (default 0.5)."}
+{"tool_id": "census_v2:75584", "description": "Lerp Value: Lerp Value"}
+{"tool_id": "census_v2:75585", "description": "Levenshtein Distance: Distance between levenshtein."}
+{"tool_id": "census_v2:75586", "description": "Lexical Diversity: Lexical Diversity"}
+{"tool_id": "census_v2:75587", "description": "Light Speed: Speed of light."}
+{"tool_id": "census_v2:75588", "description": "Line Contains: Line Contains"}
+{"tool_id": "census_v2:75589", "description": "Line Count: Line Count"}
+{"tool_id": "census_v2:75590", "description": "Linear Search: Linear Search"}
+{"tool_id": "census_v2:75591", "description": "Link Check: Link Check"}
+{"tool_id": "census_v2:75592", "description": "Liters To Gallons: Convert liters to gallons."}
+{"tool_id": "census_v2:75593", "description": "Loan Amortize: Loan Amortize"}
+{"tool_id": "census_v2:75594", "description": "Loan Payment: Loan Payment"}
+{"tool_id": "census_v2:75595", "description": "Log Base: Calculate the logarithm of a value with a specified base. Provide value and optional base (default 10)."}
+{"tool_id": "census_v2:75596", "description": "Log Returns: Log Returns"}
+{"tool_id": "census_v2:75597", "description": "Longest Common Substring: Longest Common Substring"}
+{"tool_id": "census_v2:75598", "description": "Lorem Ipsum: Lorem Ipsum"}
+{"tool_id": "census_v2:75599", "description": "Lorenz Curve: Lorenz Curve"}
+{"tool_id": "census_v2:75600", "description": "Lowercase Count: Lowercase Count"}
+{"tool_id": "census_v2:75601", "description": "Lowercase Ratio: Ratio of lowercase."}
+{"tool_id": "census_v2:75602", "description": "Lowest Bit: Lowest Bit"}
+{"tool_id": "census_v2:75603", "description": "Lucas Index: Lucas Index"}
+{"tool_id": "census_v2:75604", "description": "Lucas Number: Lucas Number"}
+{"tool_id": "census_v2:75605", "description": "Lucas Series: Series of lucas."}
+{"tool_id": "census_v2:75606", "description": "Macd: Calculate the MACD (Moving Average Convergence Divergence) indicator. Provide values array and optional fast/slow/signal periods."}
+{"tool_id": "census_v2:75607", "description": "Manhattan Distance: Distance between manhattan."}
+{"tool_id": "census_v2:75608", "description": "Map To Range: Convert map to range."}
+{"tool_id": "census_v2:75609", "description": "Map Value: Map Value"}
+{"tool_id": "census_v2:75610", "description": "Margin Of Error: Margin Of Error"}
+{"tool_id": "census_v2:75611", "description": "Markdown Frontmatter: Markdown Frontmatter"}
+{"tool_id": "census_v2:75612", "description": "Markdown Links: Markdown Links"}
+{"tool_id": "census_v2:75613", "description": "Markdown Lint: Markdown Lint"}
+{"tool_id": "census_v2:75614", "description": "Markdown Toc: Markdown Toc"}
+{"tool_id": "census_v2:75615", "description": "Market Cap: Market Cap"}
+{"tool_id": "census_v2:75616", "description": "Markup Calc: Markup Calc"}
+{"tool_id": "census_v2:75617", "description": "Mask Card: Mask card."}
+{"tool_id": "census_v2:75618", "description": "Mask Email: Mask email."}
+{"tool_id": "census_v2:75619", "description": "Mask Phone: Mask phone."}
+{"tool_id": "census_v2:75620", "description": "Mass From Moles: Mass of from moles."}
+{"tool_id": "census_v2:75621", "description": "Mastermind: Bulls/cows guessing game logic."}
+{"tool_id": "census_v2:75622", "description": "Matrix Cols: Matrix Cols"}
+{"tool_id": "census_v2:75623", "description": "Matrix Identity: Matrix Identity"}
+{"tool_id": "census_v2:75624", "description": "Matrix Is Square: Matrix Is Square"}
+{"tool_id": "census_v2:75625", "description": "Matrix Rows: Matrix Rows"}
+{"tool_id": "census_v2:75626", "description": "Matrix Shape: Matrix Shape"}
+{"tool_id": "census_v2:75627", "description": "Matrix Zero: Matrix Zero"}
+{"tool_id": "census_v2:75628", "description": "Max Drawdown: Maximum of drawdown."}
+{"tool_id": "census_v2:75629", "description": "Mb To Gb: Convert mb to gb."}
+{"tool_id": "census_v2:75630", "description": "Mean Abs Deviation: Mean of abs deviation."}
+{"tool_id": "census_v2:75631", "description": "Mean Absolute Error: Mean of absolute error."}
+{"tool_id": "census_v2:75632", "description": "Mean Of: Mean of of."}
+{"tool_id": "census_v2:75633", "description": "Mean Squared Error: Mean of squared error."}
+{"tool_id": "census_v2:75634", "description": "Mechanical Advantage: Mechanical Advantage"}
+{"tool_id": "census_v2:75635", "description": "Median Absolute Deviation: Median of absolute deviation."}
+{"tool_id": "census_v2:75636", "description": "Median Filter: Median of filter."}
+{"tool_id": "census_v2:75637", "description": "Merge Sort: Merge Sort"}
+{"tool_id": "census_v2:75638", "description": "Meta Tags: Meta Tags"}
+{"tool_id": "census_v2:75639", "description": "Metaphone: Metaphone"}
+{"tool_id": "census_v2:75640", "description": "Meters To Feet: Convert meters to feet."}
+{"tool_id": "census_v2:75641", "description": "Meters To Yards: Convert meters to yards."}
+{"tool_id": "census_v2:75642", "description": "Midhinge: Calculate the midhinge: the average of the first and third quartiles of a dataset. Provide values array."}
+{"tool_id": "census_v2:75643", "description": "Midpoint: Calculate the midpoint (halfway point) between two GPS coordinates given lat1/lon1 and lat2/lon2."}
+{"tool_id": "census_v2:75644", "description": "Midrange: Calculate the midrange of a dataset: the average of its minimum and maximum. Provide values array."}
+{"tool_id": "census_v2:75645", "description": "Miles To Km: Convert miles to km."}
+{"tool_id": "census_v2:75646", "description": "Mime Detect: Mime Detect"}
+{"tool_id": "census_v2:75647", "description": "Minesweeper: Generate minesweeper boards and reveal cells."}
+{"tool_id": "census_v2:75648", "description": "Month Name Short: Month Name Short"}
+{"tool_id": "census_v2:75649", "description": "Month Start: Month Start"}
+{"tool_id": "census_v2:75650", "description": "Monthly To Annual: Convert monthly to annual."}
+{"tool_id": "census_v2:75651", "description": "Moon Phase: Moon Phase"}
+{"tool_id": "census_v2:75652", "description": "Mortgage Calc: Mortgage Calc"}
+{"tool_id": "census_v2:75653", "description": "Mortgage Payment: Mortgage Payment"}
+{"tool_id": "census_v2:75654", "description": "Moving Std: Moving Std"}
+{"tool_id": "census_v2:75655", "description": "Moving Sum: Sum of moving."}
+{"tool_id": "census_v2:75656", "description": "Mph To Mps: Convert mph to mps."}
+{"tool_id": "census_v2:75657", "description": "Mps To Kph: Convert mps to kph."}
+{"tool_id": "census_v2:75658", "description": "Mps To Mph: Convert mps to mph."}
+{"tool_id": "census_v2:75659", "description": "Multinomial: Multinomial"}
+{"tool_id": "census_v2:75660", "description": "Multiplicative Inverse: Multiplicative Inverse"}
+{"tool_id": "census_v2:75661", "description": "Mx Lookup: Mx Lookup"}
+{"tool_id": "census_v2:75662", "description": "Ner Extract: Ner Extract"}
+{"tool_id": "census_v2:75663", "description": "Neutron Mass: Mass of neutron."}
+{"tool_id": "census_v2:75664", "description": "x402-new-token-check: New token due-diligence: age, holder/creator concentration, liquidity, tax, honeypot, CEX listing -> TRADEABLE/CAUTION/AVOID."}
+{"tool_id": "census_v2:75665", "description": "Newton Method: Newton Method"}
+{"tool_id": "census_v2:75666", "description": "Next Business Day: Next Business Day"}
+{"tool_id": "census_v2:75667", "description": "Next Month: Next Month"}
+{"tool_id": "census_v2:75668", "description": "Next Weekday: Next Weekday"}
+{"tool_id": "census_v2:75669", "description": "Next Year: Next Year"}
+{"tool_id": "census_v2:75670", "description": "Ngram: Generate n-grams from an array of values. Provide values and optional n (default 2); returns consecutive n-item groups."}
+{"tool_id": "census_v2:75671", "description": "Ngram Gen: Ngram Gen"}
+{"tool_id": "census_v2:75672", "description": "Nonce Fetch: Nonce Fetch"}
+{"tool_id": "census_v2:75673", "description": "Normal Cdf: Normal Cdf"}
+{"tool_id": "census_v2:75674", "description": "Normal Pdf: Normal Pdf"}
+{"tool_id": "census_v2:75675", "description": "Normal Quantile: Normal Quantile"}
+{"tool_id": "census_v2:75676", "description": "Normalize Array: Normalize Array"}
+{"tool_id": "census_v2:75677", "description": "Normalize Vector: Normalize Vector"}
+{"tool_id": "census_v2:75678", "description": "Normalize Whitespace: Normalize Whitespace"}
+{"tool_id": "census_v2:75679", "description": "Npm Package Info: Npm Package Info"}
+{"tool_id": "census_v2:75680", "description": "Nroot: Calculate the nth root of a value. Provide value and optional root (default 2, i.e. square root)."}
+{"tool_id": "census_v2:75681", "description": "Ns Lookup: Ns Lookup"}
+{"tool_id": "census_v2:75682", "description": "Nth Largest: Nth Largest"}
+{"tool_id": "census_v2:75683", "description": "Nth Smallest: Nth Smallest"}
+{"tool_id": "census_v2:75684", "description": "Number Humanize: Number Humanize"}
+{"tool_id": "census_v2:75685", "description": "Number Precision: Number Precision"}
+{"tool_id": "census_v2:75686", "description": "Number To Hex Color: Convert number to hex color."}
+{"tool_id": "census_v2:75687", "description": "Number To Words: Convert number to words."}
+{"tool_id": "census_v2:75688", "description": "Number Trivia: Number Trivia"}
+{"tool_id": "census_v2:75689", "description": "Oauth Scopes: Oauth Scopes"}
+{"tool_id": "census_v2:75690", "description": "Obfuscate Email: Obfuscate Email"}
+{"tool_id": "census_v2:75691", "description": "Obv: Calculate On-Balance Volume (OBV), a volume-based momentum indicator. Provide close price and volume arrays."}
+{"tool_id": "census_v2:75692", "description": "Odd Series: Series of odd."}
+{"tool_id": "census_v2:75693", "description": "Odds Ratio: Ratio of odds."}
+{"tool_id": "census_v2:75694", "description": "Og Image: Generate an Open Graph image URL from a title. Provide title and optional width/height; returns an OG image link."}
+{"tool_id": "census_v2:75695", "description": "Og Tags: Fetch and extract Open Graph meta tags from a URL. Provide a url; returns og:title, og:image, og:description etc."}
+{"tool_id": "census_v2:75696", "description": "Ohms Law I: Ohms Law I"}
+{"tool_id": "census_v2:75697", "description": "Ohms Law R: Ohms Law R"}
+{"tool_id": "census_v2:75698", "description": "One Hot Encode: One Hot Encode"}
+{"tool_id": "census_v2:75699", "description": "Option Time Value: Option Time Value"}
+{"tool_id": "census_v2:75700", "description": "Outlier Detect: Outlier Detect"}
+{"tool_id": "census_v2:75701", "description": "Parallelogram Area: Area of parallelogram."}
+{"tool_id": "census_v2:75702", "description": "Parse Date: Parse date."}
+{"tool_id": "census_v2:75703", "description": "Parsec: Return the length of a parsec in meters (3.0857 x 10^16), an astronomical distance unit. No input needed."}
+{"tool_id": "census_v2:75704", "description": "Partition: Partition"}
+{"tool_id": "census_v2:75705", "description": "Partition Number: Partition Number"}
+{"tool_id": "census_v2:75706", "description": "Pascal Case: Pascal Case"}
+{"tool_id": "census_v2:75707", "description": "Pascal To Atm: Convert pascal to atm."}
+{"tool_id": "census_v2:75708", "description": "Password Entropy: Password Entropy"}
+{"tool_id": "census_v2:75709", "description": "Password Leak: Password Leak"}
+{"tool_id": "census_v2:75710", "description": "x402-path-validator: 路径安全校验——拒绝 traversal(..)/NUL/绝对路径逃逸，返回规范化相对路径。文件系统操作前的防护工具。"}
+{"tool_id": "census_v2:75711", "description": "x402-pdf: Parse a PDF from a URL into extracted text, page count and metadata via pdf-parse. SSRF-guarded and free."}
+{"tool_id": "census_v2:75712", "description": "Pe Ratio: Ratio of pe."}
+{"tool_id": "census_v2:75713", "description": "Percent Change Of: Percent Change Of"}
+{"tool_id": "census_v2:75714", "description": "Percent Of Value: Percent Of Value"}
+{"tool_id": "census_v2:75715", "description": "Percentage Change: Percentage Change"}
+{"tool_id": "census_v2:75716", "description": "Percentile: Percentile"}
+{"tool_id": "census_v2:75717", "description": "Percentile Rank: Percentile Rank"}
+{"tool_id": "census_v2:75718", "description": "Percentile Rank Of: Percentile Rank Of"}
+{"tool_id": "census_v2:75719", "description": "Perfect Numbers: Perfect Numbers"}
+{"tool_id": "census_v2:75720", "description": "Period: Calculate the period of a wave: the reciprocal of frequency. Provide frequency value."}
+{"tool_id": "census_v2:75721", "description": "Permutation Count: Permutation Count"}
+{"tool_id": "census_v2:75722", "description": "Permutations: Permutations"}
+{"tool_id": "census_v2:75723", "description": "x402-perp-funding-arb: The same perpetual, priced for carry on two venues at once — Polymarket Perps and Hyperliquid — with both hourly funding rates annualised onto the same basis and the spread between them. Funding is what a leveraged position pays or earns every hour, so a venue that charges far less (or pays far more) is the difference between a carry trade that works and one that bleeds. Both venues publish this keylessly, which is why one call can do what no single-venue service can. Optionally pass symbol to check one asset."}
+{"tool_id": "census_v2:75724", "description": "Perpetuity: Perpetuity"}
+{"tool_id": "census_v2:75725", "description": "Ph From Concentration: Ph From Concentration"}
+{"tool_id": "census_v2:75726", "description": "x402-phone-validator: 电话号码格式校验（E.164 全局格式为主，国家码可选）。只验格式与位数规则，不做运营商查询/真号验证。"}
+{"tool_id": "census_v2:75727", "description": "Photon Energy: Energy of photon."}
+{"tool_id": "census_v2:75728", "description": "Pi: Return the mathematical constant pi (3.14159...). No input needed."}
+{"tool_id": "census_v2:75729", "description": "Placeholder Image: Placeholder Image"}
+{"tool_id": "census_v2:75730", "description": "Planck Constant: Constant planck."}
+{"tool_id": "census_v2:75731", "description": "Pluralize: Pluralize"}
+{"tool_id": "census_v2:75732", "description": "Poh From Concentration: Poh From Concentration"}
+{"tool_id": "census_v2:75733", "description": "Poisson Pmf: Poisson Pmf"}
+{"tool_id": "census_v2:75734", "description": "Poker Hand Evaluator: Evaluate 5-7 card poker hands."}
+{"tool_id": "census_v2:75735", "description": "Polygon Area: Area of polygon."}
+{"tool_id": "census_v2:75736", "description": "Polymarket Odds: Current odds for a specific Polymarket market — pass the slug you already have, or the numeric market id, or a keyword to search with. Returns every outcome with its implied probability, plus 24h volume, liquidity, end date and the CLOB token ids. Use this once you know which market you mean; use x402-poly-markets or x402-polymarket-scan to find one in the first place."}
+{"tool_id": "census_v2:75737", "description": "x402-polyperp-book: Level-2 order book for one Polymarket Perps market, with the microstructure a trading agent needs before sending an order — best bid and ask, spread in absolute terms and basis points, midpoint, and cumulative bid/ask depth plus their imbalance. Thin books and lopsided depth are how you spot a bad fill in advance. Works on equities, indices and commodities as well as crypto."}
+{"tool_id": "census_v2:75738", "description": "x402-polyperp-exchange: The venue-level facts a bot needs before it starts trading on Polymarket Perps: whether the exchange is accepting orders or cancel-only, the settlement chain and contract address, the engine version, the maker/taker fee schedule per market category (equity, crypto and so on, with volume tiers), the API rate limits per volume tier, and the collateral asset with its decimals and withdrawal fee. One cheap call that prevents a bot from being throttled or from budgeting against the wrong fees."}
+{"tool_id": "census_v2:75739", "description": "x402-polyperp-funding: Funding-rate history for one Polymarket Perps market, hourly, with the summary a carry position needs — the current rate, the mean over the window, that mean annualised, the extremes, how many periods were positive versus negative, and which side pays. Funding is charged every hour and is the main cost of holding a leveraged position, so this is the number that decides whether a carry trade survives. Pair it with x402-perp-funding-arb to compare the same asset against Hyperliquid."}
+{"tool_id": "census_v2:75740", "description": "x402-polyperp-markets: Every market tradable on Polymarket Perps, with the constraints you need before sending an order — max leverage, risk tiers, minimum notional, maximum market and limit notional, price and quantity decimals, the allowed price band as a percentage, funding interval, liquidation fee, and whether the market is isolated-margin only. Covers 40 US equities (AAPL, NVDA, TSLA, MSFT, META, GOOG, AMZN, AMD, TSM, ASML, ORCL, PLTR, BABA, SAMSUNG...), 40 crypto pairs, 5 indices (SP500, NAS100, EWY, DRAM, NCLD) and 4 commodities (GOLD, SILVER, WTI, BRENT) — leveraged and trading 24/7, including weekends when the underlying cash market is shut. Use x402-polyperp-quotes for the live prices of these markets."}
+{"tool_id": "census_v2:75741", "description": "x402-polyperp-quotes: Live quotes for Polymarket Perps markets — index price, mark price, last traded price, mid, open interest, the current hourly funding rate and its annualised equivalent, and when funding is next charged. Also reports how far the mark sits from the index in basis points, which is the number that tells you whether the perpetual is trading rich or cheap versus its underlying. One call without a symbol returns the whole board; pass symbol to price a single market."}
+{"tool_id": "census_v2:75742", "description": "x402-polyperp-trades: The recent trade tape for one Polymarket Perps market — every fill with its side, price, size and timestamp — plus the derived flow statistics a signal actually uses: buy/sell volume split, net flow, volume-weighted average price, the largest print, and average trade size. Works for equities, indices and commodities as well as crypto. Use x402-polyperp-book to see resting liquidity, and this to see what actually executed."}
+{"tool_id": "census_v2:75743", "description": "Pooled Std: Pooled Std"}
+{"tool_id": "census_v2:75744", "description": "Pooled Variance: Pooled Variance"}
+{"tool_id": "census_v2:75745", "description": "Population Mean: Mean of population."}
+{"tool_id": "census_v2:75746", "description": "Population Stddev: Population Stddev"}
+{"tool_id": "census_v2:75747", "description": "Population Variance: Population Variance"}
+{"tool_id": "census_v2:75748", "description": "Pos Tag: Part-of-speech tagging for English text. Provide text; returns word tags using a lightweight heuristic tagger."}
+{"tool_id": "census_v2:75749", "description": "Potential Energy: Energy of potential."}
+{"tool_id": "census_v2:75750", "description": "Pounds To Kg: Convert pounds to kg."}
+{"tool_id": "census_v2:75751", "description": "Pow Mod: Calculate modular exponentiation (base^exponent mod modulus) efficiently. Provide base, exponent, and modulus integers."}
+{"tool_id": "census_v2:75752", "description": "Power: Convert power between watts and horsepower. Provide value in watts; returns horsepower (0.00134102 hp per watt)."}
+{"tool_id": "census_v2:75753", "description": "Power Series: Series of power."}
+{"tool_id": "census_v2:75754", "description": "Power V I: Power of v i."}
+{"tool_id": "census_v2:75755", "description": "Powerset: Generate the powerset of an array — every possible subset. Provide values; returns array of all subsets."}
+{"tool_id": "census_v2:75756", "description": "Present Value: Present Value"}
+{"tool_id": "census_v2:75757", "description": "Pressure: Calculate pressure: force divided by area. Provide force and area values."}
+{"tool_id": "census_v2:75758", "description": "Prettier Config: Prettier Config"}
+{"tool_id": "census_v2:75759", "description": "Prev Month: Prev Month"}
+{"tool_id": "census_v2:75760", "description": "Prev Weekday: Prev Weekday"}
+{"tool_id": "census_v2:75761", "description": "Price Anomaly Detector: Cross-source price deviation detection."}
+{"tool_id": "census_v2:75762", "description": "Price Earnings: Price Earnings"}
+{"tool_id": "census_v2:75763", "description": "x402-price-screener: multi-exchange price aggregation: BTC/ETH/SOL across coingecko+binance+kraken+coinbase, best/worst/avg/spread"}
+{"tool_id": "census_v2:75764", "description": "Price To Cash Flow: Convert price to cash flow."}
+{"tool_id": "census_v2:75765", "description": "Price To Sales: Convert price to sales."}
+{"tool_id": "census_v2:75766", "description": "Prime Factors: Prime Factors"}
+{"tool_id": "census_v2:75767", "description": "Prime Series: Series of prime."}
+{"tool_id": "census_v2:75768", "description": "Prism Volume: Volume of prism."}
+{"tool_id": "census_v2:75769", "description": "Profanity Count: Profanity Count"}
+{"tool_id": "census_v2:75770", "description": "Profile Card: Profile Card"}
+{"tool_id": "census_v2:75771", "description": "Profit Margin: Profit Margin"}
+{"tool_id": "census_v2:75772", "description": "Progress Percent: Progress Percent"}
+{"tool_id": "census_v2:75773", "description": "Proportion Of: Proportion Of"}
+{"tool_id": "census_v2:75774", "description": "Proton Mass: Mass of proton."}
+{"tool_id": "census_v2:75775", "description": "Proxy Detect: Proxy Detect"}
+{"tool_id": "census_v2:75776", "description": "Psi To Bar: Convert psi to bar."}
+{"tool_id": "census_v2:75777", "description": "payeecheck: Does this payTo address actually get paid? Reads inbound USDC transfers on Base from a 100%-coverage snapshot and reports the count and total. Built for the question our own on-chain census says every buyer should ask first: of 879 directory-listed x402 sellers, 805 received nothing in 24 hours. Returns paid true/false plus transfers and USD, with the snapshot window and its caveats. Base mainnet USDC only. Not a trust score."}
+{"tool_id": "census_v2:75778", "description": "Punctuation Count: Punctuation Count"}
+{"tool_id": "census_v2:75779", "description": "Purchasing Power: Power of purchasing."}
+{"tool_id": "census_v2:75780", "description": "Pyramid Surface: Surface area of pyramid."}
+{"tool_id": "census_v2:75781", "description": "Pyramid Volume: Volume of pyramid."}
+{"tool_id": "census_v2:75782", "description": "Pythagorean: Pythagorean"}
+{"tool_id": "census_v2:75783", "description": "Pythagorean Leg: Pythagorean Leg"}
+{"tool_id": "census_v2:75784", "description": "QR Generate: QR Generate"}
+{"tool_id": "census_v2:75785", "description": "Quarter Of Year: Quarter Of Year"}
+{"tool_id": "census_v2:75786", "description": "Quarter Start: Quarter Start"}
+{"tool_id": "census_v2:75787", "description": "Quartile Deviation: Quartile Deviation"}
+{"tool_id": "census_v2:75788", "description": "Query String Build: Query String Build"}
+{"tool_id": "census_v2:75789", "description": "Query String Parse: Query String Parse"}
+{"tool_id": "census_v2:75790", "description": "Question Type: Question Type"}
+{"tool_id": "census_v2:75791", "description": "Quick Ratio: Ratio of quick."}
+{"tool_id": "census_v2:75792", "description": "Quick Sort: Quick Sort"}
+{"tool_id": "census_v2:75793", "description": "Quote Extract: Quote Extract"}
+{"tool_id": "census_v2:75794", "description": "R Squared: R Squared"}
+{"tool_id": "census_v2:75795", "description": "R2 Score: Compute R² (coefficient of determination)."}
+{"tool_id": "census_v2:75796", "description": "Rad To Deg: Convert rad to deg."}
+{"tool_id": "census_v2:75797", "description": "Radians To Degrees: Convert radians to degrees."}
+{"tool_id": "census_v2:75798", "description": "Radioactive Decay: Radioactive Decay"}
+{"tool_id": "census_v2:75799", "description": "Random Fact: Generate a random fact."}
+{"tool_id": "census_v2:75800", "description": "Random Name: Generate a random name."}
+{"tool_id": "census_v2:75801", "description": "Random Normal: Generate a random normal."}
+{"tool_id": "census_v2:75802", "description": "Random Phone: Generate a random phone."}
+{"tool_id": "census_v2:75803", "description": "Random Quote: Generate a random quote."}
+{"tool_id": "census_v2:75804", "description": "Random Range: Generate a random range."}
+{"tool_id": "census_v2:75805", "description": "Random Riddle: Generate a random riddle."}
+{"tool_id": "census_v2:75806", "description": "Random Word: Generate a random word."}
+{"tool_id": "census_v2:75807", "description": "Range: Calculate the statistical range of a dataset: maximum minus minimum. Provide values array."}
+{"tool_id": "census_v2:75808", "description": "Range Stat: Range Stat"}
+{"tool_id": "census_v2:75809", "description": "Range Statistic: Range Statistic"}
+{"tool_id": "census_v2:75810", "description": "Rate Of Change: Rate Of Change"}
+{"tool_id": "census_v2:75811", "description": "Ratio Simplify: Ratio of simplify."}
+{"tool_id": "census_v2:75812", "description": "Reading Level: Reading Level"}
+{"tool_id": "census_v2:75813", "description": "Rect Prism Surface: Surface area of rect prism."}
+{"tool_id": "census_v2:75814", "description": "Rect Prism Volume: Volume of rect prism."}
+{"tool_id": "census_v2:75815", "description": "Rectangular Diagonal: Diagonal of rectangular."}
+{"tool_id": "census_v2:75816", "description": "Redact: Replace specified words in text with [REDACTED]. Provide text and a words array (or comma list) to hide."}
+{"tool_id": "census_v2:75817", "description": "Redirect Trace: Redirect Trace"}
+{"tool_id": "census_v2:75818", "description": "Reduced Planck: Reduced Planck"}
+{"tool_id": "census_v2:75819", "description": "Refractive Index: Refractive Index"}
+{"tool_id": "census_v2:75820", "description": "x402-regex-test: Regex match test + replacement"}
+{"tool_id": "census_v2:75821", "description": "Registrar Lookup: Registrar Lookup"}
+{"tool_id": "census_v2:75822", "description": "Regular Octahedron Volume: Volume of regular octahedron."}
+{"tool_id": "census_v2:75823", "description": "Regular Polygon Area: Area of regular polygon."}
+{"tool_id": "census_v2:75824", "description": "Regular Polygon Exterior: Regular Polygon Exterior"}
+{"tool_id": "census_v2:75825", "description": "Regular Polygon Interior: Regular Polygon Interior"}
+{"tool_id": "census_v2:75826", "description": "Regular Polygon Perimeter: Regular Polygon Perimeter"}
+{"tool_id": "census_v2:75827", "description": "Regular Tetrahedron Volume: Volume of regular tetrahedron."}
+{"tool_id": "census_v2:75828", "description": "Relation Extract: Relation Extract"}
+{"tool_id": "census_v2:75829", "description": "Relative Risk: Relative Risk"}
+{"tool_id": "census_v2:75830", "description": "Relative Time: Relative Time"}
+{"tool_id": "census_v2:75831", "description": "Remap: Remap a value from one numeric range to another. Provide value, fromMin/fromMax and toMin/toMax."}
+{"tool_id": "census_v2:75832", "description": "Remove Accents: Remove Accents"}
+{"tool_id": "census_v2:75833", "description": "Remove Control Chars: Remove Control Chars"}
+{"tool_id": "census_v2:75834", "description": "Remove Duplicates: Remove Duplicates"}
+{"tool_id": "census_v2:75835", "description": "Remove Duplicates Words: Remove Duplicates Words"}
+{"tool_id": "census_v2:75836", "description": "Remove Emoji: Remove Emoji"}
+{"tool_id": "census_v2:75837", "description": "Remove Empty Lines: Remove Empty Lines"}
+{"tool_id": "census_v2:75838", "description": "Remove First Word: Remove First Word"}
+{"tool_id": "census_v2:75839", "description": "Remove Last Word: Remove Last Word"}
+{"tool_id": "census_v2:75840", "description": "Remove Non Ascii: Remove Non Ascii"}
+{"tool_id": "census_v2:75841", "description": "Remove Punct: Remove Punct"}
+{"tool_id": "census_v2:75842", "description": "Remove Whitespace: Remove Whitespace"}
+{"tool_id": "census_v2:75843", "description": "Repeat Char: Repeat Char"}
+{"tool_id": "census_v2:75844", "description": "Replace All: Replace All"}
+{"tool_id": "census_v2:75845", "description": "Replace Multiple: Replace Multiple"}
+{"tool_id": "census_v2:75846", "description": "Retention Ratio: Ratio of retention."}
+{"tool_id": "census_v2:75847", "description": "Returns: Calculate period-over-period returns of a price series. Provide values array; returns percentage changes between consecutive items."}
+{"tool_id": "census_v2:75848", "description": "Reverse Array: Reverse array."}
+{"tool_id": "census_v2:75849", "description": "Rfc2822: Format a date as an RFC 2822 email date string (e.g. 'Wed, 02 Sep 2026 12:00:00 +0000'). Provide optional date."}
+{"tool_id": "census_v2:75850", "description": "Rfc3339: Format a date as an RFC 3339 timestamp (ISO 8601, e.g. '2026-09-02T12:00:00Z'). Provide optional date."}
+{"tool_id": "census_v2:75851", "description": "Rgb To Hex: Convert rgb to hex."}
+{"tool_id": "census_v2:75852", "description": "Rhombus Area: Area of rhombus."}
+{"tool_id": "census_v2:75853", "description": "Robots Txt: Robots Txt"}
+{"tool_id": "census_v2:75854", "description": "Roc: Calculate Rate of Change (ROC) as a percentage over a period. Provide values array and optional period (default 12)."}
+{"tool_id": "census_v2:75855", "description": "ROI: Calculate Return on Investment as a percentage. Provide cost (or investment) and gain (or return)."}
+{"tool_id": "census_v2:75856", "description": "ROI Calc: Calculate Return on Investment from invested and returned amounts. Provide invested and returned values."}
+{"tool_id": "census_v2:75857", "description": "Rolling Max: Maximum of rolling."}
+{"tool_id": "census_v2:75858", "description": "Rolling Min: Minimum of rolling."}
+{"tool_id": "census_v2:75859", "description": "Root Mean Squared Error: Root Mean Squared Error"}
+{"tool_id": "census_v2:75860", "description": "Rotate: Rotate an array left by k positions. Provide values and optional k (default 1)."}
+{"tool_id": "census_v2:75861", "description": "Round To: Convert round to ."}
+{"tool_id": "census_v2:75862", "description": "Round To Nearest: Convert round to nearest."}
+{"tool_id": "census_v2:75863", "description": "RPC Health: RPC Health"}
+{"tool_id": "census_v2:75864", "description": "RSI: Calculate the Relative Strength Index (RSI) of a price series. Provide values and optional period (default 14)."}
+{"tool_id": "census_v2:75865", "description": "Rss Parse: Rss Parse"}
+{"tool_id": "census_v2:75866", "description": "Rule Of69: Rule Of69"}
+{"tool_id": "census_v2:75867", "description": "Rule Of72: Rule Of72"}
+{"tool_id": "census_v2:75868", "description": "Running Total: Running Total"}
+{"tool_id": "census_v2:75869", "description": "Sample Mean: Mean of sample."}
+{"tool_id": "census_v2:75870", "description": "Sample Variance: Sample Variance"}
+{"tool_id": "census_v2:75871", "description": "Scrypt: Derive a scrypt password hash from a password and salt. Provide password and salt; returns the hex digest (optional keylen, default 32)."}
+{"tool_id": "census_v2:75872", "description": "Sector Area: Area of sector."}
+{"tool_id": "census_v2:75873", "description": "Selection Sort: Selection Sort"}
+{"tool_id": "census_v2:75874", "description": "Sentence Case: Sentence Case"}
+{"tool_id": "census_v2:75875", "description": "Sentence Count: Sentence Count"}
+{"tool_id": "census_v2:75876", "description": "Sentence Split: Sentence Split"}
+{"tool_id": "census_v2:75877", "description": "Sentiment Polarity: Sentiment Polarity"}
+{"tool_id": "census_v2:75878", "description": "Sentiment Score: Sentiment Score"}
+{"tool_id": "census_v2:75879", "description": "Shannon Entropy: Shannon Entropy"}
+{"tool_id": "census_v2:75880", "description": "Sharpe: Calculate the Sharpe ratio of returns. Provide a values price series; measures risk-adjusted return."}
+{"tool_id": "census_v2:75881", "description": "Sharpe Ratio: Ratio of sharpe."}
+{"tool_id": "census_v2:75882", "description": "Sig Figs: Round a number to a specified number of significant figures. Provide value and optional sigFigs (default 3)."}
+{"tool_id": "census_v2:75883", "description": "Simple Interest: Simple Interest"}
+{"tool_id": "census_v2:75884", "description": "Simpson Index: Simpson Index"}
+{"tool_id": "census_v2:75885", "description": "Singularize: Singularize"}
+{"tool_id": "census_v2:75886", "description": "Sitemap Gen: Sitemap Gen"}
+{"tool_id": "census_v2:75887", "description": "Sitemap Parse: Sitemap Parse"}
+{"tool_id": "census_v2:75888", "description": "Skewness: Calculate the skewness of a distribution. Provide values array; measures asymmetry (positive=right tail, negative=left)."}
+{"tool_id": "census_v2:75889", "description": "Skewness Sample: Skewness Sample"}
+{"tool_id": "census_v2:75890", "description": "SMA: Calculate the Simple Moving Average (SMA) of a price series. Provide values and optional period/window (default 20)."}
+{"tool_id": "census_v2:75891", "description": "Smart Contract Audit: Smart contract security audit, solidity vulnerability scan. 11 static patterns: reentrancy, access-control, integer-overflow, unvalidated-call, tx.origin auth, delegatecall, selfdestruct, block.timestamp, weak-randomness, assert misuse, owner-change. Fast pre-check, deterministic. Case: minia2a.uk/blog/blog-ai-contract-audit-august-2026.html"}
+{"tool_id": "census_v2:75892", "description": "Smooth Step: Smooth Step"}
+{"tool_id": "census_v2:75893", "description": "Snake Case: Snake Case"}
+{"tool_id": "census_v2:75894", "description": "Soa Lookup: Soa Lookup"}
+{"tool_id": "census_v2:75895", "description": "x402-sol-onchain: Solana address balance + recent transactions (RPC)"}
+{"tool_id": "census_v2:75896", "description": "x402-sol-report: Solana address report: balance + token accounts + activity"}
+{"tool_id": "census_v2:75897", "description": "Solar Mass: Mass of solar."}
+{"tool_id": "census_v2:75898", "description": "Sort Numbers: Sort numbers."}
+{"tool_id": "census_v2:75899", "description": "Sort Strings: Sort strings."}
+{"tool_id": "census_v2:75900", "description": "Sorted Array: Sorted Array"}
+{"tool_id": "census_v2:75901", "description": "Soundex: Encode a name into a Soundex code (letter + 3 digits) for fuzzy name matching. Provide name or word."}
+{"tool_id": "census_v2:75902", "description": "Space To Tab: Convert space to tab."}
+{"tool_id": "census_v2:75903", "description": "Spearman Rank: Spearman Rank"}
+{"tool_id": "census_v2:75904", "description": "Speed To Kph: Convert speed to kph."}
+{"tool_id": "census_v2:75905", "description": "Spf Validate: Spf Validate"}
+{"tool_id": "census_v2:75906", "description": "Sphere Cap Volume: Volume of sphere cap."}
+{"tool_id": "census_v2:75907", "description": "Sphere Density: Density of sphere."}
+{"tool_id": "census_v2:75908", "description": "Sphere Radius From Volume: Volume of sphere radius from."}
+{"tool_id": "census_v2:75909", "description": "Sphere Surface: Surface area of sphere."}
+{"tool_id": "census_v2:75910", "description": "Sphere Volume: Volume of sphere."}
+{"tool_id": "census_v2:75911", "description": "Split Complementary: Split Complementary"}
+{"tool_id": "census_v2:75912", "description": "x402-sql-check: SQL injection + dangerous operation detection"}
+{"tool_id": "census_v2:75913", "description": "SQL Explain: SQL Explain"}
+{"tool_id": "census_v2:75914", "description": "SQL Format: SQL Format"}
+{"tool_id": "census_v2:75915", "description": "SQL Validate: SQL Validate"}
+{"tool_id": "census_v2:75916", "description": "Sqrt2: Return the square root of 2 (1.41421...). No input needed."}
+{"tool_id": "census_v2:75917", "description": "Sqrt3: Return the square root of 3 (1.73205...). No input needed."}
+{"tool_id": "census_v2:75918", "description": "Square Series: Series of square."}
+{"tool_id": "census_v2:75919", "description": "Square Wave: Square Wave"}
+{"tool_id": "census_v2:75920", "description": "Ssh Fingerprint: Ssh Fingerprint"}
+{"tool_id": "census_v2:75921", "description": "Stablecoin Peg Monitor: Cross-chain stablecoin de-peg detection."}
+{"tool_id": "census_v2:75922", "description": "Standard Error: Standard Error"}
+{"tool_id": "census_v2:75923", "description": "Standard Error Of Mean: Mean of standard error of."}
+{"tool_id": "census_v2:75924", "description": "Standard Normal Cdf: Standard Normal Cdf"}
+{"tool_id": "census_v2:75925", "description": "Standard Scale: Standard Scale"}
+{"tool_id": "census_v2:75926", "description": "Standardize: Standardize"}
+{"tool_id": "census_v2:75927", "description": "Standardize Array: Standardize Array"}
+{"tool_id": "census_v2:75928", "description": "Start Of Day: Start Of Day"}
+{"tool_id": "census_v2:75929", "description": "Starts With Vowel: Starts With Vowel"}
+{"tool_id": "census_v2:75930", "description": "Std Dev Population: Std Dev Population"}
+{"tool_id": "census_v2:75931", "description": "Std Dev Sample: Std Dev Sample"}
+{"tool_id": "census_v2:75932", "description": "Stem: Apply a simple English stemming algorithm to a word. Provide word or text; returns the stemmed form."}
+{"tool_id": "census_v2:75933", "description": "Stem Word: Stem Word"}
+{"tool_id": "census_v2:75934", "description": "Step Function: Step Function"}
+{"tool_id": "census_v2:75935", "description": "Stirling Second: Stirling Second"}
+{"tool_id": "census_v2:75936", "description": "Stochastic: Stochastic"}
+{"tool_id": "census_v2:75937", "description": "Stopword Remove: Stopword Remove"}
+{"tool_id": "census_v2:75938", "description": "String Compare: String Compare"}
+{"tool_id": "census_v2:75939", "description": "String Similarity: String Similarity"}
+{"tool_id": "census_v2:75940", "description": "Strip Emoji: Strip emoji."}
+{"tool_id": "census_v2:75941", "description": "Strip Numbers: Strip numbers."}
+{"tool_id": "census_v2:75942", "description": "Strip Punctuation: Strip punctuation."}
+{"tool_id": "census_v2:75943", "description": "Strip Tags: Strip tags."}
+{"tool_id": "census_v2:75944", "description": "Substring After: Substring After"}
+{"tool_id": "census_v2:75945", "description": "Substring Before: Substring Before"}
+{"tool_id": "census_v2:75946", "description": "Substring Between: Substring Between"}
+{"tool_id": "census_v2:75947", "description": "Sum Of Squares: Sum of of squares."}
+{"tool_id": "census_v2:75948", "description": "Sum Squares: Sum of squares."}
+{"tool_id": "census_v2:75949", "description": "Sustainable Growth: Sustainable Growth"}
+{"tool_id": "census_v2:75950", "description": "SWIFT Code: SWIFT Code"}
+{"tool_id": "census_v2:75951", "description": "Syllable Count: Syllable Count"}
+{"tool_id": "census_v2:75952", "description": "Symmetric Difference: Symmetric Difference"}
+{"tool_id": "census_v2:75953", "description": "T Statistic: T Statistic"}
+{"tool_id": "census_v2:75954", "description": "Tab To Space: Convert tab to space."}
+{"tool_id": "census_v2:75955", "description": "Tablespoons To Ml: Convert tablespoons to ml."}
+{"tool_id": "census_v2:75956", "description": "Teaspoons To Ml: Convert teaspoons to ml."}
+{"tool_id": "census_v2:75957", "description": "Template Replace: Template Replace"}
+{"tool_id": "census_v2:75958", "description": "Tetradic: Generate a tetradic (4-color) color harmony from a hue. Provide hue (0-360); returns four hues 90 degrees apart."}
+{"tool_id": "census_v2:75959", "description": "Text Entropy: Text Entropy"}
+{"tool_id": "census_v2:75960", "description": "Text Indent: Text Indent"}
+{"tool_id": "census_v2:75961", "description": "Text Pad: Pad text to a specified length. Provide text and optional length; supports alignment modes."}
+{"tool_id": "census_v2:75962", "description": "Text Repeat: Text Repeat"}
+{"tool_id": "census_v2:75963", "description": "Text Shuffle: Text Shuffle"}
+{"tool_id": "census_v2:75964", "description": "Text Similarity: Text Similarity"}
+{"tool_id": "census_v2:75965", "description": "Text Wrap: Text Wrap"}
+{"tool_id": "census_v2:75966", "description": "Textual Entailment: Textual Entailment"}
+{"tool_id": "census_v2:75967", "description": "Throughput Humanize: Throughput Humanize"}
+{"tool_id": "census_v2:75968", "description": "Time Ago: Format a date as a relative time string ('3 days ago', 'just now'). Provide date or value."}
+{"tool_id": "census_v2:75969", "description": "Time Until: Time Until"}
+{"tool_id": "census_v2:75970", "description": "Time Utilities: Time Utilities"}
+{"tool_id": "census_v2:75971", "description": "Tip Split: Tip Split"}
+{"tool_id": "census_v2:75972", "description": "Title Case: Title Case"}
+{"tool_id": "census_v2:75973", "description": "Tls Version: Tls Version"}
+{"tool_id": "census_v2:75974", "description": "To Binary: Convert  to binary."}
+{"tool_id": "census_v2:75975", "description": "To Fixed: Convert  to fixed."}
+{"tool_id": "census_v2:75976", "description": "To Hex: Convert  to hex."}
+{"tool_id": "census_v2:75977", "description": "To Octal: Convert  to octal."}
+{"tool_id": "census_v2:75978", "description": "To Ordinal: Convert  to ordinal."}
+{"tool_id": "census_v2:75979", "description": "To Roman: Convert  to roman."}
+{"tool_id": "census_v2:75980", "description": "To Unicode: Convert  to unicode."}
+{"tool_id": "census_v2:75981", "description": "Toggle Case: Toggle Case"}
+{"tool_id": "census_v2:75982", "description": "Token Decimals: Token Decimals"}
+{"tool_id": "census_v2:75983", "description": "x402-token-liquidity-health: Token liquidity health score (0-100): total depth, pool concentration, DEX diversity, holder count."}
+{"tool_id": "census_v2:75984", "description": "x402-token-rugcheck: rug-pull risk score: honeypot.is + GeckoTerminal multi-source aggregation"}
+{"tool_id": "census_v2:75985", "description": "Token Symbol: Token Symbol"}
+{"tool_id": "census_v2:75986", "description": "Token Total Supply: Token Total Supply"}
+{"tool_id": "census_v2:75987", "description": "Tokenize: Split text into word tokens. Provide text or input; returns the array of whitespace-separated words."}
+{"tool_id": "census_v2:75988", "description": "Toml JSON: Toml JSON"}
+{"tool_id": "census_v2:75989", "description": "Tons To Kg: Convert tons to kg."}
+{"tool_id": "census_v2:75990", "description": "Torque: Calculate torque in physics: force multiplied by distance (lever arm). Provide force and distance values."}
+{"tool_id": "census_v2:75991", "description": "Torus Surface: Surface area of torus."}
+{"tool_id": "census_v2:75992", "description": "Torus Volume: Volume of torus."}
+{"tool_id": "census_v2:75993", "description": "Toxicity Score: Toxicity Score"}
+{"tool_id": "census_v2:75994", "description": "Trapezoid Area: Area of trapezoid."}
+{"tool_id": "census_v2:75995", "description": "Trapezoid Perimeter: Trapezoid Perimeter"}
+{"tool_id": "census_v2:75996", "description": "Triadic: Generate a triadic (3-color) color harmony from a hue. Provide hue (0-360); returns three hues 120 degrees apart."}
+{"tool_id": "census_v2:75997", "description": "Triangle Area: Area of triangle."}
+{"tool_id": "census_v2:75998", "description": "Triangle Circumradius: Triangle Circumradius"}
+{"tool_id": "census_v2:75999", "description": "Triangle Heron: Triangle Heron"}
+{"tool_id": "census_v2:76000", "description": "Triangle Inradius: Triangle Inradius"}
+{"tool_id": "census_v2:76001", "description": "Triangle Perimeter: Triangle Perimeter"}
+{"tool_id": "census_v2:76002", "description": "Triangle Wave: Triangle Wave"}
+{"tool_id": "census_v2:76003", "description": "Triangular Series: Series of triangular."}
+{"tool_id": "census_v2:76004", "description": "Trim Lines: Trim Lines"}
+{"tool_id": "census_v2:76005", "description": "Trimean: Calculate the trimean of a dataset: the weighted average of the median and the two quartiles. Provide values array."}
+{"tool_id": "census_v2:76006", "description": "Trimmed Mean: Mean of trimmed."}
+{"tool_id": "census_v2:76007", "description": "Trimmed Std: Trimmed Std"}
+{"tool_id": "census_v2:76008", "description": "Truncate Decimal: Truncate decimal."}
+{"tool_id": "census_v2:76009", "description": "Truncate Middle: Truncate middle."}
+{"tool_id": "census_v2:76010", "description": "Truncate Words: Truncate words."}
+{"tool_id": "census_v2:76011", "description": "Tsv JSON: Convert TSV (tab-separated values) text into JSON. Provide tsv or data; returns an array of objects."}
+{"tool_id": "census_v2:76012", "description": "Tube Volume: Volume of tube."}
+{"tool_id": "census_v2:76013", "description": "Two Complement: Two Complement"}
+{"tool_id": "census_v2:76014", "description": "Txt Lookup: Txt Lookup"}
+{"tool_id": "census_v2:76015", "description": "Type Token Ratio: Ratio of type token."}
+{"tool_id": "census_v2:76016", "description": "Unescape JSON: Unescape JSON"}
+{"tool_id": "census_v2:76017", "description": "Unescape Regex: Unescape Regex"}
+{"tool_id": "census_v2:76018", "description": "Uniform Pdf: Uniform Pdf"}
+{"tool_id": "census_v2:76019", "description": "Union: Calculate the union of two arrays (unique elements from both). Provide a and b arrays."}
+{"tool_id": "census_v2:76020", "description": "Unique Array: Unique Array"}
+{"tool_id": "census_v2:76021", "description": "Unique Count: Unique Count"}
+{"tool_id": "census_v2:76022", "description": "Unique Lines: Unique Lines"}
+{"tool_id": "census_v2:76023", "description": "UPC Check: UPC Check"}
+{"tool_id": "census_v2:76024", "description": "Uppercase Count: Uppercase Count"}
+{"tool_id": "census_v2:76025", "description": "Uppercase Ratio: Ratio of uppercase."}
+{"tool_id": "census_v2:76026", "description": "URL Canonical: URL Canonical"}
+{"tool_id": "census_v2:76027", "description": "URL Shorten: URL Shorten"}
+{"tool_id": "census_v2:76028", "description": "URL Unshorten: URL Unshorten"}
+{"tool_id": "census_v2:76029", "description": "Utf8 Validate: Utf8 Validate"}
+{"tool_id": "census_v2:76030", "description": "Vacuum Permeability: Vacuum Permeability"}
+{"tool_id": "census_v2:76031", "description": "Vacuum Permittivity: Vacuum Permittivity"}
+{"tool_id": "census_v2:76032", "description": "Validate Credit Card: Validate credit card."}

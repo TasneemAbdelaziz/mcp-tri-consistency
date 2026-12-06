@@ -1,0 +1,14 @@
+{
+  "timestamp_utc": "2026-12-04T22:40:46.415356+00:00",
+  "batch": "D_batch_00802_00821.jsonl",
+  "source": "Codex current session resumed 2026-12-04T22:18:14.028468+00:00; GPT-6; exact variant unavailable; direct description-only labeling",
+  "unique_before": 792,
+  "unique_after": 812,
+  "batch_size": 20,
+  "original_ids_covered": 860,
+  "total_original_ids": 77047,
+  "remaining_representatives": 55821,
+  "new_needs_review": 1,
+  "validation": "schema, exact evidence, selected IDs and uniqueness passed; export verified; existing labels unchanged",
+  "batch_sha256": "2284431907903914fed1f124af5e478b5c21e3e29e9bef21d21bd3833fc6afd4"
+}

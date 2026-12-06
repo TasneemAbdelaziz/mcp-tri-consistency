@@ -1,0 +1,8 @@
+{
+  "start_utc": "2026-12-05T21:26:25.562191+00:00",
+  "unique_before": 2352,
+  "original_ids_before": 2405,
+  "log_start": 112,
+  "baseline_backup": "labels_before_resume_02367.sqlite",
+  "baseline_sha256": "95a32f6dbc27f20bbaccfe1ede7df2942fbb553030d87feb0073ee8014af5143"
+}

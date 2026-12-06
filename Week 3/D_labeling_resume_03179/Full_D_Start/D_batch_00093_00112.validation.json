@@ -1,0 +1,17 @@
+{
+  "batch": "D_batch_00093_00112.jsonl",
+  "source": "Codex current session; GPT-6; exact model variant unavailable; direct description-only labeling",
+  "timestamp_utc": "2026-12-04T15:43:34.103383+00:00",
+  "unique_before": 92,
+  "unique_after": 112,
+  "original_ids_before": 97,
+  "original_ids_after": 127,
+  "new_needs_review": 9,
+  "records_validated": 20,
+  "claims_validated": 65,
+  "existing_labels_unchanged": true,
+  "database_backup": "labels_before_00093_00112.sqlite",
+  "batch_sha256": "6182de92693abfc7efc4a08c9934e2375c8175fff215598226a52cf480f9a6a9",
+  "rules_sha256": "14361757190f4ace72719822753ed10053de5f755cae22e20c31d1a4a5a71cd4",
+  "schema_sha256": "1fa9369c1e201f8396a2d8b020bcf684d2198e25135197feb82054b7d8991e6f"
+}

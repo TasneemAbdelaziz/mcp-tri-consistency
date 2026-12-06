@@ -1,0 +1,23 @@
+{
+  "workbook": "d_eval_40_menna.xlsx",
+  "input_tools": 40,
+  "workbook_rows": 223,
+  "excluded_from_join": {
+    "sample_400:291": "Description differs from the pinned sample key."
+  },
+  "working_copy_adjustments": [
+    {
+      "tool_id": "sample_400:24",
+      "effect": "write",
+      "reason": "Standalone runtime lifecycle (C10/C11)."
+    },
+    {
+      "tool_id": "sample_400:185",
+      "effect": "delete",
+      "reason": "Standalone runtime lifecycle (C10/C11)."
+    }
+  ],
+  "c_skip_d_can_remain": [
+    "sample_400:296"
+  ]
+}

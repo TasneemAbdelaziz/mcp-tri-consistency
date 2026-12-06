@@ -1,0 +1,40 @@
+{
+  "cohort": "development_workbook",
+  "runs": 1,
+  "compared_tools": 39,
+  "tool_statuses": {
+    "no_supported_candidate": 27,
+    "review": 10,
+    "candidate": 2
+  },
+  "hints": {
+    "readOnlyHint": {
+      "true": 22,
+      "false": 16,
+      "omitted": 1,
+      "applicable": 22,
+      "candidate": 0,
+      "review": 2,
+      "no_supported_candidate": 20
+    },
+    "destructiveHint": {
+      "true": 6,
+      "false": 24,
+      "omitted": 9,
+      "applicable": 11,
+      "candidate": 2,
+      "review": 3,
+      "no_supported_candidate": 6
+    },
+    "openWorldHint": {
+      "true": 10,
+      "false": 19,
+      "omitted": 10,
+      "applicable": 19,
+      "candidate": 0,
+      "review": 1,
+      "no_supported_candidate": 18
+    }
+  },
+  "rule_profile": "Week 1 declaration v2 (mapping_v0.4.md not verified)"
+}

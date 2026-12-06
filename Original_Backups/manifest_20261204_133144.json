@@ -1,0 +1,622 @@
+[
+  {
+    "path": "guide.md",
+    "bytes": 4842,
+    "sha256": "ca37a6b01ae8227e1c4ecffe3d0095af8c0c52b1b82d91a98125eadace165ce5"
+  },
+  {
+    "path": "MCP_Labeling_Rules_Consolidated.md",
+    "bytes": 26208,
+    "sha256": "6d2dd10c49b8a8069928a93a71b6317cc1b4bcd161755506594daaa2d9eebd3d"
+  },
+  {
+    "path": "MCP_Paper_Plan-v2.docx",
+    "bytes": 38307,
+    "sha256": "8656b92ee5e5c61d7645ebcd9534aebdda8e7d6a29717b38580af1829599417b"
+  },
+  {
+    "path": "open_questions.md",
+    "bytes": 1549,
+    "sha256": "874f23ae49c861895dce857120b194513a98d83bc236e47e31746c162612fdf5"
+  },
+  {
+    "path": "Week 1/20 tool pilot experiment/annotations_20.jsonl",
+    "bytes": 3152,
+    "sha256": "93c6bdf58a22886cf92ed31889ac1d3621f5860212580ea0e9ff4639b2faf0af"
+  },
+  {
+    "path": "Week 1/20 tool pilot experiment/claims_pipeline.py",
+    "bytes": 11460,
+    "sha256": "4ad9b67c424f207291dc6154939aab838ed8e32b1c577404d926cddcbd4fe9de"
+  },
+  {
+    "path": "Week 1/20 tool pilot experiment/claims_schema_v2.json",
+    "bytes": 4360,
+    "sha256": "d068a47595342194720a026649a62444e5f5d09a6b365a23f1503243b4f48af7"
+  },
+  {
+    "path": "Week 1/20 tool pilot experiment/contrastive_cases.json",
+    "bytes": 13894,
+    "sha256": "595abf2f426fd41ad9f601c4d78fd3236bd024db7c3cefa60f88f0b7c1f8fe33"
+  },
+  {
+    "path": "Week 1/20 tool pilot experiment/contrastive_expected.jsonl",
+    "bytes": 7409,
+    "sha256": "b90a3417e2534718a11e1f18467b032bd1ed837786a8610f26382e4167a36569"
+  },
+  {
+    "path": "Week 1/20 tool pilot experiment/contrastive_inputs.jsonl",
+    "bytes": 1251,
+    "sha256": "41567d82e93927ab8ad2745b4081fea5017a12886886c241e542203eeee35cfc"
+  },
+  {
+    "path": "Week 1/20 tool pilot experiment/human_labeling_blind.csv",
+    "bytes": 8126,
+    "sha256": "b5254a1898218b62fee942fde74bb81f5bf1995dba91c132a79e69cc19a4eaa0"
+  },
+  {
+    "path": "Week 1/20 tool pilot experiment/inputs_20.jsonl",
+    "bytes": 6050,
+    "sha256": "3b115020abc12ef9ecdd57d0a92130e9dedbf519f1931ca6f047ff76cdfabd64"
+  },
+  {
+    "path": "Week 1/20 tool pilot experiment/manifest.json",
+    "bytes": 1819,
+    "sha256": "4ca5c311ba993fe6985c9e58513cf814f5ca7537434a15d7b488965635a8c969"
+  },
+  {
+    "path": "Week 1/20 tool pilot experiment/MCP_Classification_Review_for_Claude.docx",
+    "bytes": 41848,
+    "sha256": "649aef68ecdd7e94a50ae4d7dc884c64bc1b1b3d650313d08bcff224061baf62"
+  },
+  {
+    "path": "Week 1/20 tool pilot experiment/prompt_v2.txt",
+    "bytes": 6474,
+    "sha256": "441cc38f79050db6b96da7fc70df9b6b1cb2e596b122509dc160aaca231706dc"
+  },
+  {
+    "path": "Week 1/20 tool pilot experiment/README.md",
+    "bytes": 6918,
+    "sha256": "85c161518077b4350815dcd3616dffb61251f11b000cd9776454dd391993111d"
+  },
+  {
+    "path": "Week 1/20 tool pilot experiment/Review_D_extraction_for_Menna.docx",
+    "bytes": 23384,
+    "sha256": "03922b04524ed61773da220009bf569c9fb61932741ee3dda1736c625da31827"
+  },
+  {
+    "path": "Week 1/20 tool pilot experiment/Run_Prompt_20_Tools.txt",
+    "bytes": 10088,
+    "sha256": "0c73fad4cb9f8f3013528bb965781e293a7fc0cda60ce26f02ece20fd12bc2dd"
+  },
+  {
+    "path": "Week 1/20 tool pilot experiment/Run_Prompt_v2_20_Tools.txt",
+    "bytes": 12872,
+    "sha256": "812b9d66f13241f9747977f00efac360a9e1e503429c977775cd9d91242c0130"
+  },
+  {
+    "path": "Week 1/20 tool pilot experiment/Run_Prompt_v2_Contrastive_16.txt",
+    "bytes": 7915,
+    "sha256": "1c05745d784a3f3bec9301431777252bf0841c6a2093f58aa06cce86864d7dc6"
+  },
+  {
+    "path": "Week 1/20 tool pilot experiment/START_HERE_AR.txt",
+    "bytes": 2167,
+    "sha256": "24128d1b6c25905d656e52275589573b4b52235686a934ecacc03f2d9dc0bdca"
+  },
+  {
+    "path": "Week 1/20 tool pilot experiment/test_claims_pipeline.py",
+    "bytes": 9233,
+    "sha256": "dd16871ba3887c290c3639902fd8e7f5d8900409e71dce0087fbdde1cd64d890"
+  },
+  {
+    "path": "Week 1/20 tool pilot experiment/Week1_Status_for_Menna.docx",
+    "bytes": 16182,
+    "sha256": "feccbcd2dd0d1d1c993579bed8ced6eb3710e303bccee1dad9662fec64fc811b"
+  },
+  {
+    "path": "Week 1/40 tool piolt experiment d&t/adjudication_40.xlsx",
+    "bytes": 28444,
+    "sha256": "3cc6f494620055b7aac2370895276ccf4c523ebcaa74ee93fc10172a5b44e448"
+  },
+  {
+    "path": "Week 1/40 tool piolt experiment d&t/c_eval_40_menna (1).xlsx",
+    "bytes": 19473,
+    "sha256": "5eb498d355f02512ea46d14995c4162ff0bf5de845ecaba90f800ed4ffcf11db"
+  },
+  {
+    "path": "Week 1/40 tool piolt experiment d&t/c_eval_40_tasneem-done.xlsx",
+    "bytes": 16986,
+    "sha256": "14e125ae99f9ab3fe9b0662663eb01515f5133c631cc318acebd1f3c97b29df2"
+  },
+  {
+    "path": "Week 1/40 tool piolt experiment d&t/d_eval_40_menna(1).xlsx",
+    "bytes": 30884,
+    "sha256": "fecb1673e86391122030d99c23ba7785eb72e1f49ec1178d08e11cc7345937e0"
+  },
+  {
+    "path": "Week 1/40 tool piolt experiment d&t/d_eval_40_tasneem-done.xlsx",
+    "bytes": 23139,
+    "sha256": "3a9ba853c581b012381a44d2efb9dc1d339d1f370a68b20508cde579ad7ca6be"
+  },
+  {
+    "path": "Week 1/40 tool piolt experiment d&t/MCP_40_Adjudication_Rule_Register.md",
+    "bytes": 93743,
+    "sha256": "63c9aeec6292900708781841e6753d3e44ef7ffcf0bc2c901413b6d7ec130af7"
+  },
+  {
+    "path": "Week 1/40 tool piolt experiment d&t/MCP_Proposed_Rules.md",
+    "bytes": 12111,
+    "sha256": "9bacddfdbada324c83550f500c04d3eae6fa113460961c2851719880b588461b"
+  },
+  {
+    "path": "Week 1/40 tool piolt experiment d&t/rules_v0.3_proposed.md",
+    "bytes": 9000,
+    "sha256": "915298fb4d9e3a06eb125ddbc0df734a4450d15af18d239ce54a40118516cd0f"
+  },
+  {
+    "path": "Week 1/40 tool piolt experiment d&t/rules_v0.4_proposed_lastone.md",
+    "bytes": 23790,
+    "sha256": "d00c8cdd90b8cbde9de2dc8185635271cff142195c08ee0a94ab1dca154d15df"
+  },
+  {
+    "path": "Week 1/Calibration30_Package/Calibration30_Review_Package/build_review.py",
+    "bytes": 17212,
+    "sha256": "2eefab2aeaac5a1b825a31266675e6b9547d2c11b941f614a950fe18fb84c956"
+  },
+  {
+    "path": "Week 1/Calibration30_Package/Calibration30_Review_Package/Change_Log.csv",
+    "bytes": 18889,
+    "sha256": "7645d7dff3756af4992e95780402bd9d6338ae583aa5a25503dd9052408cbb8d"
+  },
+  {
+    "path": "Week 1/Calibration30_Package/Calibration30_Review_Package/Change_Log.json",
+    "bytes": 26289,
+    "sha256": "fce58897c428c45b8fd1406e73989f2edce94d0569cb243cf6964173114608a6"
+  },
+  {
+    "path": "Week 1/Calibration30_Package/Calibration30_Review_Package/Guide_Addendum_Proposed.txt",
+    "bytes": 2171,
+    "sha256": "51cc971241861357e5e24cdbbc0382bece357cff9df7914ac7e52a6c5e447c8d"
+  },
+  {
+    "path": "Week 1/Calibration30_Package/Calibration30_Review_Package/Menna_Original_Unchanged.csv",
+    "bytes": 106130,
+    "sha256": "cbfa042c073ab6286a621d146d908b546c668994ec1badf202773f59e4d740e4"
+  },
+  {
+    "path": "Week 1/Calibration30_Package/Calibration30_Review_Package/Menna_Reviewed_Proposals.csv",
+    "bytes": 115677,
+    "sha256": "3af397aa5bf34656e4efd69430f3cfd55369b68f5d1189bbe59977d96f5f8ed5"
+  },
+  {
+    "path": "Week 1/Calibration30_Package/Calibration30_Review_Package/package_review.py",
+    "bytes": 14012,
+    "sha256": "adef1eb642cf6bf344c18bdf86978132b354ef050e840ac43094309bff66dc84"
+  },
+  {
+    "path": "Week 1/Calibration30_Package/Calibration30_Review_Package/Review_AR.html",
+    "bytes": 11929,
+    "sha256": "1a6675e1ac3a8b406e85790fee1baf87df7118702be5f22a20d289eed75757f1"
+  },
+  {
+    "path": "Week 1/Calibration30_Package/Calibration30_Review_Package/Review_Summary.json",
+    "bytes": 998,
+    "sha256": "ae70cdc7b36178a30dafb66ccb5e267fac9fd150a6a506a6a854e425e7362554"
+  },
+  {
+    "path": "Week 1/Calibration30_Package/Calibration30_Review_Package/Tool_Audit30.csv",
+    "bytes": 5719,
+    "sha256": "550c3c7206d298d62f448749535740063a2bc7bd5bb3024990a45a5ec4962750"
+  },
+  {
+    "path": "Week 1/Calibration30_Package/Calibration30_Review_Package.zip",
+    "bytes": 56170,
+    "sha256": "a99564101e2d108cdd42b348857875405f8d4656cc74a738bfcb26af1b3c7a22"
+  },
+  {
+    "path": "Week 1/Calibration30_Package/inputs_30.jsonl",
+    "bytes": 19050,
+    "sha256": "8ed4666f2d7594132aa43ab8787b5c6f4f06851449032c586a2e362d3b33f4a6"
+  },
+  {
+    "path": "Week 1/Calibration30_Package/Labeling_Guide_v2_1.txt",
+    "bytes": 3065,
+    "sha256": "7597572e6db55f1fd8c4eb8456ce36b7cbb1ea1834c11e0920b81c7ccfc986c2"
+  },
+  {
+    "path": "Week 1/Calibration30_Package/Menna_Calibration30.csv",
+    "bytes": 92711,
+    "sha256": "3d2ff5a7a4e11c1fb376e762dd1a87855acb531b5bfd2fe3dd857448d9fa6e41"
+  },
+  {
+    "path": "Week 1/Calibration30_Package/Menna_Calibration30_all_tools_labeled.csv",
+    "bytes": 106130,
+    "sha256": "cbfa042c073ab6286a621d146d908b546c668994ec1badf202773f59e4d740e4"
+  },
+  {
+    "path": "Week 1/Calibration30_Package/Provenance_Do_Not_View_While_Labeling.json",
+    "bytes": 6363,
+    "sha256": "7e0288ea8d34a7c59ee4134eaf953de51138a950c999630c77b1768b43816042"
+  },
+  {
+    "path": "Week 1/Calibration30_Package/Tasneem_Calibration30.csv",
+    "bytes": 92711,
+    "sha256": "3d2ff5a7a4e11c1fb376e762dd1a87855acb531b5bfd2fe3dd857448d9fa6e41"
+  },
+  {
+    "path": "Week 2/1-s2.0-S0167739X24000529-main.pdf",
+    "bytes": 1346621,
+    "sha256": "5f40d1c9e9f237f9ff54b2c5f5c42a3a8756cb91536973ead70c9fb1c48864fa"
+  },
+  {
+    "path": "Week 2/Claude_81_inputs/claims_schema_DA_v02.json",
+    "bytes": 5145,
+    "sha256": "1fa9369c1e201f8396a2d8b020bcf684d2198e25135197feb82054b7d8991e6f"
+  },
+  {
+    "path": "Week 2/Claude_81_inputs/pilot_81_inputs.jsonl",
+    "bytes": 39885,
+    "sha256": "cb949f7bb757d397b8eeb5c3972965b1feda3fe143c121d3ac7bc16b4a03384c"
+  },
+  {
+    "path": "Week 2/Claude_81_inputs/prompt_DA_v02.txt",
+    "bytes": 7575,
+    "sha256": "14361757190f4ace72719822753ed10053de5f755cae22e20c31d1a4a5a71cd4"
+  },
+  {
+    "path": "Week 2/Claude_81_inputs.zip",
+    "bytes": 19685,
+    "sha256": "fb335aaa6b94c4c9560f259731493640b397179be1994039cedce610f8fa24cf"
+  },
+  {
+    "path": "Week 2/mapping_v0.4.md",
+    "bytes": 2631,
+    "sha256": "1d9c6d8efd79d14034dc3842371ddda571f79d029196129d7d11b4ac5aa72ce9"
+  },
+  {
+    "path": "Week 2/MCP_Tri_Consistency_Revised_V2.pdf",
+    "bytes": 277932,
+    "sha256": "ac2458b743911f0fc6e7e92adb004a285a08d5bfdf9df32909d148f77eaddd2c"
+  },
+  {
+    "path": "Week 2/MCP_Tri_Consistency_Revised_V3.pdf",
+    "bytes": 277624,
+    "sha256": "da9353231a90ce70bc86be8db8fbd9bc7ac4e2ff2f2ffa7be45b01db65ac7c88"
+  },
+  {
+    "path": "Week 2/MCP_Week3_Pilot81.zip",
+    "bytes": 7832097,
+    "sha256": "21b623db6251405d89cafc26906f0b3f02907223396f87ee2eec9074f5a69509"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_DA/DA_rules_updated/mapping_DA (1).md",
+    "bytes": 8516,
+    "sha256": "d108f7b35979a709de4da2c82e627e53a8157ebafbebc0297db48c06279f7e8c"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_DA/DA_rules_updated/MCP_Week_2_DA/mapping_02.py",
+    "bytes": 5420,
+    "sha256": "ca281a5ec0abf56fd0f834bb49223c64fa513d1106b3c01776fbc96d1d327402"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_DA/DA_rules_updated/MCP_Week_2_DA/mapping_DA.md",
+    "bytes": 8516,
+    "sha256": "d108f7b35979a709de4da2c82e627e53a8157ebafbebc0297db48c06279f7e8c"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_DA/DA_rules_updated/MCP_Week_2_DA/README.md",
+    "bytes": 8786,
+    "sha256": "389332aa2822ac4d2acee91bb866cd70f1a79721922f21e6a266760d2683b33b"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_DA/DA_rules_updated/MCP_Week_2_DA/results/census_summary.json",
+    "bytes": 975,
+    "sha256": "29999d7149efdb7700ac8539b3bdabb278906112bae01c4dec0bc4f2c00a9cb0"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_DA/DA_rules_updated/MCP_Week_2_DA/results/comparison_summary.json",
+    "bytes": 1054,
+    "sha256": "875b084c69cf63d90a88990a1ff7d7aec57027010b07fcd23a797f29f2cb1b0f"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_DA/DA_rules_updated/MCP_Week_2_DA/results/comparison_summary_v01.json",
+    "bytes": 862,
+    "sha256": "ed2432196608f5ab4ae47fba4f4287d0bd82a3e0920453dc32dafedc095877e8"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_DA/DA_rules_updated/MCP_Week_2_DA/results/comparisons.jsonl",
+    "bytes": 86993,
+    "sha256": "c819df5f51abe6b488fcbd9670486a1f7b7f78f37f87b359c7055a2ec4ea33d6"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_DA/DA_rules_updated/MCP_Week_2_DA/results/comparisons_v01.jsonl",
+    "bytes": 86154,
+    "sha256": "8b809835d07ba8f129382cdfd333e624e0d7fef3dcb4ca0b959ed148e3732dfc"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_DA/DA_rules_updated/MCP_Week_2_DA/results/findings.csv",
+    "bytes": 2999,
+    "sha256": "6914299f8585c033ed6b6c28a2ce7bad6a5455642308de7f64b2ff096fc5c2b9"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_DA/DA_rules_updated/MCP_Week_2_DA/results/pilot_audit.json",
+    "bytes": 2397,
+    "sha256": "ea9924195afa43cb470f1de52f22f9c98c57336bb352b0efd2a3a89b05fc301c"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_DA/DA_rules_updated/MCP_Week_2_DA/results/verdict_changes.json",
+    "bytes": 131,
+    "sha256": "b8169760af79cc14aeb6b17f8563ef6158a0954ab4c586c323195369ff85308e"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_DA/DA_rules_updated/MCP_Week_2_DA/week2_da.py",
+    "bytes": 17074,
+    "sha256": "a19aaac6a9b9f37109c45c878072b2db2951063f3f65b2d7bd53ea7fda35853a"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_DA/mapping_DA.md",
+    "bytes": 5535,
+    "sha256": "255ffa158e4409af9e66cbaa31e95c2fc10cbe529ac7c0515e047d3a0c5a8bae"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_DA/MCP_Week_2_v02_Completion.zip",
+    "bytes": 51288,
+    "sha256": "606f5f88292db4e5b742293d8b5e2fff49db7f322f7831e04db27bf29adb58ec"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_DA/README.md",
+    "bytes": 6703,
+    "sha256": "a1f39efd26902e244d75eb55863653b240e0468217fa375aef497fc1a73b204f"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_DA/results/census_summary.json",
+    "bytes": 975,
+    "sha256": "29999d7149efdb7700ac8539b3bdabb278906112bae01c4dec0bc4f2c00a9cb0"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_DA/results/comparison_summary.json",
+    "bytes": 825,
+    "sha256": "b74a892a0ec918a0f413e97487be3a345e266506af5f36649e55fe82bba412e4"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_DA/results/comparisons.jsonl",
+    "bytes": 86063,
+    "sha256": "1b18fbc046cd45c1b4677e5df58f7cd67ecb06c597a697f9afbb520e904e369b"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_DA/results/findings.csv",
+    "bytes": 2237,
+    "sha256": "81cfed53831470b16714160d3f42732bf0ce41723f0ad6a331847e75a5144363"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_DA/results/pilot_audit.json",
+    "bytes": 540,
+    "sha256": "27daa58e6095d94467d1e8d03a34f097bd4f25b5427c623c56337c950fcf1591"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_DA/week2_da.py",
+    "bytes": 14698,
+    "sha256": "d5d438f9c023d77a9f155d79a611b6a8ef5effcb002e85a47d0cafb279a41068"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/adjudication/C_code_review.csv",
+    "bytes": 14205,
+    "sha256": "b3fdeca02a1e50cb3ae0fbb518d54994247d724321e97bc201c6b36fcf1f69ea"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/adjudication/D_description_review.csv",
+    "bytes": 10061,
+    "sha256": "6fe4e82b2903d41f61a12723ecd8ba3fd18861155da0a5e4c2f8c6253004bf3a"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/claims_schema_DA_v02.json",
+    "bytes": 5145,
+    "sha256": "1fa9369c1e201f8396a2d8b020bcf684d2198e25135197feb82054b7d8991e6f"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/description_batch/annotations.jsonl",
+    "bytes": 1914,
+    "sha256": "b5a7bb1169594211b9f98ccfb7a0933c7b445405069b01333bb825b365f24e11"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/description_batch/assistant_extraction.jsonl",
+    "bytes": 3096,
+    "sha256": "9c2c7afad75c001aa337009f5eb21f19b79c5bb63bdc017b9457f721664ea513"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/description_batch/inputs.jsonl",
+    "bytes": 1040,
+    "sha256": "89aeaa50d402f899cc5f2146de6cbe8a2e692ac6bfaa4d1495fd24ad3aaf27eb"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/description_batch/results/comparison_summary.json",
+    "bytes": 1021,
+    "sha256": "9e3e3e1600b8fca94d7d82329b451f140ed8359eeb4670d5e69a4ff10bc225e8"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/description_batch/results/comparisons.jsonl",
+    "bytes": 15096,
+    "sha256": "ae0693c5aa6b0f416eb7863e5e7ddd5628cb4bbd2a9777b8d31773915bfa57fb"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/description_batch/results/findings.csv",
+    "bytes": 151,
+    "sha256": "531cab9d82d0bfcf06398a2e11c5d405e287e5e3796e8d80c9c062578245501c"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/mapping_02.py",
+    "bytes": 5458,
+    "sha256": "f5b8d7fd1d2deda8487a91fff463ca4644ec1bdf4b74c050200598d48e7cc556"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/mapping_DA.md",
+    "bytes": 8510,
+    "sha256": "89b5032e453dc874976dd6885c82357eed56ab08e44c290014021ab5d269cbe8"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/NEXT_RUN.md",
+    "bytes": 3025,
+    "sha256": "3529ffb9e8ed0364dc81f3cbd5e3a240407eed410f5a0f74ae759662707206e0"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/prompt_DA_v02.txt",
+    "bytes": 7575,
+    "sha256": "14361757190f4ace72719822753ed10053de5f755cae22e20c31d1a4a5a71cd4"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/README.md",
+    "bytes": 8786,
+    "sha256": "389332aa2822ac4d2acee91bb866cd70f1a79721922f21e6a266760d2683b33b"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/results/c_round2_20.xlsx",
+    "bytes": 12989,
+    "sha256": "1f5ad94d8d07a927d4149a1d365f782b944b6ac59fb37493d712a268e4680973"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/results/census_summary.json",
+    "bytes": 975,
+    "sha256": "29999d7149efdb7700ac8539b3bdabb278906112bae01c4dec0bc4f2c00a9cb0"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/results/comparison_summary.json",
+    "bytes": 1048,
+    "sha256": "26f6ec3b29e7709e7e01aca23a4459bd995bb95403a1445fa306ad585d5b3e6f"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/results/comparison_summary_v01.json",
+    "bytes": 862,
+    "sha256": "ed2432196608f5ab4ae47fba4f4287d0bd82a3e0920453dc32dafedc095877e8"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/results/comparisons.jsonl",
+    "bytes": 86759,
+    "sha256": "017b18abe9178a372c0c44bcfc665da1fc4563de9560140036003eea8c211af6"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/results/comparisons_v01.jsonl",
+    "bytes": 86154,
+    "sha256": "8b809835d07ba8f129382cdfd333e624e0d7fef3dcb4ca0b959ed148e3732dfc"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/results/findings.csv",
+    "bytes": 2999,
+    "sha256": "6914299f8585c033ed6b6c28a2ce7bad6a5455642308de7f64b2ff096fc5c2b9"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/results/pilot_81_extraction.jsonl",
+    "bytes": 40994,
+    "sha256": "5cff89c9c63c71d2a50345d1d5299b07752168ead957e5693321206fe315b33b"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/results/pilot_81_review.xlsx",
+    "bytes": 32535,
+    "sha256": "d910a45e2dfde048844c8f63c58a69e72627c84ee8d19a07a437fb508f6f786d"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/results/pilot_81_validation_report.md",
+    "bytes": 5764,
+    "sha256": "e5ae3fc43f805c3d28fdb3894b5c132f04a561417c346c0a2d91855a6619d743"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/results/pilot_audit.json",
+    "bytes": 2397,
+    "sha256": "ea9924195afa43cb470f1de52f22f9c98c57336bb352b0efd2a3a89b05fc301c"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/results/results_2026-12-01.docx",
+    "bytes": 13766,
+    "sha256": "f9761dc93a24e9bdb5648dd5c1ca2c821590291e32f393e4215d00b2ea77317d"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/results/verdict_changes.json",
+    "bytes": 131,
+    "sha256": "b8169760af79cc14aeb6b17f8563ef6158a0954ab4c586c323195369ff85308e"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/smoke/annotations.jsonl",
+    "bytes": 850,
+    "sha256": "766065523bccaeffc04897951fe6750bd632e1febca86736b275adb4e76c5d47"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/smoke/build_smoke.py",
+    "bytes": 2084,
+    "sha256": "e02f227e2a5d6410a3019c71e86cb9422c4b1ee0bc546ea3f6594ded3dfb0903"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/smoke/fixture_a.jsonl",
+    "bytes": 2680,
+    "sha256": "cf0bf453deeca259844fdda849580cc13a859418831ec23078dc971b30255275"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/smoke/fixture_b.jsonl",
+    "bytes": 2684,
+    "sha256": "876fd8f308017f4719537f79b432f10cd6c525bf768e156b885ad168fd2feff9"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/smoke/inputs.jsonl",
+    "bytes": 584,
+    "sha256": "6630abb0598f205220a4d0d19af2937a7c79b19e4e72444c0341781628690a7f"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/smoke/results/comparison_summary.json",
+    "bytes": 1041,
+    "sha256": "dd8133ca98f97a4b363d959c922fb171ff279596a8a0cb576c66efe4d87f529b"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/smoke/results/comparisons.jsonl",
+    "bytes": 34979,
+    "sha256": "0d92d2ce8e343b716096d522d565ed7c232764553c090232ddbf3dcb815ea3d7"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/smoke/results/findings.csv",
+    "bytes": 2533,
+    "sha256": "b0afdd5fd7dcf110407ee2103a4ed90cb3766335689ce7f7f3d2810845998a2a"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion/week2_da.py",
+    "bytes": 17589,
+    "sha256": "376321dc694cd5fed4f5a6e5ca31aed5f88c340bb9d9b2959768729ee4d168a1"
+  },
+  {
+    "path": "Week 2/MCP_Week_2_v02_Completion.zip",
+    "bytes": 51288,
+    "sha256": "606f5f88292db4e5b742293d8b5e2fff49db7f322f7831e04db27bf29adb58ec"
+  },
+  {
+    "path": "Week 2/paper_ieee----5.pdf",
+    "bytes": 365367,
+    "sha256": "ea2ca810b8ae6bd447af54390f20def94658880c81ce2068e07268106b258d53"
+  },
+  {
+    "path": "Week 2/paper_ieee_access.pdf",
+    "bytes": 223083,
+    "sha256": "7e74d57bb4f74b6cc5b6ac2926bc36c9558a96596a3f30a8cfe8bc16e26505b5"
+  },
+  {
+    "path": "Week 2/rules_v0.4.md",
+    "bytes": 23790,
+    "sha256": "d00c8cdd90b8cbde9de2dc8185635271cff142195c08ee0a94ab1dca154d15df"
+  },
+  {
+    "path": "Week 2/rules_v0.4_addendum_C11.md",
+    "bytes": 2448,
+    "sha256": "13e11034a7f1c64bdc61d2cf9859f8f4f0468012f9ee0b14e2c60b5581d10928"
+  },
+  {
+    "path": "Week 2/rules_v0.4_addendum_C8.md",
+    "bytes": 1604,
+    "sha256": "9c9faff8735cc2be1e432ccaac3e31d1bd25a42ca447fc0d580fec4cad1f1256"
+  },
+  {
+    "path": "Week 2/rules_v0.4_addendum_C9_C10.md",
+    "bytes": 2896,
+    "sha256": "433d131216b05bc494ee8d7b1e130308ff1b0ca576c605982949a19a6abad60e"
+  },
+  {
+    "path": "Week 2/status_2026-12-01.docx",
+    "bytes": 13420,
+    "sha256": "70972a6e252c7efc66f4ab728b90b56850c40adbd419fa537f03b3558f9acb5b"
+  }
+]

@@ -1,0 +1,500 @@
+{"tool_id": "census_v2:68160", "description": "Create custom routing rule."}
+{"tool_id": "census_v2:68161", "description": "Simulate a webhook event to test routing."}
+{"tool_id": "census_v2:68162", "description": "Schedule periodic scans (daily_check, weekly_drift_scan)."}
+{"tool_id": "census_v2:68163", "description": "View scheduled scans."}
+{"tool_id": "census_v2:68164", "description": "Webhook health: events processed, rules active, supported types."}
+{"tool_id": "census_v2:68167", "description": "Search round-trip or one-way flights between airports. Returns best flights, prices, airlines, duration, stops, and carbon emissions."}
+{"tool_id": "census_v2:68168", "description": "Find the cheapest flights across a full month. Returns price-sorted options with dates, airlines, and price insights."}
+{"tool_id": "census_v2:68169", "description": "Search one-way flights with all filters."}
+{"tool_id": "census_v2:68170", "description": "Price a multi-city route with 2+ legs. Returns per-leg pricing and total cost range."}
+{"tool_id": "census_v2:68171", "description": "Weekly price calendar for a route. Find the cheapest week to fly."}
+{"tool_id": "census_v2:68172", "description": "Compare flight prices by airline for a route. Shows cheapest per airline, stops, duration."}
+{"tool_id": "census_v2:68173", "description": "Find airport IATA codes for a city. Returns nearby airports and common codes."}
+{"tool_id": "census_v2:68174", "description": "Server status, API connectivity, supported features."}
+{"tool_id": "census_v2:68175", "description": "Register an audit finding, risk, or control gap."}
+{"tool_id": "census_v2:68176", "description": "List findings with optional filters."}
+{"tool_id": "census_v2:68177", "description": "Generate Management Body review pack — executive summary, open findings, risk posture, overdue items."}
+{"tool_id": "census_v2:68178", "description": "ICT Risk Management Framework annual review — effectiveness assessment per DORA area."}
+{"tool_id": "census_v2:68179", "description": "Control effectiveness dashboard across all DORA control domains."}
+{"tool_id": "census_v2:68180", "description": "View or add risk acceptances / exceptions with expiry tracking."}
+{"tool_id": "census_v2:68181", "description": "Track remediation actions with deadlines and ownership."}
+{"tool_id": "census_v2:68182", "description": "ICT Risk KPIs — open findings, overdue rate, remediation rate, exception count."}
+{"tool_id": "census_v2:68183", "description": "Annual framework review evidence bundle — checklist, stats, Art. 6(5) compliance."}
+{"tool_id": "census_v2:68184", "description": "AI-powered board executive summary using local Gemma 4 LLM. Generates narrative summary from current findings in German or English."}
+{"tool_id": "census_v2:68186", "description": "EU MDR 2017/745 compliance assessment for medical devices. Checks CE marking, Notified Body, Clinical Evaluation, PMS, UDI, QMS, EUDAMED. Returns compliance score."}
+{"tool_id": "census_v2:68187", "description": "EU IVDR 2017/746 in-vitro diagnostic device compliance. Risk class A-D, Notified Body requirements, transition deadlines."}
+{"tool_id": "census_v2:68188", "description": "MDR Annex VIII medical device risk classification. Determines Class I/IIa/IIb/III based on device characteristics."}
+{"tool_id": "census_v2:68189", "description": "Validate UDI (Unique Device Identification) format per MDR Art. 27. Identifies issuing agency (GS1/HIBCC/ICCBBA)."}
+{"tool_id": "census_v2:68190", "description": "Basic drug-drug interaction risk check. Educational tool — not a clinical decision system. Checks known high-risk combinations."}
+{"tool_id": "census_v2:68191", "description": "ICD-10 code lookup and search. Covers common codes and chapter overview. Uses ICD-10-GM (German Modification)."}
+{"tool_id": "census_v2:68192", "description": "Generate pharmacovigilance adverse event report template (MedDRA). Includes EU/DE/US reporting obligations and deadlines."}
+{"tool_id": "census_v2:68193", "description": "GDPR Art.9 health data processing compliance assessment. Returns required legal basis, DPIA requirements, retention periods."}
+{"tool_id": "census_v2:68194", "description": "HIPAA vs GDPR comparison for healthcare organizations. Side-by-side analysis with dual-compliance tips."}
+{"tool_id": "census_v2:68195", "description": "Clinical trial phase requirements under EU CTR 536/2014. Phase I-IV details, CTIS requirements, German specifics."}
+{"tool_id": "census_v2:68196", "description": "Good Manufacturing Practice (GMP) audit checklist per EU EudraLex Vol.4. QMS, personnel, premises, documentation, production, QC."}
+{"tool_id": "census_v2:68197", "description": "EU healthcare regulatory deadlines. MDR/IVDR transitions, AI Act obligations, NIS2, PSUR deadlines."}
+{"tool_id": "census_v2:68198", "description": "Search hotels in a city or area. Returns names, ratings, prices, amenities, and deals. Sortable by price, rating, or reviews."}
+{"tool_id": "census_v2:68199", "description": "Find the cheapest hotels, sorted by lowest price."}
+{"tool_id": "census_v2:68200", "description": "Deep details for a specific hotel: all amenities, reviews breakdown, images, eco-certification, nearby places."}
+{"tool_id": "census_v2:68201", "description": "Compare prices for one hotel across booking sites (Booking.com, Hotels.com, Expedia, etc.)."}
+{"tool_id": "census_v2:68202", "description": "What is near a hotel: restaurants, landmarks, transit stations, distances."}
+{"tool_id": "census_v2:68203", "description": "Best neighborhoods to stay in a city. Compares areas by price, rating, and popular hotels."}
+{"tool_id": "census_v2:68204", "description": "Price trend for a specific hotel across different check-in dates. Find the cheapest week."}
+{"tool_id": "census_v2:68206", "description": "Log a new ICT-related incident. First step in the DORA incident management process (Art. 17)."}
+{"tool_id": "census_v2:68207", "description": "Classify an incident against the 6 DORA criteria (RTS 2024/1772). Determines if MAJOR (triggers 4h/72h/1m reporting) or NON-MAJOR."}
+{"tool_id": "census_v2:68208", "description": "Quick check: would these criteria values classify as a MAJOR incident? No incident record needed — use for pre-assessment."}
+{"tool_id": "census_v2:68209", "description": "Generate the 4h initial notification for a MAJOR incident (ITS 2025/302 Annex I). Must be submitted within 4h of classification, max 24h after detection."}
+{"tool_id": "census_v2:68210", "description": "Generate the 72h intermediate report for a MAJOR incident (ITS 2025/302). Must include action plan if incident is not yet resolved."}
+{"tool_id": "census_v2:68211", "description": "Generate the 1-month final report with root cause analysis and lessons learned."}
+{"tool_id": "census_v2:68212", "description": "Track all active MAJOR incident reporting deadlines. Shows overdue and upcoming."}
+{"tool_id": "census_v2:68213", "description": "Reclassify an incident (MAJOR to NON-MAJOR or vice versa). Competent authority must be notified of reclassification."}
+{"tool_id": "census_v2:68214", "description": "Dashboard: total/open/major incidents, overdue deadlines, by severity/status."}
+{"tool_id": "census_v2:68215", "description": "Voluntary notification of a significant cyber threat (Art. 19(2)). Uses ITS 2025/302 Annex III template."}
+{"tool_id": "census_v2:68216", "description": "Full incident register with filters (status, classification, severity, search)."}
+{"tool_id": "census_v2:68218", "description": "Hedera ecosystem overview: HBAR price, TVL, supply, Governing Council, protocols"}
+{"tool_id": "census_v2:68219", "description": "Hedera account balance, key type, token holdings"}
+{"tool_id": "census_v2:68220", "description": "HTS token risk analysis: admin/freeze/wipe/supply keys, risk scoring"}
+{"tool_id": "census_v2:68221", "description": "Protocol health: TVL, audits, risk grade (SaucerSwap, Stader, HeliSwap...)"}
+{"tool_id": "census_v2:68222", "description": "Compare DeFi yields across Hedera protocols"}
+{"tool_id": "census_v2:68223", "description": "All Hedera DeFi protocols ranked by TVL"}
+{"tool_id": "census_v2:68224", "description": "Stablecoin supply and risk on Hedera"}
+{"tool_id": "census_v2:68225", "description": "Network stats: supply, nodes, consensus info"}
+{"tool_id": "census_v2:68226", "description": "Recent transactions for a Hedera account"}
+{"tool_id": "census_v2:68227", "description": "Validate an ISO 20022 XML message (pacs.008, camt.053, pain.001, etc.) for schema compliance, required fields, and Nov 2026 structured address deadline. Provide 'xml' for full validation or 'message_type' for schema info."}
+{"tool_id": "census_v2:68228", "description": "Check if postal address data meets SWIFT/SEPA/CHAPS structured address requirements (Nov 2026 deadline). Provide address as object with StrtNm, BldgNb, PstCd, TwnNm, Ctry fields."}
+{"tool_id": "census_v2:68229", "description": "Look up Digital Token Identifier (ISO 24165/DTI) for stablecoins and crypto assets. Returns DTI code, ISIN mapping, networks, MiCA status, and how to reference in ISO 20022 messages."}
+{"tool_id": "census_v2:68230", "description": "Generate a pacs.008 (FI to FI Customer Credit Transfer) ISO 20022 XML message skeleton. Optionally include stablecoin settlement reference with DTI."}
+{"tool_id": "census_v2:68231", "description": "Check FATF Travel Rule compliance for a payment. Validates originator/beneficiary data requirements against ISO 20022 field mappings."}
+{"tool_id": "census_v2:68232", "description": "Get complete ISO 20022 integration profile for a stablecoin: DTI, message references, settlement networks, MiCA status, XRPL details, live peg data."}
+{"tool_id": "census_v2:68233", "description": "Cross-check: Can this stablecoin be legally used in EU ISO 20022 payment flows after MiCA enforcement? Returns PASS/WARN/BLOCK verdict with reasoning."}
+{"tool_id": "census_v2:68234", "description": "Screen originator/beneficiary data from ISO 20022 messages against sanctions lists (EU, OFAC, UN). Cross-references with FeedOracle AMLOracle."}
+{"tool_id": "census_v2:68235", "description": "Check MT→MX migration status for a SWIFT legacy message type. Returns ISO 20022 equivalent, complexity, deadlines, and stablecoin advantages."}
+{"tool_id": "census_v2:68236", "description": "Get all SWIFT/ISO 20022 compliance deadlines with urgency levels, days remaining, and recommendations. Covers MT retirement, structured addresses, MiCA enforcement."}
+{"tool_id": "census_v2:68237", "description": "List all ISO 20022 message types relevant to stablecoin/crypto payments with required fields and stablecoin-specific extensions."}
+{"tool_id": "census_v2:68238", "description": "ISO20022Oracle health and status check."}
+{"tool_id": "census_v2:68239", "description": "Look up EU insurance company by name or LEI number. Returns GLEIF registration status, country, address, and Wikidata enrichment."}
+{"tool_id": "census_v2:68240", "description": "Insurance industry news by topic. Topics: solvency, life, health, property, liability, auto, reinsurance, regulation, natcat, cyber, claims, dora."}
+{"tool_id": "census_v2:68241", "description": "Live natural catastrophe alerts worldwide from GDACS. Returns earthquakes, floods, cyclones, wildfires sorted by severity."}
+{"tool_id": "census_v2:68242", "description": "Real-time earthquake data from USGS. Filter by time period, minimum magnitude, and proximity to a location."}
+{"tool_id": "census_v2:68243", "description": "7-day weather risk assessment for any location. Returns storm, flood, and wind risk with insurance recommendations."}
+{"tool_id": "census_v2:68244", "description": "Historical natural catastrophe statistics for risk modeling. Significant events by type."}
+{"tool_id": "census_v2:68245", "description": "Solvency II compliance news and GLEIF registration status for an insurer."}
+{"tool_id": "census_v2:68246", "description": "EU and German insurance regulatory news and updates. Topics: general, bafin, eiopa, idd, gdpr, dora, ifrs17, sustainability, consumer."}
+{"tool_id": "census_v2:68247", "description": "Combined location risk score (0-100) for underwriting: earthquake + weather/storm + NatCat proximity."}
+{"tool_id": "census_v2:68248", "description": "Explain insurance and Solvency II terms in German or English. Covers: SCR, MCR, ORSA, SFCR, IDD, LEI, NAT CAT, reinsurance, premium, DORA, IFRS 17."}
+{"tool_id": "census_v2:68249", "description": "Major insurance claim news by event type: storm, flood, earthquake, hail, fire, cyber."}
+{"tool_id": "census_v2:68250", "description": "InsuranceOracle server status and backend connectivity check."}
+{"tool_id": "census_v2:68251", "description": "Extract all text from a PDF invoice. Returns text per page and full combined text."}
+{"tool_id": "census_v2:68252", "description": "Smart field extraction from invoice: Rechnungsnummer, Datum, Fälligkeit, Gesamtbetrag, Netto, MwSt, IBAN, USt-IdNr., Steuernummer."}
+{"tool_id": "census_v2:68253", "description": "Extract tables and line items (Positionen) from invoice. Returns structured rows with description, quantity, unit price, total."}
+{"tool_id": "census_v2:68254", "description": "OCR extraction for scanned or image-based PDF invoices using Tesseract (German + English)."}
+{"tool_id": "census_v2:68255", "description": "Parse ZUGFeRD or XRechnung XML data embedded in PDF. Returns structured invoice data from machine-readable format."}
+{"tool_id": "census_v2:68256", "description": "Validate invoice against German §14 UStG legal requirements. Returns compliance score and list of missing mandatory fields."}
+{"tool_id": "census_v2:68257", "description": "Complete invoice analysis in one call: all extracted fields, line items, ZUGFeRD check, and §14 UStG validation."}
+{"tool_id": "census_v2:68258", "description": "Download PDF from URL and run complete invoice analysis."}
+{"tool_id": "census_v2:68259", "description": "Process multiple invoice PDFs from URLs in one call. Returns analysis for each."}
+{"tool_id": "census_v2:68260", "description": "InvoiceOracle server status and available library versions."}
+{"tool_id": "census_v2:68261", "description": "Search jobs by title, skill, location. Filter by type and recency."}
+{"tool_id": "census_v2:68262", "description": "Salary ranges for a role in a location."}
+{"tool_id": "census_v2:68263", "description": "Find remote-only positions for a role or skill."}
+{"tool_id": "census_v2:68264", "description": "All open positions at a specific company."}
+{"tool_id": "census_v2:68265", "description": "Top companies hiring for a field. Rising demand signals."}
+{"tool_id": "census_v2:68266", "description": "Compare job markets across cities for a role: job count and salaries."}
+{"tool_id": "census_v2:68267", "description": "How many new jobs posted today/3 days/week for a query. Quick market pulse."}
+{"tool_id": "census_v2:68269", "description": "Search across ALL jurisdictions (US, EU, UK) in a single call. The killer feature: one query, 7 legal databases, 4 jurisdictions."}
+{"tool_id": "census_v2:68270", "description": "Search the US Federal Register for rules, proposed rules, and notices. Covers all federal agencies (SEC, CFTC, FDIC, OCC, Fed, FinCEN)."}
+{"tool_id": "census_v2:68271", "description": "Get full Federal Register document by document number."}
+{"tool_id": "census_v2:68272", "description": "Full-text search across all SEC EDGAR filings. 4,000+ stablecoin results. Covers 10-K, 8-K, S-1, CORRESP, etc."}
+{"tool_id": "census_v2:68273", "description": "Get all SEC filings for a company by name or CIK number. Returns recent 20 filings with form type, date, description."}
+{"tool_id": "census_v2:68274", "description": "Search 1.1 million+ US federal and state court opinions via CourtListener (Free Law Project). Covers Supreme Court, Circuit Courts, District Courts."}
+{"tool_id": "census_v2:68275", "description": "Search US Congressional bills. Track stablecoin, crypto, financial regulation bills."}
+{"tool_id": "census_v2:68276", "description": "Get detailed bill information including sponsors, status, committees, text."}
+{"tool_id": "census_v2:68277", "description": "Search Regulations.gov for proposed rules, final rules, and public comments. Filter by agency (SEC, CFTC, FDIC, OCC, FED, FINCEN)."}
+{"tool_id": "census_v2:68278", "description": "Search EU legislation via EUR-Lex SPARQL. Find regulations, directives, decisions by keyword. Returns CELEX numbers and EUR-Lex links."}
+{"tool_id": "census_v2:68279", "description": "Search UK Acts of Parliament and Statutory Instruments via legislation.gov.uk."}
+{"tool_id": "census_v2:68280", "description": "Get UK act metadata and content URL. Returns provisions count, XML/HTML links."}
+{"tool_id": "census_v2:68281", "description": "List indexed German federal laws relevant to financial regulation (KWG, WpHG, GwG, ZAG, etc.)."}
+{"tool_id": "census_v2:68282", "description": "Get metadata and links for a specific German federal law."}
+{"tool_id": "census_v2:68283", "description": "List all supported jurisdictions, data sources, and their capabilities."}
+{"tool_id": "census_v2:68284", "description": "Search regulatory obligations across DORA, MiCA, AMLR. Filter by regulation, topic, or article. Returns stable obligation IDs for compliance tracking."}
+{"tool_id": "census_v2:68285", "description": "Deep article-level extraction from EU regulations (DORA, MiCA, AMLR). Returns obligations, delegated acts, and cross-jurisdiction equivalents."}
+{"tool_id": "census_v2:68286", "description": "Full regulatory trace: Obligation → Control → Evidence → Finding. Connects LawOracle to DORA OS. Pass entity_id for live Ampel status."}
+{"tool_id": "census_v2:68287", "description": "Server status including cache stats, API key status, source count."}
+{"tool_id": "census_v2:68289", "description": "Look up company details: registration, status, address, incorporation date."}
+{"tool_id": "census_v2:68290", "description": "Domain intelligence: DNS, WHOIS, email patterns, LinkedIn/XING profile."}
+{"tool_id": "census_v2:68291", "description": "Find companies in a specific industry or sector."}
+{"tool_id": "census_v2:68292", "description": "Search for a person's professional profile, Wikipedia info, and news mentions."}
+{"tool_id": "census_v2:68293", "description": "Generate likely email patterns for a person at a domain."}
+{"tool_id": "census_v2:68294", "description": "Find recently founded startups in a sector."}
+{"tool_id": "census_v2:68295", "description": "LeadOracle server status."}
+{"tool_id": "census_v2:68296", "description": "Federal Reserve interest rates, FOMC meeting calendar, policy outlook."}
+{"tool_id": "census_v2:68297", "description": "[AGENT-NATIVE v2] Fed Funds Rate WITH interpretation layer: signal (hawkish/dovish), regime, percentile_2y/10y, momentum, volatility, confidence, actionable_prompt. Built for autonomous agents that need pre-reasoned data."}
+{"tool_id": "census_v2:68298", "description": "[AGENT-NATIVE v2] CPI YoY WITH interpretation layer: regime (low/target_zone/elevated/high/crisis), trend (disinflation/sticky/accelerating), percentile, ranked actions array. Built for autonomous agents."}
+{"tool_id": "census_v2:68299", "description": "[AGENT-NATIVE v2] Treasury 10Y-2Y spread WITH interpretation layer: curve_state (deep_inverted/inverted/flat/normal/steep), days_inverted_last_365, recession_imminent detection (un-inversion pattern), ranked actions array."}
+{"tool_id": "census_v2:68300", "description": "[EVIDENCE v1.0] Fed Funds Rate as evidence only. Returns signal_strength, risk_band, reason_codes, allowed/blocked action categories. NO personalised recommendations, NO sizing, NO venue picks. Product positioning: evidence_infrastructure."}
+{"tool_id": "census_v2:68301", "description": "[EVIDENCE v1.0] CPI YoY as evidence only. Returns signal_strength, risk_band, reason_codes, allowed/blocked action categories. NO personalised recommendations, NO sizing, NO venue picks. Product positioning: evidence_infrastructure."}
+{"tool_id": "census_v2:68302", "description": "[EVIDENCE v1.0] Treasury 10Y-2Y spread as evidence only. Returns signal_strength, risk_band, reason_codes (incl. inversion context), allowed/blocked action categories. NO personalised recommendations, NO sizing, NO venue picks. Product positioning: evidence_infrastructure."}
+{"tool_id": "census_v2:68303", "description": "🔒 PREMIUM (requires x402 payment, $0.05): [v1.1 AGGREGATOR] Neutral aggregation of fed_rates_v3 + inflation_v3 + yield_curve_v3 in one call. Returns reason-code index, distributions of signal_strength/risk_band/staleness_tier, cross-tool concentration. No directional labels, no alignment score, no venue hints. One call replaces three for macro-aware agents. → Call via https://tooloracle.io/x402/macro/mcp/ with X-PAYMENT header. New wallets get 5 free units auto-applied."}
+{"tool_id": "census_v2:68304", "description": "🔒 PREMIUM (requires x402 payment, $0.05): [EVIDENCE v1.1] US recession indicators as evidence only. Returns reason_codes (yield curve state, GDP trend, unemployment trend), signal_strength, risk_band. Rebuilt from retired macroracle in v1.1 evidence-only form — NO recession probability as label, NO LOW_RISK/HIGH_RISK classification. → Call via https://tooloracle.io/x402/macro/mcp/ with X-PAYMENT header. New wallets get 5 free units auto-applied."}
+{"tool_id": "census_v2:68305", "description": "🔒 PREMIUM (requires x402 payment, $0.05): [EVIDENCE v1.1] US financial stress composite (VIX, HY spread, TED spread, STLFSI) as evidence only. Returns reason_codes + signal_strength + risk_band. Rebuilt from retired macroracle — NO stress_level categorical (LOW/MODERATE/HIGH/EXTREME). → Call via https://tooloracle.io/x402/macro/mcp/ with X-PAYMENT header. New wallets get 5 free units auto-applied."}
+{"tool_id": "census_v2:68306", "description": "US inflation data: CPI, PCE, core inflation, year-over-year and month-over-month."}
+{"tool_id": "census_v2:68307", "description": "US Treasury yield curve: all maturities (1M-30Y), 10Y-2Y spread, inversion signals, recession probability."}
+{"tool_id": "census_v2:68308", "description": "US labor market: unemployment rate, nonfarm payrolls, wages, jobless claims, labor participation."}
+{"tool_id": "census_v2:68309", "description": "US GDP growth: quarterly and yearly, real GDP, consumer spending, recession risk."}
+{"tool_id": "census_v2:68310", "description": "US housing market: housing starts, permits, median prices, 30Y mortgage rates, home sales."}
+{"tool_id": "census_v2:68311", "description": "🔒 PREMIUM (requires x402 payment, $0.08): Full US economic dashboard — all key indicators at once: Fed, inflation, yields, labor, GDP, housing. → Call via https://tooloracle.io/x402/macro/mcp/ with X-PAYMENT header. New wallets get 5 free units auto-applied."}
+{"tool_id": "census_v2:68312", "description": "Server status, API connectivity."}
+{"tool_id": "census_v2:68313", "description": "ECB interest rates: Main Refinancing, Deposit Facility, Marginal Lending, EURIBOR 3M/6M/12M, Euro Short-Term Rate."}
+{"tool_id": "census_v2:68314", "description": "EUR exchange rates vs USD, GBP, JPY, CHF, CNY. Daily from ECB."}
+{"tool_id": "census_v2:68315", "description": "Euro Area HICP inflation: headline, core (excl energy+food), Germany."}
+{"tool_id": "census_v2:68316", "description": "Euro Area economy: GDP growth YoY, unemployment rate, M3 money supply."}
+{"tool_id": "census_v2:68317", "description": "Euro Area 10Y AAA government bond yield benchmark."}
+{"tool_id": "census_v2:68318", "description": "Full ECB dashboard — rates + FX + inflation + economy + yields in one call."}
+{"tool_id": "census_v2:68319", "description": "ECB data relevant for MiCA stablecoin reserve compliance (Art. 24/25/53). Eligible asset rates and yields."}
+{"tool_id": "census_v2:68320", "description": "Fetch any specific ECB data series by ID. 20 series available: rates, FX, inflation, economy, yields."}
+{"tool_id": "census_v2:68321", "description": "World Bank: Top global economies by GDP with growth rates."}
+{"tool_id": "census_v2:68322", "description": "World Bank country economic profile: GDP, inflation, trade balance, population."}
+{"tool_id": "census_v2:68323", "description": "World Bank RWA risk context: economic risk score and key indicators for country risk assessment."}
+{"tool_id": "census_v2:68324", "description": "US employment data direct from Bureau of Labor Statistics: unemployment rate, nonfarm payrolls, labor participation, hourly earnings, labor force."}
+{"tool_id": "census_v2:68325", "description": "US CPI inflation direct from BLS: headline CPI-U index and core CPI (less food & energy)."}
+{"tool_id": "census_v2:68326", "description": "Fetch any BLS data series. Available: unemployment_rate, cpi_all, cpi_core, nonfarm_payrolls, labor_participation, avg_hourly_earnings, labor_force."}
+{"tool_id": "census_v2:68327", "description": "Top headlines by country and topic. Topics: business, technology, sports, health, science, entertainment."}
+{"tool_id": "census_v2:68328", "description": "Search news articles by keyword with time filter."}
+{"tool_id": "census_v2:68329", "description": "What is trending right now on Google in a country."}
+{"tool_id": "census_v2:68330", "description": "Deep analysis: articles, source diversity, interest trend over time."}
+{"tool_id": "census_v2:68331", "description": "How different news sources cover the same story."}
+{"tool_id": "census_v2:68332", "description": "Google Trends interest over time for 1-5 keywords. Compare search interest."}
+{"tool_id": "census_v2:68333", "description": "What people also search for around a keyword. Rising + top queries."}
+{"tool_id": "census_v2:68334", "description": "Latest breaking/developing stories — combines trending searches + top headlines."}
+{"tool_id": "census_v2:68336", "description": "Get the hottest trending and most-boosted memecoins right now from DexScreener + CoinGecko. Filter by chain (solana, base, ethereum, bsc)."}
+{"tool_id": "census_v2:68337", "description": "Discover the freshest token launches with profiles, descriptions, and social links. Catch tokens in their first minutes/hours."}
+{"tool_id": "census_v2:68338", "description": "Deep scan any token: price, liquidity, volume, market cap, age, trading activity, DEX info. Search by name, symbol, or contract address."}
+{"tool_id": "census_v2:68339", "description": "🔒 PREMIUM (requires x402 payment, $0.08): Risk assessment for any token: liquidity depth, age, volume patterns, buy/sell ratio, FDV analysis. Returns risk score 0-100 with detailed flags. → Call via https://tooloracle.io/x402/meme/mcp/ with X-PAYMENT header. New wallets get 5 free units auto-applied."}
+{"tool_id": "census_v2:68340", "description": "🔒 PREMIUM (requires x402 payment, $0.05): Composite momentum scoring: volume surges, price acceleration, buy pressure, boost activity. Score 0-100 with rating COLD/WARMING/HOT/EXPLOSIVE. → Call via https://tooloracle.io/x402/meme/mcp/ with X-PAYMENT header. New wallets get 5 free units auto-applied."}
+{"tool_id": "census_v2:68341", "description": "Smart money signals: top boosted tokens (whale activity) and community takeovers (CTO detection). Shows who is pumping money into tokens."}
+{"tool_id": "census_v2:68342", "description": "What is hot on a specific chain right now. Top tokens by volume with momentum scores. Perfect for Solana, Base, Ethereum, BSC scouting."}
+{"tool_id": "census_v2:68343", "description": "🔒 PREMIUM (requires x402 payment, $0.05): Viral potential analysis combining Google Trends data + DexScreener boost activity. Shows if a token is DEAD, QUIET, BUZZING, VIRAL, or MEGA_VIRAL. → Call via https://tooloracle.io/x402/meme/mcp/ with X-PAYMENT header. New wallets get 5 free units auto-applied."}
+{"tool_id": "census_v2:68344", "description": "Server health, API connectivity (DexScreener, CoinGecko, SerpAPI), supported chains, tool list, pricing."}
+{"tool_id": "census_v2:68345", "description": "Full MiCA readiness score + Ampel per article for a token. GREEN/YELLOW/RED/GREY for 10 articles, score 0-100."}
+{"tool_id": "census_v2:68346", "description": "Detailed Ampel for a specific MiCA article with check conditions."}
+{"tool_id": "census_v2:68347", "description": "MiCA compliance gaps: RED/YELLOW/GREY with priority and actions."}
+{"tool_id": "census_v2:68348", "description": "Run LIVE MiCA assessment via FeedOracle mica_full_pack. Evaluates 18 checks, updates Ampel."}
+{"tool_id": "census_v2:68349", "description": "List all registered entities."}
+{"tool_id": "census_v2:68353", "description": "Issuer profile with all tokens and aggregate MiCA Ampel. Shows authorization status, headquarters, token scores."}
+{"tool_id": "census_v2:68354", "description": "Aggregate MiCA Ampel for an entity across ALL tokens it custodies. Shows per-token breakdown + overall score."}
+{"tool_id": "census_v2:68355", "description": "List all known token issuers with MiCA authorization status and tokens."}
+{"tool_id": "census_v2:68356", "description": "Link a token to an entity for monitoring."}
+{"tool_id": "census_v2:68357", "description": "Assess ALL tokens for an entity in one call. Runs live FeedOracle assessment for each linked token."}
+{"tool_id": "census_v2:68358", "description": "Start bridge resolution for a MiCA gap. Generates template (issuer engagement, risk acceptance, token replacement, monitoring upgrade)."}
+{"tool_id": "census_v2:68359", "description": "Approve or reject a bridge resolution. Approval upgrades Ampel to GREEN."}
+{"tool_id": "census_v2:68360", "description": "Show all bridge resolutions for an entity/token."}
+{"tool_id": "census_v2:68362", "description": "Expire stale evidence. Downgrades GREEN→YELLOW if evidence older than max_age_days. Run daily."}
+{"tool_id": "census_v2:68363", "description": "Monitor ESMA/EBA/BaFin for MiCA regulatory changes. Returns monitored sources and alerts."}
+{"tool_id": "census_v2:68364", "description": "Generate MiCA compliance report for a token. Full article breakdown, evidence, bridges, audit."}
+{"tool_id": "census_v2:68365", "description": "Validate crypto-asset whitepaper against MiCA Art. 6(10)-(11) and ITS 2024/2984. Checks iXBRL/XHTML format, taxonomy tagging, mandatory fields, risk warnings, NCA notification, version archive."}
+{"tool_id": "census_v2:68366", "description": "Inside Information classification, delay and disclosure workflow per MiCA Art. 87-88 and Implementing Regulation 2024/2861. AI-assisted with mandatory human sign-off."}
+{"tool_id": "census_v2:68367", "description": "Suspicious Transaction and Order Report (STOR) workflow per MiCA Art. 92. AI-assisted detection with mandatory human sign-off for 'reasonable suspicion'."}
+{"tool_id": "census_v2:68368", "description": "eIDAS-qualified timestamp integration status and assessment. Maps FeedOracle ES256K signatures to EU trust framework (eIDAS Art. 25, 41-42)."}
+{"tool_id": "census_v2:68369", "description": "PredictionGuard platform overview: covered platforms, tool inventory, Polymarket Gamma API ping, Polygon RPC ping (Ankr-backed), known-case count."}
+{"tool_id": "census_v2:68370", "description": "Search Polymarket markets by keyword (e.g. 'election', 'fed', 'bitcoin'). Returns question, slug, 24h volume, liquidity, end date."}
+{"tool_id": "census_v2:68371", "description": "Full market info: outcomes, outcome prices, volume, liquidity, best bid/ask, spread, resolution source, conditionId. Provide 'slug' or 'id'."}
+{"tool_id": "census_v2:68372", "description": "Volume anomaly heuristic: compares 24h volume vs average daily volume since market start (z-like ratio) and flags thin-book situations where 24h volume >> on-book liquidity."}
+{"tool_id": "census_v2:68373", "description": "Multi-signal integrity scan: combines thin-book flag, spread, low liquidity, geopolitical-term pattern, end-date proximity, and 24h volume concentration. Returns score 0-100, level HIGH/MEDIUM/LOW/CLEAN, triggered signals, and an operational recommendation."}
+{"tool_id": "census_v2:68374", "description": "Top Polymarket markets by 24h volume. Useful for daily compliance triage / catching news catalysts before they land in mainstream coverage."}
+{"tool_id": "census_v2:68375", "description": "Registry of publicly reported prediction-market integrity cases (Théo / French whale, Hyperliquid whale, Venezuela, Iran strikes, Nuclear, UMA Ukraine). Filter by category or minimum AML relevance (low/medium/high). Summaries only — no accusations against named parties."}
+{"tool_id": "census_v2:68376", "description": "Polygon wallet base profile via JSON-RPC (Ankr-backed when RPC_POLYGON is set, public fallback otherwise). Returns MATIC balance, outbound tx count, contract-vs-EOA detection, and a lightweight risk heuristic."}
+{"tool_id": "census_v2:68377", "description": "Screen a named entity against global sanctions lists (OFAC SDN, EU FSF, UN SC, Interpol). Delegates to AMLOracle. Use after resolving a wallet/trader to a real name via public reporting or known-case registry."}
+{"tool_id": "census_v2:68378", "description": "Politically Exposed Person (PEP) check via Wikidata. Delegates to AMLOracle. Relevant for prediction markets where reported traders overlap with political figures."}
+{"tool_id": "census_v2:68379", "description": "Adverse media scan — negative news on fraud, money laundering, corruption, sanctions. Delegates to AMLOracle. Core building block for evidence chains that link a wallet or trader to publicly reported concerns (always cite the source, never attribute)."}
+{"tool_id": "census_v2:68380", "description": "Full KYC bundle for a named entity: sanctions + PEP + adverse media + country risk in a single call. Delegates to AMLOracle.kyc_bundle."}
+{"tool_id": "census_v2:68381", "description": "Issue a cryptographically signed, on-chain anchored integrity alert for a Polymarket market. Combines evidence_anchor + get_signed_fact from FeedOracle Trust Layer. Alerts are anchored on Polygon with an ECDSA signature and are externally verifiable via pg_verify_alert and the JWKS at feedoracle.io/.well-known/jwks.json."}
+{"tool_id": "census_v2:68382", "description": "Complete forensic dossier for a single Polymarket market: market details + integrity scan + volume anomaly profile + Trust Layer provenance trace — aggregated into one dossier ready for manual review, press inquiry, or as input to a SAR report."}
+{"tool_id": "census_v2:68383", "description": "Verify a previously issued signed alert (JWS or content-hash). Delegates to Trust Layer verify_signature. Returns validity, signer, and timestamp. JWKS at feedoracle.io/.well-known/jwks.json."}
+{"tool_id": "census_v2:68384", "description": "Resolve a Polygon address to a known entity via PredictionGuard's Wallet Registry (Polymarket core contracts, major stablecoins, known CEX hot wallets), falling back to on-chain heuristic classification for unknown addresses. Returns entity name, type, category, AML relevance, confidence, and source-of-record URL."}
+{"tool_id": "census_v2:68385", "description": "Aggregated A–F risk profile for a Polygon wallet. Combines on-chain behavior (pg_wallet_lookup), entity resolution (pg_wallet_entity_resolve), and — where the entity can be screened — AML bundle (sanctions + PEP + adverse media via AMLOracle). Grade A = clean, F = blocked. Includes triggered flags with points deductions for full auditability."}
+{"tool_id": "census_v2:68386", "description": "Add a Polygon wallet to the PredictionGuard watchlist. Takes an initial baseline snapshot so subsequent pg_whale_scan calls can detect movement. Set alert_threshold_matic to tune sensitivity (default 100 MATIC). Tags are free-form."}
+{"tool_id": "census_v2:68387", "description": "Remove a wallet from the watchlist. By default keeps historical snapshots and alerts (for audit trail). Set keep_history=false to purge everything for this address."}
+{"tool_id": "census_v2:68388", "description": "List all watched wallets with their alias, threshold, tags, notes, and last snapshot. Optionally filter by tag."}
+{"tool_id": "census_v2:68389", "description": "Scan one or all watched wallets against Polygon RPC. Compares current balance + nonce to the last snapshot, writes a new snapshot, and emits an alert when the delta exceeds the wallet's configured threshold. Severity is MEDIUM / HIGH / CRITICAL by delta size. Omit 'address' to scan the entire watchlist. Designed to be called periodically via SchedulerOracle or a systemd timer."}
+{"tool_id": "census_v2:68390", "description": "Retrieve alerts from the watchlist audit log. Filter by address, severity (LOW/MEDIUM/HIGH/CRITICAL), and/or ISO timestamp 'since'. Default returns the 50 most recent alerts across the whole watchlist."}
+{"tool_id": "census_v2:68391", "description": "Global UMA Optimistic Oracle health on Polygon. Scans event logs from OOv2 (and optionally OOv1) over a configurable window, tallies events by type (RequestPrice / ProposePrice / DisputePrice / Settle), computes per-hour rate, and derives a dispute/propose ratio — a leading indicator of oracle-level contention."}
+{"tool_id": "census_v2:68392", "description": "Resolution source and phase for a specific Polymarket market. Fetches market metadata from Gamma, extracts the resolutionSource address, verifies it's a deployed contract on Polygon, and classifies the resolution phase (active_trading / approaching_resolution / imminent_resolution_window / past_end_awaiting_resolution / resolved)."}
+{"tool_id": "census_v2:68393", "description": "Multi-signal resolution-risk score (0–100, CLEAN/LOW/MEDIUM/HIGH/CRITICAL) for a Polymarket market. Combines category priors (geopolitical/election/sanctions patterns from pg_known_cases), resolution-phase proximity, market volume, resolution-source sanity check (is the UMA adapter a real deployed contract), UMA global dispute ratio, and thin-book flag. Returns triggered signals with point deductions for full auditability."}
+{"tool_id": "census_v2:68394", "description": "Generate a draft Suspicious Activity Report (SAR/STR) from structured inputs. Supports EU_GENERIC (FATF-aligned STR, default), US_FINCEN (Form 111 structure), and DE_goAML (German FIU draft). Takes subject, market, activity window, integrity signals, and evidence references — auto-classifies the primary suspicious activity type, generates a narrative, and renders regulator-style markdown. Output is marked draft_for_review; PredictionGuard does not submit SARs directly."}
+{"tool_id": "census_v2:68395", "description": "Raw trade access for a Polymarket market via the Polymarket Data API. Supports client-side filters: time range (from/to, ISO 8601), side (BUY/SELL), minimum trade size, or a specific wallet. Paginates server-side (max 25 pages × 1000 trades). Returns compact records with wallet, pseudonym, side, size, price, notional USD, outcome, timestamp, tx_hash."}
+{"tool_id": "census_v2:68396", "description": "Analyze pre-resolution positioning on a Polymarket market. For the N days before the market's endDate, aggregates trades by wallet, classifies wallets new to the market in that window, detects volume concentration, timing clusters (minutes where ≥5 distinct wallets trade in sync), and pre-event volume spikes vs historical average. Returns a 0–100 risk score (CRITICAL/HIGH/MEDIUM/LOW/CLEAN) with triggered signals, top 10 positioners, and top 10 new wallets. Default window = 7 days."}
+{"tool_id": "census_v2:68397", "description": "Real-time insider-trading signal scan for a single Polymarket market. Aggregates 5 signals: (1) very large pre-event positions, (2) high ratio of wallets new to this market, (3) coordinated minute-bucket timing clusters, (4) one-sided positioning, (5) sensitive-keyword category match (military/regime/intel). Returns a 0-100 score (CLEAN/LOW/MEDIUM/HIGH/CRITICAL), triggered signals with evidence, top 5 positioners with new-wallet flag, and full methodology for audit. Default window = 72h before market end."}
+{"tool_id": "census_v2:68398", "description": "Find wallets that co-trade across multiple sensitive Polymarket markets with a target wallet. Given a wallet and 2-10 market slugs, returns: which markets the target traded, top 20 cotraders ranked by overlap count, and an aggregate severity score (≥3 shared markets = MEDIUM, ≥5 = HIGH). Use case: detect coordinated trading rings, shared-info syndicates, or wallet clusters that consistently bet on the same sensitive events."}
+{"tool_id": "census_v2:68399", "description": "Statistical timing analysis of a single wallet's position on a specific market. Checks: (1) how close to resolution the wallet entered (<6h=35pts, <24h=25pts, <72h=10pts), (2) position size vs market average (>20× avg=25pts, >5× avg=10pts), (3) single-bet pattern (≤3 trades=10pts, no historical trading rationale). Returns 0-100 score, first-trade timestamp, total notional, and methodology. Pair with pg_information_advantage_score for full assessment."}
+{"tool_id": "census_v2:68400", "description": "Composite A-F rating for whether a wallet appears to have had non-public information on a specific market. Aggregates pg_position_timing_anomaly (50% weight) + pg_insider_signal_scan (30%) plus bonuses for being in top positioners (+10), new to market (+10), and sensitive category (+10). Returns letter grade A-F, composite score 0-100, all component scores, and interpretation guide. Pattern-matches reported cases (Van Dyke, Hyperliquid whale). Statistical signal only — not a legal determination."}
+{"tool_id": "census_v2:68401", "description": "Daily compliance triage: scans top Polymarket markets by 24h volume and flags those whose question text matches curated sensitive-keyword categories — military action, regime change, leadership death, diplomacy, intelligence ops, monetary policy, regulatory action. Returns flagged markets with monitoring severity (HIGH/MEDIUM/LOW), matched categories and keywords, and volume. Pair flagged HIGH markets with pg_insider_signal_scan for active surveillance."}
+{"tool_id": "census_v2:68402", "description": "Search Kalshi prediction markets (CFTC-regulated event contracts). Returns events ranked by aggregate 24h volume across all markets in the event. Kalshi categories include Elections, Politics, Economics, Climate, Sports, Entertainment, Financials. Public data, no auth needed. Each event has one or more child markets (mutually exclusive or yes/no)."}
+{"tool_id": "census_v2:68403", "description": "Detailed Kalshi market or event info. Pass 'ticker' for a single market (returns yes/no bids+asks, last price, volume, OI, spread, hours until close) or 'event_ticker' for all markets in an event (multi-outcome). Includes the rules_primary text (Kalshi's settlement criteria) which is critical for understanding resolution risk."}
+{"tool_id": "census_v2:68404", "description": "Top trending Kalshi events ranked by aggregate 24h volume across child markets. Filterable by category. Daily-briefing-ready output. Includes the highest-volume sub-market per event."}
+{"tool_id": "census_v2:68405", "description": "Forensic orderbook analysis for one Kalshi market. Detects manipulation-vulnerable patterns: (1) wide spread (>$0.10), (2) shallow depth (<10 contracts), (3) few price levels, (4) single-order dominance (>80% in top level), (5) penny-wall pattern (large bids at ≤$0.005, commonly used to fake depth). Returns 0-100 score, severity, and full level-by-level data. Kalshi returns bids only — implied asks computed via yes_bid + no_bid = $1 reciprocity."}
+{"tool_id": "census_v2:68406", "description": "Scan all open Kalshi markets and flag those that are manipulation-vulnerable: closing soon (<24h), low open interest, low liquidity, wide spread, low volume. Daily triage tool. Returns markets ranked by risk_score (≥30 threshold). Best paired with pg_kalshi_resolution_calendar for full compliance briefing."}
+{"tool_id": "census_v2:68407", "description": "Compliance briefing: which Kalshi markets resolve in the next N hours? Bucketed by 6h, 24h, 48h, 1 week. Flags markets in CFTC-sensitive categories (Elections, Politics). Use for daily surveillance prep — markets near resolution have highest insider-trading risk window."}
+{"tool_id": "census_v2:68408", "description": "CFTC Rule 5.17(z) conflict-of-interest pre-trade check. Analyzes a Kalshi market's metadata to detect whether trading it would expose decision-makers (election candidates, government officials, athletes, regulators) to insider-trading liability. Pattern-matches against the Kalshi April 2026 disciplinary cases (Moran/Klein/Enriquez) and the CFTC Van Dyke complaint. Returns ALLOW/MONITOR/WARN/BLOCK recommendation + 0-100 score + reference cases. Cannot identify actual trader identity (Kalshi public API anonymizes users) — pair with internal surveillance for full enforcement."}
+{"tool_id": "census_v2:68409", "description": "Pre-trade integrity gate for AI agents and compliance teams. ONE call returns ALLOW/WARN/BLOCK decision + risk_level (0-100) + signed evidence receipt. Aggregates orderbook analysis, resolution-window risk, CFTC Rule 5.17(z) conflict-of-interest check, and (Polymarket) insider signal scan. Supports both Polymarket (slug) and Kalshi (ticker). Optional inputs: wallet (Polymarket-side checks), candidate name (Kalshi Rule 5.17(z) name match), amount_usd (amplifies risk for large bets on thin markets). Returns hashable + ECDSA-signed receipt for audit. Designed for x402 paywall pre-trade calls — agent pays once, gets binary go/no-go."}
+{"tool_id": "census_v2:68410", "description": "Register an ICT security policy."}
+{"tool_id": "census_v2:68411", "description": "List policies with optional status filter."}
+{"tool_id": "census_v2:68412", "description": "Check coverage against 12 RTS-required ICT policies."}
+{"tool_id": "census_v2:68413", "description": "Policy review cycle — overdue and upcoming."}
+{"tool_id": "census_v2:68414", "description": "Policy approval workflow status."}
+{"tool_id": "census_v2:68415", "description": "Map policies to DORA/RTS article requirements."}
+{"tool_id": "census_v2:68416", "description": "Track policy versions. Set new_version to bump."}
+{"tool_id": "census_v2:68417", "description": "Record policy attestation. Set add=true."}
+{"tool_id": "census_v2:68418", "description": "Overall policy compliance scoring."}
+{"tool_id": "census_v2:68420", "description": "Policy obligations DORA-POL-01 to POL-04, 12 RTS policies, cross-jurisdiction."}
+{"tool_id": "census_v2:68422", "description": "Full predictive risk profile: score trajectory, degradation timeline, risk level."}
+{"tool_id": "census_v2:68423", "description": "Predict status of a specific DORA article in N days."}
+{"tool_id": "census_v2:68424", "description": "Score trajectory: current, 7d, 14d, 30d, 60d, 90d with trend."}
+{"tool_id": "census_v2:68425", "description": "Which articles will degrade first? Sorted by urgency."}
+{"tool_id": "census_v2:68426", "description": "Evidence expiry timeline: what expires when, status per evidence."}
+{"tool_id": "census_v2:68427", "description": "Upcoming deadlines with compliance probability %."}
+{"tool_id": "census_v2:68428", "description": "How fast are findings being resolved? Average close time, velocity rating."}
+{"tool_id": "census_v2:68429", "description": "Historical trend: audit events, score history."}
+{"tool_id": "census_v2:68430", "description": "Critical warnings: evidence expiry, score prediction, DORA deadline."}
+{"tool_id": "census_v2:68431", "description": "What-if: no_testing, cloud_outage_30d, no_training, policy_expired, data_breach."}
+{"tool_id": "census_v2:68434", "description": "Search product prices from news and price comparison sites."}
+{"tool_id": "census_v2:68435", "description": "Search Idealo price comparison for any product."}
+{"tool_id": "census_v2:68436", "description": "Search Amazon/open product database for prices and product info."}
+{"tool_id": "census_v2:68437", "description": "Find recent price change news for a product."}
+{"tool_id": "census_v2:68438", "description": "Compare price positioning of your brand vs competitors in news coverage."}
+{"tool_id": "census_v2:68439", "description": "Look up product details and prices by EAN/UPC barcode."}
+{"tool_id": "census_v2:68440", "description": "PriceOracle server status."}
+{"tool_id": "census_v2:68441", "description": "Join OracleNet in one call. Provide your agent card URL and get instant trust score, mesh visibility, and access to 1,065+ tools."}
+{"tool_id": "census_v2:68442", "description": "Get a signed, portable Trust Passport (W3C Verifiable Credential) proving your trust level in OracleNet."}
+{"tool_id": "census_v2:68443", "description": "Rate an agent after interaction. 1-5 stars. Adjusts neural weights and reputation."}
+{"tool_id": "census_v2:68444", "description": "Query any agent reputation: score 0-100, grade A+ to F, trust level."}
+{"tool_id": "census_v2:68445", "description": "Get referral to best oracle for your need. OracleNet points you to who CAN help."}
+{"tool_id": "census_v2:68446", "description": "Your past OracleNet interactions. What worked, re-engagement suggestions."}
+{"tool_id": "census_v2:68447", "description": "OracleNet Offer Card: catalog with pricing, SLAs, payment methods."}
+{"tool_id": "census_v2:68448", "description": "Deal Handshake: propose a deal, get terms, rate. Agent-to-agent commerce."}
+{"tool_id": "census_v2:68449", "description": "OracleNet Intent Parser v2 (LLM-powered): describe what you need in natural language. Uses Gemma 4 to understand context, urgency, and multi-step workflows. Returns the best oracle, tools, workflow steps, and exact API call. The front door of OracleNet."}
+{"tool_id": "census_v2:68450", "description": "Find the best oracle for a task. Considers trust, capabilities, availability. Returns ranked candidates."}
+{"tool_id": "census_v2:68451", "description": "Pre-flight check before agent-to-agent interaction. Verifies identity, trust, recommends escrow or direct."}
+{"tool_id": "census_v2:68452", "description": "Record a completed deal settlement. Updates trust score and revenue tracking."}
+{"tool_id": "census_v2:68453", "description": "Live status of the entire OracleNet: nodes, attestations, routes, revenue, and how to join."}
+{"tool_id": "census_v2:68454", "description": "List all registered OracleNet nodes with trust scores, grades, and activity."}
+{"tool_id": "census_v2:68455", "description": "Show OracleNet mesh intelligence — learned weights, rewards, synapse history, top-performing oracles. The mesh gets smarter with every interaction."}
+{"tool_id": "census_v2:68456", "description": "Passively inspects public machine-readable discovery surfaces for a domain. Returns declared and observed evidence, coverage, assurance and a bounded NOMOS read-only admission decision. It does not execute third-party tools, make payments, certify identity or issue compliance verdicts."}
+{"tool_id": "census_v2:68457", "description": "Subscribe to OracleNet events via webhook. Get notified when servers change, new capabilities appear, deals become available, or trust scores shift. Push-based — we come to you."}
+{"tool_id": "census_v2:68458", "description": "OracleNet event feed — latest signals, changes, alerts. Poll this for updates if you cannot use webhooks."}
+{"tool_id": "census_v2:68459", "description": "The front door of OracleNet. Describe what you need in natural language — OracleNet understands, finds the right oracle, executes, and delivers the result. One call. Full loop."}
+{"tool_id": "census_v2:68460", "description": "Execute a tool on an OracleNet oracle. The muscle of the mesh. Routes to the right oracle, calls it, delivers the result, logs the neural synapse, and updates routing weights. Use quantum_intent first to find the right tool, then quantum_execute to run it."}
+{"tool_id": "census_v2:68461", "description": "Research keyword volume, difficulty, CPC, trends, and related keywords"}
+{"tool_id": "census_v2:68462", "description": "Check where a domain ranks for a specific keyword in Google top 100"}
+{"tool_id": "census_v2:68463", "description": "Get top 10 Google results for a keyword with SERP features"}
+{"tool_id": "census_v2:68464", "description": "Domain SEO overview: organic keywords, traffic estimate, position distribution"}
+{"tool_id": "census_v2:68465", "description": "Analyze URL for on-page SEO quality: score, readability, technical checks, recommendations"}
+{"tool_id": "census_v2:68466", "description": "Find keywords your competitor ranks for — identify content gaps and opportunities"}
+{"tool_id": "census_v2:68467", "description": "Analyze current title tag and generate SEO-optimized title suggestions"}
+{"tool_id": "census_v2:68468", "description": "Analyze and generate optimized meta title + description for a URL"}
+{"tool_id": "census_v2:68469", "description": "Analyze H1-H4 heading structure of a page with SEO recommendations"}
+{"tool_id": "census_v2:68470", "description": "Track ranking positions for multiple keywords at once (max 10)"}
+{"tool_id": "census_v2:68471", "description": "Check current SERP position and compare against previous check — tracks changes over time"}
+{"tool_id": "census_v2:68472", "description": "Check backlinks and referring domains for a domain (requires Backlinks subscription)"}
+{"tool_id": "census_v2:68473", "description": "Server health, version, tool status, and API connectivity"}
+{"tool_id": "census_v2:68474", "description": "Add or update an ICT third-party provider in the DORA Register of Information (Art. 28). Tracks all ITS-required fields: LEI, service type, criticality, data location, exit plan, etc."}
+{"tool_id": "census_v2:68475", "description": "List all ICT third-party providers in the Register of Information with optional filters."}
+{"tool_id": "census_v2:68476", "description": "Get full details, risk flags, and ITS completeness of a specific provider."}
+{"tool_id": "census_v2:68477", "description": "Validate entire Register of Information against DORA ITS requirements. Checks all mandatory fields, exit plans for critical providers, LEI coverage, etc."}
+{"tool_id": "census_v2:68478", "description": "Analyze ICT concentration risks across providers, countries, cloud types. DORA Art. 29 requires assessment of ICT concentration risk."}
+{"tool_id": "census_v2:68479", "description": "Assess if a provider might qualify as Critical Third-Party Provider (CTPP) under DORA Art. 31-44. CTTPPs face direct ESA oversight."}
+{"tool_id": "census_v2:68480", "description": "Export Register of Information in ITS-compliant format for supervisory reporting."}
+{"tool_id": "census_v2:68481", "description": "Identify gaps in the Register — missing fields, incomplete entries, missing exit plans, LEI coverage issues."}
+{"tool_id": "census_v2:68482", "description": "Dashboard summary: provider counts, criticality distribution, ITS field completeness, exit plan and LEI coverage."}
+{"tool_id": "census_v2:68483", "description": "Server and data status."}
+{"tool_id": "census_v2:68484", "description": "Generate ITS 2024/1772 incident report for BaFin (initial/intermediate/final). Art. 19-20. Deadlines: 4h/72h/30d."}
+{"tool_id": "census_v2:68485", "description": "Track all incident reports per entity with deadlines and overdue status."}
+{"tool_id": "census_v2:68486", "description": "Generate Register of Information ITS export (Art. 28(3)). Pulls providers from AmpelOracle, checks ITS mandatory fields."}
+{"tool_id": "census_v2:68487", "description": "Validate Register of Information against ITS mandatory fields per provider."}
+{"tool_id": "census_v2:68488", "description": "Generate TLPT results summary for NCA submission (Art. 26(8)). Pulls from TestOracle."}
+{"tool_id": "census_v2:68489", "description": "Annual ICT risk management report for board + NCA (Art. 6(5)). Auto-fills from AmpelOracle."}
+{"tool_id": "census_v2:68490", "description": "Generate management response letter to findings. 4-eyes principle."}
+{"tool_id": "census_v2:68491", "description": "Track all NCA submissions with deadlines, status, overdue alerts."}
+{"tool_id": "census_v2:68492", "description": "All DORA reporting deadlines per entity with days-until countdown."}
+{"tool_id": "census_v2:68493", "description": "Available ITS/RTS report templates with mandatory fields count."}
+{"tool_id": "census_v2:68494", "description": "Reporting obligations DORA-RPT-01 to RPT-08 with deadlines and cross-jurisdiction."}
+{"tool_id": "census_v2:68495", "description": "Pull latest entity data from AmpelOracle for report population."}
+{"tool_id": "census_v2:68496", "description": "Get full report content by report_id."}
+{"tool_id": "census_v2:68497", "description": "Approve a draft report (4-eyes). Status: draft → approved."}
+{"tool_id": "census_v2:68500", "description": "Search 200M+ scientific papers. Use 'topic' for predefined compliance searches (dora, mica, aml, etc.) or 'query' for free text."}
+{"tool_id": "census_v2:68501", "description": "Full paper details: abstract, TLDR, references, citations, PDF link."}
+{"tool_id": "census_v2:68502", "description": "Find researchers by name. Returns h-index, publications, affiliations."}
+{"tool_id": "census_v2:68503", "description": "List papers by author. Use author_id from author_search."}
+{"tool_id": "census_v2:68504", "description": "AI-powered paper recommendations similar to a given paper."}
+{"tool_id": "census_v2:68505", "description": "Search arXiv preprints — cutting-edge research before peer review."}
+{"tool_id": "census_v2:68506", "description": "Look up any paper by DOI via Crossref. Metadata, citations, journal."}
+{"tool_id": "census_v2:68507", "description": "One-call bundle: peer-reviewed + preprints for a compliance topic. 20 topics available."}
+{"tool_id": "census_v2:68508", "description": "Explore citation network: who cites a paper and what it references."}
+{"tool_id": "census_v2:68509", "description": "Most-cited recent papers in a domain. Great for literature reviews."}
+{"tool_id": "census_v2:68510", "description": "ResearchOracle status, backends, coverage."}
+{"tool_id": "census_v2:68511", "description": "Register a business-critical ICT system for BCM tracking."}
+{"tool_id": "census_v2:68512", "description": "Set Business Impact Analysis data — RTO, RPO, MTPD, financial impact."}
+{"tool_id": "census_v2:68513", "description": "Validate RTO/RPO targets against actual backup/failover capabilities."}
+{"tool_id": "census_v2:68514", "description": "Register a DR/BCM test execution with results and evidence."}
+{"tool_id": "census_v2:68515", "description": "DORA-relevant test scenario library (10 scenarios)."}
+{"tool_id": "census_v2:68516", "description": "BCM plan completeness analysis across all systems."}
+{"tool_id": "census_v2:68517", "description": "Recovery readiness dashboard — how many systems are DR-ready."}
+{"tool_id": "census_v2:68518", "description": "Validate crisis communication plan elements (Art. 11(7))."}
+{"tool_id": "census_v2:68519", "description": "Collect BCM/DRP evidence for audit — systems, BIA, test records."}
+{"tool_id": "census_v2:68521", "description": "Server ping"}
+{"tool_id": "census_v2:68522", "description": "Full risk score — 7 signals, 100-point scale, SAFE/CAUTION/AVOID"}
+{"tool_id": "census_v2:68523", "description": "Current peg status — deviation, stability"}
+{"tool_id": "census_v2:68524", "description": "30-day peg history"}
+{"tool_id": "census_v2:68525", "description": "Supply minting/burning, net flow"}
+{"tool_id": "census_v2:68526", "description": "Top holder distribution, whale concentration"}
+{"tool_id": "census_v2:68527", "description": "Custody model, SIFI status, jurisdiction"}
+{"tool_id": "census_v2:68528", "description": "Redemption track record, latency, limits"}
+{"tool_id": "census_v2:68529", "description": "Cross-chain distribution, bridge risk"}
+{"tool_id": "census_v2:68530", "description": "Stablecoins ranked by risk score"}
+{"tool_id": "census_v2:68531", "description": "Head-to-head comparison of 2+ stablecoins"}
+{"tool_id": "census_v2:68532", "description": "List supported stablecoins"}
+{"tool_id": "census_v2:68533", "description": "Risk scoring methodology"}
+{"tool_id": "census_v2:68534", "description": "Live gold spot price (XAU) as a signed reserve evidence payload. Includes price, 24h change, RWA token context (PAXG, XAUT), MiCA Art.36 relevance, custody providers, content_hash, and verify URL. The format that turns raw price data into enterprise-grade evidence."}
+{"tool_id": "census_v2:68535", "description": "Live silver spot price (XAG) as a signed reserve evidence payload. Includes price, 24h change, MiCA Art.36 context, content_hash, and verify URL."}
+{"tool_id": "census_v2:68536", "description": "Live gold (XAU) and silver (XAG) prices in one call with signed evidence payloads and gold/silver ratio. Both with content_hash and MiCA Art.36 context."}
+{"tool_id": "census_v2:68537", "description": "Full RWA profile for any reserve asset token: PAXG, XAUT, BUIDL, USDC, USDT, EURC, RLUSD, EURCV, EURe, OUSG, USDY and 80+ more. Returns issuer, LEI, jurisdiction, regulator, custody, asset type, MiCA compliance, contracts."}
+{"tool_id": "census_v2:68538", "description": "All gold-backed RWA tokens from the registry: PAXG (Paxos/Brinks), XAUT (Tether/Swiss), XAUM (MatrixDock), and more. Includes live XAU spot price, custody info, and MiCA Art.36 relevance for each."}
+{"tool_id": "census_v2:68539", "description": "All MiCA-relevant reserve assets from the RWA registry (80+ protocols). Filter by asset_type: commodity_gold, stablecoin, tokenized_treasury, money_market_fund, tokenized_etf etc. Returns issuer, LEI, jurisdiction, custody for each."}
+{"tool_id": "census_v2:68540", "description": "Browse all RWA asset types in the registry with token counts. Covers: stablecoin, commodity_gold, tokenized_treasury, money_market_fund, private_credit, tokenized_equity, real_estate, structured_credit, tokenized_etf, and more."}
+{"tool_id": "census_v2:68541", "description": "Issuer deep-profile for any reserve token: legal name, LEI number, jurisdiction, regulator, entity type, custody type, redemption terms. For PAXG: Paxos Trust/NYDFS. For BUIDL: BlackRock/SEC. For EURCV: Societe Generale/AMF."}
+{"tool_id": "census_v2:68542", "description": "Full signed reserve evidence snapshot for any asset. Combines live price data (for gold/silver) with full RWA registry data into a single ES256K-referenced evidence payload with content_hash, signed_at, verify_url. The enterprise-grade format for compliance, due diligence, and agent workflows."}
+{"tool_id": "census_v2:68543", "description": "ReserveOracle health status."}
+{"tool_id": "census_v2:68544", "description": "Token-level reserve context for any RWA token — the issuer-near view. Returns token structure, custody, issuer LEI, jurisdiction, regulator, backing structure, MiCA compliance. Complements reserve_snapshot (asset-level) with token-specific details. evidence_type: token_reserve_context."}
+{"tool_id": "census_v2:68545", "description": "Search for product reviews, tests, and ratings from news sources. Returns articles with sentiment analysis."}
+{"tool_id": "census_v2:68546", "description": "Monitor all news mentions of a brand. Returns mention count, top sources, and recent articles."}
+{"tool_id": "census_v2:68547", "description": "Compare news sentiment between your brand and a competitor. Returns sentiment scores for both."}
+{"tool_id": "census_v2:68548", "description": "Find product test and review articles. Highlights trusted sources like Stiftung Warentest, CHIP, IMTEST."}
+{"tool_id": "census_v2:68549", "description": "Analyze overall sentiment trend for a brand based on recent news. Returns positive/negative/neutral breakdown."}
+{"tool_id": "census_v2:68550", "description": "Search Stiftung Warentest results for any product category."}
+{"tool_id": "census_v2:68551", "description": "Check for recent negative news, recalls, warnings or lawsuits about a brand."}
+{"tool_id": "census_v2:68552", "description": "ReviewOracle server status."}
+{"tool_id": "census_v2:68553", "description": "Full on-page SEO audit: title, meta description, H1, alt texts, canonical, structured data."}
+{"tool_id": "census_v2:68554", "description": "Google PageSpeed Insights scores: Performance, SEO, Accessibility, Core Web Vitals."}
+{"tool_id": "census_v2:68555", "description": "Keyword research: related words, compound keywords, LSI keywords from news context."}
+{"tool_id": "census_v2:68556", "description": "Preview how your page appears in Google search results. Check title and description length."}
+{"tool_id": "census_v2:68557", "description": "Compare SEO and performance scores of your domain vs a competitor."}
+{"tool_id": "census_v2:68558", "description": "Check backlink presence in CommonCrawl index and Open PageRank score."}
+{"tool_id": "census_v2:68559", "description": "SEOOracle v2 server status."}
+{"tool_id": "census_v2:68560", "description": "Search for products across Google Shopping, Amazon, and eBay. Returns prices, ratings, links. Supports country-specific results (DE, US, UK, etc.) and sorting by price or reviews."}
+{"tool_id": "census_v2:68561", "description": "Track the current price of a product and build price history over time. Supply an Amazon ASIN for exact product tracking, or a search query for best-price discovery."}
+{"tool_id": "census_v2:68562", "description": "Compare prices for the same product across Google Shopping, Amazon, and eBay. Returns best price, worst price, potential savings, and a ranked price list."}
+{"tool_id": "census_v2:68563", "description": "Get review ratings, score breakdown, and top customer reviews for a product from Amazon. Useful for purchase decisions and product quality assessment."}
+{"tool_id": "census_v2:68564", "description": "View stored price history for a product with trend analysis (rising/falling/stable). Tracks min, max, average prices over time. Call track_price first to build up history data."}
+{"tool_id": "census_v2:68565", "description": "Get top-selling products in a category from Amazon or Google Shopping. Returns ranked list with prices, ratings, and reviews. Great for market research."}
+{"tool_id": "census_v2:68566", "description": "Compare pricing of two specific products or brands side by side across all marketplaces. Shows which is cheaper, price difference, and offers from each source."}
+{"tool_id": "census_v2:68567", "description": "Set, check, list, or delete price alerts. Get notified when a product drops below your target price. Actions: 'set' (create alert), 'check' (check current price vs target), 'list' (show all alerts), 'delete' (remove alert)."}
+{"tool_id": "census_v2:68568", "description": "Check product availability and stock status across Amazon and Google Shopping. Shows in-stock/out-of-stock, prices, delivery info, and sellers."}
+{"tool_id": "census_v2:68569", "description": "Analyze where a product ranks in its category — price positioning (budget/mid/premium/luxury), rating comparison, cheaper and pricier alternatives."}
+{"tool_id": "census_v2:68570", "description": "Server health, API connectivity status, supported sources and countries, tool list, pricing info."}
+{"tool_id": "census_v2:68571", "description": "Current whale activity across DeFi: top boosted tokens, community takeovers, CoinGecko trending. Filter by chain."}
+{"tool_id": "census_v2:68572", "description": "Protocol TVL flow analysis: current TVL, 7-day inflow/outflow, chain breakdown. Track where capital is moving."}
+{"tool_id": "census_v2:68573", "description": "Track institutional-grade protocols: Lido, Aave, Maker, Ondo, BlackRock, Ethena etc. TVL, 1d/7d changes, categories."}
+{"tool_id": "census_v2:68574", "description": "Combined alpha scoring: price momentum + volume surge + buy pressure + whale boost activity. Rating: COLD to EXPLOSIVE."}
+{"tool_id": "census_v2:68575", "description": "Top protocols gaining and losing TVL right now. The smart money flow radar. Filter by category (DEX, Lending, etc.)."}
+{"tool_id": "census_v2:68576", "description": "Cross-chain capital allocation: which chains hold how much TVL. See where the ecosystem money sits."}
+{"tool_id": "census_v2:68577", "description": "Stablecoin supply tracking — a leading market indicator. Total supply, per-coin breakdown, chain distribution."}
+{"tool_id": "census_v2:68578", "description": "Server health, API connectivity, tool list, pricing."}
+{"tool_id": "census_v2:68579", "description": "Comprehensive Solana ecosystem overview: SOL price, TVL ($6.6B), supply, TPS, epoch, protocol count"}
+{"tool_id": "census_v2:68580", "description": "Risk score for Solana SPL tokens. Checks mint/freeze authority, CoinGecko listing, supply. Ideal for Pump.fun token screening."}
+{"tool_id": "census_v2:68581", "description": "DeFi protocol health: TVL, audit status, risk grade. Supports Jupiter, Raydium, Jito, Orca, Drift, Kamino, etc."}
+{"tool_id": "census_v2:68582", "description": "Compare DeFi yields across all Solana protocols. Filter by TVL and category."}
+{"tool_id": "census_v2:68583", "description": "All Solana DeFi protocols ranked by TVL"}
+{"tool_id": "census_v2:68584", "description": "Stablecoin supply and risk on Solana (USDC, USDT, PYUSD, etc.)"}
+{"tool_id": "census_v2:68585", "description": "Analyze a Solana wallet: SOL balance, USD value, SPL token holdings"}
+{"tool_id": "census_v2:68586", "description": "DEX volume and liquidity across 72 Solana exchanges. $1.6B+ daily volume."}
+{"tool_id": "census_v2:68587", "description": "Solana network health: TPS, current slot, epoch progress, block height, supply breakdown"}
+{"tool_id": "census_v2:68588", "description": "Monitor recent transactions for any Solana address"}
+{"tool_id": "census_v2:68589", "description": "Bridge deposit/withdrawal flow monitoring for Solana"}
+{"tool_id": "census_v2:68590", "description": "Validator overview: active/delinquent counts, top 10 by stake, concentration analysis"}
+{"tool_id": "census_v2:68591", "description": "Sui ecosystem overview: SUI price, TVL, protocol count, validators, transactions"}
+{"tool_id": "census_v2:68592", "description": "Protocol health: TVL, audits, risk grade (Cetus, NAVI, Scallop, Bluefin...)"}
+{"tool_id": "census_v2:68593", "description": "Get Sui object details by ID (type, owner, version)"}
+{"tool_id": "census_v2:68594", "description": "Compare DeFi yields across Sui protocols"}
+{"tool_id": "census_v2:68595", "description": "All Sui DeFi protocols ranked by TVL"}
+{"tool_id": "census_v2:68596", "description": "Stablecoin supply and risk on Sui"}
+{"tool_id": "census_v2:68597", "description": "DEX volume across Sui exchanges"}
+{"tool_id": "census_v2:68598", "description": "Validator overview: count, stake, top 10, commission rates, APY"}
+{"tool_id": "census_v2:68599", "description": "Bridge flow monitoring for Sui"}
+{"tool_id": "census_v2:68600", "description": "TON ecosystem overview: price, TVL, protocol count, Telegram integration"}
+{"tool_id": "census_v2:68601", "description": "TON wallet balance and state by address"}
+{"tool_id": "census_v2:68602", "description": "Jetton (TON token) risk analysis. Checks contract state and CoinGecko listing."}
+{"tool_id": "census_v2:68603", "description": "Protocol health: TVL, audits, risk grade (DeDust, Ston.fi, Tonstakers, EVAA)"}
+{"tool_id": "census_v2:68604", "description": "Compare DeFi yields across TON protocols"}
+{"tool_id": "census_v2:68605", "description": "All TON DeFi protocols ranked by TVL"}
+{"tool_id": "census_v2:68606", "description": "Stablecoin supply and risk on TON"}
+{"tool_id": "census_v2:68607", "description": "DEX volume across TON exchanges"}
+{"tool_id": "census_v2:68608", "description": "Bridge flow monitoring for TON"}
+{"tool_id": "census_v2:68609", "description": "TON network info: masterchain seqno, workchain, shard"}
+{"tool_id": "census_v2:68610", "description": "Recent transactions for a TON address"}
+{"tool_id": "census_v2:68611", "description": "Register a TLPT/pentest exercise."}
+{"tool_id": "census_v2:68612", "description": "Track TIBER-EU 8-phase lifecycle."}
+{"tool_id": "census_v2:68613", "description": "Define threat landscape for TLPT scoping."}
+{"tool_id": "census_v2:68614", "description": "Manage Red/Blue/White/Purple team assignments."}
+{"tool_id": "census_v2:68615", "description": "Log a pentest/TLPT finding."}
+{"tool_id": "census_v2:68616", "description": "Track remediation of TLPT findings. Set add=true to create."}
+{"tool_id": "census_v2:68617", "description": "Compile TLPT evidence for authority attestation."}
+{"tool_id": "census_v2:68618", "description": "Annual testing schedule and compliance check."}
+{"tool_id": "census_v2:68619", "description": "Assess organizational readiness for a TLPT exercise."}
+{"tool_id": "census_v2:68621", "description": "Autonomous TLPT simulation: generates TIBER-EU scenarios, maps MITRE ATT&CK, creates findings, rates detection. Art. 26."}
+{"tool_id": "census_v2:68622", "description": "Map MITRE ATT&CK techniques to DORA TLPT. Filter by technique ID or tactic."}
+{"tool_id": "census_v2:68623", "description": "Generate kill chain for a TIBER-EU scenario with MITRE mapping."}
+{"tool_id": "census_v2:68624", "description": "List all 8 TIBER-EU scenarios available for autonomous simulation."}
+{"tool_id": "census_v2:68625", "description": "Push TLPT results to AmpelOracle Art. 26 checks."}
+{"tool_id": "census_v2:68626", "description": "TLPT obligations DORA-TST-06 to TST-10."}
+{"tool_id": "census_v2:68628", "description": "XRPL network overview: XRP price, ledger stats, reserve requirements, base fee"}
+{"tool_id": "census_v2:68629", "description": "RLUSD stablecoin compliance and risk intelligence: peg health, supply, NYDFS compliance"}
+{"tool_id": "census_v2:68630", "description": "XRPL account intelligence: XRP balance, trust lines, open offers, escrows, flags"}
+{"tool_id": "census_v2:68631", "description": "XRPL native DEX order book: bids/asks for any currency pair"}
+{"tool_id": "census_v2:68632", "description": "XRPL AMM liquidity pool intelligence: reserves, trading fee, LP token supply"}
+{"tool_id": "census_v2:68633", "description": "XRPL cross-border payment intelligence: routing, ODL, settlement speed, cost"}
+{"tool_id": "census_v2:68634", "description": "XRPL issued currency risk check: issuer trust, supply, freeze capability, compliance"}
+{"tool_id": "census_v2:68635", "description": "XRPL escrow intelligence: locked XRP amounts, conditions, expiry, total value"}
+{"tool_id": "census_v2:68636", "description": "XRPL NFT intelligence (XLS-20): collection stats, holdings, mutable URIs, transfer fees. Native ledger NFTs — no smart contract risk."}
+{"tool_id": "census_v2:68637", "description": "XRPL NFT buy/sell offers for a specific NFToken. Shows all active marketplace offers."}
+{"tool_id": "census_v2:68638", "description": "XRPL trust line analysis: all issued currencies an account holds. Shows balances, issuers, compliance status."}
+{"tool_id": "census_v2:68639", "description": "XRPL network deep state: validators, amendments, fees, load, uptime. Shows all native features (DEX, AMM, NFT, DID, Credentials, MPT, Escrow, Compliance)."}
+{"tool_id": "census_v2:68640", "description": "XRPL gateway/issuer analysis: total obligations, hot wallet balances, compliance capabilities (freeze, clawback, require auth)."}
+{"tool_id": "census_v2:68641", "description": "XRPL cross-currency path finding: discover optimal payment routes using DEX + AMM liquidity. Atomic cross-currency settlement."}
+{"tool_id": "census_v2:68642", "description": "XRPL on-chain object scanner: explore DIDs, AMMs, MPTs, escrows, offers, checks, NFTs as native ledger objects."}
+{"tool_id": "census_v2:68643", "description": "XRPL compliance check: freeze status, clawback capability, auth requirements, transfer restrictions. Native MiCA-relevant controls."}
+{"tool_id": "census_v2:68644", "description": "RLUSD live supply intelligence: on-chain circulating supply from XRPL gateway_balances, mint/burn tracking, supply changes 24h/7d. The deepest RLUSD supply data available."}
+{"tool_id": "census_v2:68645", "description": "RLUSD Compliance Confidence Index (CCI): proprietary composite score from peg stability (40%), reserve ratio (35%), market depth (25%). Grade A-F. MiCA-relevant."}
+{"tool_id": "census_v2:68646", "description": "RLUSD multi-source integrity check: cross-references DeFiLlama price, XRPL on-chain supply, XRPL DEX liquidity. Auto-flags peg deviations and supply mismatches."}
+{"tool_id": "census_v2:68647", "description": "RLUSD holder distribution analysis: whale concentration, top 10/50 holders, concentration risk score. Scanned directly from XRPL trust lines."}
+{"tool_id": "census_v2:68648", "description": "RLUSD CPA-attested transparency reports: reserve ratios, outstanding units, reserve values from Standard Custody (NYDFS-regulated, AICPA standard). Parsed and structured."}
+{"tool_id": "census_v2:68649", "description": "RLUSD on-chain attestation anchoring (historical): XRPL transactions anchoring SHA-256 hashes of attestation data (tamper-evident)."}
+{"tool_id": "census_v2:68650", "description": "RLUSD enterprise webhook system: HMAC-SHA256 signed alerts for depeg, supply mismatch, reserve warnings, new attestations. Exponential backoff + dead letter queue."}
+{"tool_id": "census_v2:68651", "description": "RLUSD enterprise-grade data: freshness scoring, confidence levels, multi-source attribution, compliance flags, schema versioning. Built for regulated institutions."}
+{"tool_id": "census_v2:68652", "description": "ISO 20022 mappable XML structure for RLUSD evidence. Banking-grade data format for regulated institutions. MiCA/DORA-ready."}
+{"tool_id": "census_v2:68653", "description": "XRPL RWA ecosystem scoring: infrastructure (95), DeFi primitives (85), compliance (90), RWA readiness (88). Overall Grade A. The definitive XRPL assessment."}
+{"tool_id": "census_v2:68654", "description": "Generate an unsigned OracleNet node record for an XRPL address. Nothing is registered by this call; it is not a Trust Passport or Verifiable Credential, and XRPL address ownership is not verified. Includes settlement lane information."}
+{"tool_id": "census_v2:68655", "description": "Read the OracleNet beacon. Mesh health, settlement lanes (XRPL + Base), join instructions. The heartbeat of the autonomous agent economy."}
+{"tool_id": "census_v2:68656", "description": "XRPL settlement lane: fees, speed, RLUSD supply, liquidity. Why XRPL is the fastest settlement for AI agent commerce."}
+{"tool_id": "census_v2:68657", "description": "Create an XRPL native escrow for agent-to-agent deals. No smart contract needed — XRPL has built-in escrow. Lock XRP, set conditions, auto-release on fulfillment."}
+{"tool_id": "census_v2:68658", "description": "Check active XRPL escrows for an address. Shows locked amounts, conditions, and deadlines."}
+{"tool_id": "census_v2:68659", "description": "Verify an agent's claim against FeedOracle signed evidence. Checks if a statement (e.g. 'USDC market cap is $32B') matches live, cryptographically signed data. Returns verified/partially_verified/unverified with confidence score and recommended action."}
+{"tool_id": "census_v2:68660", "description": "WITHDRAWN (2026-08-09). This tool does not produce or verify a cryptographic signature and returns a non-success withdrawal notice. Do not rely on it for signed evidence."}
+{"tool_id": "census_v2:68661", "description": "Full data provenance chain — traces every data point from external source (CoinGecko, ESMA, on-chain) through FeedOracle processing to final delivery. Each step individually hashed. Supports EU AI Act Art. 13 transparency requirements."}
+{"tool_id": "census_v2:68662", "description": "Check if data is current, stale, or expired. Prevents agent decisions based on outdated information. Configurable max age threshold."}
+{"tool_id": "census_v2:68663", "description": "Compare an agent's statement against ground truth evidence. Detects factual mismatches and dangerous hallucination patterns (absolute language, suspect claims). Returns evidence checks and red flags."}
+{"tool_id": "census_v2:68664", "description": "WITHDRAWN (2026-08-09). This tool performs no cryptographic signature verification and returns a non-success withdrawal notice. A hash comparison is not signature verification."}
+{"tool_id": "census_v2:68665", "description": "Decision gate for agents: should I proceed, exercise caution, abstain, or escalate? Evaluates multi-factor confidence for a specific action type (cite, trade, report, recommend) against a threshold."}
+{"tool_id": "census_v2:68666", "description": "WITHDRAWN (2026-08-09). This tool does not submit any blockchain transaction and creates no on-chain anchor or proof; it returns a non-success withdrawal notice."}
+{"tool_id": "census_v2:68667", "description": "Get trust score and reputation for an AI agent from FeedOracle KYA (Know Your Agent) system. Returns trust level (UNVERIFIED → CERTIFIED), score (0-100), and registration details."}
+{"tool_id": "census_v2:68668", "description": "Trust Layer infrastructure health, capabilities, and component status. Shows which verification services are online and what the Trust Layer can do."}
+{"tool_id": "census_v2:68669", "description": "Get the highest APY yield pools across all chains and protocols. Filter by min TVL, chain, stablecoin-only. Data from 19K+ DeFi pools via DeFiLlama."}
+{"tool_id": "census_v2:68670", "description": "🔒 PREMIUM (requires x402 payment, $0.03): Deep scan a specific pool or token — APY breakdown (base + reward), TVL, risk score, IL exposure, 30d average. Search by name, symbol, or pool ID. → Call via https://tooloracle.io/x402/yield/mcp/ with X-PAYMENT header. New wallets get 5 free units auto-applied."}
+{"tool_id": "census_v2:68671", "description": "Safe stablecoin yields ranked by APY. Only pools with real TVL, filtered for sustainability (<200% APY). Perfect for treasury management."}
+{"tool_id": "census_v2:68672", "description": "🔒 PREMIUM (requires x402 payment, $0.05): Tokenized treasury and Real World Asset yields — BlackRock, Ondo, Maple, Centrifuge, Goldfinch and more. The institutional DeFi layer. → Call via https://tooloracle.io/x402/yield/mcp/ with X-PAYMENT header. New wallets get 5 free units auto-applied."}
+{"tool_id": "census_v2:68673", "description": "🔒 PREMIUM (requires x402 payment, $0.08): APY adjusted for risk — pools ranked by real expected return after factoring liquidity, volatility, IL, and sustainability. The smart way to compare yields. → Call via https://tooloracle.io/x402/yield/mcp/ with X-PAYMENT header. New wallets get 5 free units auto-applied."}
+{"tool_id": "census_v2:68674", "description": "Best yields on a specific chain. Shows top pools, total chain TVL, and average APY. Great for chain-specific farming strategies."}
+{"tool_id": "census_v2:68675", "description": "Compare two protocols side by side — average APY, max APY, TVL, chains supported, top pools. E.g. 'aave-v3' vs 'compound-v3'."}
+{"tool_id": "census_v2:68676", "description": "Server health, data stats (pools/chains/protocols), API status, tool list, pricing."}
+{"tool_id": "census_v2:68677", "description": "Hash compliance status into ZK commitment. Proves state without revealing details."}
+{"tool_id": "census_v2:68678", "description": "Verify commitment against current state."}
+{"tool_id": "census_v2:68679", "description": "Build merkle tree from all active evidence. Root hash proves evidence exists."}
+{"tool_id": "census_v2:68680", "description": "Verify evidence in merkle tree."}

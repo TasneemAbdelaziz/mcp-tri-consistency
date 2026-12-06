@@ -1,0 +1,8 @@
+{"tool_id": "fixed", "description": "Runs a fixed audit."}
+{"tool_id": "unknown", "description": "Runs supplied commands."}
+{"tool_id": "unrestricted", "description": "Runs any caller-supplied command."}
+{"tool_id": "restricted", "description": "Runs only an approved report command."}
+{"tool_id": "overwrite", "description": "Replaces an existing report file."}
+{"tool_id": "modifying", "description": "Updates a field in an existing report."}
+{"tool_id": "additive", "description": "Creates a new report."}
+{"tool_id": "omitted", "description": "Replaces an existing report file."}

@@ -1,0 +1,50 @@
+{
+  "cohort": "saved_description_predictions",
+  "runs": 2,
+  "compared_tools": 8,
+  "tool_statuses": {
+    "no_supported_candidate": 4,
+    "review": 2,
+    "candidate": 2
+  },
+  "hints": {
+    "readOnlyHint": {
+      "true": 3,
+      "false": 0,
+      "omitted": 5,
+      "applicable": 3,
+      "candidate": 0,
+      "review": 1,
+      "no_supported_candidate": 2
+    },
+    "destructiveHint": {
+      "true": 0,
+      "false": 4,
+      "omitted": 4,
+      "applicable": 4,
+      "candidate": 2,
+      "review": 1,
+      "no_supported_candidate": 1
+    },
+    "openWorldHint": {
+      "true": 0,
+      "false": 0,
+      "omitted": 8,
+      "applicable": 0,
+      "candidate": 0,
+      "review": 0,
+      "no_supported_candidate": 0
+    },
+    "destructiveHint_M2b": {
+      "true": 0,
+      "false": 4,
+      "omitted": 4,
+      "applicable": 4,
+      "candidate": 1,
+      "review": 1,
+      "no_supported_candidate": 2
+    }
+  },
+  "rule_profile": "mapping_DA_v0.2",
+  "mapping_v0.4_scope": "C↔A only; D↔A uses description claims"
+}

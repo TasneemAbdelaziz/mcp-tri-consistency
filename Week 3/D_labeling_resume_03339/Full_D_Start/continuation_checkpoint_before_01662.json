@@ -1,0 +1,22 @@
+{
+  "status": "incomplete_session_processing_limit",
+  "timestamp_utc": "2026-12-05T10:58:08.658109+00:00",
+  "session_start_utc": "2026-12-05T10:50:36.544553+00:00",
+  "batches_committed": 12,
+  "new_representatives": 240,
+  "unique_before": 1412,
+  "unique_after": 1652,
+  "original_ids_before": 1460,
+  "original_ids_covered": 1700,
+  "total_original_ids": 77047,
+  "remaining_original_ids": 75347,
+  "remaining_representatives": 54981,
+  "new_needs_review": 31,
+  "last_committed_batch": "D_batch_01642_01661.jsonl",
+  "next_representative_id": "census_v2:1662",
+  "existing_labels_unchanged": true,
+  "covered_original_ids_exactly_once": true,
+  "all_original_ids_covered": false,
+  "unresolved_validation_errors": [],
+  "resume": "Use labels.sqlite and input filename/row order; committed needs_review records count as complete. Session model labels descriptions directly; Python is storage and validation only."
+}

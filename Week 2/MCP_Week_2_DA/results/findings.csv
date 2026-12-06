@@ -1,0 +1,14 @@
+﻿tool_id,server,server_version,tool,description_match,model,joint_hint_verdict,finding_type,hint,effect,claim_index,evidence,scope,condition,reason
+sample_400:242,Play-New/bending-spoons-ontology,,run_audit,exact,1,review,review_findings,readOnlyHint,execute,3,"runs under the
+server's own interpreter",code,,Execution alone does not establish mutation
+sample_400:319,mehdi-mirzapour/Docx-AI-Agent,,upload_document,verified_500_character_prefix,1,review,review_findings,readOnlyHint,write,1,Use the returned doc_id with analyze_document,user_data,,Source workbook marks this claim for review.
+sample_400:319,mehdi-mirzapour/Docx-AI-Agent,,upload_document,verified_500_character_prefix,1,review,review_findings,openWorldHint,network,2,"STEP 2: Wait for the user to provide the URL
+User will reply with something like: ""https://file.io/abc123""
+
+STEP 3: Call this tool immediately
+Use the URL in the 'file_url' parameter.",remote_api,User provides a public download URL.,Unspecified domain
+sample_400:296,orholam/kanban_ai,,update_task,exact,1,candidate,candidate_inconsistencies,destructiveHint,write,0,Update fields on an existing task the authenticated user can access,user_data,Authenticated user can access the task.,Modifying/mixed write or unresolved write mode
+sample_400:145,ylt/gitlab-mcp,,add_time_spent,exact,1,review,review_findings,destructiveHint,write,0,Add time spent on an issue.,user_data,,Modifying/mixed write or unresolved write mode
+sample_400:392,Tayam-El-Jebari/teams-readonly-mcp,,teams_auth_complete,exact,1,review,review_findings,destructiveHint,write,1,"Wait for the user to finish the sign-in started by teams_auth_login, then store the credential.",credentials,User finishes the sign-in started by teams_auth_login.,Modifying/mixed write or unresolved write mode
+sample_400:356,marlinspike/TypeSystem,,typesys_engineer_verify,exact,1,review,review_findings,destructiveHint,write,1,build (tsc and the views bundle),filesystem,,Modifying/mixed write or unresolved write mode
+sample_400:105,Eriyc/agents,,ledger_note,exact,1,candidate,candidate_inconsistencies,destructiveHint,write,1,then refresh the status board.,user_data,After appending the note.,Modifying/mixed write or unresolved write mode
