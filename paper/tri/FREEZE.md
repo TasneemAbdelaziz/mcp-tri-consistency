@@ -16,6 +16,7 @@ reported separately as a sensitivity analysis. Hashes are SHA-256 of the file in
 | D–A evaluator (DM1–DM3) | – | 2026-12-02 | `155e124` | `f86ff77edbbfdbf0…` (`scripts/eval_da.py`) |
 | Tri-consistency evaluator | – | 2026-12-02 | `ee4be89` | `09bdf1d15d2fd129…` (`scripts/eval_tri.py`) |
 | RQ4 automated protocol (20-tool sample) | v1.0 | 2026-12-07 | Menna branch `185885c` | `Week 4/RQ4_Automated_Protocol_FROZEN.md` |
+| Description-extraction validation criteria (dev 40 with prompt 0.2; description mutation) | v1 | 2026-12-07 | `78edcd7` (before any model run) | `labeling/d_validation_v1/CRITERIA.md`, `scripts/d_validation.py` |
 | Description-extraction evaluation criteria | v1 | 2026-12-07 | `6850314` (before the sealed output was opened) | `labeling/d_labels_v1/D_EXTRACTION_EVAL_CRITERIA.md`, `scripts/eval_d_extraction.py` |
 
 ## What each result used
@@ -30,6 +31,7 @@ reported separately as a sensitivity analysis. Hashes are SHA-256 of the file in
 | RQ2, RQ3 | 5,000 repositories at pinned commits | v2 headline, v3 robustness | v1.0 |
 | RQ4 development (39 tools) | development set | v2 | v1.0, DM1–DM3 |
 | RQ4 independent sample (20 tools) | Round 2 sample with 7 recorded replacements | v3 | v1.0 + RQ4 protocol v1.0 |
+| Description extraction, prompt 0.2 (40 tools; 37 unseen) and mutation (200 mutants, 20 new hosts, seed 2029) | development set; scan v3 hosts | – | validation criteria v1 |
 | Description-extraction evaluation (17 tools) | development set; sealed model output of 30 Oct 2026 | – | criteria v1 (development-set evaluation) |
 | RQ4 large-scale, model-assisted | 3,617 census records with model D (corpus checkpoint, unreviewed); 99 registry repositories scanned 7 Dec 2026 at HEAD, SHA recorded | v3 frozen | v1.0, DM1–DM3, unchanged evaluators |
 

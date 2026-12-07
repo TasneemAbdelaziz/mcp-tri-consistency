@@ -36,8 +36,8 @@ Among tools whose handler the detector resolves, the rate is 11.0%. Flagged tool
 repositories. Version history shows that 87.3% of inconsistencies exist when the annotation is written.
 On the labeled development tools, the code diverges in 10 of 11 three-way disagreements.
 An independent sample with model-generated labels shows 5 of 6, with 12 of 29 pairs unresolved.
-Descriptions and annotations rarely disagree. Model description extraction reaches an F1 of 0.94 on
-17 development tools. Joining model claims for 3,617 registry descriptions with code leaves only 27 eligible
+Descriptions and annotations rarely disagree. On 40 development tools, model description extraction reaches
+an F1 of 0.93 without false claims. Description mutation testing detects 190 of 200 injected sentences. Joining model claims for 3,617 registry descriptions with code leaves only 27 eligible
 tools, none contradictory. The released detector, rules and labels support consistency checks in continuous
 integration and at registries."""
 
