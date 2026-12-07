@@ -57,6 +57,9 @@ CHECKS = [
     ("| negative mutants (false alarms) | 0 of 79 | 0 of 79 | 0 of 103 |", R + "mutation_report_holdout.md", "| negative (false alarm) | 0/103 (0%) |"),
     ("1,336 valid mutants and 211 discarded", R + "mutation_report_holdout.md", "Mutants run: 1336 valid; invalid or errors: 211"),
     ("kills all 1,027 positive mutants", R + "mutation_report_holdout.md", "1027/1027 (100%)"),
+    ("1,028 valid mutants and 129 discarded", R + "mutation_report_final.md", "Mutants run: 1028 valid; invalid or errors: 129"),
+    ("Frozen v3 kills all 791 positive mutants", R + "mutation_report_final.md", "791/791 (100%)"),
+    ("| 0 of 103 | 0 of 79 |", R + "mutation_report_final.md", "| negative (false alarm) | 0/79 (0%) |"),
     ("first run produced 112 claims and flagged 24 tools", R + "d_pilot_81.txt", "112 first-run claims"),
     ("67 of 81 tools (82.7%)", R + "d_pilot_81.txt", "agreement 67/81 (effect, polarity)"),
     ("60 of 81 (74.1%)", R + "d_pilot_81.txt", "60/81 (structured)"),
@@ -70,6 +73,37 @@ CHECKS = [
     # RQ4
     ("| all hints | 51 | 33 | 10 | 0 | 1 | 7 |", R + "rq_tri_40.md", "| all hints | 51 | 33 | 10 | 0 | 1 | 7 |"),
     ("| all effects | 51 | 18 | 4 | 29 | 0 |", R + "rq_tri_40.md", "| all effects | 51 | 18 | 4 | 29 | 0 |"),
+    # RQ4, independent 20-tool sample (model-generated labels, scripts/rq4_sample20.py)
+    ("| all hints | 29 | 11 | 5 | 0 | 1 | 12 |", R + "rq_tri_sample20.md", "| all hints | 29 | 11 | 5 | 0 | 1 | 12 |"),
+    ("| `readOnlyHint=true` | 12 | 3 | 4 | 0 | 1 | 4 |", R + "rq_tri_sample20.md", "| `readOnlyHint=true` | 12 | 3 | 4 | 0 | 1 | 4 |"),
+    ("| `destructiveHint=false` | 6 | 1 | 1 | 0 | 0 | 4 |", R + "rq_tri_sample20.md", "| `destructiveHint=false` | 6 | 1 | 1 | 0 | 0 | 4 |"),
+    ("| `openWorldHint=false` | 11 | 7 | 0 | 0 | 0 | 4 |", R + "rq_tri_sample20.md", "| `openWorldHint=false` | 11 | 7 | 0 | 0 | 0 | 4 |"),
+    ("one description divergence appears and nine pairs remain unresolved", R + "rq_tri_sample20_notrace.md", "| all hints | 29 | 13 | 5 | 1 | 1 | 9 |"),
+    ("Descriptions state 13 of them (35%) and never mention 19 (51%)", R + "rq_tri_sample20.md", "| all effects | 37 | 13 | 2 | 19 | 3 | 5 |"),
+    ("One claims a deletion that the code lacks", R + "rq_tri_sample20.md", "the code does not have): delete 1."),
+    ("flags 4 of 7 read-only contradictions and none of 3 destructive ones", R + "rq_tri_sample20.md", "| `readOnlyHint=true` | 10 | 7 | 4 | 7 | 3 | 0 | 0 |"),
+    ("none of 3 destructive ones", R + "rq_tri_sample20.md", "| `destructiveHint=false` | 5 | 3 | 1 | 1 | 3 | 1 | 0 |"),
+    # description extraction, development set (scripts/eval_d_extraction.py)
+    ("| all five | 17 | 1 | 1 | 0.94 (0.74–0.99)", R + "d_extraction_dev.md", "| **all five (micro)** | 17 | 1 | 1 | 66 | 0.94 (74–99%) | 0.94 (74–99%) | 0.94 |"),
+    ("| write, delete, execute, network | 9 | 1 | 1 | 0.90 (0.60–0.98)", R + "d_extraction_dev.md", "| **behavioral four (micro)** | 9 | 1 | 1 | 57 | 0.90 (60–98%) | 0.90 (60–98%) | 0.90 |"),
+    ("| all five | 15 | 3 | 3 | 0.83 (0.61–0.94)", R + "d_extraction_dev.md", "| **all five (micro)** | 15 | 3 | 3 | 66 | 0.83 (61–94%) | 0.83 (61–94%) | 0.83 |"),
+    ("| write, delete, execute, network | 7 | 3 | 3 | 0.70 (0.40–0.89)", R + "d_extraction_dev.md", "| **behavioral four (micro)** | 7 | 3 | 3 | 57 | 0.70 (40–89%) | 0.70 (40–89%) | 0.70 |"),
+    ("Four-class stance agreement is 0.94 (κ 0.84)", R + "d_extraction_dev.md", "Accuracy 0.94; Cohen's kappa 0.84 over 85 units."),
+    ("All 22 evidence spans are exact substrings", R + "d_extraction_dev.md", "exact-substring evidence: 22 of 22."),
+    ("Seventeen development tools have model output", R + "d_extraction_dev.md", "Tools with model output: 17 of 40."),
+    # RQ4 large-scale, model-assisted (scripts/rq4_corpus.py)
+    ("| eligible tools | 27 |", R + "rq_tri_corpus.md", "| **eligible tools** | **27** |"),
+    ("| excluded: no GitHub repository in the registry entry | 1,279 |", R + "rq_tri_corpus.md", "| excluded: no GitHub repository in the registry entry | 1279 |"),
+    ("| excluded: no annotation in the repository code | 1,224 |", R + "rq_tri_corpus.md", "(no_hints) | 1224 |"),
+    ("| excluded: tool name not registered in the code | 414 |", R + "rq_tri_corpus.md", "| excluded: tool name not registered in the code | 414 |"),
+    ("| excluded: repository deleted or private | 382 |", R + "rq_tri_corpus.md", "(unreachable) | 382 |"),
+    ("(other version) | 249 |", R + "rq_tri_corpus.md", "(other version) | 249 |"),
+    ("| excluded: no readable annotation on the registration | 34 |", R + "rq_tri_corpus.md", "| excluded: no readable annotations in the code | 34 |"),
+    ("several repositories of one server | 8 |", R + "rq_tri_corpus.md", "(identity ambiguous) | 8 |"),
+    ("Twenty-one pairs are consistent, and five remain unresolved", R + "rq_tri_corpus.md", "| all hints | 26 | 21 | 0 | 0 | 0 | 5 |"),
+    ("The detector resolves the handler of 24 eligible tools", R + "rq_tri_corpus.md", "Eligible tools with a resolved handler: 24."),
+    ("network access in 24 handlers, and no description mentions it", R + "rq_tri_corpus.md", "| network | 24 | 0 | 0 | 24 | 0 |"),
+    ("They come from four repositories", R + "rq_tri_corpus.md", "Repositories: 4; servers: 4."),
 ]
 bad = 0
 for in_paper, src, in_src in CHECKS:

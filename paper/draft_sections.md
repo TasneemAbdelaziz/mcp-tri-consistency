@@ -89,7 +89,7 @@ The detector is covered by 60 unit tests (34 for Python, 26 for TypeScript).
 3. Network target: deployer configuration, relative paths and open-domain services.
 4. Remote-service SDKs.
 
-Detector v2 is applied to the **same pinned commits** as v1. Both versions are therefore compared on identical code. Mutation testing (Section 6) later revealed one Python resolution gap. Its fix constitutes v3, which we use as a robustness check.
+Detector v2 is applied to the **same pinned commits** as v1. Both versions are therefore compared on identical code. Mutation testing (Section 6) later revealed three resolution gaps. Their fix constitutes v3, which we use as a robustness check.
 
 ---
 
@@ -113,7 +113,7 @@ Inter-annotator agreement before adjudication, measured by Cohen's kappa (κ):
 | D | affirmed effects | 0.84 |
 | C | per column | 0.30 (network) – 0.77 (execute) |
 
-The disagreements led to the clarified rules C8–C11 and to the mapping. An LLM proposed adjudicated labels under these rules. These labels have not been reviewed by the annotators. The 40 tools constitute a development set. Because the v2 corrections were derived from them, results on this set are reported as development results only.
+The disagreements led to the clarified rules C8–C11 and to the mapping. An LLM proposed adjudicated labels under these rules. Both annotators then discussed each proposed decision and reached consensus. The 40 tools constitute a development set. Because the v2 corrections were derived from them, results on this set are reported as development results only.
 
 **Evaluation set (Round 2, 20 tools).** The set was drawn after the rules were frozen:
 - five tools per stratum;
@@ -238,7 +238,7 @@ Across the rule variants, the v2 rate ranges from 9.0% to 12.6%. The v2 correcti
 
 Hints written in snake case (`read_only_hint`) were invisible to v1. A rescan of the 870 sample repositories without camelCase names found 189 such tools in 16 repositories. They are included in the v2 figures.
 
-We corrected the rates for precision and recall, pooling the evaluation set with the provisional development labels. The corrected rates are `readOnlyHint` 9.7% (6.7–15.5%), `destructiveHint` 15.3% (5.5–42.4%) and `openWorldHint` 2.5% (0.4–21.2%). The evaluation set alone supports only `readOnlyHint`: 11.7% (5.0–30.5%). The wide intervals reflect the small labeled sets.
+We corrected the rates for precision and recall, pooling the evaluation set with the adjudicated development labels. The corrected rates are `readOnlyHint` 9.7% (6.7–15.5%), `destructiveHint` 15.3% (5.5–42.4%) and `openWorldHint` 2.5% (0.4–21.2%). The evaluation set alone supports only `readOnlyHint`: 11.7% (5.0–30.5%). The wide intervals reflect the small labeled sets.
 
 **RQ3.** Version history at the pinned commits, for the inconsistencies of v1 (538 repositories, 3,675 tools) and v2:
 
@@ -287,7 +287,7 @@ Third, descriptions disclose only part of what the code does:
 
 Descriptions state 35% of the code's effects and never mention 57%. Network access is the least disclosed (17 of 22). Two descriptions claim an execution that the code does not perform.
 
-Developers thus appear to write descriptions and annotations from the same intention, while the code diverges from both. The development set is stratified toward rare effects, so these are not prevalence rates. The adjudications are LLM-proposed and unreviewed, so the figures are provisional. Agreement between the annotators on the D↔A decisions ranged from κ 0.30 to 0.64.
+Developers thus appear to write descriptions and annotations from the same intention, while the code diverges from both. The development set is stratified toward rare effects, so these are not prevalence rates. The final labels reflect a consensus of both annotators after discussion of LLM-proposed decisions. Agreement between the annotators on the D↔A decisions ranged from κ 0.30 to 0.64.
 
 ---
 
@@ -302,7 +302,7 @@ Developers thus appear to write descriptions and annotations from the same inten
 - The detector was revised on the development set only.
 - Detectors v1 and v2 were run on identical commits.
 - The evaluation set is independent and was labeled under frozen rules. One annotator labeled it, and two of its 20 repositories had been deleted.
-- Development-set adjudication was proposed by an LLM and not reviewed. Development results are therefore provisional. The independent evaluation set does not rely on it.
+- Development-set adjudication was proposed by an LLM. Both annotators discussed each decision and reached consensus. The independent evaluation set does not rely on it.
 
 **Limitations of the detector.**
 - Static analysis cannot observe run-time values.

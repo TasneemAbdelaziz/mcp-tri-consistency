@@ -25,7 +25,7 @@ except for repositories deleted since (reported as "gone").
 | Frozen labeling rules v1.0 | `labeling/adjudication_v1/rules_v1.0_FROZEN.md` (+ `rules_v0.4*.md`, `mapping_v0.4.md`, `labeling/guide.md`) |
 | Code labels, development set (40) | `labeling/c_labels_v1/c_eval_40_{tasneem,menna}_done.xlsx` |
 | Description labels, development set (40) | `labeling/d_labels_v1/d_eval_40_{tasneem,menna}_done.xlsx` |
-| Adjudication, development set (LLM-proposed, unreviewed) | `labeling/adjudication_v1/adjudication_40_proposed.xlsx` |
+| Adjudication, development set (LLM-proposed; consensus of both annotators after discussion, 2026-12-07) | `labeling/adjudication_v1/adjudication_40_proposed.xlsx` |
 | Evaluation set (Round 2, 20 tools, one annotator) | `labeling/round2_v1/c_round2_20_tasneem_done.xlsx` |
 | D(t) extraction pilot (81 tools, model output) | `labeling/da_claims_v02/` |
 
@@ -43,7 +43,11 @@ except for repositories deleted since (reported as "gone").
 | RQ1, execution oracle (sample) | `python oracle/select_tools.py`; `python oracle/batch.py`; `python oracle/batch_report.py` | `oracle/batch/report.md` |
 | RQ1, reference benchmark | `python oracle/reference.py scan`, `run`, `report` | `oracle/reference/report.md` |
 | RQ1, mutation testing | `python scripts/mutation_test.py --per 15`; then `python scripts/mutation_gap_check.py` | `data/results/mutation_report.md`, `data/results/mutation/mutants.jsonl`, manual review `data/results/mutation_gap_review.md`; v2 run in `data/results/mutation_report_v2.md` |
-| Detector v3 robustness check (Python repos, same commits) | `python scripts/rescan_pinned.py --out data/results/scan_v3_py <repos in data/results/scan_v3_py_repos.txt>`; `python scripts/merge_v3.py`; `python scripts/rq2_prevalence.py --scan data/results/scan_v3 --out data/results/rq2_v3.md` | `data/results/rq2_v2_v3.md`, `data/results/rq2_v3.md` |
+| RQ1, mutation testing on a second (holdout) set of hosts | `python scripts/fetch_mutation_repos.py --need 15`; `python scripts/mutation_test.py --work data/tmp/mutation_work --tag holdout --per 15` | `data/results/mutation_report_holdout.md`, `data/results/mutation_holdout/`, `data/results/mutation_holdout_repos.csv` |
+| Detector v3 rescan (same pinned commits) | `python scripts/rescan_pinned.py --out data/results/scan_v3_rescan <repos in data/results/scan_v3_repos.txt>`; `python scripts/merge_v3.py`; `python scripts/compare_v2_v3.py`; `python scripts/rq2_prevalence.py --scan data/results/scan_v3 --out data/results/rq2_v3.md` | `data/results/rq2_v2_v3.md`, `data/results/rq2_v3.md`, `data/results/scan_v3_rescan_manifest.csv` |
+| RQ2, repository-clustered intervals, handler-only ablation, witness depth | `python scripts/rq2_cluster_ablation.py --scan data/results/scan_v2` | `data/results/rq2_cluster_ablation.md` |
+| Round 2 change audit | (manual, from git history and the run logs) | `labeling/round2_v1/change_audit.md` |
+| Replacement candidates for the tri-consistency sample | `python scripts/round2_replacements.py --need delete=2 execute=1 network=1` | `data/results/round2_replacements.md` |
 | Idempotence feasibility | `python oracle/idempotence.py run` | `oracle/idempotence/report.md` |
 | Time-limit sensitivity | `python oracle/timeout_check.py run` | `oracle/timeout_check/report.md` |
 | RQ2, prevalence and variants | `python scripts/rq2_prevalence.py --scan data/results/scan_v2 --out data/results/rq2_v2.md` | `data/results/rq2_v2.md` |
@@ -53,7 +57,14 @@ except for repositories deleted since (reported as "gone").
 | RQ3, reformatting check | `python scripts/rq3_reformat_check.py` | `data/results/rq3_reformat_summary.md` |
 | RQ4, D↔A | `python scripts/eval_da.py` | `data/results/rq_da_40.md` |
 | RQ4, tri-consistency | `python scripts/eval_tri.py` | `data/results/rq_tri_40.md` |
+| RQ4, independent 20-tool sample: A at pinned commits | `python scripts/rq4_sample20_A.py` | `data/results/rq4_sample20_A.md`, `.csv` |
+| RQ4, independent 20-tool sample (model-generated labels, frozen protocol in `data/rq4_sample20/inputs/`) | `python scripts/rq4_sample20.py`; sensitivity `--no-trace-rule --out data/results/rq_tri_sample20_notrace.md` | `data/results/rq_tri_sample20.md`, `data/results/rq_tri_sample20_notrace.md` |
+| Description extraction vs development reference (criteria frozen before scoring) | `python scripts/eval_d_extraction.py` | `data/results/d_extraction_dev.md` |
+| RQ4 large-scale: scan the registry-linked repositories | `SCAN_RESULTS=data/results/scan_registry SCAN_MANIFEST=data/results/scan_registry_manifest.csv SCAN_WORK=data/tmp/scan_registry python scripts/scan_repos.py --dataset data/corpus_d/registry_repos.csv --workers 6` (3 download errors retried once with `--workers 1`) | `data/results/scan_registry/`, `data/results/scan_registry_manifest.csv` |
+| RQ4 large-scale, model-assisted tri-consistency (D from `data/corpus_d/D_current.jsonl`) | `python scripts/rq4_corpus.py` | `data/results/rq_tri_corpus.md` |
+| RQ1, mutation testing, final holdout (after the v3 freeze) | `python scripts/fetch_mutation_repos.py --seed 2028 --scan data/results/scan_v3 --dest data/tmp/mutation_work_final --list data/results/mutation_final_repos.csv --exclude-list data/results/mutation_holdout_repos.csv`; `python scripts/mutation_test.py --work data/tmp/mutation_work_final --tag final --per 15` | `data/results/mutation_report_final.md` |
 | D(t) pilot | `python labeling/da_claims_v02/build_pilot81.py` | `labeling/da_claims_v02/pilot_81_*` |
+| D(t) pilot, second model run and agreement (model-generated, unreviewed) | `python labeling/da_claims_v02/second_run/verify_pilot.py` | `data/results/d_pilot_81.txt`, `labeling/da_claims_v02/second_run/` |
 
 ## Paper
 
@@ -62,6 +73,9 @@ except for repositories deleted since (reported as "gone").
 | IEEE Access-style PDF | `python paper/build_ieee.py` → `paper/paper_ieee.pdf` |
 | LaTeX for the IEEE Access template | `python paper/build_latex.py` → `paper/latex/main.tex` (see `paper/latex/README.md`) |
 | Style checks | `python paper/check_sentences.py` (no sentence over 20 words), `python paper/check_latex.py` |
+| Tri-consistency version (template V3): figures | `python paper/tri/figures/make_figures.py` → `paper/tri/figures/fig1.*`, `fig2.*` (needs Chrome or Edge) |
+| Tri-consistency version: PDF and LaTeX | `python paper/build_tri.py` → `paper/tri/paper_tri.pdf`, `paper/tri/latex/main.tex` (+ `latex/figures/`) |
+| Tri-consistency version: checks | `python paper/check_tri.py` (editing rules), `python paper/check_tri_numbers.py` (numbers against result files), `python paper/check_latex.py paper/tri/latex/main.tex` |
 
 ## Large outputs (not in git)
 
@@ -72,6 +86,6 @@ Verify a download with `sha256sum -c SHA256SUMS.txt`.
 
 ## Known limitations of the artifacts
 
-- The development-set adjudications were proposed by an LLM and have not been reviewed.
+- The development-set adjudications were proposed by an LLM; both annotators discussed them and reached consensus (2026-12-07).
 - The evaluation set was labeled by one annotator; two of its 20 repositories were deleted upstream.
 - The execution oracle needs Docker and runs only servers that start without credentials.

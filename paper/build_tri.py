@@ -1,10 +1,12 @@
 """Build the tri-consistency version of the paper (structure of MCP_Tri_Consistency_Revised_V3).
 
 Source: paper/tri/paper.md (all sections and the reference list); title, abstract and keywords below.
-Reuses build_ieee.py (HTML + PDF) and build_latex.py (IEEE Access LaTeX) with other sources and outputs.
+Reuses build_ieee.py (HTML + PDF) and build_latex.py (LaTeX) with other sources and outputs, in the
+IEEEtran journal-draft layout of template V3 (STYLE = "ieeetran"; main.tex compiles with IEEEtran.cls on Overleaf).
 Outputs: paper/tri/paper_tri.html, paper/tri/paper_tri.pdf, paper/tri/latex/main.tex
 Usage: python paper/build_tri.py
 """
+import shutil
 from pathlib import Path
 
 import build_ieee
@@ -24,14 +26,19 @@ tri-consistency among tool descriptions, annotations and source code. The propos
 structured claim extraction from descriptions with a bounded interprocedural static analysis of code.
 The static analysis covers Python and TypeScript/JavaScript servers. Frozen rules compare the inferred
 effects with explicit annotation claims. The evaluation combines independent human labels, sandboxed
-execution, the maintainers' reference servers and mutation testing. On an independent evaluation set,
-read-only violations are detected with precision 1.00 and recall 0.60. Mutation testing on two
-repository sets found every injected effect within the call depth, without false alarms. A random sample
-of 5,000 repositories yields 32,350 annotated tools. At least 9.8% of these tools contradict their code.
-Among tools whose handler the detector resolves, the rate is 11.0%. Inconsistencies affect 23.3% of
+execution, the maintainers' reference servers and mutation testing. On the independent
+evaluation set, read-only precision is 1.00 (3 of 3) and recall 0.60 (3 of 5).
+Across all hints, precision is 0.50 and recall 0.43, from seven inconsistent cases. Mutation testing on three
+repository sets found every injected effect within the call depth, without false alarms. The last
+set was drawn after the detector freeze. A random sample
+of 5,000 repositories yields 32,350 annotated tools. The detector flags at least 9.8% of these tools.
+Among tools whose handler the detector resolves, the rate is 11.0%. Flagged tools occur in 23.3% of
 repositories. Version history shows that 87.3% of inconsistencies exist when the annotation is written.
-On labeled tools, the code diverges in 10 of 11 three-way disagreements. Descriptions and annotations
-agree with each other. The released detector, rules and labels support consistency checks in continuous
+On the labeled development tools, the code diverges in 10 of 11 three-way disagreements.
+An independent sample with model-generated labels shows 5 of 6, with 12 of 29 pairs unresolved.
+Descriptions and annotations rarely disagree. Model description extraction reaches an F1 of 0.94 on
+17 development tools. Joining model claims for 3,617 registry descriptions with code leaves only 27 eligible
+tools, none contradictory. The released detector, rules and labels support consistency checks in continuous
 integration and at registries."""
 
 INDEX_TERMS = ("Empirical software engineering, large language model agents, Model Context Protocol, "
@@ -46,6 +53,7 @@ ORDER = ["Introduction", "Related work", "Problem formulation", "Dataset constru
 def main():
     for mod in (build_ieee, build_latex):
         mod.TITLE, mod.ABSTRACT, mod.INDEX_TERMS = TITLE, ABSTRACT, INDEX_TERMS
+    build_ieee.STYLE = build_latex.STYLE = "ieeetran"  # the look of template V3 (IEEEtran journal draft)
     build_ieee.SOURCES = [TRI / "paper.md"]
     build_ieee.ORDER = ORDER
     build_ieee.OUT_HTML = TRI / "paper_tri.html"
@@ -55,6 +63,10 @@ def main():
     build_latex.UNICODE.update({"⟨": r"$\langle$", "⟩": r"$\rangle$", "ă": r"\u{a}", "ä": r"\"{a}"})
     build_ieee.main()
     build_latex.main()
+    figs = TRI / "latex" / "figures"  # figure PDFs next to main.tex, for Overleaf
+    figs.mkdir(parents=True, exist_ok=True)
+    for f in (TRI / "figures").glob("fig*.pdf"):
+        shutil.copy2(f, figs / f.name)
 
 
 if __name__ == "__main__":

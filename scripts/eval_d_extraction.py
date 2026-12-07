@@ -1,10 +1,10 @@
 """Description extraction (model) against the development-set reference labels.
 
 Frozen criteria: labeling/d_labels_v1/D_EXTRACTION_EVAL_CRITERIA.md (committed before the sealed output was scored).
-Model: labeling/d_labels_v1/sealed/d_eval_100_claude_SEALED.xlsx (33 of the 40 development tools).
+Model: labeling/d_labels_v1/sealed/d_eval_100_claude_SEALED.xlsx (first 50 of the 100 tools; 17 development tools).
 Reference: eval_da.adjudicated (blind labels of both annotators; disagreements settled by consensus).
 
-Usage: python scripts/eval_d_extraction.py [--out data/results/d_extraction_dev33.md]
+Usage: python scripts/eval_d_extraction.py [--out data/results/d_extraction_dev.md]
 """
 import argparse
 import math
@@ -94,7 +94,7 @@ def kappa(pairs):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(ROOT / "data/results/d_extraction_dev33.md"))
+    ap.add_argument("--out", default=str(ROOT / "data/results/d_extraction_dev.md"))
     a = ap.parse_args()
     t_rows = DA.sheet_rows(L / "d_eval_40_tasneem_done.xlsx")
     m_rows = DA.sheet_rows(L / "d_eval_40_menna_done.xlsx")
@@ -104,7 +104,9 @@ def main():
     desc = {norm(r["tool_id"]): norm(r.get("description")) for r in t_rows if norm(r.get("tool_id"))}
     dev = (L / "d_eval_40_ids.txt").read_text(encoding="utf-8").split()
     tools = [t for t in dev if t in model]
-    missing = [t for t in dev if t not in model]
+    e100 = set((L / "d_eval_100_ids.txt").read_text(encoding="utf-8").split())
+    never = sorted((t for t in dev if t not in e100), key=lambda t: int(t.split(":")[1]))
+    unlabeled = sorted((t for t in dev if t in e100 and t not in model), key=lambda t: int(t.split(":")[1]))
 
     basic, detail, deny = defaultdict(Counter), defaultdict(Counter), Counter()
     basic_agreed, detail_agreed = defaultdict(Counter), defaultdict(Counter)
@@ -144,12 +146,14 @@ def main():
 
     acc, kap = kappa(pairs)
     head = ["| effect | TP | FP | FN | TN | precision (95% CI) | recall (95% CI) | F1 |", "|---|---|---|---|---|---|---|---|"]
-    lines = ["# Description extraction against the development-set reference (33 tools)", "",
+    lines = ["# Description extraction against the development-set reference", "",
              "Development-set evaluation under frozen criteria (`labeling/d_labels_v1/D_EXTRACTION_EVAL_CRITERIA.md`).",
              "Model output: Claude in chat, 30 October 2026, README rules, descriptions only (sealed until this run).",
              "Reference: blind labels of both annotators; disagreements settled by consensus after discussion of",
              "LLM-proposed decisions.", "",
-             f"Tools: {len(tools)} of 40. Missing (never labeled by the model): {', '.join(missing)}.",
+             f"Tools with model output: {len(tools)} of 40. Without output: {len(never)} never in the 100-tool set "
+             f"({', '.join(never)}); {len(unlabeled)} in the set but after the first 50 the model labeled "
+             f"({', '.join(unlabeled)}).",
              f"Units (tool, effect): {len(pairs)}.", "",
              "## Basic extraction (positive = affirmed)", ""] + head
     lines += [row(e, basic[e]) for e in EFFECTS]

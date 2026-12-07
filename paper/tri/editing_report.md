@@ -1,7 +1,7 @@
 # Editing report: tri-consistency version (template V3)
 
 Source `paper/tri/paper.md`; abstract and keywords in `paper/build_tri.py`.
-Outputs: `paper/tri/paper_tri.pdf` (preview), `paper/tri/latex/main.tex` (IEEE Access, for Overleaf).
+Outputs: `paper/tri/paper_tri.pdf` (preview), `paper/tri/paper_tri.docx` (Word, one column), `paper/tri/latex/main.tex` (IEEEtran journal draft, the layout of template V3, for Overleaf).
 Checks: `python paper/check_tri.py` (rules: 0 problems), `python paper/check_tri_numbers.py` (51 of 51),
 `python paper/check_latex.py paper/tri/latex/main.tex` (no structural problems).
 
@@ -80,10 +80,11 @@ the publisher or proceedings pages. Pages added for InjecAgent: 10471–10506.
    - RQ2: v2 headline, v3 robustness, coverage (9.8% all tools, 11.0% resolved handlers), clustered intervals, ablation, sensitivity;
    - RQ3: v2 results.
 2. **RQ4 is tri-consistency**, not agent impact. The template's own note asks to remove an unfinished agent experiment.
-3. **Development adjudication.** The template says both annotators reviewed the LLM labels. The project records show no review, so the text says the labels are unreviewed.
+3. **Development adjudication.** The LLM-proposed decisions (40 code rows, 19 description rows) were discussed by both annotators, who reached consensus (7 Dec 2026, as reported by Tasneem). The text now says so. The reviewers_date column of the workbook still needs their entry.
 4. **Ablation.** The template's planned table (TBD) became measured results: handler-only (1.0% vs 9.8%), witness depth, depth bound by mutation. Call depths k = 1 and k = 5 were not run.
 5. **F1** is not reported. Precision and recall with raw counts are.
-6. **Figures 1 and 2** (three comparison dimensions, framework architecture) are not drawn. The builder has no figure support. Draw them in Overleaf, or ask for SVG versions.
+6. **Figures 1 and 2** are drawn by `paper/tri/figures/make_figures.py` (SVG for the preview, PDF for LaTeX). Fig. 1 (Section I-A): the three comparison dimensions. Fig. 2 (Section V, both columns): the framework architecture. Markdown syntax: `Figure: name | caption` or `Figure*: ...` for both columns. `build_tri.py` copies the PDFs to `paper/tri/latex/figures/`; upload that folder to Overleaf with `main.tex`.
+10. **Threats.** Internal validity now states that RQ4 uses the development set and that an independent 20-tool tri-consistency sample is under labeling.
 7. **Corrected count.** v2 same-commit origins are 1,384 of 2,621 born pairs. The earlier text wrongly used 3,001. Fixed in both versions.
 8. **Scan accounting.** The 47 unaccounted repositories lost their connection during download and were not retried. Table III now sums to 5,000.
 9. Still open: corresponding author name and e-mail.

@@ -10,6 +10,10 @@ data/tmp/mutation_work/<key>/src (git-ignored).
 
 Usage: python scripts/fetch_mutation_repos.py [--need 15] [--workers 6]
 Then:  python scripts/mutation_test.py --work data/tmp/mutation_work --tag holdout --per 15
+
+Final holdout (after detector v3 was frozen; excludes the first holdout and the RQ4 sample owners too):
+  python scripts/fetch_mutation_repos.py --seed 2028 --scan data/results/scan_v3 --dest data/tmp/mutation_work_final       --list data/results/mutation_final_repos.csv --exclude-list data/results/mutation_holdout_repos.csv
+  python scripts/mutation_test.py --work data/tmp/mutation_work_final --tag final --per 15
 """
 import argparse
 import csv
@@ -52,14 +56,28 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--need", type=int, default=15)
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--seed", type=int, default=2027)
+    ap.add_argument("--scan", default=str(SCAN))
+    ap.add_argument("--dest", default=str(DEST))
+    ap.add_argument("--list", default=str(LIST))
+    ap.add_argument("--exclude-list", nargs="*", default=[], help="repository lists of earlier host sets")
     a = ap.parse_args()
+    dest, out_list = Path(a.dest), Path(a.list)
     excluded = {p.name for p in (ROOT / "oracle/work").iterdir()}
     owners = set()
-    for key in ("labeling/d_labels_v1/d_eval_40_key.csv", "labeling/round2_v1/round2_20_key.csv"):
+    for key in ("labeling/d_labels_v1/d_eval_40_key.csv", "labeling/round2_v1/round2_20_key.csv",
+                "labeling/sample_v1/calibration_30_key.csv"):
         for row in csv.DictReader(open(ROOT / key, encoding="utf-8")):
             owners.add(row["repo"].split("/")[0].lower())
-    files = sorted(SCAN.glob("*.jsonl"))
-    random.Random(2027).shuffle(files)
+    sample = {r["id"]: r["repo"] for r in csv.DictReader(open(ROOT / "labeling/sample_v1/sample_400_key.csv", encoding="utf-8"))}
+    for i in ("341", "287", "71", "372", "272", "318", "293"):  # tri-consistency sample replacements
+        owners.add(sample[i].split("/")[0].lower())
+    for lst in a.exclude_list:
+        for row in csv.DictReader(open(ROOT / lst, encoding="utf-8")):
+            excluded.add(row["repo"].replace("/", "__"))
+            owners.add(row["repo"].split("/")[0].lower())
+    files = sorted(Path(a.scan).glob("*.jsonl"))
+    random.Random(a.seed).shuffle(files)
     count, chosen = defaultdict(int), []
     for p in files:
         if p.stem in excluded:
@@ -75,7 +93,7 @@ def main():
         if len(count) == 6 and all(v >= a.need for v in count.values()):
             break
     print(f"{len(chosen)} repositories; candidates per group: {dict(count)}", flush=True)
-    with open(LIST, "w", newline="", encoding="utf-8") as f:
+    with open(out_list, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["repo", "sha", "groups"])
         for repo, sha, g in chosen:
@@ -84,19 +102,19 @@ def main():
     def fetch(item):
         repo, sha, _ = item
         key = repo.replace("/", "__")
-        src = DEST / key / "src"
+        src = dest / key / "src"
         if src.is_dir() and any(src.iterdir()):
             return repo, "cached"
-        shutil.rmtree(DEST / key, ignore_errors=True)
+        shutil.rmtree(dest / key, ignore_errors=True)
         src.mkdir(parents=True)
-        archive = DEST / key / "a.tar.gz"
+        archive = dest / key / "a.tar.gz"
         try:
             S.download(repo, sha, archive)
             S.extract(archive, src)
             archive.unlink()
             return repo, "ok"
         except Exception as e:  # noqa: BLE001
-            shutil.rmtree(DEST / key, ignore_errors=True)
+            shutil.rmtree(dest / key, ignore_errors=True)
             return repo, f"failed: {str(e)[:80]}"
 
     with ThreadPoolExecutor(a.workers) as ex:

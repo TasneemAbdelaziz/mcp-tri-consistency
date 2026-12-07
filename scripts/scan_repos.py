@@ -37,9 +37,10 @@ import httpx
 
 ROOT = Path(__file__).resolve().parents[1]
 DATASET = ROOT / "data/processed/dataset_repos.csv"
-RESULTS = ROOT / "data/results/scan"
-MANIFEST = ROOT / "data/results/scan_manifest.csv"
-WORK = ROOT / "data/tmp/scan"
+# environment overrides let another scan (e.g. the registry repositories) reuse this code unchanged
+RESULTS = ROOT / os.environ.get("SCAN_RESULTS", "data/results/scan")
+MANIFEST = ROOT / os.environ.get("SCAN_MANIFEST", "data/results/scan_manifest.csv")
+WORK = ROOT / os.environ.get("SCAN_WORK", "data/tmp/scan")
 PYTHON = str(ROOT / ".venv/Scripts/python.exe") if os.name == "nt" else str(ROOT / ".venv/bin/python")
 CODE_EXTS = {".py", ".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs"}
 SKIP_DIRS = {"node_modules", ".git", "dist", "build", "out", "coverage", ".next", "vendor", "site-packages",

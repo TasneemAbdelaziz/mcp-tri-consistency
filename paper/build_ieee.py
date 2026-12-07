@@ -31,8 +31,8 @@ against the code. This paper investigates whether the code and the annotations o
 consistent. We present a static detector for Python and TypeScript/JavaScript MCP servers. It traces
 each tool handler to file, process and network sinks. It then maps the detected effects to the hints
 under explicit, frozen rules. We evaluate the detector against human labels and against an execution
-oracle based on sandboxed runs. Mutation testing with 1,029 injected effects needs no human labels.
-It revealed one resolution gap. After its fix, every effect within the call depth is found, without false alarms. On servers written by the MCP maintainers, the detector misses no
+oracle based on sandboxed runs. Mutation testing with 2,365 injected effects on two host sets needs no human labels.
+It revealed three resolution gaps. After their fix, every effect within the call depth is found, without false alarms. On servers written by the MCP maintainers, the detector misses no
 inconsistency, but all its flags are false positives. On an independent evaluation set, readOnlyHint
 violations are detected with precision 1.00 and recall 0.60. We sample 5,000
 repositories and analyze 32,350 annotated tools at pinned commits. Of these tools, 9.8% exhibit at least
@@ -56,6 +56,11 @@ ORDER = ["Introduction", "Related work", "Dataset", "Approach", "Labeling", "Res
          "Discussion", "Conclusion"]
 OUT_HTML = HERE / "paper_ieee.html"
 OUT_PDF = HERE / "paper_ieee.pdf"
+# layout: "access" (IEEE Access manuscript) or "ieeetran" (IEEEtran journal draft, as template V3)
+STYLE = "access"
+RUNHEAD = "WORKING DRAFT &ndash; DECEMBER 2026"
+AFFIL_NOTE = ("Faculty of Computer Science and Engineering, Alamein International University, Alamein, "
+              "Matrouh Governorate, Egypt. Corresponding author: [Name] ([e-mail]).")
 
 
 def load_body():
@@ -75,6 +80,10 @@ def clean_title(t):
     return re.sub(r"\s*\((?:to fill|draft|skeleton[^)]*|checked[^)]*)\)\s*$", "", t).strip()
 
 
+def UP(s):  # section titles: capitals in the Access layout, as written (shown in small caps) in IEEEtran
+    return s.upper() if STYLE == "access" else s
+
+
 def main():
     body, refs_block = load_body()
     ncap = [0]
@@ -84,6 +93,15 @@ def main():
         text = re.sub(r"`([^`]*)`", r"<code>\1</code>", m.group(1).strip())
         return f'<p class="tcap">TABLE {ROMAN[ncap[0] - 1]}<br>{text}</p>\n\n'
     body = re.sub(r"(?m)^Table: (.*)\n", caption, body)
+    nfig = [0]
+
+    def figure(m):  # "Figure: name | caption" (one column) or "Figure*: ..." (both columns) -> image + "Fig. N."
+        nfig[0] += 1
+        wide = " wide" if m.group(1) else ""
+        name, text = (x.strip() for x in m.group(2).split("|", 1))
+        return (f'<figure class="fig{wide}"><img src="figures/{name}.svg" alt="Fig. {nfig[0]}">'
+                f'<figcaption>Fig. {nfig[0]}. {text}</figcaption></figure>\n\n')
+    body = re.sub(r"(?m)^Figure(\*?): (.*)\n", figure, body)
 
     # references: key -> text; numbered by first citation in the body (uncited ones at the end)
     entries = re.findall(r"(?ms)^- \*\*\[([^\]]+)\]\*\*\s*(.*?)(?=^- \*\*\[|\Z)", refs_block)
@@ -99,12 +117,12 @@ def main():
     # headings: '## 5. Approach: ...' -> 'V. APPROACH: ...'; '### 5.2 X' -> 'B. X'
     def h2(m):
         n = int(m.group(1))
-        return f"## {ROMAN[n - 1]}. {clean_title(m.group(2)).upper()}"
+        return f"## {ROMAN[n - 1]}. {UP(clean_title(m.group(2)))}"
     body = re.sub(r"(?m)^## (\d+)\. (.*)$", h2, body)
-    body = re.sub(r"(?m)^### \d+\.(\d+)\.? (.*)$", lambda m: f"### {chr(64 + int(m.group(1)))}. {m.group(2).upper()}", body)
+    body = re.sub(r"(?m)^### \d+\.(\d+)\.? (.*)$", lambda m: f"### {chr(64 + int(m.group(1)))}. {UP(m.group(2))}", body)
     # run-in subheadings '**5.3 Comparison.** text' -> IEEE subsection 'C. COMPARISON' + paragraph
     body = re.sub(r"(?m)^\*\*\d+\.(\d+) ([^*]+?)\.?\*\*\s*",
-                  lambda m: f"### {chr(64 + int(m.group(1)))}. {m.group(2).upper()}\n\n", body)
+                  lambda m: f"### {chr(64 + int(m.group(1)))}. {UP(m.group(2))}\n\n", body)
     body = re.sub(r"(?m)^---+\s*$", "", body)
     # cross-references in IEEE form: 'Section 4' -> 'Section IV', 'Section 1.2' -> 'Section I-B'
     body = re.sub(r"\bSection (\d+)\.(\d+)\b", lambda m: f"Section {ROMAN[int(m.group(1)) - 1]}-{chr(64 + int(m.group(2)))}", body)
@@ -153,6 +171,10 @@ h1.title {{ font-family: Arial, Helvetica, sans-serif; font-size: 20pt; font-wei
 .note {{ font-size: 8pt; color: #555; margin: 0 0 12px; }}
 .cols {{ column-count: 2; column-gap: 0.25in; text-align: justify; hyphens: auto; }}
 .cols p {{ margin: 0 0 5px; text-indent: 1em; }}
+.fig {{ margin: 8px 0; text-align: center; break-inside: avoid; }}
+.fig img {{ max-width: 100%; }}
+.fig.wide {{ column-span: all; }}
+.fig figcaption {{ font-size: 8pt; text-align: left; margin-top: 3px; }}
 .tcap {{ text-align: center; font-size: 8pt; text-indent: 0 !important; margin: 8px 0 3px; font-variant: small-caps; }}
 .cols h2 + p, .cols h3 + p, .cols ul + p, .cols ol + p, .cols table + p {{ text-indent: 0; }}
 h2 {{ font-family: Arial, Helvetica, sans-serif; font-size: 9pt; font-weight: bold; color: var(--accent);
@@ -192,6 +214,8 @@ The corresponding author is a placeholder.</p>
 </ol>
 </div>
 </body></html>"""
+    if STYLE == "ieeetran":
+        html = ieeetran_html(html_body, refs_html)
     out_html = OUT_HTML
     out_html.write_text(html, encoding="utf-8")
     browser = next(p for p in [r"C:\Program Files\Google\Chrome\Application\chrome.exe",
@@ -200,6 +224,64 @@ The corresponding author is a placeholder.</p>
     subprocess.run([browser, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                     f"--print-to-pdf={pdf}", out_html.as_uri()], check=True, timeout=120, capture_output=True)
     print(pdf, pdf.stat().st_size, "refs:", len(order_keys))
+
+
+def ieeetran_html(html_body, refs_html):
+    """IEEEtran journal draft look (template V3): centred title and authors, running head, bold abstract and
+    index terms in the first column, affiliation as a footnote, small-caps section titles, italic subsections,
+    caption above tables in small caps, rules above and below the table and under the header row."""
+    authors = ", ".join(n.strip().title() for n in re.split(r",\s*(?:AND\s+)?|\s+AND\s+", AUTHORS) if n.strip())
+    authors = re.sub(r", ([^,]+)$", r", and \1", authors)
+    return f"""<!doctype html><html><head><meta charset="utf-8"><title>Manuscript (IEEEtran layout)</title>
+<style>
+@page {{ size: 8.5in 11in; margin: 0.75in 0.625in 0.75in 0.625in;
+  @top-left {{ content: "{RUNHEAD.replace('&ndash;', '–')}"; font: 7.5pt "Times New Roman", serif; vertical-align: bottom; padding-bottom: 10px; }}
+  @top-right {{ content: counter(page); font: 7.5pt "Times New Roman", serif; vertical-align: bottom; padding-bottom: 10px; }} }}
+body {{ font-family: "Times New Roman", Times, serif; font-size: 10pt; line-height: 1.17; color: #000; margin: 0; }}
+h1.title {{ font-size: 24pt; font-weight: normal; text-align: center; line-height: 1.15; margin: 4px 0 10px; }}
+.authors {{ font-size: 11pt; text-align: center; margin: 0 0 18px; }}
+.cols {{ column-count: 2; column-gap: 0.21in; text-align: justify; hyphens: auto; }}
+.cols p {{ margin: 0; text-indent: 1em; }}
+.abs {{ font-size: 9pt; font-weight: bold; text-indent: 1em !important; margin: 0 0 8px !important; }}
+.abs i {{ font-weight: bold; }}
+.affil {{ font-size: 7.5pt; text-indent: 1em !important; border-top: 0.5px solid #000; padding-top: 3px;
+  margin: 6px 0 10px !important; width: 40%; }}
+.affil span {{ display: block; width: 250%; }}
+h2 {{ font-size: 10pt; font-weight: normal; font-variant: small-caps; text-align: center; margin: 12px 0 6px;
+  break-after: avoid; }}
+h3 {{ font-size: 10pt; font-weight: normal; font-style: italic; margin: 9px 0 4px; break-after: avoid; }}
+.cols h2 + p, .cols h3 + p {{ text-indent: 1em; }}
+.tcap {{ text-align: center; font-size: 8pt; text-indent: 0 !important; margin: 10px 0 4px !important; font-variant: small-caps; }}
+table {{ border-collapse: collapse; font-size: 8pt; margin: 2px 0 10px; width: 100%; break-inside: avoid;
+  text-align: left; border-top: 0.8px solid #000; border-bottom: 0.8px solid #000; }}
+table.wide {{ column-span: all; }}
+th {{ font-weight: normal; border-bottom: 0.5px solid #000; padding: 2px 4px; text-align: left; vertical-align: bottom; }}
+td {{ padding: 1px 4px; vertical-align: top; word-break: break-word; }}
+.fig {{ margin: 8px 0; text-align: center; break-inside: avoid; }}
+.fig img {{ max-width: 100%; }}
+.fig.wide {{ column-span: all; }}
+.fig figcaption {{ font-size: 8pt; text-align: left; margin-top: 3px; }}
+ul, ol {{ margin: 2px 0 4px; padding-left: 1.3em; }}
+li {{ margin: 1px 0; }}
+code {{ font-family: "Courier New", Courier, monospace; font-size: 9pt; }}
+td code {{ font-size: 7.5pt; }}
+.refs {{ font-size: 8pt; list-style: none; padding: 0; text-align: left; }}
+.refs li {{ margin: 0 0 3px; padding-left: 2.4em; text-indent: -2.4em; word-break: break-word; }}
+.rn {{ display: inline-block; width: 2.2em; text-indent: 0; }}
+</style></head><body>
+<h1 class="title">{TITLE}</h1>
+<p class="authors">{authors}</p>
+<div class="cols">
+<p class="abs"><i>Abstract</i>&mdash;{" ".join(ABSTRACT.split())}</p>
+<p class="abs"><i>Index Terms</i>&mdash;{INDEX_TERMS}.</p>
+<p class="affil"><span>{AFFIL_NOTE}</span></p>
+{html_body}
+<h2>References</h2>
+<ol class="refs">
+{refs_html}
+</ol>
+</div>
+</body></html>"""
 
 
 if __name__ == "__main__":

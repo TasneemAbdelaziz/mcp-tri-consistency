@@ -50,3 +50,14 @@ and were not tuned to any tool.
 6. **Evidence:** share of model claims (not not_stated) whose evidence is an exact substring of the description.
 7. **Sensitivity:** measures 1 and 4 on the units where the two annotators agreed before adjudication
    (no LLM-proposed decision involved).
+
+## Addendum after the run (coverage fact, criteria unchanged)
+
+The sealed output covers 50 of the 100 tools: the model run stopped after the first 50
+(`claude_eval_100.py` holds only the block "1-50"). The 33 development tools of the 100-tool set therefore
+reduce to **17** with model output. The 23 development tools without output are:
+- 7 never in the 100-tool set: `sample_400:242, 280, 281, 284, 310, 316, 377`;
+- 16 in the 100-tool set but after the first 50: `sample_400:18, 26, 44, 78, 131, 145, 170, 178, 192, 227,
+  257, 269, 291, 308, 319, 392`.
+No measure, unit or rule changed. The script output was renamed from `d_extraction_dev33.md` to
+`d_extraction_dev.md` and now lists both groups.

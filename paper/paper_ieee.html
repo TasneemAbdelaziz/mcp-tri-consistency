@@ -17,6 +17,10 @@ h1.title { font-family: Arial, Helvetica, sans-serif; font-size: 20pt; font-weig
 .note { font-size: 8pt; color: #555; margin: 0 0 12px; }
 .cols { column-count: 2; column-gap: 0.25in; text-align: justify; hyphens: auto; }
 .cols p { margin: 0 0 5px; text-indent: 1em; }
+.fig { margin: 8px 0; text-align: center; break-inside: avoid; }
+.fig img { max-width: 100%; }
+.fig.wide { column-span: all; }
+.fig figcaption { font-size: 8pt; text-align: left; margin-top: 3px; }
 .tcap { text-align: center; font-size: 8pt; text-indent: 0 !important; margin: 8px 0 3px; font-variant: small-caps; }
 .cols h2 + p, .cols h3 + p, .cols ul + p, .cols ol + p, .cols table + p { text-indent: 0; }
 h2 { font-family: Arial, Helvetica, sans-serif; font-size: 9pt; font-weight: bold; color: var(--accent);
@@ -43,7 +47,7 @@ pre { font-size: 7.5pt; white-space: pre-wrap; }
 <p class="affil">Alamein International University, Matrouh Governorate, Egypt</p>
 <p class="corresp">Corresponding author: [Name] ([e-mail])</p>
 <div class="abstract">
-<p><b class="lbl">ABSTRACT</b> Large language model (LLM) agents interact with their environment through tools. The Model Context Protocol (MCP) has become a common interface for exposing such tools. Besides its code and a natural-language description, each MCP tool carries annotations. These machine-readable hints declare a tool read-only, non-destructive, idempotent or closed-world. Clients rely on them to decide which calls require human confirmation. However, annotations are written manually, and no mechanism verifies them against the code. This paper investigates whether the code and the annotations of MCP tools are consistent. We present a static detector for Python and TypeScript/JavaScript MCP servers. It traces each tool handler to file, process and network sinks. It then maps the detected effects to the hints under explicit, frozen rules. We evaluate the detector against human labels and against an execution oracle based on sandboxed runs. Mutation testing with 1,029 injected effects needs no human labels. It revealed one resolution gap. After its fix, every effect within the call depth is found, without false alarms. On servers written by the MCP maintainers, the detector misses no inconsistency, but all its flags are false positives. On an independent evaluation set, readOnlyHint violations are detected with precision 1.00 and recall 0.60. We sample 5,000 repositories and analyze 32,350 annotated tools at pinned commits. Of these tools, 9.8% exhibit at least one inconsistency (95% confidence interval: 9.5&ndash;10.1%). Inconsistencies affect 23.3% of repositories, and the rate remains between 9.0% and 12.6% across rule variants. Version-history analysis shows that 87.3% of inconsistencies exist when the annotation is first written. Only 12.7% result from subsequent code changes. Copying annotation tuples across tools does not explain the inconsistencies. On labeled tools, comparing code, descriptions and annotations together shows that the code diverges, not the declarations. Descriptions never contradict their annotations but omit most of the code's effects. We release the dataset, detector, rules, labels and scripts. These artifacts enable consistency checks in continuous integration and at registries.</p>
+<p><b class="lbl">ABSTRACT</b> Large language model (LLM) agents interact with their environment through tools. The Model Context Protocol (MCP) has become a common interface for exposing such tools. Besides its code and a natural-language description, each MCP tool carries annotations. These machine-readable hints declare a tool read-only, non-destructive, idempotent or closed-world. Clients rely on them to decide which calls require human confirmation. However, annotations are written manually, and no mechanism verifies them against the code. This paper investigates whether the code and the annotations of MCP tools are consistent. We present a static detector for Python and TypeScript/JavaScript MCP servers. It traces each tool handler to file, process and network sinks. It then maps the detected effects to the hints under explicit, frozen rules. We evaluate the detector against human labels and against an execution oracle based on sandboxed runs. Mutation testing with 2,365 injected effects on two host sets needs no human labels. It revealed three resolution gaps. After their fix, every effect within the call depth is found, without false alarms. On servers written by the MCP maintainers, the detector misses no inconsistency, but all its flags are false positives. On an independent evaluation set, readOnlyHint violations are detected with precision 1.00 and recall 0.60. We sample 5,000 repositories and analyze 32,350 annotated tools at pinned commits. Of these tools, 9.8% exhibit at least one inconsistency (95% confidence interval: 9.5&ndash;10.1%). Inconsistencies affect 23.3% of repositories, and the rate remains between 9.0% and 12.6% across rule variants. Version-history analysis shows that 87.3% of inconsistencies exist when the annotation is first written. Only 12.7% result from subsequent code changes. Copying annotation tuples across tools does not explain the inconsistencies. On labeled tools, comparing code, descriptions and annotations together shows that the code diverges, not the declarations. Descriptions never contradict their annotations but omit most of the code's effects. We release the dataset, detector, rules, labels and scripts. These artifacts enable consistency checks in continuous integration and at registries.</p>
 <p><b class="lbl">KEYWORDS</b> Code&ndash;annotation consistency, dynamic analysis, empirical software engineering, large language model (LLM) agents, mining software repositories, Model Context Protocol (MCP), software security, static analysis, tool annotations</p>
 </div>
 <p class="note">Draft.
@@ -137,7 +141,7 @@ The corresponding author is a placeholder.</p>
 </ul>
 <p><strong>Findings.</strong> Our main results are as follows:</p>
 <ul>
-<li>RQ1: On an independent evaluation set, <code>readOnlyHint</code> violations are found with precision 1.00 and recall 0.60. The other hints had too few inconsistent cases for a reliable estimate. On the maintainers' reference servers, the detector missed no inconsistency. All 12 of its flags were false positives, from three recurring patterns. Mutation testing revealed one Python resolution gap. After its fix, every injected effect within the call depth was found. The fix changed no lenient verdict in RQ2. No mutant that respects its hint was flagged.</li>
+<li>RQ1: On an independent evaluation set, <code>readOnlyHint</code> violations are found with precision 1.00 and recall 0.60. The other hints had too few inconsistent cases for a reliable estimate. On the maintainers' reference servers, the detector missed no inconsistency. All 12 of its flags were false positives, from three recurring patterns. Mutation testing revealed three resolution gaps. After their fix, every injected effect within the call depth was found. The fixes added 39 lenient flags in RQ2 and changed no earlier verdict. No mutant that respects its hint was flagged.</li>
 <li>RQ2: 9.8% of annotated tools exhibit at least one inconsistency (95% confidence interval (CI): 9.5–10.1%). These inconsistencies affect 23.3% of repositories. The rate remains between 9.0% and 12.6% across all rule variants.</li>
 <li>RQ4: Where the three artifacts disagree, the code diverges in 10 of 11 cases. Descriptions never contradict their annotations, but they omit 57% of the effects the code has.</li>
 <li>RQ3: Most inconsistencies (87.3%) exist from the moment the annotation is written. Only 12.7% arise from subsequent code changes. For 1,384 of the 2,621 born inconsistencies, the annotation and the conflicting code share one commit. Copying one annotation tuple across tools does not explain the inconsistencies. Uniform tuples occur in 10.5% of inconsistent repositories, against 25.3% overall.</li>
@@ -277,7 +281,7 @@ The corresponding author is a placeholder.</p>
 <li>Network target: deployer configuration, relative paths and open-domain services.</li>
 <li>Remote-service SDKs.</li>
 </ol>
-<p>Detector v2 is applied to the <strong>same pinned commits</strong> as v1. Both versions are therefore compared on identical code. Mutation testing (Section VI) later revealed one Python resolution gap. Its fix constitutes v3, which we use as a robustness check.</p>
+<p>Detector v2 is applied to the <strong>same pinned commits</strong> as v1. Both versions are therefore compared on identical code. Mutation testing (Section VI) later revealed three resolution gaps. Their fix constitutes v3, which we use as a robustness check.</p>
 <h2>V. LABELING AND EVALUATION PROTOCOL</h2>
 <p><strong>Rules.</strong> The labeling rules operationalize the MCP definitions. They comprise:</p>
 <ul>
@@ -311,7 +315,7 @@ The corresponding author is a placeholder.</p>
 </tr>
 </tbody>
 </table>
-<p>The disagreements led to the clarified rules C8–C11 and to the mapping. An LLM proposed adjudicated labels under these rules. These labels have not been reviewed by the annotators. The 40 tools constitute a development set. Because the v2 corrections were derived from them, results on this set are reported as development results only.</p>
+<p>The disagreements led to the clarified rules C8–C11 and to the mapping. An LLM proposed adjudicated labels under these rules. Both annotators then discussed each proposed decision and reached consensus. The 40 tools constitute a development set. Because the v2 corrections were derived from them, results on this set are reported as development results only.</p>
 <p><strong>Evaluation set (Round 2, 20 tools).</strong> The set was drawn after the rules were frozen:</p>
 <ul>
 <li>five tools per stratum;</li>
@@ -625,7 +629,7 @@ The corresponding author is a placeholder.</p>
 </table>
 <p>Across the rule variants, the v2 rate ranges from 9.0% to 12.6%. The v2 corrections turned 349 flagged tools clean and flagged no clean tool. Most changes concern <code>openWorldHint=false</code> (316 tools). Per hint, v2 flags 7.0% of <code>readOnlyHint=true</code>, 11.9% of <code>destructiveHint=false</code> and 7.4% of <code>openWorldHint=false</code>.</p>
 <p>Hints written in snake case (<code>read_only_hint</code>) were invisible to v1. A rescan of the 870 sample repositories without camelCase names found 189 such tools in 16 repositories. They are included in the v2 figures.</p>
-<p>We corrected the rates for precision and recall, pooling the evaluation set with the provisional development labels. The corrected rates are <code>readOnlyHint</code> 9.7% (6.7–15.5%), <code>destructiveHint</code> 15.3% (5.5–42.4%) and <code>openWorldHint</code> 2.5% (0.4–21.2%). The evaluation set alone supports only <code>readOnlyHint</code>: 11.7% (5.0–30.5%). The wide intervals reflect the small labeled sets.</p>
+<p>We corrected the rates for precision and recall, pooling the evaluation set with the adjudicated development labels. The corrected rates are <code>readOnlyHint</code> 9.7% (6.7–15.5%), <code>destructiveHint</code> 15.3% (5.5–42.4%) and <code>openWorldHint</code> 2.5% (0.4–21.2%). The evaluation set alone supports only <code>readOnlyHint</code>: 11.7% (5.0–30.5%). The wide intervals reflect the small labeled sets.</p>
 <p><strong>RQ3.</strong> Version history at the pinned commits, for the inconsistencies of v1 (538 repositories, 3,675 tools) and v2:</p>
 <table class="narrow">
 <thead>
@@ -793,7 +797,7 @@ The corresponding author is a placeholder.</p>
 </tbody>
 </table>
 <p>Descriptions state 35% of the code's effects and never mention 57%. Network access is the least disclosed (17 of 22). Two descriptions claim an execution that the code does not perform.</p>
-<p>Developers thus appear to write descriptions and annotations from the same intention, while the code diverges from both. The development set is stratified toward rare effects, so these are not prevalence rates. The adjudications are LLM-proposed and unreviewed, so the figures are provisional. Agreement between the annotators on the D↔A decisions ranged from κ 0.30 to 0.64.</p>
+<p>Developers thus appear to write descriptions and annotations from the same intention, while the code diverges from both. The development set is stratified toward rare effects, so these are not prevalence rates. The final labels reflect a consensus of both annotators after discussion of LLM-proposed decisions. Agreement between the annotators on the D↔A decisions ranged from κ 0.30 to 0.64.</p>
 <h2>VII. THREATS TO VALIDITY</h2>
 <p><strong>Construct validity.</strong></p>
 <ul>
@@ -806,7 +810,7 @@ The corresponding author is a placeholder.</p>
 <li>The detector was revised on the development set only.</li>
 <li>Detectors v1 and v2 were run on identical commits.</li>
 <li>The evaluation set is independent and was labeled under frozen rules. One annotator labeled it, and two of its 20 repositories had been deleted.</li>
-<li>Development-set adjudication was proposed by an LLM and not reviewed. Development results are therefore provisional. The independent evaluation set does not rely on it.</li>
+<li>Development-set adjudication was proposed by an LLM. Both annotators discussed each decision and reached consensus. The independent evaluation set does not rely on it.</li>
 </ul>
 <p><strong>Limitations of the detector.</strong></p>
 <ul>

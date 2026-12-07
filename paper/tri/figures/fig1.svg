@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>
+<line x1="180" y1="38" x2="68" y2="196" stroke="#4a5568" stroke-width="1.4" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<line x1="180" y1="38" x2="292" y2="196" stroke="#4a5568" stroke-width="1.4" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<line x1="68" y1="196" x2="292" y2="196" stroke="#4a5568" stroke-width="1.4" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<rect x="118" y="16" width="124" height="44" rx="6" fill="#e3eefa" stroke="#2b6cb0" stroke-width="1.3"/>
+<text x="180.0" y="34.9" text-anchor="middle" font-size="11" font-weight="bold" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">A(t)</text>
+<text x="180.0" y="48.9" text-anchor="middle" font-size="9.5" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">Annotations</text>
+<rect x="10" y="174" width="116" height="44" rx="6" fill="#ddf3ef" stroke="#2c7a7b" stroke-width="1.3"/>
+<text x="68.0" y="192.8" text-anchor="middle" font-size="11" font-weight="bold" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">D(t)</text>
+<text x="68.0" y="206.8" text-anchor="middle" font-size="9.5" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">Description</text>
+<rect x="230" y="174" width="124" height="44" rx="6" fill="#e3eefa" stroke="#2b6cb0" stroke-width="1.3"/>
+<text x="292.0" y="192.8" text-anchor="middle" font-size="11" font-weight="bold" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">C(t)</text>
+<text x="292.0" y="206.8" text-anchor="middle" font-size="9.5" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">Implementation</text>
+<rect x="76" y="101" width="40" height="16" fill="white"/>
+<text x="96" y="113" text-anchor="middle" font-size="11" font-weight="bold" font-family="Arial, Helvetica, sans-serif" fill="#4a5568">D–A</text>
+<rect x="244" y="101" width="40" height="16" fill="white"/>
+<text x="264" y="113" text-anchor="middle" font-size="11" font-weight="bold" font-family="Arial, Helvetica, sans-serif" fill="#4a5568">C–A</text>
+<rect x="160" y="203" width="40" height="16" fill="white"/>
+<text x="180" y="215" text-anchor="middle" font-size="11" font-weight="bold" font-family="Arial, Helvetica, sans-serif" fill="#4a5568">C–D</text>
+<text x="180" y="132" text-anchor="middle" font-size="11" font-style="italic" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">Behavioral</text>
+<text x="180" y="146" text-anchor="middle" font-size="11" font-style="italic" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">tri-consistency</text>
+</svg>

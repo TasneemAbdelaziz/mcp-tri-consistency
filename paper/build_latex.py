@@ -21,6 +21,7 @@ from build_pdf import sections
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "latex" / "main.tex"
 SHORT = "When Read-Only Isn't"
+STYLE = "access"  # "access": ieeeaccess.cls; "ieeetran": IEEEtran journal draft (template V3, booktabs rules)
 
 UNICODE = {"↔": r"$\leftrightarrow$", "→": r"$\rightarrow$", "–": "--", "—": "---", "κ": r"$\kappa$",
            "×": r"$\times$", "≤": r"$\le$", "≥": r"$\ge$", "…": r"\ldots{}", "’": "'", "‘": "`", "“": "``", "”": "''",
@@ -81,12 +82,14 @@ def table(lines, cites, caption=None):
     rest = (0.95 - first) / max(1, n - 1)
     spec = "".join([f"p{{{first:.2f}{width}}}"] + [f">{{\\raggedright\\arraybackslash}}p{{{rest:.2f}{width}}}"] * (n - 1))
     cap = [r"\caption{" + inline(caption, cites) + "}"] if caption else []
-    out = [f"\\begin{{{env}}}[!t]", r"\centering", *cap, r"\footnotesize", f"\\begin{{tabular}}{{{spec}}}", r"\hline",
-           " & ".join(r"\textbf{" + inline(h, cites) + "}" for h in head) + r" \\", r"\hline"]
+    top, mid, bot = (r"\toprule", r"\midrule", r"\bottomrule") if STYLE == "ieeetran" else (r"\hline",) * 3
+    bold = (lambda h: h) if STYLE == "ieeetran" else (lambda h: r"\textbf{" + h + "}")
+    out = [f"\\begin{{{env}}}[!t]", r"\centering", *cap, r"\footnotesize", f"\\begin{{tabular}}{{{spec}}}", top,
+           " & ".join(bold(inline(h, cites)) for h in head) + r" \\", mid]
     for r in body:
         r = (r + [""] * n)[:n]
         out.append(" & ".join(inline(c, cites) for c in r) + r" \\")
-    out += [r"\hline", r"\end{tabular}", f"\\end{{{env}}}"]
+    out += [bot, r"\end{tabular}", f"\\end{{{env}}}"]
     return out
 
 
@@ -122,6 +125,18 @@ def body_to_latex(md, cites):
                 out += [f"\\subsection{{{inline(g.group(3), cites)}}}", f"\\label{{sec:{g.group(1)}.{g.group(2)}}}", ""]
                 if runin and runin.group(4):
                     para.append(runin.group(4))
+            i += 1
+            continue
+        mf = re.match(r"^Figure(\*?): ([^|]+)\|(.*)$", s)
+        if mf:  # figure: one column, or both columns with "Figure*:"
+            flush(); close_lists()
+            env = "figure*" if mf.group(1) else "figure"
+            width = r"\textwidth" if mf.group(1) else r"\columnwidth"
+            name = mf.group(2).strip()
+            out += [f"\\begin{{{env}}}[!t]", r"\centering",
+                    f"\\includegraphics[width={width}]{{figures/{name}.pdf}}",
+                    f"\\caption{{{inline(mf.group(3).strip(), cites)}}}", f"\\label{{fig:{name}}}",
+                    f"\\end{{{env}}}", ""]
             i += 1
             continue
         if s.startswith("Table: "):  # caption of the table that follows
@@ -246,6 +261,43 @@ def main():
         "",
         r"\end{document}",
     ]
+    if STYLE == "ieeetran":
+        names = [n.replace("AbdElaziz", "Abdelaziz") for n in authors]
+        tex = [
+            r"\documentclass[journal]{IEEEtran}",
+            r"\usepackage{cite}",
+            r"\usepackage{amsmath,amssymb,amsfonts}",
+            r"\usepackage{graphicx}",
+            r"\usepackage{textcomp}",
+            r"\usepackage{array}",
+            r"\usepackage{booktabs}",
+            r"\usepackage{url}",
+            r"\begin{document}",
+            "",
+            r"\title{" + esc(title) + "}",
+            r"\author{" + ", ".join(names[:-1]) + ", and " + names[-1]
+            + r"\thanks{" + unicode(esc(html(build_ieee.AFFIL_NOTE))) + "}}",
+            "",
+            r"\markboth{" + unicode(html(build_ieee.RUNHEAD)) + "}{" + unicode(html(build_ieee.RUNHEAD)) + "}",
+            "",
+            r"\maketitle",
+            "",
+            r"\begin{abstract}",
+            unicode(esc(html(" ".join(ABSTRACT.split())))),
+            r"\end{abstract}",
+            "",
+            r"\begin{IEEEkeywords}",
+            unicode(esc(html(INDEX_TERMS))) + ".",
+            r"\end{IEEEkeywords}",
+            "",
+            body_to_latex(body, set(texts)),
+            "",
+            r"\begin{thebibliography}{00}",
+            *[r"\bibitem{" + k + "} " + ref_text(texts[k]) for k in order_keys],
+            r"\end{thebibliography}",
+            "",
+            r"\end{document}",
+        ]
     OUT.parent.mkdir(exist_ok=True)
     text = "\n".join(tex) + "\n"
     OUT.write_text(text, encoding="utf-8")

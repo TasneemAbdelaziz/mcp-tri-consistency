@@ -2,7 +2,8 @@
 
 Archives (in replication_large/, git-ignored), each with a SHA-256 checksum in SHA256SUMS.txt:
   scan_v1.zip            data/results/scan/            detector v1 output, 5,000-repository sample
-  scan_v2.zip            data/results/scan_v2/, scan_v2_nohints/, scan_v2_dev/, scan_v3_py/   detector v2 (+ v3 Python rescan), same commits
+  scan_v2.zip            data/results/scan_v2/, scan_v2_nohints/, scan_v2_dev/, scan_v3_py/, scan_v3_rescan/   detector v2 and the v3 rescans, same commits
+                         (scan_v3 = scan_v2 + scan_v3_rescan: rebuild with scripts/merge_v3.py)
   oracle_batch.zip       oracle/batch/out/             execution records of the 120-repository sample
   oracle_reference.zip   oracle/reference/out/         execution records of the reference servers
   round2_sources.zip     labeling/round2_v1/round2_sources.zip (copied)   Round 2 code at pinned commits
@@ -18,7 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "replication_large"
 SETS = {
     "scan_v1.zip": ["data/results/scan"],
-    "scan_v2.zip": ["data/results/scan_v2", "data/results/scan_v2_nohints", "data/results/scan_v2_dev", "data/results/scan_v3_py"],
+    "scan_v2.zip": ["data/results/scan_v2", "data/results/scan_v2_nohints", "data/results/scan_v2_dev", "data/results/scan_v3_py",
+                    "data/results/scan_v3_rescan"],
     "oracle_batch.zip": ["oracle/batch/out"],
     "oracle_reference.zip": ["oracle/reference/out"],
 }
