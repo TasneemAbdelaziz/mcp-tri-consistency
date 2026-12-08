@@ -18,6 +18,9 @@ reported separately as a sensitivity analysis. Hashes are SHA-256 of the file in
 | RQ4 automated protocol (20-tool sample) | v1.0 | 2026-12-07 | Menna branch `185885c` | `Week 4/RQ4_Automated_Protocol_FROZEN.md` |
 | Description-extraction validation criteria (dev 40 with prompt 0.2; description mutation) | v1 | 2026-12-07 | `78edcd7` (before any model run) | `labeling/d_validation_v1/CRITERIA.md`, `scripts/d_validation.py` |
 | Description-extraction evaluation criteria | v1 | 2026-12-07 | `6850314` (before the sealed output was opened) | `labeling/d_labels_v1/D_EXTRACTION_EVAL_CRITERIA.md`, `scripts/eval_d_extraction.py` |
+| Source-code-first tri-consistency protocol (500-tool simple random sample, seed 2030) | v1 | 2026-12-08 | `43e62a0` (before any model output) | `labeling/tri_sample500_v1/PROTOCOL.md`, `scripts/tri_sample500.py` |
+| Follow-up protocol, post hoc (evidence-based disagreement analysis, seed 2031; coverage-aware CA-1..CA-3; call depth k = 1, 3, 5, 7) | v1 | 2026-12-08 | `1bd053b` (before any of its outputs) | `labeling/disagreement_v1/PROTOCOL.md`, prompts, `scripts/disagreement.py`, `scripts/depth_sensitivity.py` |
+| Extended model: C–D rules CD1–CD5 and second independent 500-tool sample (seed 2032) | v1 | 2026-12-08 | `8d70dad` (before the sample was drawn) | `labeling/cd_v1/PROTOCOL.md`, `scripts/cd_extended.py` |
 
 ## What each result used
 
@@ -33,6 +36,9 @@ reported separately as a sensitivity analysis. Hashes are SHA-256 of the file in
 | RQ4 independent sample (20 tools) | Round 2 sample with 7 recorded replacements | v3 | v1.0 + RQ4 protocol v1.0 |
 | Description extraction, prompt 0.2 (40 tools; 37 unseen) and mutation (200 mutants, 20 new hosts, seed 2029) | development set; scan v3 hosts | – | validation criteria v1 |
 | Description-extraction evaluation (17 tools) | development set; sealed model output of 30 Oct 2026 | – | criteria v1 (development-set evaluation) |
-| RQ4 large-scale, model-assisted | 3,617 census records with model D (corpus checkpoint, unreviewed); 99 registry repositories scanned 7 Dec 2026 at HEAD, SHA recorded | v3 frozen | v1.0, DM1–DM3, unchanged evaluators |
+| RQ4 alignment feasibility study (registry-first), model-assisted | 3,617 census records with model D (corpus checkpoint, unreviewed); 99 registry repositories scanned 7 Dec 2026 at HEAD, SHA recorded | v3 frozen | v1.0, DM1–DM3, unchanged evaluators |
+| RQ4 source-code-first sample (500 tools) | 20,662-tool population from scan v3, owners of other samples excluded; seed 2030 | v3 frozen | v1.0, DM1–DM3, unchanged evaluators; protocol `43e62a0` |
+| Post-hoc follow-ups of the 500-tool sample | same sample; 30 control pairs (seed 2031); final-holdout mutation hosts | v3 frozen (only `--k` varied) | protocol `1bd053b`, defined after the sample results |
+| Extended C–D model and replication (second 500 tools) | 10,103-tool population without the first sample's repositories; seed 2032 | v3 frozen | v1.0 + CD1–CD5; protocol `8d70dad` |
 
 Check the detector: `git diff --quiet da1eab9 HEAD -- detector && echo unchanged`.

@@ -1,0 +1,47 @@
+{"case_id": "c01_nondestructive", "answer": "yes", "evidence": "start claims all of the task's zones at once (or none) and marks it in progress"}
+{"case_id": "c02_readOnly", "answer": "unclear", "evidence": "Every call adds a visible image card"}
+{"case_id": "c06_nondestructive", "answer": "yes", "evidence": "Remove a port forward created with forward_port"}
+{"case_id": "c07_nondestructive", "answer": "yes", "evidence": "Agrega un asistente requerido a una reunión ya creada (UpdateItem)"}
+{"case_id": "c09_nondestructive", "answer": "yes", "evidence": "`onlyMissing: false` re-embeds everything"}
+{"case_id": "c12_nondestructive", "answer": "yes", "evidence": "Set an Agent's visibility (private | unlisted | public)."}
+{"case_id": "c14_readOnly", "answer": "yes", "evidence": "it queues a line at importance 0"}
+{"case_id": "c15_nondestructive", "answer": "yes", "evidence": "The suggestion is dismissed."}
+{"case_id": "c16_nondestructive", "answer": "yes", "evidence": "Update an existing issue."}
+{"case_id": "c17_readOnly", "answer": "unclear", "evidence": "Generate an exact preview and an ephemeral 5-minute confirmation ID"}
+{"case_id": "c18_nondestructive", "answer": "yes", "evidence": "by setting allowRegister on its login policy"}
+{"case_id": "c21_nondestructive", "answer": "yes", "evidence": "Update multiple ads at once with the same settings."}
+{"case_id": "c22_nondestructive", "answer": "yes", "evidence": "discard its subscription state"}
+{"case_id": "c24_nondestructive", "answer": "yes", "evidence": "optionally update a target layer"}
+{"case_id": "c25_nondestructive", "answer": "yes", "evidence": "path is the note that becomes the app"}
+{"case_id": "c26_nondestructive", "answer": "yes", "evidence": "Unlock a previously locked user account."}
+{"case_id": "c27_nondestructive", "answer": "yes", "evidence": "Roll a note's body back to a past revision (editor+)."}
+{"case_id": "c30_nondestructive", "answer": "yes", "evidence": "Update a tax setting for the selected company."}
+{"case_id": "c32_nondestructive", "answer": "yes", "evidence": "Update an existing invoice in Fortnox."}
+{"case_id": "c33_nondestructive", "answer": "no", "evidence": ""}
+{"case_id": "c36_nondestructive", "answer": "yes", "evidence": "Write text to the system clipboard, replacing its current content."}
+{"case_id": "c37_nondestructive", "answer": "yes", "evidence": "Switch the active Fireberry profile by alias."}
+{"case_id": "c38_nondestructive", "answer": "yes", "evidence": "Modifies pixel data on the active layer directly."}
+{"case_id": "c40_nondestructive", "answer": "yes", "evidence": "Removes the asset row(s)"}
+{"case_id": "c42_nondestructive", "answer": "yes", "evidence": "Update an existing category's name, color, or sort order."}
+{"case_id": "c44_nondestructive", "answer": "yes", "evidence": "Reorder a deck's slides to match the given id order."}
+{"case_id": "c45_nondestructive", "answer": "yes", "evidence": "Update an existing timeline annotation's date or text."}
+{"case_id": "c46_nondestructive", "answer": "yes", "evidence": "Set individual volume (0-100) for a specific AirPlay output device"}
+{"case_id": "c47_nondestructive", "answer": "yes", "evidence": "with replace=true the target day is cleared first"}
+{"case_id": "c48_nondestructive", "answer": "yes", "evidence": "sets it as the main file of a document"}
+{"case_id": "c49_nondestructive", "answer": "yes", "evidence": "Enable the LEGACY per-app aiBot using app-token or B2B auth."}
+{"case_id": "c50_nondestructive", "answer": "yes", "evidence": "Fill a specific answer into one field."}
+{"case_id": "c51_nondestructive", "answer": "yes", "evidence": "re-calling updates the existing subscription instead of creating a duplicate"}
+{"case_id": "c54_nondestructive", "answer": "yes", "evidence": "Write an agent's standing instructions"}
+{"case_id": "c55_nondestructive", "answer": "yes", "evidence": "Set one granted Fleet-level integer/bool key using config_get's revision"}
+{"case_id": "c57_readOnly", "answer": "yes", "evidence": "The crawl is saved locally for later reports."}
+{"case_id": "c58_nondestructive", "answer": "yes", "evidence": "Set custom playback start and/or finish time offsets (in seconds) for a track."}
+{"case_id": "c59_nondestructive", "answer": "yes", "evidence": "an existing file of the same name is REPLACED (never appended)"}
+{"case_id": "c60_nondestructive", "answer": "yes", "evidence": "Record that a project was reviewed now"}
+{"case_id": "c61_nondestructive", "answer": "yes", "evidence": "remove: true deletes the link."}
+{"case_id": "c62_nondestructive", "answer": "yes", "evidence": "Tracking a listing again changes only the fields given"}
+{"case_id": "c63_nondestructive", "answer": "yes", "evidence": "'delete' (`entry_id`)"}
+{"case_id": "c64_nondestructive", "answer": "yes", "evidence": "an existing file at output_path is overwritten"}
+{"case_id": "c66_nondestructive", "answer": "yes", "evidence": "批量恢复已删除的通讯录管理员"}
+{"case_id": "c69_nondestructive", "answer": "yes", "evidence": "Tüm alanlar (kalemler dahil) yeniden yazılır ve güncel fiyatlarla yeniden fiyatlanır"}
+{"case_id": "c70_nondestructive", "answer": "yes", "evidence": "Update an existing ad's settings."}
+{"case_id": "c71_nondestructive", "answer": "yes", "evidence": "Take a workspace's draft endpoints live in the bolthub directory."}

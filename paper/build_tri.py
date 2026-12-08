@@ -31,14 +31,17 @@ evaluation set, read-only precision is 1.00 (3 of 3) and recall 0.60 (3 of 5).
 Across all hints, precision is 0.50 and recall 0.43, from seven inconsistent cases. Mutation testing on three
 repository sets found every injected effect within the call depth, without false alarms. The last
 set was drawn after the detector freeze. A random sample
-of 5,000 repositories yields 32,350 annotated tools. The detector flags at least 9.8% of these tools.
+of 5,000 repositories yields 32,350 annotated tools. The detector flags 9.8% of these tools.
 Among tools whose handler the detector resolves, the rate is 11.0%. Flagged tools occur in 23.3% of
 repositories. Version history shows that 87.3% of inconsistencies exist when the annotation is written.
 On the labeled development tools, the code diverges in 10 of 11 three-way disagreements.
 An independent sample with model-generated labels shows 5 of 6, with 12 of 29 pairs unresolved.
-Descriptions and annotations rarely disagree. On 40 development tools, model description extraction reaches
-an F1 of 0.93 without false claims. Description mutation testing detects 190 of 200 injected sentences. Joining model claims for 3,617 registry descriptions with code leaves only 27 eligible
-tools, none contradictory. The released detector, rules and labels support consistency checks in continuous
+On 40 development tools, model description extraction reaches an F1 of 0.93 without false claims.
+Description mutation testing detects 190 of 200 injected sentences. A random sample of 500 tools aligns all
+three artifacts at one commit. There, 19.0% of the tools show a resolved disagreement. The code diverges
+mainly under the read-only and closed-world hints. The description diverges mainly under the non-destructive
+hint. A code trace confirms the stated effect for 36 of 42 description divergences, which exposes
+detector misses. A second independent sample of 500 tools replicates the patterns. The released detector, rules and labels support consistency checks in continuous
 integration and at registries."""
 
 INDEX_TERMS = ("Empirical software engineering, large language model agents, Model Context Protocol, "
