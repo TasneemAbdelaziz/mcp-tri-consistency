@@ -156,6 +156,10 @@ CHECKS = [
     ("Three of these tools show no hint-based divergence", R + "rq_cd_extended.md", "C–D only (CD1 and no hint-based divergence): 3 tools."),
     ("leave 142 decisions unresolved", R + "rq_cd_extended.md", "affirmed, not detected (absence not established) 142"),
     ("CD1 flags 12 tools (2.4%)", R + "rq_cd_extended.md", "Tools with a C–D contradiction (CD1): 12 of 500 (2.4%"),
+    ("| 3 (frozen) | 89 of 89 | 791 of 1186 | 395 | 0 of 79 | 1146 |", R + "depth_sensitivity.md", "| 3 | 89 of 89 | 791 of 1186 | 395 | 0 of 79 | 1146 |"),
+    ("| 7 | 87 of 89 | 1078 of 1155 | 77 | 0 of 77 | 1070 |", R + "depth_sensitivity.md", "| 7 | 87 of 89 | 1078 of 1155 | 77 | 0 of 77 | 1070 |"),
+    ("| 1 | 89 of 89 | 633 of 1186 | 553 | 0 of 79 | 1329 |", R + "depth_sensitivity.md", "| 1 | 89 of 89 | 633 of 1186 | 553 | 0 of 79 | 1329 |"),
+    ("| 5 | 87 of 89 | 924 of 1155 | 231 | 0 of 77 | 1317 |", R + "depth_sensitivity.md", "| 5 | 87 of 89 | 924 of 1155 | 231 | 0 of 77 | 1317 |"),
 ]
 bad = 0
 for in_paper, src, in_src in CHECKS:

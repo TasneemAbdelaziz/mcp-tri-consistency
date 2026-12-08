@@ -597,6 +597,16 @@ Table: C–D decisions of the extended model on the second sample.
 
 Table XXVIII reports the extended C–D rules on the second sample. CD1 flags 8 effects in 6 of the 500 tools (1.2%, clustered CI 0.2–2.5%). Three of these tools show no hint-based divergence, so only the C–D rules reveal them. CD2 never fires, because the static analysis does not establish absence. Affirmed effects without a finding therefore leave 142 decisions unresolved. Undisclosed effects remain the most frequent C–D outcome (125). Applied post hoc to the first sample, CD1 flags 12 tools (2.4%).
 
+Table: Call-depth sensitivity of detector v3 on the final mutation holdout (post hoc; helper chains up to eight functions).
+| Call depth k | Hosts with a clean baseline | Positive mutants killed | Missed | False alarms | Seconds |
+|---|---|---|---|---|---|
+| 1 | 89 of 89 | 633 of 1186 | 553 | 0 of 79 | 1329 |
+| 3 (frozen) | 89 of 89 | 791 of 1186 | 395 | 0 of 79 | 1146 |
+| 5 | 87 of 89 | 924 of 1155 | 231 | 0 of 77 | 1317 |
+| 7 | 87 of 89 | 1078 of 1155 | 77 | 0 of 77 | 1070 |
+
+Table XXIX varies the call depth of the unchanged detector. Every missed mutant lies behind a helper chain longer than k. No depth produces a false alarm on a negative mutant. At depths 5 and 7, two host tools of one repository gain findings before mutation. Both leave the host set. Whether those findings are correct was not checked. The run times show no consistent growth with depth, because concurrent work loaded the machine. Depth explains only 6 of the 42 description divergences, so a deeper bound alone closes few real gaps.
+
 ---
 
 ## 8. Discussion and implications
@@ -610,7 +620,7 @@ Table: Effects behind each violated hint, detector v2.
 | `openWorldHint=false` | 7.4% of 14,400 tools | a request to an open target (100%) |
 | `readOnlyHint=true` | 7.0% of 19,142 tools | additive write (54%), execution (17%), overwrite (13%), delete (9%) |
 
-`destructiveHint=false` is the most fragile hint (Table XXVI). A plausible explanation is that developers read the hint as "does not delete". The specification, however, allows only additive updates. Overwrites and in-place edits therefore break the hint most often. Behind `readOnlyHint=true`, the dominant effect is an additive write, such as a cache, an index or a log. Such writes look harmless to developers but contradict "does not modify the environment".
+`destructiveHint=false` is the most fragile hint (Table XXX). A plausible explanation is that developers read the hint as "does not delete". The specification, however, allows only additive updates. Overwrites and in-place edits therefore break the hint most often. Behind `readOnlyHint=true`, the dominant effect is an additive write, such as a cache, an index or a log. Such writes look harmless to developers but contradict "does not modify the environment".
 
 A typical case is the `record_note` tool of one development-set server. The tool declares `destructiveHint=false`, yet each call rewrites an index file in place. Execution in the sandbox confirmed the overwrite.
 
@@ -639,7 +649,7 @@ A detector with bounded reachability does not certify tool safety or replace aut
 
 **Internal validity.** The development set informed v2, so an independent evaluation set was labeled under frozen rules. One annotator labeled the evaluation set, and two of the 20 repositories were deleted. LLM-proposed adjudication of the development set risks correlated bias. Both annotators discussed every proposed decision before reaching consensus. The evaluation set does not rely on that adjudication. All detector versions ran on identical commits. The independent RQ4 sample relies on two model-generated label sets. Two models share errors, so agreement between them does not establish correctness. No human reference exists for that sample. The alignment feasibility study also relies on unreviewed model claims and covers only 27 tools. The 500-tool sample relies on model-extracted description claims. Four follow-up analyses were defined after the sample results were known. The paper marks them as post hoc. The evidence-based analysis uses one AI code analyst per tool. Mechanical checks confirm every cited code line, but no human reference exists for those decisions.
 
-**Coverage of the detector.** The detector resolves no handler for 10.4% of the analyzed tools (v2) and 8.9% (v3). These tools count as without a finding, which lowers the detected rate. The detector does not follow calls beyond depth three, into packages outside the catalog, or through dynamic dispatch. The detector does not track guards across functions or the creation time of records. The interaction domain is approximated from Uniform Resource Locators (URLs) and a host list. The sink catalog is manually curated and released.
+**Coverage of the detector.** The detector resolves no handler for 10.4% of the analyzed tools (v2) and 8.9% (v3). These tools count as without a finding, which lowers the detected rate. The detector does not follow calls beyond depth three, into packages outside the catalog, or through dynamic dispatch. The detector does not track guards across functions or the creation time of records. The interaction domain is approximated from Uniform Resource Locators (URLs) and a host list. The sink catalog is manually curated and released. The evidence-based analysis attributes most real misses to remote services and to sinks missing from the catalog. Static analysis therefore never establishes the absence of an effect.
 
 **Limitations of the oracle.** Only servers that install and start without credentials run in the sandbox. The oracle sample is therefore biased toward self-contained servers. Generated inputs do not reach every path, so many decisions remain unresolved. Without network access, the oracle observes connection attempts but not destination domains.
 

@@ -153,6 +153,7 @@ def report():
         L += ["## Mutation testing, final-holdout hosts", "",
               "| k | clean hosts | " + " | ".join(["inline"] + VARIANTS) + " | false alarms | invalid | seconds |",
               "|---|---|" + "---|" * (len(VARIANTS) + 4)]
+        summ = []
         for k in KS:
             rows = [json.loads(x) for x in open(OUT / f"mutation_k{k}.jsonl", encoding="utf-8")]
             meta = rows.pop()
@@ -166,6 +167,10 @@ def report():
             neg = [r for r in ok if not r["expected"]]
             L.append(f"| {k} | {sum(h['clean'] for h in hosts)} of {len(hosts)} | " + " | ".join(cell[v] for v in ["d0"] + VARIANTS)
                      + f" | {sum(r['detected'] for r in neg)}/{len(neg)} | {len(mut) - len(ok)} | {meta['seconds']} |")
+            pos = [r for r in ok if r["expected"]]
+            summ.append(f"| {k} | {sum(h['clean'] for h in hosts)} of {len(hosts)} | {sum(r['detected'] for r in pos)} of {len(pos)} | "
+                        f"{sum(not r['detected'] for r in pos)} | {sum(r['detected'] for r in neg)} of {len(neg)} | {meta['seconds']:.0f} |")
+        L += ["", "Summary:", "", "| k | clean hosts | positive mutants killed | missed | false alarms | seconds |", "|---|---|---|---|---|---|"] + summ
         L.append("")
     if all((OUT / f"sample_k{k}.jsonl").exists() for k in KS):
         key = {json.loads(x)["tool_id"]: json.loads(x) for x in open(ROOT / "labeling/tri_sample500_v1/sample_key.jsonl", encoding="utf-8")}
