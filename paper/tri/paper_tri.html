@@ -91,7 +91,7 @@ td code { font-size: 7.5pt; }
 
 <p>An overstated annotation is the hazardous direction. A client that trusts <code>readOnlyHint=true</code> skips confirmation for a tool that writes or deletes data. An agent that trusts <code>openWorldHint=false</code> passes private data to a tool that transmits the data externally. An understated annotation merely causes an unnecessary prompt. The analysis reports both directions but focuses on overstated claims.</p>
 <h3>B. Research gap</h3>
-<p>Prior MCP studies investigate security and maintainability [4], threat taxonomies [5] and manipulated tool descriptions [6], [7]. Agent-security benchmarks investigate unsafe tool interactions [8], [9], [10]. Software-engineering research compares application descriptions, permissions, policies, comments and implementation evidence [11], [12], [13], [14], [15], [16], [17], [18]. No prior study compares the behavioral claims of an MCP tool with the tool's code. The present paper addresses the comparison across all three artifacts with one evidence-oriented representation.</p>
+<p>Prior MCP studies investigate security and maintainability [4], threat taxonomies [5] and manipulated tool descriptions [6], [7]. Agent-security benchmarks investigate unsafe tool interactions [8], [9], [10]. Software-engineering research compares comments and implementation evidence [11], [12], [13]. No prior study compares the behavioral claims of an MCP tool with the tool's code. The present paper addresses the comparison across all three artifacts with one evidence-oriented representation.</p>
 <h3>C. Research questions</h3>
 <p>The study addresses four Research Questions (RQs):</p>
 <ul>
@@ -136,24 +136,14 @@ td code { font-size: 7.5pt; }
 <td>security and maintenance</td>
 </tr>
 <tr>
-<td>WHYPER [11], AutoCog [12]</td>
-<td>description and permission</td>
-<td>permission justification</td>
-</tr>
-<tr>
-<td>CHABADA [13]</td>
-<td>description and Application Programming Interface (API) usage</td>
-<td>behavioral anomalies</td>
-</tr>
-<tr>
-<td>PoliCheck [14]</td>
-<td>policy and data flow</td>
-<td>privacy consistency</td>
-</tr>
-<tr>
-<td>iComment [15]</td>
+<td>Wen et al. [11]</td>
 <td>comment and code</td>
-<td>rule violations</td>
+<td>co-evolution</td>
+</tr>
+<tr>
+<td>Panthaplackel et al. [12]</td>
+<td>comment and code change</td>
+<td>inconsistency detection</td>
 </tr>
 <tr>
 <td>The present paper</td>
@@ -167,9 +157,9 @@ td code { font-size: 7.5pt; }
 <h3>A. MCP security and agent reliability</h3>
 <p>Hasan et al. [4] studied security and maintainability in public MCP servers. Their initial set contained 1,899 servers, and 583 remained after a popularity filter. They combined repository health metrics, SonarQube static analysis and an MCP-specific dynamic scanner. They found general vulnerabilities in 7.2% of servers and tool poisoning in 5.5%. Their study does not compare a tool's implementation with the declared behavior. Tool poisoning hides instructions in tool descriptions, which the model then follows [6]. Hou et al. [5] propose a taxonomy of 16 threat scenarios across the server lifecycle. Radosevich and Halloran [7] coerce models into harmful tool use and present an auditing agent. ToolEmu [8], AgentDojo [9] and InjecAgent [10] evaluate risks of tool-using agents. These studies motivate trustworthy behavioral declarations. The primary outcome of the present paper is artifact consistency, not attack success or a general security score.</p>
 <h3>B. Declared versus implemented behavior</h3>
-<p>WHYPER [11] and AutoCog [12] check whether a mobile-application description justifies the requested permissions. CHABADA [13] clusters applications by description topic. CHABADA flags applications whose API usage is unusual within the cluster. PoliCheck [14] checks privacy-policy statements against entity-sensitive data flows. iComment [15] extracts rules from comments and checks the code against the rules. Wen et al. [16] studied code–comment co-evolution in 1,500 Java projects. Panthaplackel et al. [17] detect comments rendered inconsistent by a code change. MCP annotations differ in two respects. Developers write annotations per tool, alongside the code. The protocol defines annotations with a small, fixed vocabulary. Both properties make a precise static check feasible.</p>
+<p>Wen et al. [11] studied code–comment co-evolution in 1,500 Java projects. Panthaplackel et al. [12] detect comments rendered inconsistent by a code change. MCP annotations differ in two respects. Developers write annotations per tool, alongside the code. The protocol defines annotations with a small, fixed vocabulary. Both properties make a precise static check feasible.</p>
 <h3>C. Static side-effect analysis</h3>
-<p>Purity and side-effect analyses [19], [20] relate directly to read-only behavior. The detector uses sink reachability, whereas FlowDroid [18] tracks data from sources to sinks. Practical call-graph construction for Python and JavaScript [21], [22] motivates a bounded, approximate analysis. The analysis trades completeness for scalability. Binary purity checks are insufficient for MCP, because the hints also require write modes and interaction domains.</p>
+<p>Purity and side-effect analyses [14], [15] relate directly to read-only behavior. The detector uses sink reachability, whereas FlowDroid [13] tracks data from sources to sinks. Practical call-graph construction for Python and JavaScript [16], [17] motivates a bounded, approximate analysis. The analysis trades completeness for scalability. Binary purity checks are insufficient for MCP, because the hints also require write modes and interaction domains.</p>
 <h2>III. Problem formulation</h2>
 <h3>A. Tool representation</h3>
 <p>For a tool t, the matched artifact tuple is T(t) = ⟨D(t), C(t), A(t)⟩. All three artifacts refer to the same tool and version. The shared effect vocabulary is E = {read, write, delete, execute, network}.</p>
@@ -274,7 +264,7 @@ td code { font-size: 7.5pt; }
 <figure class="fig wide"><img src="figures/fig2.svg" alt="Fig. 2"><figcaption>Fig. 2. Proposed tri-consistency framework. Blue: code and annotation analysis; teal: description analysis. The C–D comparison reports disclosure, not contradiction.</figcaption></figure>
 
 <h3>A. Tool registration and annotation extraction</h3>
-<p>The Python implementation uses the standard <code>ast</code> module. The TypeScript/JavaScript implementation uses the TypeScript compiler API. Each file is parsed into an Abstract Syntax Tree (AST). A file is analyzed only if the file imports an MCP Software Development Kit (SDK). The detector recognizes FastMCP decorators, <code>add_tool</code>, low-level <code>Tool</code> declarations and <code>call_tool</code> dispatchers. TypeScript registrations include <code>registerTool</code>, <code>tool</code>, <code>addTool</code>, decorators and wrappers. The handler of each tool is the entry point. Each hint is recorded as true, false, omitted, or unresolved when computed at run time.</p>
+<p>The Python implementation uses the standard <code>ast</code> module. The TypeScript/JavaScript implementation uses the TypeScript compiler Application Programming Interface (API). Each file is parsed into an Abstract Syntax Tree (AST). A file is analyzed only if the file imports an MCP Software Development Kit (SDK). The detector recognizes FastMCP decorators, <code>add_tool</code>, low-level <code>Tool</code> declarations and <code>call_tool</code> dispatchers. TypeScript registrations include <code>registerTool</code>, <code>tool</code>, <code>addTool</code>, decorators and wrappers. The handler of each tool is the entry point. Each hint is recorded as true, false, omitted, or unresolved when computed at run time.</p>
 <h3>B. Interprocedural code-effect inference</h3>
 <p>The detector follows calls within the repository up to depth k = 3. A flow-insensitive resolution covers absolute and relative imports, module functions, methods, constructors, context-manager bindings and type annotations. An untyped TypeScript method call matches up to three same-named definitions, and the detector follows all of them. Repositories with more than 300 files are loaded lazily. The resulting call paths are evidence of potential effects, not guarantees of run-time execution.</p>
 <p>Calls are matched against a manually curated sink catalog. The catalog covers file, process, network, Structured Query Language (SQL), Object–Relational Mapping (ORM), GitPython and remote-service SDK operations. File modes, SQL keywords and Hypertext Transfer Protocol (HTTP) methods determine the effect classification. Each effect records the category and the call path. Writes carry an additive, modifying or overwrite mode. Network effects carry an open, configured, relative or fixed-host target. Exception tags mark bookkeeping, cleanup, fixed programs, read-like POST requests and diagnostic logs.</p>
@@ -1721,18 +1711,13 @@ td code { font-size: 7.5pt; }
 <li><span class="rn">[8]</span> Y. Ruan et al., "Identifying the risks of LM agents with an LM-emulated sandbox," in <em>Proc. ICLR</em>, 2024.</li>
 <li><span class="rn">[9]</span> E. Debenedetti et al., "AgentDojo: A dynamic environment to evaluate prompt injection attacks and defenses for LLM agents," in <em>Proc. NeurIPS Datasets and Benchmarks Track</em>, 2024.</li>
 <li><span class="rn">[10]</span> Q. Zhan, Z. Liang, Z. Ying, and D. Kang, "InjecAgent: Benchmarking indirect prompt injections in tool-integrated large language model agents," in <em>Findings of ACL</em>, 2024, pp. 10471–10506.</li>
-<li><span class="rn">[11]</span> R. Pandita, X. Xiao, W. Yang, W. Enck, and T. Xie, "WHYPER: Towards automating risk assessment of mobile applications," in <em>Proc. USENIX Security</em>, 2013, pp. 527–542.</li>
-<li><span class="rn">[12]</span> Z. Qu, V. Rastogi, X. Zhang, Y. Chen, T. Zhu, and Z. Chen, "AutoCog: Measuring the description-to-permission fidelity in Android applications," in <em>Proc. ACM CCS</em>, 2014, pp. 1354–1365.</li>
-<li><span class="rn">[13]</span> A. Gorla, I. Tavecchia, F. Gross, and A. Zeller, "Checking app behavior against app descriptions," in <em>Proc. ICSE</em>, 2014, pp. 1025–1035, doi: 10.1145/2568225.2568276.</li>
-<li><span class="rn">[14]</span> B. Andow et al., "Actions speak louder than words: Entity-sensitive privacy policy and data flow analysis with PoliCheck," in <em>Proc. USENIX Security</em>, 2020, pp. 985–1002.</li>
-<li><span class="rn">[15]</span> L. Tan, D. Yuan, G. Krishna, and Y. Zhou, "/<em> iComment: Bugs or bad comments? </em>/," in <em>Proc. SOSP</em>, 2007.</li>
-<li><span class="rn">[16]</span> F. Wen, C. Nagy, G. Bavota, and M. Lanza, "A large-scale empirical study on code-comment inconsistencies," in <em>Proc. ICPC</em>, 2019, pp. 53–64.</li>
-<li><span class="rn">[17]</span> S. Panthaplackel, J. J. Li, M. Gligoric, and R. J. Mooney, "Deep just-in-time inconsistency detection between comments and source code," in <em>Proc. AAAI</em>, 2021, pp. 427–435, doi: 10.1609/aaai.v35i1.16119.</li>
-<li><span class="rn">[18]</span> S. Arzt et al., "FlowDroid: Precise context, flow, field, object-sensitive and lifecycle-aware taint analysis for Android apps," in <em>Proc. PLDI</em>, 2014, pp. 259–269, doi: 10.1145/2594291.2594299.</li>
-<li><span class="rn">[19]</span> A. Sălcianu and M. Rinard, "Purity and side effect analysis for Java programs," in <em>Proc. VMCAI</em>, 2005, pp. 199–215.</li>
-<li><span class="rn">[20]</span> M. M. Papi, M. Ali, T. L. Correa Jr., J. H. Perkins, and M. D. Ernst, "Practical pluggable types for Java," in <em>Proc. ISSTA</em>, 2008, pp. 201–212.</li>
-<li><span class="rn">[21]</span> V. Salis, T. Sotiropoulos, P. Louridas, D. Spinellis, and D. Mitropoulos, "PyCG: Practical call graph generation in Python," in <em>Proc. ICSE</em>, 2021, pp. 1646–1657.</li>
-<li><span class="rn">[22]</span> A. Feldthaus, M. Schäfer, M. Sridharan, J. Dolby, and F. Tip, "Efficient construction of approximate call graphs for JavaScript IDE services," in <em>Proc. ICSE</em>, 2013, pp. 752–761.</li>
+<li><span class="rn">[11]</span> F. Wen, C. Nagy, G. Bavota, and M. Lanza, "A large-scale empirical study on code-comment inconsistencies," in <em>Proc. ICPC</em>, 2019, pp. 53–64.</li>
+<li><span class="rn">[12]</span> S. Panthaplackel, J. J. Li, M. Gligoric, and R. J. Mooney, "Deep just-in-time inconsistency detection between comments and source code," in <em>Proc. AAAI</em>, 2021, pp. 427–435, doi: 10.1609/aaai.v35i1.16119.</li>
+<li><span class="rn">[13]</span> S. Arzt et al., "FlowDroid: Precise context, flow, field, object-sensitive and lifecycle-aware taint analysis for Android apps," in <em>Proc. PLDI</em>, 2014, pp. 259–269, doi: 10.1145/2594291.2594299.</li>
+<li><span class="rn">[14]</span> A. Sălcianu and M. Rinard, "Purity and side effect analysis for Java programs," in <em>Proc. VMCAI</em>, 2005, pp. 199–215.</li>
+<li><span class="rn">[15]</span> M. M. Papi, M. Ali, T. L. Correa Jr., J. H. Perkins, and M. D. Ernst, "Practical pluggable types for Java," in <em>Proc. ISSTA</em>, 2008, pp. 201–212.</li>
+<li><span class="rn">[16]</span> V. Salis, T. Sotiropoulos, P. Louridas, D. Spinellis, and D. Mitropoulos, "PyCG: Practical call graph generation in Python," in <em>Proc. ICSE</em>, 2021, pp. 1646–1657.</li>
+<li><span class="rn">[17]</span> A. Feldthaus, M. Schäfer, M. Sridharan, J. Dolby, and F. Tip, "Efficient construction of approximate call graphs for JavaScript IDE services," in <em>Proc. ICSE</em>, 2013, pp. 752–761.</li>
 </ol>
 </div>
 </body></html>

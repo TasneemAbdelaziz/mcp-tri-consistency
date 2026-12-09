@@ -37,7 +37,7 @@ An overstated annotation is the hazardous direction. A client that trusts `readO
 
 ### 1.2 Research gap
 
-Prior MCP studies investigate security and maintainability [Hasan2026], threat taxonomies [Hou2025] and manipulated tool descriptions [Invariant2025], [Radosevich2025]. Agent-security benchmarks investigate unsafe tool interactions [Ruan2024], [Debenedetti2024], [Zhan2024]. Software-engineering research compares application descriptions, permissions, policies, comments and implementation evidence [Pandita2013], [Qu2014], [Gorla2014], [Andow2020], [Tan2007], [Wen2019], [Panthaplackel2021], [Arzt2014]. No prior study compares the behavioral claims of an MCP tool with the tool's code. The present paper addresses the comparison across all three artifacts with one evidence-oriented representation.
+Prior MCP studies investigate security and maintainability [Hasan2026], threat taxonomies [Hou2025] and manipulated tool descriptions [Invariant2025], [Radosevich2025]. Agent-security benchmarks investigate unsafe tool interactions [Ruan2024], [Debenedetti2024], [Zhan2024]. Software-engineering research compares comments and implementation evidence [Wen2019], [Panthaplackel2021], [Arzt2014]. No prior study compares the behavioral claims of an MCP tool with the tool's code. The present paper addresses the comparison across all three artifacts with one evidence-oriented representation.
 
 ### 1.3 Research questions
 
@@ -71,10 +71,8 @@ Table: Positioning relative to selected research directions.
 | Work | Compared artifacts | Focus |
 |---|---|---|
 | Hasan et al. [Hasan2026] | MCP repositories and tools | security and maintenance |
-| WHYPER [Pandita2013], AutoCog [Qu2014] | description and permission | permission justification |
-| CHABADA [Gorla2014] | description and Application Programming Interface (API) usage | behavioral anomalies |
-| PoliCheck [Andow2020] | policy and data flow | privacy consistency |
-| iComment [Tan2007] | comment and code | rule violations |
+| Wen et al. [Wen2019] | comment and code | co-evolution |
+| Panthaplackel et al. [Panthaplackel2021] | comment and code change | inconsistency detection |
 | The present paper | description, annotation and code | tool-effect consistency |
 
 Table II positions the present paper among selected research directions. The table is conceptual, not a systematic review.
@@ -89,7 +87,7 @@ Hasan et al. [Hasan2026] studied security and maintainability in public MCP serv
 
 ### 2.2 Declared versus implemented behavior
 
-WHYPER [Pandita2013] and AutoCog [Qu2014] check whether a mobile-application description justifies the requested permissions. CHABADA [Gorla2014] clusters applications by description topic. CHABADA flags applications whose API usage is unusual within the cluster. PoliCheck [Andow2020] checks privacy-policy statements against entity-sensitive data flows. iComment [Tan2007] extracts rules from comments and checks the code against the rules. Wen et al. [Wen2019] studied code–comment co-evolution in 1,500 Java projects. Panthaplackel et al. [Panthaplackel2021] detect comments rendered inconsistent by a code change. MCP annotations differ in two respects. Developers write annotations per tool, alongside the code. The protocol defines annotations with a small, fixed vocabulary. Both properties make a precise static check feasible.
+Wen et al. [Wen2019] studied code–comment co-evolution in 1,500 Java projects. Panthaplackel et al. [Panthaplackel2021] detect comments rendered inconsistent by a code change. MCP annotations differ in two respects. Developers write annotations per tool, alongside the code. The protocol defines annotations with a small, fixed vocabulary. Both properties make a precise static check feasible.
 
 ### 2.3 Static side-effect analysis
 
@@ -164,7 +162,7 @@ Figure*: fig2 | Proposed tri-consistency framework. Blue: code and annotation an
 
 ### 5.1 Tool registration and annotation extraction
 
-The Python implementation uses the standard `ast` module. The TypeScript/JavaScript implementation uses the TypeScript compiler API. Each file is parsed into an Abstract Syntax Tree (AST). A file is analyzed only if the file imports an MCP Software Development Kit (SDK). The detector recognizes FastMCP decorators, `add_tool`, low-level `Tool` declarations and `call_tool` dispatchers. TypeScript registrations include `registerTool`, `tool`, `addTool`, decorators and wrappers. The handler of each tool is the entry point. Each hint is recorded as true, false, omitted, or unresolved when computed at run time.
+The Python implementation uses the standard `ast` module. The TypeScript/JavaScript implementation uses the TypeScript compiler Application Programming Interface (API). Each file is parsed into an Abstract Syntax Tree (AST). A file is analyzed only if the file imports an MCP Software Development Kit (SDK). The detector recognizes FastMCP decorators, `add_tool`, low-level `Tool` declarations and `call_tool` dispatchers. TypeScript registrations include `registerTool`, `tool`, `addTool`, decorators and wrappers. The handler of each tool is the entry point. Each hint is recorded as true, false, omitted, or unresolved when computed at run time.
 
 ### 5.2 Interprocedural code-effect inference
 
@@ -679,11 +677,6 @@ The present paper frames MCP tool reliability as a behavioral tri-consistency pr
 - **[Ruan2024]** Y. Ruan et al., "Identifying the risks of LM agents with an LM-emulated sandbox," in *Proc. ICLR*, 2024.
 - **[Debenedetti2024]** E. Debenedetti et al., "AgentDojo: A dynamic environment to evaluate prompt injection attacks and defenses for LLM agents," in *Proc. NeurIPS Datasets and Benchmarks Track*, 2024.
 - **[Zhan2024]** Q. Zhan, Z. Liang, Z. Ying, and D. Kang, "InjecAgent: Benchmarking indirect prompt injections in tool-integrated large language model agents," in *Findings of ACL*, 2024, pp. 10471–10506.
-- **[Pandita2013]** R. Pandita, X. Xiao, W. Yang, W. Enck, and T. Xie, "WHYPER: Towards automating risk assessment of mobile applications," in *Proc. USENIX Security*, 2013, pp. 527–542.
-- **[Qu2014]** Z. Qu, V. Rastogi, X. Zhang, Y. Chen, T. Zhu, and Z. Chen, "AutoCog: Measuring the description-to-permission fidelity in Android applications," in *Proc. ACM CCS*, 2014, pp. 1354–1365.
-- **[Gorla2014]** A. Gorla, I. Tavecchia, F. Gross, and A. Zeller, "Checking app behavior against app descriptions," in *Proc. ICSE*, 2014, pp. 1025–1035, doi: 10.1145/2568225.2568276.
-- **[Andow2020]** B. Andow et al., "Actions speak louder than words: Entity-sensitive privacy policy and data flow analysis with PoliCheck," in *Proc. USENIX Security*, 2020, pp. 985–1002.
-- **[Tan2007]** L. Tan, D. Yuan, G. Krishna, and Y. Zhou, "/* iComment: Bugs or bad comments? */," in *Proc. SOSP*, 2007.
 - **[Wen2019]** F. Wen, C. Nagy, G. Bavota, and M. Lanza, "A large-scale empirical study on code-comment inconsistencies," in *Proc. ICPC*, 2019, pp. 53–64.
 - **[Panthaplackel2021]** S. Panthaplackel, J. J. Li, M. Gligoric, and R. J. Mooney, "Deep just-in-time inconsistency detection between comments and source code," in *Proc. AAAI*, 2021, pp. 427–435, doi: 10.1609/aaai.v35i1.16119.
 - **[Arzt2014]** S. Arzt et al., "FlowDroid: Precise context, flow, field, object-sensitive and lifecycle-aware taint analysis for Android apps," in *Proc. PLDI*, 2014, pp. 259–269, doi: 10.1145/2594291.2594299.
