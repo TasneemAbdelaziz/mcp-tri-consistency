@@ -1,0 +1,626 @@
+{
+  "Khavel/futpicks-mcp": {
+    "sha": "9f57999b641ba64b9b9392fbd737ff9492401e5c",
+    "available": true,
+    "candidates": {
+      "route_example": [
+        "README.md"
+      ]
+    }
+  },
+  "MorpKnight/portainer-ops": {
+    "sha": "9bac1d4bfe286ca44889b34521e71d976e843ad9",
+    "available": true,
+    "candidates": {}
+  },
+  "Nooticr/nooticr-mcp": {
+    "sha": "23ce4ec1a912c4ed022f226feeb9a2183d528536",
+    "available": true,
+    "candidates": {
+      "route_example": [
+        "README.md",
+        "docs/SUBMISSION.md",
+        "docs/chatgpt-app-submission.md",
+        "docs/demo/amazon-category-demo.md",
+        "docs/testing/agentic-e2e-testing.md",
+        "docs/tool-call-strategies.md"
+      ]
+    }
+  },
+  "PrototyperAI/prototyper-ui": {
+    "sha": "eff1e06fa43a1fc3ba4e940b43b7ba0fa5b72339",
+    "available": true,
+    "candidates": {
+      "doc_path": [
+        "apps/docs/content/docs/compose/api-reference.mdx",
+        "apps/docs/content/docs/design-bridge/api-reference.mdx"
+      ],
+      "route_example": [
+        "apps/docs/content/docs/compose/prompts.mdx",
+        "apps/docs/content/docs/design-bridge.mdx",
+        "apps/docs/content/docs/design-bridge/api-reference.mdx"
+      ],
+      "doc_link": [
+        "apps/docs/content/docs/design-bridge/api-reference.mdx",
+        "apps/docs/content/docs/theming.mdx",
+        "apps/docs/content/machine/design.md",
+        "apps/docs/content/machine/gallery.md",
+        "apps/docs/content/machine/home.md"
+      ],
+      "sdk_path": [
+        "packages/compose/__tests__/ai-sdk/helpers.test.ts",
+        "packages/compose/__tests__/ai-sdk/transform.test.ts",
+        "packages/compose/src/ai-sdk/helpers.ts",
+        "packages/compose/src/ai-sdk/hook.ts",
+        "packages/compose/src/ai-sdk/index.ts",
+        "packages/compose/src/ai-sdk/transform.ts",
+        "packages/compose/src/ai-sdk/types.ts"
+      ]
+    }
+  },
+  "agentscope-ai/ReMe": {
+    "sha": "c773fa7b771d6b72657b5e6e2cc3dc56ed412089",
+    "available": true,
+    "candidates": {
+      "doc_link": [
+        "README.md",
+        "README_ZH.md",
+        "docs/en/reme-blog.md",
+        "docs/zh/reme-blog.md",
+        "integrations/claude_code/README.md",
+        "integrations/claude_code/README_ZH.md",
+        "integrations/codex/README.md",
+        "integrations/codex/README_ZH.md"
+      ],
+      "route_example": [
+        "docs/en/framework.md",
+        "docs/zh/docker.md",
+        "docs/zh/framework.md"
+      ]
+    }
+  },
+  "ai-solution-eng/mcp-servers": {
+    "sha": "2ae916b69613655fba2b9f546eb4aeb01a5eabb2",
+    "available": true,
+    "candidates": {
+      "route_example": [
+        "applygate-mcp/README.md",
+        "k8s-ops/README.md",
+        "k8s-ops/documentation/DEPLOYMENT.md",
+        "k8s-ops/documentation/FEATURES.md",
+        "logsearch-mcp/README.md",
+        "logsearch-mcp/documentation/DEPLOYMENT.md",
+        "prometheus-mcp/README.md",
+        "prometheus-mcp/documentation/DEPLOYMENT.md",
+        "searxng-mcp/README.md",
+        "searxng-mcp/documentation/DEPLOYMENT.md",
+        "searxng-mcp/documentation/VERIFICATION.md",
+        "sql-handler/README.md",
+        "sql-handler/docs/semantic-catalog.md",
+        "sql-handler/documentation/DEPLOYMENT.md",
+        "sql-handler/documentation/FEATURES.md",
+        "sql-handler/documentation/MCP.md",
+        "sql-handler/documentation/VERIFICATION.md",
+        "workbench-mcp/README.md",
+        "workbench-mcp/documentation/DEPLOYMENT.md"
+      ]
+    }
+  },
+  "dappros/ethora-mcp-server": {
+    "sha": "196f4d6c1e4fe46ae8f4428aa2810b909ea44142",
+    "available": true,
+    "candidates": {
+      "route_example": [
+        "CHANGELOG.md",
+        "README.md"
+      ]
+    }
+  },
+  "devsergioherrera/Outlook-Exchange-MCP-Server": {
+    "sha": "51e45e846e7b76f4853bbbfb16c30a26709cba3a",
+    "available": true,
+    "candidates": {}
+  },
+  "dontsovcmc/mcp-server-tochka-bank": {
+    "sha": "7803f1807bee151862daad20f6b6ea91258ef62c",
+    "available": true,
+    "candidates": {
+      "doc_link": [
+        "CLAUDE.md",
+        "README.md"
+      ]
+    }
+  },
+  "dwvwdv/Driftread": {
+    "sha": "88f3598d741059beb5b5f9ff9259114c20c7b4f6",
+    "available": true,
+    "candidates": {
+      "route_example": [
+        "README.md",
+        "TODO.md",
+        "docs/ADMIN_CLEANUP.md",
+        "docs/BACKGROUND_JOBS.md",
+        "docs/CHANGELOG.md",
+        "docs/CONSUMPTION_SURFACES.md",
+        "docs/CRAWLER_OPERATIONS.md",
+        "docs/FEATURES.md",
+        "docs/GLOBAL_SETTINGS.md",
+        "docs/NON_AI_INTELLIGENCE.md",
+        "docs/RUNBOOK.md",
+        "docs/SECURITY.md",
+        "docs/SOURCE_MODEL.md",
+        "docs/SOURCE_REVIEW.md",
+        "docs/changelog-archive/stages-01-10.md",
+        "docs/changelog-archive/stages-11-20.md",
+        "docs/changelog-archive/stages-21-30.md"
+      ],
+      "doc_link": [
+        "docs/CHANGELOG.md",
+        "docs/SOURCE_REVIEW.md"
+      ]
+    }
+  },
+  "hashcott/meta-ads-mcp-server": {
+    "sha": "e7967bb013c9463893aa392299a642f0c08c96d2",
+    "available": true,
+    "candidates": {
+      "doc_link": [
+        "README.md"
+      ],
+      "route_example": [
+        "README.md"
+      ]
+    }
+  },
+  "hottim900/sparkle": {
+    "sha": "131fa455a6db5b473c0d458368a1013e6db8d23d",
+    "available": true,
+    "candidates": {
+      "route_example": [
+        "CHANGELOG.md",
+        "CLAUDE.md",
+        "docs/migration-v23.md",
+        "docs/migration-v27.md",
+        "docs/plans/2026-03-03-category-feature-design.md",
+        "server/db/README.md"
+      ]
+    }
+  },
+  "iannuttall/seo": {
+    "sha": "8f77b4a7a0f80b861296c180736f9ffa31f9dc48",
+    "available": true,
+    "candidates": {
+      "doc_link": [
+        "README.md",
+        "apps/web/CLOUDFLARE.md"
+      ]
+    }
+  },
+  "jakobwennberg/fortnox-mcp": {
+    "sha": "501ee1368f12ca4dd2e24a24bda8a47378b5c40a",
+    "available": true,
+    "candidates": {
+      "route_example": [
+        "README.md"
+      ]
+    }
+  },
+  "joaovjo/linkedin-mcp-server-ts": {
+    "sha": "92dad28b4d92f3b9c249443763842ac655fbd5dc",
+    "available": true,
+    "candidates": {}
+  },
+  "jorgehn98/jorgex-custom-tools": {
+    "sha": "ef19f8e07e56b474c2122817c48c76cfb0f1dcd8",
+    "available": true,
+    "candidates": {}
+  },
+  "kgoedecke/doop": {
+    "sha": "0531b70ea127a7390e1d1b2fcbb6ecfc2cafe85c",
+    "available": true,
+    "candidates": {
+      "route_example": [
+        ".context/TECHSTACK.md",
+        ".context/specs/comment-notifications.md",
+        ".context/specs/frame-versions.md",
+        ".context/specs/slack-agent.md",
+        ".context/specs/workspaces-billing.md",
+        "README.md",
+        "docs/gemini-cloud-pilot.md",
+        "docs/webhooks.md",
+        "ios/README.md"
+      ],
+      "doc_link": [
+        "claude-extension/README.md",
+        "cursor-plugin/README.md",
+        "desktop/README.md",
+        "docs/gemini-cloud-pilot.md",
+        "docs/linear.md"
+      ]
+    }
+  },
+  "kieksme/mcp-swetrix": {
+    "sha": "39b3b20c8ac902a73da563698107272ecd61c9ef",
+    "available": true,
+    "candidates": {
+      "doc_link": [
+        "README.md",
+        "packages/swetrix-admin-mcp-server/README.md",
+        "packages/swetrix-events-mcp-server/README.md",
+        "packages/swetrix-statistics-mcp-server/README.md"
+      ],
+      "route_example": [
+        "README.md",
+        "docs/hosted-pilot.md",
+        "packages/swetrix-admin-mcp-server/README.md",
+        "packages/swetrix-events-mcp-server/README.md",
+        "packages/swetrix-statistics-mcp-server/README.md"
+      ]
+    }
+  },
+  "memonun/tavuk-sepeti": {
+    "sha": "e69258b87b768c7e89fa5cc0efa9a4608f838fdd",
+    "available": true,
+    "candidates": {
+      "doc_link": [
+        "docs/seo-roadmap.md"
+      ]
+    }
+  },
+  "mrkooblu/semrush-mcp": {
+    "sha": "f2e858521109948aa0c024ea0d52ef7c04742913",
+    "available": true,
+    "candidates": {}
+  },
+  "nikhilpravinpise/SpotifyMCP": {
+    "sha": "0978ebee7d59370cf63f7e73e4eea3f3e7130320",
+    "available": true,
+    "candidates": {
+      "route_example": [
+        ".archive/CHANGELOG_v1.0.md",
+        ".archive/IMPLEMENTATION_SUMMARY.md"
+      ],
+      "doc_link": [
+        ".archive/INDEX.md",
+        "CONTRIBUTING.md",
+        "SECURITY.md",
+        "docs/CONTEXT_FIX.md",
+        "docs/IMPROVEMENTS.md",
+        "docs/MIGRATION_STATUS_V3.md"
+      ],
+      "doc_path": [
+        "docs/API.md"
+      ]
+    }
+  },
+  "nirholas/crypto-signals-mcp": {
+    "sha": "d994a65768c7c7abadcc798dd8e65193034bd89d",
+    "available": true,
+    "candidates": {}
+  },
+  "nirholas/herald-mcp": {
+    "sha": "508a1d66873ed42f0c06bb9035c989d8657bec82",
+    "available": true,
+    "candidates": {
+      "route_example": [
+        "README.md"
+      ]
+    }
+  },
+  "nonomnonom/meta-tools": {
+    "sha": "c6ab539d9d5f192f36489af3261e2fc2a6169066",
+    "available": true,
+    "candidates": {
+      "doc_link": [
+        "docs/graph-api/overview.md",
+        "docs/instagram-api/overview.md",
+        "docs/marketing-api/overview.md",
+        "docs/marketing-api/reference/ad-account.md",
+        "docs/marketing-api/reference/adset.md",
+        "docs/marketing-api/reference/campaign-group.md",
+        "docs/mcp-server.md",
+        "docs/pages-api/overview.md",
+        "docs/pages-api/page-node-reference.md",
+        "docs/threads-api/overview.md"
+      ],
+      "route_example": [
+        "docs/marketing-api/insights-api.md",
+        "docs/marketing-api/reference/adset.md",
+        "docs/marketing-api/reference/campaign-group.md",
+        "docs/pages-api/page-node-reference.md",
+        "docs/threads-api/create-posts.md",
+        "docs/undocumented-apis-research.md"
+      ]
+    }
+  },
+  "norman-finance/norman-mcp-server": {
+    "sha": "03a84714ec24d1a5714c153293854d25b0351dfa",
+    "available": true,
+    "candidates": {
+      "doc_link": [
+        "CONTRIBUTING.md",
+        "docs/connecting.md"
+      ],
+      "route_example": [
+        "docs/tool-workflows.md"
+      ]
+    }
+  },
+  "oculairmedia/huly-mcp-server": {
+    "sha": "994f18716b046d0dacc3aa06504dbb2b188a99b3",
+    "available": true,
+    "candidates": {
+      "route_example": [
+        "API.md",
+        "HULLY-107-SUMMARY.md",
+        "README.md"
+      ],
+      "doc_link": [
+        "DOCKER_BUILD_FIX.md",
+        "docs/HULLY-121-fix-documentation.md"
+      ]
+    }
+  },
+  "pdfops/pdfops-mcp": {
+    "sha": "0a0f1631119970564239b92932ff1a73a2b2bd14",
+    "available": true,
+    "candidates": {}
+  },
+  "pinto-notes/pinto-notes": {
+    "sha": "f89ecc6074a8c92b6a1a72b3441a1b4e5fde6df9",
+    "available": true,
+    "candidates": {
+      "doc_link": [
+        "Vendor/automerge-swift/Sources/Automerge/Automerge.docc/Automerge.md",
+        "docs/Evidence/backlinks.md",
+        "docs/Evidence/directory-submissions.md",
+        "docs/Evidence/growth-log.md",
+        "docs/Evidence/seo-aeo-research-2026-09-30.md",
+        "docs/Evidence/seo-plan.md",
+        "docs/privacy-policy.md",
+        "web/content/privacy-policy.md"
+      ],
+      "route_example": [
+        "docs/Evidence/db-connections.md",
+        "docs/Evidence/function-region.md",
+        "docs/Technical/account-emails.md",
+        "docs/Technical/email-confirmation.md",
+        "docs/Technical/lifecycle-emails.md",
+        "docs/Technical/password-reset.md",
+        "docs/Technical/recoverable-key.md",
+        "docs/gdpr/records-of-processing.md",
+        "scripts/page-render/README.md"
+      ]
+    }
+  },
+  "remembra-ai/remembra": {
+    "sha": "49ae5f546ef9488e744b12b36e0f6a8d3db6ed69",
+    "available": true,
+    "candidates": {
+      "route_example": [
+        "ARCHITECTURE.md",
+        "CHANGELOG.md",
+        "SECURITY.md",
+        "dashboard/README.md",
+        "docs/OPERATIONS.md",
+        "docs/concepts/durability.md",
+        "docs/concepts/entity-graph.md",
+        "docs/crew/events.md",
+        "docs/crew/snapshot.md",
+        "docs/examples/multi-user.md",
+        "docs/getting-started/docker.md",
+        "docs/guides/conversation-ingestion.md",
+        "docs/guides/entity-resolution.md",
+        "docs/guides/import-export.md",
+        "docs/guides/javascript-sdk.md",
+        "docs/guides/python-sdk.md",
+        "docs/guides/rbac.md",
+        "docs/guides/relay.md",
+        "docs/guides/rest-api.md",
+        "docs/guides/security.md",
+        "docs/guides/sign-in-providers.md",
+        "docs/guides/sleep-time-compute.md",
+        "docs/guides/temporal.md",
+        "docs/guides/webhooks.md",
+        "docs/index.md",
+        "docs/integrations/claude-and-chatgpt-apps.md",
+        "docs/integrations/mcp-server.md",
+        "docs/reference/api.md",
+        "docs/reference/changelog.md",
+        "docs/reference/configuration.md",
+        "docs/reference/plans-and-credits.md",
+        "docs/relay/crew.md",
+        "integrations/clawd-hooks/session-recall/HOOK.md",
+        "src/remembra/marshal/pack/plans-and-credits.md",
+        "src/remembra/marshal/pack/relay.md"
+      ],
+      "doc_link": [
+        "README.md",
+        "RELEASE-NOTES-v0.10.1.md",
+        "SECURITY.md",
+        "docs/OPERATIONS.md",
+        "docs/comparisons/handoff-tools.md",
+        "docs/getting-started/agent-setup.md",
+        "docs/integrations/claude-and-chatgpt-apps.md",
+        "docs/integrations/windsurf.md",
+        "landing/setup.md"
+      ],
+      "doc_path": [
+        "docs/api.md",
+        "docs/reference/api-reference.md",
+        "docs/reference/api.md"
+      ],
+      "contract": [
+        "docs/crew/openapi.json"
+      ],
+      "sdk_path": [
+        "sdk/typescript/src/client.ts",
+        "sdk/typescript/src/errors.ts",
+        "sdk/typescript/src/index.ts",
+        "sdk/typescript/src/types.ts",
+        "sdk/typescript/tests/exports.test.ts",
+        "sdk/typescript/tests/forget.test.ts",
+        "sdk/typescript/tsup.config.ts"
+      ]
+    }
+  },
+  "rickono/cookbook-mcp": {
+    "sha": "0d3a695c7d5f7e55bcb8f2a06f8feaef64accdc6",
+    "available": true,
+    "candidates": {
+      "route_example": [
+        "docs/agents/issue-tracker.md",
+        "docs/hosted-runtime.md"
+      ],
+      "doc_link": [
+        "docs/discovery.md",
+        "docs/hosted-runtime.md",
+        "docs/ocr-resource-isolation.md",
+        "docs/stage-2-report.md",
+        "docs/stage-3-plan.md"
+      ]
+    }
+  },
+  "scrive/mcp": {
+    "sha": "12a8939c6f3fc2a3f9ee3a704f013b4cdfd6147c",
+    "available": true,
+    "candidates": {}
+  },
+  "signaltech-org/bolthub-sdk": {
+    "sha": "0ed257e29c6ba76e754cdac8f149157f13b07a56",
+    "available": true,
+    "candidates": {
+      "doc_link": [
+        "README.md",
+        "SECURITY.md",
+        "packages/agent-python/README.md",
+        "packages/mcp/README.md"
+      ]
+    }
+  },
+  "syenite-ai/syenite": {
+    "sha": "44d97b2ba588bd29a4739faf8b399fc2b88158f4",
+    "available": true,
+    "candidates": {
+      "doc_link": [
+        "docs/internal/planning/v0.6-review-plan.md",
+        "docs/operations/pulsemcp-submission.md"
+      ]
+    }
+  },
+  "takleb3rry/zitadel-mcp": {
+    "sha": "5e5a669870d2a716cc604d294edb8533cd581142",
+    "available": true,
+    "candidates": {
+      "route_example": [
+        "CHANGELOG.md",
+        "README.md"
+      ]
+    }
+  },
+  "tomaszs124/meal-planner": {
+    "sha": "df7597dff3036ecf350ca6cfa7690593f3778b60",
+    "available": true,
+    "candidates": {
+      "route_example": [
+        "docs/features/supabase-keep-alive.md",
+        "docs/mcp/setup.md",
+        "docs/offline.md"
+      ]
+    }
+  },
+  "wjxcom/wjx-ai-kit": {
+    "sha": "39e4fef02ca6ec175a0d8bb9b54714f3312bdd84",
+    "available": true,
+    "candidates": {
+      "route_example": [
+        "docs/plans/2026-09-03-wjx-agentic-skills-optimization-implementation-plan.md",
+        "wjx-docs/operations/http.md",
+        "wjx-docs/operations/troubleshooting.md"
+      ],
+      "sdk_path": [
+        "wjx-api-sdk/dist/core/api-client.d.ts",
+        "wjx-api-sdk/dist/core/api-client.js",
+        "wjx-api-sdk/dist/core/constants.d.ts",
+        "wjx-api-sdk/dist/core/constants.js",
+        "wjx-api-sdk/dist/core/types.d.ts",
+        "wjx-api-sdk/dist/core/types.js",
+        "wjx-api-sdk/dist/index.d.ts",
+        "wjx-api-sdk/dist/index.js",
+        "wjx-api-sdk/dist/modules/analytics/compute.d.ts",
+        "wjx-api-sdk/dist/modules/analytics/compute.js",
+        "wjx-api-sdk/dist/modules/analytics/push-decode.d.ts",
+        "wjx-api-sdk/dist/modules/analytics/push-decode.js",
+        "wjx-api-sdk/dist/modules/analytics/types.d.ts",
+        "wjx-api-sdk/dist/modules/analytics/types.js",
+        "wjx-api-sdk/dist/modules/contacts/client.d.ts",
+        "wjx-api-sdk/dist/modules/contacts/client.js",
+        "wjx-api-sdk/dist/modules/contacts/types.d.ts",
+        "wjx-api-sdk/dist/modules/contacts/types.js",
+        "wjx-api-sdk/dist/modules/dsl/client.d.ts",
+        "wjx-api-sdk/dist/modules/dsl/client.js",
+        "wjx-api-sdk/dist/modules/dsl/types.d.ts",
+        "wjx-api-sdk/dist/modules/dsl/types.js",
+        "wjx-api-sdk/dist/modules/dsl/validate.d.ts",
+        "wjx-api-sdk/dist/modules/dsl/validate.js",
+        "wjx-api-sdk/dist/modules/multi-user/client.d.ts",
+        "wjx-api-sdk/dist/modules/multi-user/client.js",
+        "wjx-api-sdk/dist/modules/multi-user/types.d.ts",
+        "wjx-api-sdk/dist/modules/multi-user/types.js",
+        "wjx-api-sdk/dist/modules/response/client.d.ts",
+        "wjx-api-sdk/dist/modules/response/client.js",
+        "wjx-api-sdk/dist/modules/response/submit-template.d.ts",
+        "wjx-api-sdk/dist/modules/response/submit-template.js",
+        "wjx-api-sdk/dist/modules/response/submitdata.d.ts",
+        "wjx-api-sdk/dist/modules/response/submitdata.js",
+        "wjx-api-sdk/dist/modules/response/types.d.ts",
+        "wjx-api-sdk/dist/modules/response/types.js",
+        "wjx-api-sdk/dist/modules/sso/client.d.ts",
+        "wjx-api-sdk/dist/modules/sso/client.js",
+        "wjx-api-sdk/dist/modules/sso/types.d.ts",
+        "wjx-api-sdk/dist/modules/sso/types.js",
+        "wjx-api-sdk/dist/modules/survey/client.d.ts",
+        "wjx-api-sdk/dist/modules/survey/client.js",
+        "wjx-api-sdk/dist/modules/survey/json-to-survey.d.ts",
+        "wjx-api-sdk/dist/modules/survey/json-to-survey.js",
+        "wjx-api-sdk/dist/modules/survey/types.d.ts",
+        "wjx-api-sdk/dist/modules/survey/types.js",
+        "wjx-api-sdk/dist/modules/user-system/client.d.ts",
+        "wjx-api-sdk/dist/modules/user-system/client.js",
+        "wjx-api-sdk/dist/modules/user-system/types.d.ts",
+        "wjx-api-sdk/dist/modules/user-system/types.js",
+        "wjx-api-sdk/src/core/api-client.ts",
+        "wjx-api-sdk/src/core/constants.ts",
+        "wjx-api-sdk/src/core/types.ts",
+        "wjx-api-sdk/src/index.ts",
+        "wjx-api-sdk/src/modules/ai-page/client.ts",
+        "wjx-api-sdk/src/modules/ai-page/constants.ts",
+        "wjx-api-sdk/src/modules/ai-page/types.ts",
+        "wjx-api-sdk/src/modules/analytics/compute.ts",
+        "wjx-api-sdk/src/modules/analytics/push-decode.ts",
+        "wjx-api-sdk/src/modules/analytics/types.ts",
+        "wjx-api-sdk/src/modules/contacts/client.ts",
+        "wjx-api-sdk/src/modules/contacts/types.ts",
+        "wjx-api-sdk/src/modules/dsl/client.ts",
+        "wjx-api-sdk/src/modules/dsl/types.ts",
+        "wjx-api-sdk/src/modules/dsl/validate.ts",
+        "wjx-api-sdk/src/modules/multi-user/client.ts",
+        "wjx-api-sdk/src/modules/multi-user/types.ts",
+        "wjx-api-sdk/src/modules/response/client.ts",
+        "wjx-api-sdk/src/modules/response/submit-template.ts",
+        "wjx-api-sdk/src/modules/response/submitdata.ts",
+        "wjx-api-sdk/src/modules/response/types.ts",
+        "wjx-api-sdk/src/modules/shortlink/client.ts",
+        "wjx-api-sdk/src/modules/shortlink/types.ts",
+        "wjx-api-sdk/src/modules/sso/client.ts",
+        "wjx-api-sdk/src/modules/sso/types.ts",
+        "wjx-api-sdk/src/modules/survey/client.ts",
+        "wjx-api-sdk/src/modules/survey/json-to-survey.ts",
+        "wjx-api-sdk/src/modules/survey/qtype-mapping.ts",
+        "wjx-api-sdk/src/modules/survey/types.ts",
+        "wjx-api-sdk/src/modules/user-system/client.ts",
+        "wjx-api-sdk/src/modules/user-system/types.ts"
+      ]
+    }
+  }
+}
