@@ -1,0 +1,6 @@
+Secure MCP Filesystem Server running on stdio
+Effective allowed directories (from the command line):
+  /work
+Client does not support MCP Roots, using allowed directories set from server args: [ '/work' ]
+Effective allowed directories (from the command line):
+  /work

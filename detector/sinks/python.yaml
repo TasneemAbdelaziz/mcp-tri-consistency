@@ -152,3 +152,39 @@ http_method_effects:
   PUT: write
   PATCH: write
   DELETE: delete
+
+# rules v0.4 C1b: services whose interaction domain is open even at a fixed host
+# (general web search over the open web); a request to one is an open-world target
+open_domain_hosts:
+  - api.search.brave.com
+  - api.bing.microsoft.com
+  - serpapi.com
+  - google.serper.dev
+  - www.googleapis.com/customsearch
+  - api.tavily.com
+  - api.exa.ai
+  - api.duckduckgo.com
+  - html.duckduckgo.com
+  - api.firecrawl.dev
+  - r.jina.ai
+  - s.jina.ai
+
+# remote-service SDKs (fix 4): every call on one of these clients (or on an object reached from it)
+# is network to the host configured when the client was built; the method's first word gives the effect
+sdk_clients:
+  - gitlab.Gitlab
+  - github.Github
+  - supabase.create_client
+  - supabase.Client
+  - slack_sdk.WebClient
+  - notion_client.Client
+  - notion_client.AsyncClient
+  - jira.JIRA
+  - atlassian.Jira
+  - atlassian.Confluence
+
+# first word of an SDK method (add_spent_time -> add, createComment -> create)
+sdk_verbs:
+  additive: [create, add, post, insert, send, upload, publish, comment, append, invite, star, fork]
+  modifying: [update, edit, set, put, patch, upsert, move, rename, merge, approve, close, reopen, assign, transition, archive, lock, unlock, replace]
+  delete: [delete, remove, destroy, purge, revoke, unassign, unstar]

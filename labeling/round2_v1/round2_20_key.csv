@@ -1,0 +1,21 @@
+tool_id,repo,tool,stratum,drawn_from,prior_exposure
+sample_400:84,chenhuirong04-ui/gci-platform-shell,create_invoice_draft,other,eval_100,none
+sample_400:80,pnnl/nepa-mcp,get_blm_land_use_plans_in_roi,network,eval_100,none
+sample_400:12,styam-intergrated-services/academic-hub-ng,list_my_programme_catalog,network,eval_100,none
+sample_400:167,ni-c/rustpad-mcp,append_to_document,network,eval_100,none
+sample_400:100,Pars1fal0/Parsitasks,apply_nutrition_plan,other,eval_100,none
+sample_400:82,gowthusaidatta/Utsav,upload_image,delete,other_300,Claude D proposals exist (d_rest_300_claude_proposals.xlsx)
+sample_400:286,konditori/kondis,start_activity_import,delete,other_300,Claude D proposals exist (d_rest_300_claude_proposals.xlsx)
+sample_400:383,guihousun/GeoSentinel,clip_raster,delete,other_300,Claude D proposals exist (d_rest_300_claude_proposals.xlsx)
+sample_400:133,xyonium/officecli-mcp,officecli_edit,execute,other_300,Claude D proposals exist (d_rest_300_claude_proposals.xlsx)
+sample_400:159,FlorianBruniaux/claude-code-ultimate-guide,read_section,network,eval_100,none
+sample_400:17,mcpware/claude-code-organizer,audit_security,execute,other_300,Claude D proposals exist (d_rest_300_claude_proposals.xlsx)
+sample_400:387,AndStrel/trading,get_positions,delete,other_300,Claude D proposals exist (d_rest_300_claude_proposals.xlsx)
+sample_400:386,bmccarn/tracecheck,tracecheck_review,execute,other_300,Claude D proposals exist (d_rest_300_claude_proposals.xlsx)
+sample_400:248,OpenMario/OpenMario,get_salaries_from_link,other,eval_100,none
+sample_400:255,Auto-Tournament/auto-tournament,skin_drop,network,eval_100,none
+sample_400:390,Tapiocapioca/memvid-mcp,memvid_facts,execute,other_300,Claude D proposals exist (d_rest_300_claude_proposals.xlsx)
+sample_400:226,ApparelHub-AI/apparelhub-mcp,verify_mockup_quality,execute,other_300,Claude D proposals exist (d_rest_300_claude_proposals.xlsx)
+sample_400:240,omnidotdev/arbor-api,create_pull_request,other,eval_100,none
+sample_400:90,stakwork/aws-advisor,instance_probe,delete,other_300,Claude D proposals exist (d_rest_300_claude_proposals.xlsx)
+sample_400:166,andreasronge/ptc-web,page_read,other,eval_100,none

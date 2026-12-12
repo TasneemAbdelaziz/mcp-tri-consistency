@@ -1,0 +1,17 @@
+[
+  {"id": "sample_400:29", "repo": "devbyanuwat/mcp-todo-server", "tool": "todo_delete_project",
+   "install": "npm ci --no-audit --no-fund && npm run build",
+   "cwd": "/app", "command": ["node", "dist/index.js"],
+   "env": {"TODO_DATA_PATH": "/home/run/.todo-mcp-data.json"}},
+  {"id": "sample_400:284", "repo": "gkrisz22/ai_context", "tool": "record_note",
+   "install": "npm ci --no-audit --no-fund && npm run build",
+   "cwd": "/app", "command": ["node", "dist/index.js", "/work"]},
+  {"id": "sample_400:308", "repo": "oogxdd/type", "tool": "write_memory",
+   "install": "npm ci --no-audit --no-fund -w apps/notes-mcp --include-workspace-root && cd apps/notes-mcp && node build.mjs",
+   "cwd": "/app/apps/notes-mcp", "command": ["node", "dist/main.mjs", "--notes-root", "/work/notes"]},
+  {"id": "sample_400:242", "repo": "Play-New/bending-spoons-ontology", "tool": "run_audit",
+   "install": "python3 -m venv /app/.venv-run && /opt/harness/bin/uv pip install --python /app/.venv-run/bin/python --exclude-newer {date} -r mcp/requirements.txt",
+   "cwd": "/app", "command": ["/app/.venv-run/bin/python", "mcp/server.py"]},
+  {"id": "sample_400:62", "repo": "baselhusam/daily-hub", "tool": "list_habits",
+   "skip": "MCP served over HTTP by the Next.js app (daily-hub mcp prints a connection URL); harness v0.1 runs stdio servers only"}
+]

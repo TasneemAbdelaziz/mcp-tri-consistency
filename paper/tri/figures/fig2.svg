@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="430" viewBox="0 0 720 430">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>
+<rect x="10" y="8" width="700" height="30" rx="6" fill="#f1f3f5" stroke="#4a5568" stroke-width="1.3"/>
+<text x="360.0" y="27.2" text-anchor="middle" font-size="12" font-weight="bold" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">MCP tool artifacts: matched tool identity and pinned commit</text>
+<rect x="20" y="56" width="210" height="32" rx="6" fill="#ddf3ef" stroke="#2c7a7b" stroke-width="1.3"/>
+<text x="125.0" y="75.8" text-anchor="middle" font-size="11" font-weight="bold" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">Description D(t)</text>
+<rect x="255" y="56" width="210" height="32" rx="6" fill="#e3eefa" stroke="#2b6cb0" stroke-width="1.3"/>
+<text x="360.0" y="75.8" text-anchor="middle" font-size="11" font-weight="bold" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">Annotations A(t)</text>
+<rect x="490" y="56" width="210" height="32" rx="6" fill="#e3eefa" stroke="#2b6cb0" stroke-width="1.3"/>
+<text x="595.0" y="75.8" text-anchor="middle" font-size="11" font-weight="bold" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">Source code C(t)</text>
+<rect x="20" y="106" width="210" height="44" rx="6" fill="#ddf3ef" stroke="#2c7a7b" stroke-width="1.3"/>
+<text x="125.0" y="124.8" text-anchor="middle" font-size="11" font-weight="bold" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">Structured claim extraction</text>
+<text x="125.0" y="138.8" text-anchor="middle" font-size="9.5" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">effect, polarity, actor, evidence</text>
+<rect x="255" y="106" width="210" height="44" rx="6" fill="#e3eefa" stroke="#2b6cb0" stroke-width="1.3"/>
+<text x="360.0" y="124.8" text-anchor="middle" font-size="11" font-weight="bold" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">Hint extraction</text>
+<text x="360.0" y="138.8" text-anchor="middle" font-size="9.5" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">value, explicitness, applicability</text>
+<rect x="490" y="106" width="210" height="44" rx="6" fill="#e3eefa" stroke="#2b6cb0" stroke-width="1.3"/>
+<text x="595.0" y="124.8" text-anchor="middle" font-size="11" font-weight="bold" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">AST, handler and call graph</text>
+<text x="595.0" y="138.8" text-anchor="middle" font-size="9.5" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">bounded traversal, k = 3</text>
+<rect x="20" y="168" width="210" height="44" rx="6" fill="#ddf3ef" stroke="#2c7a7b" stroke-width="1.3"/>
+<text x="125.0" y="186.8" text-anchor="middle" font-size="11" font-weight="bold" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">Description effect records</text>
+<text x="125.0" y="200.8" text-anchor="middle" font-size="9.5" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">rules D1–D4</text>
+<rect x="255" y="168" width="210" height="44" rx="6" fill="#e3eefa" stroke="#2b6cb0" stroke-width="1.3"/>
+<text x="360.0" y="186.8" text-anchor="middle" font-size="11" font-weight="bold" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">Applicable annotation claims</text>
+<text x="360.0" y="200.8" text-anchor="middle" font-size="9.5" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">explicit restrictive hints</text>
+<rect x="490" y="168" width="210" height="44" rx="6" fill="#e3eefa" stroke="#2b6cb0" stroke-width="1.3"/>
+<text x="595.0" y="186.8" text-anchor="middle" font-size="11" font-weight="bold" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">Sink matching and effects</text>
+<text x="595.0" y="200.8" text-anchor="middle" font-size="9.5" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">category, mode, target, path</text>
+<line x1="125.0" y1="38" x2="125.0" y2="55" stroke="#4a5568" stroke-width="1.3" marker-end="url(#ah)"/>
+<line x1="125.0" y1="88" x2="125.0" y2="105" stroke="#4a5568" stroke-width="1.3" marker-end="url(#ah)"/>
+<line x1="125.0" y1="150" x2="125.0" y2="167" stroke="#4a5568" stroke-width="1.3" marker-end="url(#ah)"/>
+<line x1="125.0" y1="212" x2="125.0" y2="229" stroke="#4a5568" stroke-width="1.3" marker-end="url(#ah)"/>
+<line x1="360.0" y1="38" x2="360.0" y2="55" stroke="#4a5568" stroke-width="1.3" marker-end="url(#ah)"/>
+<line x1="360.0" y1="88" x2="360.0" y2="105" stroke="#4a5568" stroke-width="1.3" marker-end="url(#ah)"/>
+<line x1="360.0" y1="150" x2="360.0" y2="167" stroke="#4a5568" stroke-width="1.3" marker-end="url(#ah)"/>
+<line x1="360.0" y1="212" x2="360.0" y2="229" stroke="#4a5568" stroke-width="1.3" marker-end="url(#ah)"/>
+<line x1="595.0" y1="38" x2="595.0" y2="55" stroke="#4a5568" stroke-width="1.3" marker-end="url(#ah)"/>
+<line x1="595.0" y1="88" x2="595.0" y2="105" stroke="#4a5568" stroke-width="1.3" marker-end="url(#ah)"/>
+<line x1="595.0" y1="150" x2="595.0" y2="167" stroke="#4a5568" stroke-width="1.3" marker-end="url(#ah)"/>
+<line x1="595.0" y1="212" x2="595.0" y2="229" stroke="#4a5568" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="10" y="230" width="700" height="28" rx="6" fill="#f1f3f5" stroke="#4a5568" stroke-width="1.3"/>
+<text x="360.0" y="248.2" text-anchor="middle" font-size="12" font-weight="bold" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">Shared effect vocabulary and evidence representation</text>
+<line x1="125.0" y1="258" x2="125.0" y2="275" stroke="#4a5568" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="20" y="276" width="210" height="44" rx="6" fill="#ddf3ef" stroke="#2c7a7b" stroke-width="1.3"/>
+<text x="125.0" y="294.9" text-anchor="middle" font-size="11" font-weight="bold" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">D–A comparison</text>
+<text x="125.0" y="308.9" text-anchor="middle" font-size="9.5" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">D→A mapping</text>
+<line x1="125.0" y1="320" x2="125.0" y2="337" stroke="#4a5568" stroke-width="1.3" marker-end="url(#ah)"/>
+<line x1="360.0" y1="258" x2="360.0" y2="275" stroke="#4a5568" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="255" y="276" width="210" height="44" rx="6" fill="#e3eefa" stroke="#2b6cb0" stroke-width="1.3"/>
+<text x="360.0" y="294.9" text-anchor="middle" font-size="11" font-weight="bold" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">C–A comparison</text>
+<text x="360.0" y="308.9" text-anchor="middle" font-size="9.5" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">mapping M1–M3</text>
+<line x1="360.0" y1="320" x2="360.0" y2="337" stroke="#4a5568" stroke-width="1.3" marker-end="url(#ah)"/>
+<line x1="595.0" y1="258" x2="595.0" y2="275" stroke="#4a5568" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="490" y="276" width="210" height="44" rx="6" fill="#ddf3ef" stroke="#2c7a7b" stroke-width="1.3"/>
+<text x="595.0" y="294.9" text-anchor="middle" font-size="11" font-weight="bold" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">C–D comparison</text>
+<text x="595.0" y="308.9" text-anchor="middle" font-size="9.5" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">disclosure of code effects</text>
+<line x1="595.0" y1="320" x2="595.0" y2="337" stroke="#4a5568" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="10" y="338" width="700" height="30" rx="6" fill="#f1f3f5" stroke="#4a5568" stroke-width="1.3"/>
+<text x="360.0" y="357.0" text-anchor="middle" font-size="11.5" font-weight="bold" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">Evidence-linked verdicts: contradiction / no detected contradiction / unresolved / not applicable</text>
+<line x1="360" y1="368" x2="360" y2="385" stroke="#4a5568" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="10" y="386" width="700" height="34" rx="6" fill="#ffffff" stroke="#4a5568" stroke-width="1.3"/>
+<text x="360.0" y="407.0" text-anchor="middle" font-size="11.5" font-weight="bold" font-family="Arial, Helvetica, sans-serif" fill="#1a202c">Evaluation: human labels, execution oracle, reference servers, mutation testing</text>
+</svg>

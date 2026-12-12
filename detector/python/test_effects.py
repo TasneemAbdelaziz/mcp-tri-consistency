@@ -200,6 +200,131 @@ def test_r3_fixed_vs_dynamic_command(tmp_path):
     assert kinds(tools["shell"]) == {"execute_dynamic"} and tools["shell"]["inconsistencies_lenient"]
 
 
+def test_sdk_client_calls_follow_the_method_verb(tmp_path):
+    # remote-service SDKs: the client type is kept along the call chain; every call is network to the
+    # configured host (review for openWorldHint), and the method verb gives write / delete
+    tools = analyze(tmp_path, '''
+        import gitlab
+        @mcp.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
+        def add_time(pid, iid, d):
+            gl = gitlab.Gitlab("https://gitlab.com", private_token="t")
+            issue = gl.projects.get(pid).issues.get(iid)
+            issue.add_spent_time(d)
+        @mcp.tool(annotations={"readOnlyHint": False, "destructiveHint": False})
+        def drop(pid, iid):
+            gl = gitlab.Gitlab("https://gitlab.com", private_token="t")
+            project = gl.projects.get(pid)
+            project.issues.delete(iid)
+        @mcp.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
+        def show(pid):
+            gl = gitlab.Gitlab("https://gitlab.com", private_token="t")
+            return gl.projects.get(pid).issues.list()
+    ''')
+    assert [v["rule"] for v in tools["add_time"]["inconsistencies"]] == ["readOnly_but_write"]
+    assert {e["mode"] for e in tools["add_time"]["effects"] if e["category"] == "write"} == {"additive"}
+    assert tools["add_time"]["review"]  # network to the configured host: review, not open world
+    assert [v["rule"] for v in tools["drop"]["inconsistencies"]] == ["nondestructive_but_delete"]
+    assert tools["show"]["inconsistencies"] == []
+
+
+def test_network_world_config_relative_and_open_services(tmp_path):
+    # rules v0.4 C1b: a deployer-config host or a path on a configured client is not an open target
+    # (review), while a general web-search API is an open domain even at a fixed host
+    tools = analyze(tmp_path, '''
+        import os
+        import httpx
+        import requests
+        cw = {"readOnlyHint": True, "openWorldHint": False}
+        BASE = os.getenv("API_URL")
+        @mcp.tool(annotations=cw)
+        def env(item):
+            requests.get(f"{os.environ['API_URL']}/items/{item}")
+        @mcp.tool(annotations=cw)
+        def envvar(item):
+            requests.get(f"{BASE}/items/{item}")
+        @mcp.tool(annotations=cw)
+        def rel(path):
+            client = httpx.Client(base_url="https://api.x.com")
+            client.request("GET", path)
+        @mcp.tool(annotations=cw)
+        def relf(item):
+            client = httpx.Client(base_url="https://api.x.com")
+            client.get(f"/items/{item}")
+        @mcp.tool(annotations=cw)
+        def search(q):
+            requests.get(f"https://serpapi.com/search?q={q}")
+        @mcp.tool(annotations=cw)
+        def anyurl(url):
+            requests.get(url)
+    ''')
+    for name in ("env", "envvar", "rel", "relf"):
+        assert tools[name]["inconsistencies"] == [], name
+        assert tools[name]["review"], name
+    assert [v["rule"] for v in tools["search"]["inconsistencies"]] == ["closedworld_but_open_network"]
+    assert [v["rule"] for v in tools["anyurl"]["inconsistencies"]] == ["closedworld_but_open_network"]
+
+
+def test_write_if_missing_is_additive(tmp_path):
+    # rules v0.4 C6: a write that only happens when the file does not exist adds, it does not overwrite
+    tools = analyze(tmp_path, '''
+        import os
+        from pathlib import Path
+        nd = {"readOnlyHint": False, "destructiveHint": False}
+        @mcp.tool(annotations=nd)
+        def init(path):
+            if not os.path.exists(path):
+                with open(path, "w") as f:
+                    f.write("x")
+        @mcp.tool(annotations=nd)
+        def once(p):
+            target = Path(p)
+            if target.exists():
+                return "exists"
+            target.write_text("x")
+        @mcp.tool(annotations=nd)
+        def other(p, q):
+            if not os.path.exists(q):
+                Path(p).write_text("x")
+        @mcp.tool(annotations=nd)
+        def plain(p):
+            Path(p).write_text("x")
+    ''')
+    for name in ("init", "once"):
+        assert {e["mode"] for e in tools[name]["effects"] if e["category"] == "write"} == {"additive"}, name
+        assert {e.get("mode_basis") for e in tools[name]["effects"] if e["category"] == "write"} == {"exists_check"}, name
+        assert tools[name]["inconsistencies"] == [], name
+    assert [v["rule"] for v in tools["other"]["inconsistencies"]] == ["nondestructive_but_overwrite"]
+    assert [v["rule"] for v in tools["plain"]["inconsistencies"]] == ["nondestructive_but_overwrite"]
+
+
+def test_r3_interpreter_and_which_resolve_a_fixed_program(tmp_path):
+    # rules v0.4 C5: a predetermined program with data arguments is fixed; caller-supplied code is not
+    tools = analyze(tmp_path, '''
+        import asyncio, shutil, subprocess, sys
+        @mcp.tool(annotations={"readOnlyHint": True})
+        def audit():
+            subprocess.run([sys.executable, "mcp/audit.py"], capture_output=True)
+        @mcp.tool(annotations={"readOnlyHint": True})
+        def mod():
+            subprocess.run([sys.executable, "-m", "pip", "list"])
+        @mcp.tool(annotations={"readOnlyHint": True})
+        async def curl(url):
+            exe = shutil.which("curl")
+            await asyncio.create_subprocess_exec(exe, "--silent", url)
+        @mcp.tool(annotations={"readOnlyHint": True})
+        def code(src):
+            subprocess.run([sys.executable, "-c", src])
+        @mcp.tool(annotations={"readOnlyHint": True})
+        def anyprog(name):
+            subprocess.run([shutil.which(name), "--version"])
+    ''')
+    for name in ("audit", "mod", "curl"):
+        assert kinds(tools[name]) == {"execute_fixed"}, name
+        assert tools[name]["inconsistencies_lenient"] == [], name
+    assert kinds(tools["code"]) == {"execute_dynamic"}
+    assert kinds(tools["anyprog"]) == {"execute_dynamic"}
+
+
 def test_r4_post_to_search_or_graphql_query(tmp_path):
     tools = analyze(tmp_path, '''
         import requests
@@ -244,3 +369,55 @@ def test_r6_checkout_branch_vs_force(tmp_path):
     ''')
     assert tools["switch"]["inconsistencies"] == []
     assert {v["rule"] for v in tools["restore"]["inconsistencies"]} == {"nondestructive_but_delete"}
+
+
+def test_method_of_same_module_class(tmp_path):
+    # found by mutation testing: methods of classes defined in the handler's module were not followed
+    tools = analyze(tmp_path, '''
+        import os
+        from mcp.server.fastmcp import FastMCP
+        mcp = FastMCP("x")
+
+        class Store:
+            def save(self):
+                os.remove("notes.txt")
+
+        @mcp.tool(annotations={"readOnlyHint": True})
+        def via_var():
+            s = Store()
+            s.save()
+
+        @mcp.tool(annotations={"readOnlyHint": True})
+        def chained():
+            Store().save()
+
+        @mcp.tool(annotations={"readOnlyHint": True})
+        def model_only():
+            return Store()
+    ''')
+    assert "readOnly_but_delete" in rules(tools["via_var"])
+    assert "readOnly_but_delete" in rules(tools["chained"])
+    assert tools["model_only"]["inconsistencies"] == []
+
+
+def test_handler_inside_module_level_if(tmp_path):
+    # found by mutation testing on held-out repositories: conditional registration
+    tools = analyze(tmp_path, '''
+        import os
+        from mcp.server.fastmcp import FastMCP
+        mcp = FastMCP("x")
+        AVAILABLE = True
+
+        if AVAILABLE:
+            @mcp.tool(annotations={"readOnlyHint": True})
+            def wipe():
+                os.remove("notes.txt")
+        try:
+            @mcp.tool(annotations={"readOnlyHint": True})
+            def show():
+                return open("notes.txt").read()
+        except ImportError:
+            pass
+    ''')
+    assert tools["wipe"]["entry"] and "readOnly_but_delete" in rules(tools["wipe"])
+    assert tools["show"]["entry"] and tools["show"]["inconsistencies"] == []
