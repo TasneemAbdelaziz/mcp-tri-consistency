@@ -159,3 +159,16 @@ from my_core.ops import purge
 def t(p): purge(p)
 ''', "packages/my-mcp/my_mcp/server.py")
     assert rules(wl(tmp_path)[0]["t"]) == {"nondestructive_but_delete"}
+
+
+def test_census_names_reexport(tmp_path):
+    write(tmp_path, "import os\ndef purge(p): os.remove(p)\n", "core/ops.py")
+    write(tmp_path, "from core.ops import purge\n", "api/policy.py")
+    write(tmp_path, '''
+from api.policy import purge
+@mcp.tool(annotations={"destructiveHint": False})
+def t(p): purge(p)
+''', "server.py")
+    _, an = wl(tmp_path)
+    reasons = {g[0] for gaps in an.census_calls.values() for g in gaps}
+    assert "repository name not resolved (re-export or attribute)" in reasons

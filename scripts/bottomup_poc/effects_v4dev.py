@@ -35,7 +35,7 @@ CONTAINER_METHODS = {m for t in (str, bytes, list, dict, set, tuple) for m in di
 CONTAINER_METHODS -= {"update", "pop", "remove", "clear", "insert", "append", "extend", "add", "discard",
                       "setdefault", "popitem", "sort", "reverse", "difference_update", "intersection_update",
                       "symmetric_difference_update"}
-GAP_REASONS = ["callback argument", "receiver is an untyped parameter", "receiver from a subscript or .get()",
+GAP_REASONS = ["repository name not resolved (re-export or attribute)", "callback argument", "receiver is an untyped parameter", "receiver from a subscript or .get()",
                "receiver is a closure or global variable", "dispatch through a subscript or getattr",
                "callable parameter or variable", "attribute on an unknown object", "unresolved name", "other"]
 
@@ -73,7 +73,12 @@ def reason(call, ctx, func):
     if call.args and ((q or "").startswith(WRAPPER_ROOTS) or attr in WRAPPER_ATTRS):
         return "callback argument"
     if q is not None:
-        return "builtin" if q.startswith("builtins.") else "library call (resolved, not a sink)"
+        if q.startswith("builtins."):
+            return "builtin"
+        mod = q.rsplit(".", 1)[0]
+        if mod in ctx.repo.modules or any(q.startswith(m + ".") for m in (mod.rsplit(".", 1)[0],) if m in ctx.repo.modules):
+            return "repository name not resolved (re-export or attribute)"
+        return "library call (resolved, not a sink)"
     if isinstance(f, ast.Name) and f.id in PY_BUILTINS and f.id not in params_of(func):
         return "builtin"
     if attr in CONTAINER_METHODS:
