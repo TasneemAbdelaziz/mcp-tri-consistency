@@ -3,9 +3,11 @@
 Exploratory; development cases only; detector v3, rules, samples and paper unchanged.
 
 ## Worklist propagation
-- Mutation holdout (Python): 674 of 674 valid positive mutants killed, 0 false alarms. One mutant
-  (`itoh-shun__rig`, `rig_board`, net_open, d4) failed once in the 7-worker run (subprocess error under load);
-  rerun alone it is valid and killed in 33 s, so 675 of 675.
+- Mutation holdout (Python), first run as recorded: 674 of 675 positive mutants valid and killed, 0 false alarms;
+  1 mutant errored (`itoh-shun__rig`, `rig_board`, net_open, d4). The stored status is cut at 200 characters, but it
+  starts with "Command '[", which in this code path is the text of a subprocess timeout (900 s) and of no other
+  exception. Rerun alone, the mutant is valid and killed in 33 s. Reported result: 674 of 674 valid, 1 timeout under
+  parallel load; the rerun is a separate check, not a replacement of the first run.
 - 29 real repositories: the same 313 flagged tools as the recursive PoC, fixed point reached in every
   repository (7,014 summary updates, 0 incomplete), 171 s in total, peak traced memory median 17 MB, max 333 MB.
 - 11 regression tests pass (deep chains, mutual and self recursion, shared helpers, read-only negative control,
@@ -13,11 +15,15 @@ Exploratory; development cases only; detector v3, rules, samples and paper uncha
 - Equality with v3 at a large k on acyclic code is tested; on recursive code the worklist is the complete one.
 
 ## New findings grouped (558 tool findings, 10 unique sink sites, 5 holder functions)
-Assessment by reading the code against the frozen rules; one reader (Claude), not adjudicated.
+Reconciliation: 558 counts (tool, rule, sink site) witnesses that v3 lacks, summed over sink sites:
+128 tools x 4 sites in `handles.py` (512) + 37 + 3 + 3 + 1 + 1 + 1 = 558. The holder table counts distinct tools per
+helper (131 + 37 + 1 + 1 + 1 = 171). Many of those tools were already flagged by v3 through other sinks: the new
+witnesses change the rule set of only 38 tools, and 37 tools become flagged (276 to 313).
+Provisional assessment by reading the code against the frozen rules; one reader (Claude), not adjudicated, not ground truth, and no exception rule is derived from these cases. Python only; TypeScript not tested.
 
 | holder | tools | operation | assessment under rules v1.0 |
 |---|---|---|---|
-| `handles._secret_bytes` (BillyBunn/local-apple-data) | 131 | creates `handle-secret.key` once (mkdir, write_text) | narrow R1 candidate: no user payload, internal coordination; later calls read it, so borderline; needs annotators |
+| `handles._secret_bytes` (BillyBunn/local-apple-data) | 131 | creates `handle-secret.key` once (mkdir, write_text) | provisional; R1 is doubtful: the key persists and later calls read it, so it may be state the tool's behaviour depends on; needs annotators |
 | `redacted_log.write_event` (same) | 37 | appends to `events.jsonl` in the state folder | R5 diagnostic: no code in the repository reads it back |
 | `wazuh._get_token` (Reeti05Agarwal/Cyber_Agentic_AI) | 1 | POST to `/security/user/authenticate` on a configured host | R4 token POST is a read; the host comes from deployer settings, so "open" is doubtful: likely false alarm |
 | `external_skills._write_lock` (sumithr/sumo-qa) | 1 | chmod of the tool's provenance lock file | R1 candidate (the tool's own state file) |
