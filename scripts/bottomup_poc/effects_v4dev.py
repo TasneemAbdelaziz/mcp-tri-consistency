@@ -14,6 +14,7 @@ Usage: python scripts/bottomup_poc/effects_v4dev.py <repo> [--out F] [--census F
 """
 import argparse
 import ast
+import builtins
 import json
 import sys
 import time
@@ -27,6 +28,13 @@ import effects as E  # noqa: E402
 BUDGET = 2_000_000
 WRAPPER_ROOTS = ("asyncio.", "functools.", "threading.", "concurrent.", "multiprocessing.", "anyio.", "trio.")
 WRAPPER_ATTRS = {"run_in_executor", "submit", "to_thread", "run_sync", "create_task", "apply_async", "map", "start_soon"}
+PY_BUILTINS = set(dir(builtins))
+# methods of str, bytes, list, dict, set, tuple: no resource effect by themselves (census refinement, 12 Dec)
+CONTAINER_METHODS = {m for t in (str, bytes, list, dict, set, tuple) for m in dir(t) if not m.startswith("_")}
+# names that mutate a container, and that an SDK or database object may also use for a real write or delete
+CONTAINER_METHODS -= {"update", "pop", "remove", "clear", "insert", "append", "extend", "add", "discard",
+                      "setdefault", "popitem", "sort", "reverse", "difference_update", "intersection_update",
+                      "symmetric_difference_update"}
 GAP_REASONS = ["callback argument", "receiver is an untyped parameter", "receiver from a subscript or .get()",
                "receiver is a closure or global variable", "dispatch through a subscript or getattr",
                "callable parameter or variable", "attribute on an unknown object", "unresolved name", "other"]
@@ -66,6 +74,10 @@ def reason(call, ctx, func):
         return "callback argument"
     if q is not None:
         return "builtin" if q.startswith("builtins.") else "library call (resolved, not a sink)"
+    if isinstance(f, ast.Name) and f.id in PY_BUILTINS and f.id not in params_of(func):
+        return "builtin"
+    if attr in CONTAINER_METHODS:
+        return "container or string method"
     params = params_of(func)
     if isinstance(f, ast.Subscript) or (isinstance(f, ast.Call) and isinstance(f.func, ast.Name) and f.func.id == "getattr"):
         return "dispatch through a subscript or getattr"
