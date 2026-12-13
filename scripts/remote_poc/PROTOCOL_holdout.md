@@ -38,3 +38,13 @@ quote; E5+V. Per stratum: reference coverage, resolution coverage, accuracy on d
   least half of the operations with a reference and is correct on at least 80% of those decided, and E3A without V
   shows its false-alarm rate on explicit GETs (reported, not a gate).
 - Otherwise report the semantic gap as unresolved coverage (coverage-aware analysis).
+
+## Amendment 1 (13 December 2026, from the co-author, before any repository is drawn)
+- Additional measures for every method and stratum: overall correct coverage (correct / all operations with a
+  reference), false positives and false negatives per effect category, and unresolved counts. The decision rule above
+  stays, and overall correct coverage is reported next to it.
+- Label provenance is reported in three classes: documentation- or implementation-supported (a quote exists; the
+  label is drafted from the quote), author-confirmed (an author checked the draft), unresolved (no evidence). Model
+  predictions (Claude or Qwen) are never ground truth; the Claude draft is a transcription of the quote, shown with it.
+- The prefix-matching weakness of V is kept as is and reported; V is not tuned on holdout results.
+- The nine development references and the holdout semantic reference sheet are shown to the authors before scoring.
