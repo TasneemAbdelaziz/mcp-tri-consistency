@@ -1,0 +1,517 @@
+[
+  {
+    "case": "c03",
+    "repo": "hashcott/meta-ads-mcp-server",
+    "sha": "e7967bb013c9463893aa392299a642f0c08c96d2",
+    "tool": "meta_ads_list_ad_accounts",
+    "file": "src/tools/accounts.ts",
+    "line": 8,
+    "targets": []
+  },
+  {
+    "case": "c04",
+    "repo": "taciturnaxolotl/solder-mcp",
+    "sha": "975f745db079032857b10e26bf5d8de867dd4634",
+    "tool": "kicad_compare_netlists",
+    "file": "src/index.ts",
+    "line": 347,
+    "targets": []
+  },
+  {
+    "case": "c05",
+    "repo": "kgoedecke/doop",
+    "sha": "0531b70ea127a7390e1d1b2fcbb6ecfc2cafe85c",
+    "tool": "search_inspiration",
+    "file": "server/mcp.ts",
+    "line": 262,
+    "targets": []
+  },
+  {
+    "case": "c06",
+    "repo": "yhuangsh/adbmcp",
+    "sha": "8e3bce4e7d58effa2328bdab27acaaedcb3b7f9b",
+    "tool": "remove_forward",
+    "file": "src/tools/forward.ts",
+    "line": 135,
+    "targets": []
+  },
+  {
+    "case": "c07",
+    "repo": "devsergioherrera/Outlook-Exchange-MCP-Server",
+    "sha": "51e45e846e7b76f4853bbbfb16c30a26709cba3a",
+    "tool": "ews_add_attendee",
+    "file": "src/index.ts",
+    "line": 504,
+    "targets": []
+  },
+  {
+    "case": "c08",
+    "repo": "joaovjo/linkedin-mcp-server-ts",
+    "sha": "92dad28b4d92f3b9c249443763842ac655fbd5dc",
+    "tool": "get_inbox",
+    "file": "src/tools/messaging.ts",
+    "line": 30,
+    "targets": []
+  },
+  {
+    "case": "c09",
+    "repo": "dappros/ethora-mcp-server",
+    "sha": "196f4d6c1e4fe46ae8f4428aa2810b909ea44142",
+    "tool": "ethora-agent-knowledge-rebuild",
+    "file": "src/tools.ts",
+    "line": 4772,
+    "targets": []
+  },
+  {
+    "case": "c10",
+    "repo": "Khavel/futpicks-mcp",
+    "sha": "9f57999b641ba64b9b9392fbd737ff9492401e5c",
+    "tool": "flab_ops_status",
+    "file": "src/index.ts",
+    "line": 464,
+    "targets": []
+  },
+  {
+    "case": "c12",
+    "repo": "dappros/ethora-mcp-server",
+    "sha": "196f4d6c1e4fe46ae8f4428aa2810b909ea44142",
+    "tool": "ethora-agent-visibility-set",
+    "file": "src/tools.ts",
+    "line": 2632,
+    "targets": []
+  },
+  {
+    "case": "c14",
+    "repo": "nirholas/herald-mcp",
+    "sha": "508a1d66873ed42f0c06bb9035c989d8657bec82",
+    "tool": "check_rail",
+    "file": "src/tools/check-rail.js",
+    "line": 8,
+    "targets": []
+  },
+  {
+    "case": "c15",
+    "repo": "Grovic-Data/Grovic-Components",
+    "sha": "fbb7453c88ab2ea5a537107a2f79afba067a8dfa",
+    "tool": "inbox_decline_match",
+    "file": "valerium-midday/apps/api/src/mcp/tools/inbox.ts",
+    "line": 443,
+    "targets": []
+  },
+  {
+    "case": "c16",
+    "repo": "oculairmedia/huly-mcp-server",
+    "sha": "994f18716b046d0dacc3aa06504dbb2b188a99b3",
+    "tool": "huly_update_issue",
+    "file": "src/tools/issues/updateIssue.js",
+    "line": 12,
+    "targets": []
+  },
+  {
+    "case": "c17",
+    "repo": "peiiaratef126-hub/mcp-server-instagram",
+    "sha": "cc0e6dcaaeef50bc95c9b6e638cfb1e76671c433",
+    "tool": "preview_publish_image",
+    "file": "apps/mcp-server/src/server.ts",
+    "line": 291,
+    "targets": []
+  },
+  {
+    "case": "c18",
+    "repo": "takleb3rry/zitadel-mcp",
+    "sha": "5e5a669870d2a716cc604d294edb8533cd581142",
+    "tool": "zitadel_set_self_registration",
+    "file": "src/tools/login-policy.ts",
+    "line": 77,
+    "targets": []
+  },
+  {
+    "case": "c19",
+    "repo": "shashank03-dev/OneCLIQ",
+    "sha": "36980b9033762295d9114e04d0dcf9513f7c002f",
+    "tool": "get_skill",
+    "file": "cli/src/mcp.ts",
+    "line": 251,
+    "targets": []
+  },
+  {
+    "case": "c21",
+    "repo": "jorgehn98/jorgex-custom-tools",
+    "sha": "ef19f8e07e56b474c2122817c48c76cfb0f1dcd8",
+    "tool": "meta_bulk_update_ads",
+    "file": "mcps/meta-ads-mcp/src/tools/ads.ts",
+    "line": 215,
+    "targets": []
+  },
+  {
+    "case": "c22",
+    "repo": "Holaxis-ai/superbee",
+    "sha": "a2c6cda0071b658e4994fbebc5b4dcbe9f89a46a",
+    "tool": "close_durable_view",
+    "file": "packages/mcp-app/src/server.ts",
+    "line": 1471,
+    "targets": []
+  },
+  {
+    "case": "c23",
+    "repo": "PrototyperAI/prototyper-ui",
+    "sha": "eff1e06fa43a1fc3ba4e940b43b7ba0fa5b72339",
+    "tool": "design_get",
+    "file": "packages/mcp/src/tools/design-get.ts",
+    "line": 11,
+    "targets": []
+  },
+  {
+    "case": "c24",
+    "repo": "Coly010/rtistree",
+    "sha": "d79258ee6707cbc4809f0eb6d636c6c65159ffbf",
+    "tool": "runProgram",
+    "file": "src/mcp.ts",
+    "line": 116,
+    "targets": []
+  },
+  {
+    "case": "c25",
+    "repo": "pinto-notes/pinto-notes",
+    "sha": "f89ecc6074a8c92b6a1a72b3441a1b4e5fde6df9",
+    "tool": "create",
+    "file": "supabase/functions/mcp/files_tools.ts",
+    "line": 79,
+    "targets": []
+  },
+  {
+    "case": "c26",
+    "repo": "takleb3rry/zitadel-mcp",
+    "sha": "5e5a669870d2a716cc604d294edb8533cd581142",
+    "tool": "zitadel_unlock_user",
+    "file": "src/tools/users.ts",
+    "line": 104,
+    "targets": []
+  },
+  {
+    "case": "c28",
+    "repo": "ashikshafi08/herdr-mcp",
+    "sha": "b48eb7f720ea3c547d84ba803bb7e4dfbd97fdf2",
+    "tool": "herdr_agent_read",
+    "file": "src/tools.ts",
+    "line": 236,
+    "targets": []
+  },
+  {
+    "case": "c31",
+    "repo": "MrScripty/Passeur",
+    "sha": "46863a23ef101b3f429c10dfe16016776b2bee4a",
+    "tool": "passeur_structural_artifact_report",
+    "file": "src/mcp/server.ts",
+    "line": 58,
+    "targets": []
+  },
+  {
+    "case": "c32",
+    "repo": "jakobwennberg/fortnox-mcp",
+    "sha": "501ee1368f12ca4dd2e24a24bda8a47378b5c40a",
+    "tool": "fortnox_update_invoice",
+    "file": "src/tools/invoices.ts",
+    "line": 520,
+    "targets": [
+      [
+        "src/auth/fileTokenStore.ts",
+        49,
+        "write"
+      ]
+    ]
+  },
+  {
+    "case": "c33",
+    "repo": "Nooticr/nooticr-mcp",
+    "sha": "23ce4ec1a912c4ed022f226feeb9a2183d528536",
+    "tool": "creative_voiceover",
+    "file": "src/shared/creative.ts",
+    "line": 187,
+    "targets": []
+  },
+  {
+    "case": "c35",
+    "repo": "beidaomitu233/FlyMind",
+    "sha": "17baab13108e4544a8d9a1ac53d58675be6c18a8",
+    "tool": "list_workspace_groups",
+    "file": "server/mcp-legacy.ts",
+    "line": 64,
+    "targets": []
+  },
+  {
+    "case": "c36",
+    "repo": "heznpc/iConnect",
+    "sha": "e22e07a5484175a857fa861bbda2aa8325402dee",
+    "tool": "set_clipboard",
+    "file": "src/system/tools.ts",
+    "line": 87,
+    "targets": []
+  },
+  {
+    "case": "c37",
+    "repo": "fireberry-crm/cli",
+    "sha": "dd2aa1f1a3b9cfe58386e764bb90d24693321a26",
+    "tool": "fireberry_apps_switch_profile",
+    "file": "src/mcp/tools/profiles.ts",
+    "line": 72,
+    "targets": []
+  },
+  {
+    "case": "c38",
+    "repo": "attalla1/photopea-mcp-server",
+    "sha": "ef544a62485dc4e9aeeebff96542389f66298524",
+    "tool": "photopea_fill_selection",
+    "file": "src/tools/image.ts",
+    "line": 214,
+    "targets": []
+  },
+  {
+    "case": "c39",
+    "repo": "syenite-ai/syenite",
+    "sha": "44d97b2ba588bd29a4739faf8b399fc2b88158f4",
+    "tool": "prediction.compare",
+    "file": "mcp/src/server.ts",
+    "line": 1331,
+    "targets": []
+  },
+  {
+    "case": "c41",
+    "repo": "rahmanef63/mso",
+    "sha": "8b1c19695fad3411d87c74bed8156557927c98c0",
+    "tool": "agent_memory_search",
+    "file": "lib/mcp/tools-agent.ts",
+    "line": 133,
+    "targets": []
+  },
+  {
+    "case": "c42",
+    "repo": "hottim900/sparkle",
+    "sha": "131fa455a6db5b473c0d458368a1013e6db8d23d",
+    "tool": "sparkle_update_category",
+    "file": "mcp-server/src/tools/categories.ts",
+    "line": 114,
+    "targets": []
+  },
+  {
+    "case": "c44",
+    "repo": "tylergibbs1/substrate",
+    "sha": "da8f2b5bf12d22b5e94eaa8723270f7de36fc0d4",
+    "tool": "reorder_slides",
+    "file": "apps/server/src/mcp-server.ts",
+    "line": 319,
+    "targets": []
+  },
+  {
+    "case": "c45",
+    "repo": "kieksme/mcp-swetrix",
+    "sha": "39b3b20c8ac902a73da563698107272ecd61c9ef",
+    "tool": "swetrix_update_annotation",
+    "file": "packages/swetrix-admin-mcp-server/src/tools/annotations.ts",
+    "line": 62,
+    "targets": []
+  },
+  {
+    "case": "c47",
+    "repo": "tomaszs124/meal-planner",
+    "sha": "df7597dff3036ecf350ca6cfa7690593f3778b60",
+    "tool": "copy_meal_plan_day",
+    "file": "src/lib/mcp/tools/plan.ts",
+    "line": 390,
+    "targets": []
+  },
+  {
+    "case": "c48",
+    "repo": "scrive/mcp",
+    "sha": "12a8939c6f3fc2a3f9ee3a704f013b4cdfd6147c",
+    "tool": "_set_file_upload",
+    "file": "src/server.ts",
+    "line": 214,
+    "targets": []
+  },
+  {
+    "case": "c49",
+    "repo": "dappros/ethora-mcp-server",
+    "sha": "196f4d6c1e4fe46ae8f4428aa2810b909ea44142",
+    "tool": "ethora-bot-enable",
+    "file": "src/tools.ts",
+    "line": 3091,
+    "targets": []
+  },
+  {
+    "case": "c50",
+    "repo": "preetrajdeo/autoapply-mcp",
+    "sha": "158aee0a9039de51abb282513a06e60bcb5bafaf",
+    "tool": "fill_answer",
+    "file": "src/index.ts",
+    "line": 134,
+    "targets": []
+  },
+  {
+    "case": "c51",
+    "repo": "nirholas/crypto-signals-mcp",
+    "sha": "d994a65768c7c7abadcc798dd8e65193034bd89d",
+    "tool": "subscribe_signal",
+    "file": "src/tools/subscribe-signal.js",
+    "line": 10,
+    "targets": []
+  },
+  {
+    "case": "c54",
+    "repo": "insodimension/dimension-community",
+    "sha": "6ce815983e2990d899c26427b60f734bfd0e909c",
+    "tool": "save_instructions",
+    "file": "packs/artifactory-general-agent/src/server.ts",
+    "line": 404,
+    "targets": []
+  },
+  {
+    "case": "c56",
+    "repo": "mrkooblu/semrush-mcp",
+    "sha": "f2e858521109948aa0c024ea0d52ef7c04742913",
+    "tool": "semrush_domain_rank",
+    "file": "src/index.ts",
+    "line": 118,
+    "targets": []
+  },
+  {
+    "case": "c57",
+    "repo": "iannuttall/seo",
+    "sha": "8f77b4a7a0f80b861296c180736f9ffa31f9dc48",
+    "tool": "seo_crawl",
+    "file": "packages/mcp/src/shared-tools.ts",
+    "line": 105,
+    "targets": []
+  },
+  {
+    "case": "c60",
+    "repo": "Meydans/git-meydan",
+    "sha": "bf064566a8e29e20f84f8861e6b74d0a52ef777d",
+    "tool": "mark_project_reviewed",
+    "file": "gtd/lib/mcp-tools.ts",
+    "line": 273,
+    "targets": []
+  },
+  {
+    "case": "c61",
+    "repo": "Daniel88dev/fenro-dashboard",
+    "sha": "bde435b3d0c5b3ac5c7603f0ce6866a16b7cc702",
+    "tool": "link_tasks",
+    "file": "src/modules/tasks/ui/mcp/tasks-mcp-server.ts",
+    "line": 969,
+    "targets": [
+      [
+        "src/modules/tasks/infrastructure/drizzle-task.repository.ts",
+        123,
+        "write"
+      ],
+      [
+        "src/modules/tasks/infrastructure/drizzle-task.repository.ts",
+        132,
+        "delete"
+      ],
+      [
+        "src/modules/tasks/infrastructure/drizzle-task.repository.ts",
+        136,
+        "delete"
+      ],
+      [
+        "src/modules/tasks/infrastructure/drizzle-task.repository.ts",
+        140,
+        "write"
+      ],
+      [
+        "src/modules/tasks/infrastructure/drizzle-task.repository.ts",
+        178,
+        "write"
+      ]
+    ]
+  },
+  {
+    "case": "c62",
+    "repo": "Nooticr/nooticr-mcp",
+    "sha": "23ce4ec1a912c4ed022f226feeb9a2183d528536",
+    "tool": "track_price",
+    "file": "src/shared/marketplace.ts",
+    "line": 649,
+    "targets": [
+      [
+        "src/auth.ts",
+        93,
+        "write"
+      ]
+    ]
+  },
+  {
+    "case": "c64",
+    "repo": "pdfops/pdfops-mcp",
+    "sha": "0a0f1631119970564239b92932ff1a73a2b2bd14",
+    "tool": "pdf_invoice",
+    "file": "src/index.ts",
+    "line": 179,
+    "targets": []
+  },
+  {
+    "case": "c65",
+    "repo": "MorpKnight/portainer-ops",
+    "sha": "9bac1d4bfe286ca44889b34521e71d976e843ad9",
+    "tool": "portainer_get_server_info",
+    "file": "packages/mcp/src/read-tools.ts",
+    "line": 16,
+    "targets": []
+  },
+  {
+    "case": "c66",
+    "repo": "wjxcom/wjx-ai-kit",
+    "sha": "39e4fef02ca6ec175a0d8bb9b54714f3312bdd84",
+    "tool": "restore_admin",
+    "file": "wjx-mcp-server/src/modules/contacts/tools.ts",
+    "line": 167,
+    "targets": []
+  },
+  {
+    "case": "c67",
+    "repo": "nonomnonom/meta-tools",
+    "sha": "c6ab539d9d5f192f36489af3261e2fc2a6169066",
+    "tool": "meta_create_product",
+    "file": "src/tools/commerce/index.ts",
+    "line": 287,
+    "targets": []
+  },
+  {
+    "case": "c68",
+    "repo": "syenite-ai/syenite",
+    "sha": "44d97b2ba588bd29a4739faf8b399fc2b88158f4",
+    "tool": "prediction.search",
+    "file": "mcp/src/server.ts",
+    "line": 767,
+    "targets": []
+  },
+  {
+    "case": "c69",
+    "repo": "memonun/tavuk-sepeti",
+    "sha": "e69258b87b768c7e89fa5cc0efa9a4608f838fdd",
+    "tool": "update_order",
+    "file": "features/mcp/application/tools/order-write-tools.ts",
+    "line": 55,
+    "targets": []
+  },
+  {
+    "case": "c70",
+    "repo": "jorgehn98/jorgex-custom-tools",
+    "sha": "ef19f8e07e56b474c2122817c48c76cfb0f1dcd8",
+    "tool": "meta_update_ad",
+    "file": "mcps/meta-ads-mcp/src/tools/ads.ts",
+    "line": 139,
+    "targets": []
+  },
+  {
+    "case": "c71",
+    "repo": "signaltech-org/bolthub-sdk",
+    "sha": "0ed257e29c6ba76e754cdac8f149157f13b07a56",
+    "tool": "publish_listing",
+    "file": "packages/mcp/src/sources/marketplace.ts",
+    "line": 277,
+    "targets": []
+  }
+]
