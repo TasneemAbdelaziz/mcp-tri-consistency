@@ -39,6 +39,26 @@ def verb_reference(code):
     return None
 
 
+def call_expression(path, line, max_lines=12):
+    """Amendment 2: the call starting at the operation line, through chained calls (.from(...).upsert(...)),
+    up to the balanced closing parenthesis not followed by a further '.'."""
+    lines = path.read_text(encoding="utf-8", errors="replace").splitlines()[line - 1: line - 1 + max_lines]
+    text, depth, started = "", 0, False
+    for i, t in enumerate(lines):
+        for j, ch in enumerate(t):
+            text += ch
+            if ch == "(":
+                depth, started = depth + 1, True
+            elif ch == ")":
+                depth -= 1
+                if started and depth <= 0:
+                    rest = t[j + 1:].strip() or (lines[i + 1].strip() if i + 1 < len(lines) else "")
+                    if not rest.startswith("."):
+                        return text
+        text += "\n"
+    return text
+
+
 def window(path, line, before=40, after=20):
     lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
     lo, hi = max(0, line - 1 - before), min(len(lines), line + after)
@@ -97,7 +117,8 @@ def main():
             ops.append({"op_id": oid, "lang": "python" if o["file"].endswith(".py") else "ts", "context_a": a,
                         "helper": hname, "helper_definition": hdef})
             key.append({"op_id": oid, "kind": kind, "repo": o["repo"], "file": o["file"], "line": o["line"], "code": o["code"],
-                        "reference": verb_reference(o["code"]) if kind == "positive" else "read",
+                        "reference": verb_reference(call_expression(src / o["file"], o["line"])) if kind == "positive" else "read",
+                        "call_expression": call_expression(src / o["file"], o["line"]),
                         "analyst": (f"{o['analyst_category']} {o.get('analyst_mode') or ''}".strip() if kind == "positive" else None),
                         "context_lines_removed": removed})
     order = list(range(len(ops)))
