@@ -61,13 +61,19 @@ def population():
     return [sorted(v)[0] for _, v in sorted(repos.items())], len(owners)
 
 
+NOT_REMOTE = re.compile(r"\.(end|close|aclose|connect|disconnect|destroy|dispose|getConfig|config|health|ping|on|off|once|"
+                        r"emit|map|filter|forEach|reduce|find|some|every|removeChannel|channel|subscribe|unsubscribe|"
+                        r"toString|toJSON|log|debug|info|warn|error)\s*\(")
+
+
 def stratum(expr, line):
     if HTTP_CALL.search(line) or any(p.search(expr) for p in HTTP_VERB.values()) and HTTP_CALL.search(expr):
         for s in ("DELETE", "PUT_PATCH", "GET", "POST"):
             if HTTP_VERB[s].search(expr):
                 return s
         return None  # HTTP call whose verb is not visible: not in any stratum
-    if SDK_CALL.search(line) and verb_reference(expr) is None and not re.search(r"\.(get|post|put|patch|delete|request)\s*\(", line):
+    if (SDK_CALL.search(line) and re.search(r"\bawait\b", line) and not NOT_REMOTE.search(line)
+            and verb_reference(expr) is None and not re.search(r"\.(get|post|put|patch|delete|request)\s*\(", line)):
         return "SDK"
     return None
 
