@@ -106,7 +106,8 @@ def score():
             dec = [o for o in have if pred[o][m] != "unresolved"]
             cor = [o for o in dec if CAT[pred[o][m]] == ref_cat(o)]
             fa = sum(CAT[pred[o][m]] in ("write", "delete", "execute") for o in have) if "controls" in name else "—"
-            L.append(f"| {m} | {len(dec)}/{len(have)} | {len(cor)} | {len(cor)}/{len(dec) or 1} | {len(cor)}/{len(have)} | {fa} |")
+            acc = f"{len(cor)}/{len(dec)}" if dec else "—"
+            L.append(f"| {m} | {len(dec)}/{len(have)} | {len(cor)} | {acc} | {len(cor)}/{len(have)} | {fa} |")
         L.append("")
     amb = [o for o, r in refs.items() if not r["category"]]
     L += ["### Semantic operations without a reference (not scored)", "", "| op | analyst (earlier) | E2 | E3A | E3B |", "|---|---|---|---|---|"]
@@ -117,6 +118,29 @@ def score():
         if k["kind"] == "positive":
             r = k["reference"] or (refs[o]["category"] and f"{refs[o]['category']} {refs[o]['mode']}") or "—"
             L.append(f"| {o} | {r} | {pred[o]['E2']} | {pred[o].get('E3A')} | {pred[o].get('E3B')} | {pred[o].get('E4', '')} | {pred[o].get('E5', '')} |")
+    # post-hoc measures added after the run (13 Dec), marked as such in the report
+    def norm(t):
+        return re.sub(r"\s+", "", t or "")
+    L += ["", "### Post hoc: mode-level agreement and evidence grounding (LLM methods)", "",
+          "Mode-level: additive vs non-additive also scored where the reference has a definite mode. Grounded: the quoted "
+          "evidence is a substring of the operation's call expression (whitespace ignored) or of the given evidence text.", "",
+          "| method | mode-level correct / with a definite mode | evidence grounded at the operation |", "|---|---|---|"]
+    for m in ("E3A", "E3B", "E5"):
+        mm = [o for o in key if m in llm[o]]
+        definite = []
+        for o in mm:
+            k = key[o]
+            ref = k["reference"] or (refs.get(o, {}).get("category") and refs[o]["mode"] in ("additive", "non_additive")
+                                     and f"write_{refs[o]['mode']}")
+            if ref and ref != "read":
+                definite.append((o, ref))
+        mc = sum(llm[o][m]["effect"] == ref for o, ref in definite)
+        g = 0
+        for o in mm:
+            ev = norm(llm[o][m]["evidence"])
+            hay = norm(key[o]["code"]) + norm(key[o].get("call_expression", "")) + norm(refs.get(o, {}).get("quote", ""))
+            g += bool(ev) and (ev in hay or norm(key[o]["code"]) in ev)
+        L.append(f"| {m} | {mc}/{len(definite)} | {g}/{len(mm)} |")
     secs = [r["seconds"] for d in llm.values() for r in d.values()]
     toks = [r["prompt_tokens"] or 0 for d in llm.values() for r in d.values()]
     L += ["", f"Model calls: {len(secs)}; seconds per call median {sorted(secs)[len(secs)//2] if secs else 0}, total {round(sum(secs))}; "
