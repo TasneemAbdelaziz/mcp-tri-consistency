@@ -147,7 +147,7 @@ def u(api): other(api)
 ''')
     _, an = wl(tmp_path)
     reasons = {g[0] for gaps in an.census_calls.values() for g in gaps}
-    assert "callback argument" in reasons and "receiver is an untyped parameter" in reasons
+    assert "callback through a known wrapper" in reasons and "receiver: untyped parameter" in reasons
 
 
 def test_package_under_hyphenated_folder(tmp_path):
@@ -171,4 +171,22 @@ def t(p): purge(p)
 ''', "server.py")
     _, an = wl(tmp_path)
     reasons = {g[0] for gaps in an.census_calls.values() for g in gaps}
-    assert "repository name not resolved (re-export or attribute)" in reasons
+    assert "re-export, followable to a repository function" in reasons
+
+
+def test_census_v2_separates_constructors_and_semaphore(tmp_path):
+    write(tmp_path, "class Boom(Exception):\n    pass\n", "core/errors.py")
+    write(tmp_path, '''
+import asyncio
+from core.errors import Boom
+def n(): return 3
+def f(x):
+    s = asyncio.Semaphore(n())
+    raise Boom(x)
+@mcp.tool(annotations={"readOnlyHint": True})
+def t(x): f(x)
+''', "server.py")
+    _, an = wl(tmp_path)
+    reasons = {(g[3], g[0]) for gaps in an.census_calls.values() for g in gaps}
+    assert ("Boom", "constructor of a class") in reasons
+    assert not any(r == "callback through a known wrapper" for _, r in reasons)

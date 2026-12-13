@@ -35,9 +35,11 @@ CONTAINER_METHODS = {m for t in (str, bytes, list, dict, set, tuple) for m in di
 CONTAINER_METHODS -= {"update", "pop", "remove", "clear", "insert", "append", "extend", "add", "discard",
                       "setdefault", "popitem", "sort", "reverse", "difference_update", "intersection_update",
                       "symmetric_difference_update"}
-GAP_REASONS = ["repository name not resolved (re-export or attribute)", "callback argument", "receiver is an untyped parameter", "receiver from a subscript or .get()",
-               "receiver is a closure or global variable", "dispatch through a subscript or getattr",
-               "callable parameter or variable", "attribute on an unknown object", "unresolved name", "other"]
+GAP_REASONS = ["re-export, followable to a repository function", "repository name, not followable",
+               "callback through a known wrapper", "registry dispatch (subscript or getattr)",
+               "receiver: untyped parameter", "receiver: from a subscript or .get()", "receiver: closure or global variable",
+               "receiver: unknown local object", "receiver: unknown expression", "callable parameter or variable",
+               "unresolved name", "other"]
 
 
 def site(e):
@@ -65,43 +67,85 @@ def is_dict_source(node):
                                                 and node.func.attr == "get")
 
 
+CALLBACK_WRAPPERS = {  # qualified wrapper -> position of the callable argument (None: keyword target=)
+    "asyncio.to_thread": 0, "functools.partial": 0, "anyio.to_thread.run_sync": 0, "trio.to_thread.run_sync": 0,
+    "threading.Thread": None, "multiprocessing.Process": None}
+CALLBACK_METHODS = {"run_in_executor": 1, "submit": 0, "apply_async": 0, "start_soon": 0}
+
+
+def callback_arg(call, q, attr):
+    """The callable passed to a known higher-order wrapper, or None."""
+    pos = CALLBACK_WRAPPERS.get(q or "", CALLBACK_METHODS.get(attr, -1) if q is None or q not in CALLBACK_WRAPPERS else -1)
+    if pos == -1:
+        return None
+    if pos is None:
+        arg = next((k.value for k in call.keywords if k.arg == "target"), None)
+    else:
+        arg = call.args[pos] if len(call.args) > pos else None
+    return arg if isinstance(arg, (ast.Name, ast.Attribute, ast.Lambda)) else None
+
+
+def chase(repo, q, hops=5):
+    """Follow re-exports through repository import tables; return ('function'|'class'|None, target)."""
+    for _ in range(hops):
+        if q in repo.functions:
+            return "function", q
+        if q in repo.classes:
+            return "class", q
+        mod, _, name = q.rpartition(".")
+        if mod not in repo.modules or name not in repo.modules[mod]["imports"]:
+            return None, q
+        q = repo.modules[mod]["imports"][name]
+    return None, q
+
+
 def reason(call, ctx, func):
-    """Why a call is neither a sink nor a resolved repository function (syntactic, coarse)."""
+    """Why a call is neither a sink nor a resolved repository function (census v2, 13 December 2026)."""
     f = call.func
     q = ctx.resolve(f)
     attr = f.attr if isinstance(f, ast.Attribute) else None
-    if call.args and ((q or "").startswith(WRAPPER_ROOTS) or attr in WRAPPER_ATTRS):
-        return "callback argument"
+    last = attr or (f.id if isinstance(f, ast.Name) else (q or "").rsplit(".", 1)[-1])
+    if callback_arg(call, q, attr) is not None:
+        return "callback through a known wrapper"
     if q is not None:
         if q.startswith("builtins."):
             return "builtin"
+        kind, _ = chase(ctx.repo, q)
+        if kind == "function":
+            return "re-export, followable to a repository function"
+        if kind == "class" or last[:1].isupper():
+            return "constructor of a class"
         mod = q.rsplit(".", 1)[0]
-        if mod in ctx.repo.modules or any(q.startswith(m + ".") for m in (mod.rsplit(".", 1)[0],) if m in ctx.repo.modules):
-            return "repository name not resolved (re-export or attribute)"
+        if mod in ctx.repo.modules:
+            return "repository name, not followable"
         return "library call (resolved, not a sink)"
     if isinstance(f, ast.Name) and f.id in PY_BUILTINS and f.id not in params_of(func):
         return "builtin"
+    if last[:1].isupper():
+        return "constructor of a class"
     if attr in CONTAINER_METHODS:
         return "container or string method"
     params = params_of(func)
     if isinstance(f, ast.Subscript) or (isinstance(f, ast.Call) and isinstance(f.func, ast.Name) and f.func.id == "getattr"):
-        return "dispatch through a subscript or getattr"
+        return "registry dispatch (subscript or getattr)"
+    if isinstance(f, ast.Name):
+        src = ctx.assigned.get(f.id)
+        if src is not None and is_dict_source(src):
+            return "registry dispatch (subscript or getattr)"
+        if f.id in params or f.id in ctx.assigned:
+            return "callable parameter or variable"
+        return "unresolved name"
     if isinstance(f, ast.Attribute):
         b = f.value
         while isinstance(b, (ast.Attribute, ast.Subscript, ast.Call)):
             b = b.value if not isinstance(b, ast.Call) else b.func
         if isinstance(b, ast.Name):
             if b.id in params and b.id not in ctx.types:
-                return "receiver is an untyped parameter"
+                return "receiver: untyped parameter"
             if b.id in ctx.assigned:
-                return "receiver from a subscript or .get()" if is_dict_source(ctx.assigned[b.id]) else "attribute on an unknown object"
-            return "receiver is a closure or global variable"
-        return "attribute on an unknown object"
-    if isinstance(f, ast.Name):
-        if f.id in params or f.id in ctx.assigned:
-            src = ctx.assigned.get(f.id)
-            return "dispatch through a subscript or getattr" if src is not None and is_dict_source(src) else "callable parameter or variable"
-        return "unresolved name"
+                return "receiver: from a subscript or .get()" if is_dict_source(ctx.assigned[b.id]) else "receiver: unknown local object"
+            return "receiver: closure or global variable"
+        return "receiver: unknown expression"
     return "other"
 
 
@@ -127,7 +171,7 @@ class Worklist(E.Analyzer):
                     if t in self.repo.functions:
                         edges.append((t, c.lineno))
                     elif census and not E.classify_call(c, ctx, self.libs, self.generic):
-                        gaps.append((reason(c, ctx, node), ctx.info["rel"], c.lineno, ast.unparse(c.func)[:80]))
+                        gaps.append((reason(c, ctx, node), ctx.info["rel"], c.lineno, ast.unparse(c.func)[:80], c.col_offset, c.end_lineno, c.end_col_offset))
             self.edges[q] = edges
             if census:
                 self.census_calls[q] = gaps
