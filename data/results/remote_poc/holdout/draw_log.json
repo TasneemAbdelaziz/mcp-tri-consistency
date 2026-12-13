@@ -1,0 +1,274 @@
+{
+ "owners_excluded": 1424,
+ "population_repos": 992,
+ "repos": [
+  {
+   "repo": "dynamics365ninja/d365fo-mcp-server",
+   "sha": "66cdac7204bfc063674a4b713f1473a7da08f661",
+   "status": "used",
+   "candidates": 17,
+   "taken": 3
+  },
+  {
+   "repo": "tendhearth/wechat-cc",
+   "sha": "22953e85d62ad7cdcd2cf11893b825f030949a7b",
+   "status": "skipped: archive too large"
+  },
+  {
+   "repo": "mcpkanzennyumon/mcpbook-samples",
+   "sha": "d5c518837654b362a155de51069904b9f4a57a09",
+   "status": "used",
+   "candidates": 2,
+   "taken": 2
+  },
+  {
+   "repo": "samayran-ik/helix-v3",
+   "sha": "17c975ba0fe4661950d836709682c8416122ebb1",
+   "status": "skipped: download budget exceeded"
+  },
+  {
+   "repo": "thorchain/swap.thorchain",
+   "sha": "afefc45135b83626daedbf04fff7aab8f849c06a",
+   "status": "used",
+   "candidates": 11,
+   "taken": 3
+  },
+  {
+   "repo": "AlexaDeWit/Saerskriven",
+   "sha": "b1ade081654a0cfbd4c6e965605db2e34748d4e9",
+   "status": "used",
+   "candidates": 0,
+   "taken": 0
+  },
+  {
+   "repo": "Gameye/gameye-mcp",
+   "sha": "22e3c0dd5931e9f84a320c08cf4ef418fb9ded7c",
+   "status": "used",
+   "candidates": 24,
+   "taken": 3
+  },
+  {
+   "repo": "kadhygh/AgentMonitorOverlay",
+   "sha": "bffcbcf359c70d6caac0ee5decfabf5859911c40",
+   "status": "skipped: archive too large"
+  },
+  {
+   "repo": "xuzhougeng/ScientificFigureLibrary",
+   "sha": "3291e4dc6cc6e88506e494180576a617280cf14f",
+   "status": "skipped: download budget exceeded"
+  },
+  {
+   "repo": "Bugb-Technologies/guardlink",
+   "sha": "29882dd4b8e27bc77960398e5afb3ac9fb616e8f",
+   "status": "used",
+   "candidates": 7,
+   "taken": 3
+  },
+  {
+   "repo": "agungkes/chibisafe-mcp",
+   "sha": "8d2e5ca8db4d0071725fca4d59f21547f2f13552",
+   "status": "used",
+   "candidates": 0,
+   "taken": 0
+  },
+  {
+   "repo": "ikathuria/ikathuria.github.io",
+   "sha": "fbcf1b727853d6920130296b1d07db09921ec9f5",
+   "status": "used",
+   "candidates": 0,
+   "taken": 0
+  },
+  {
+   "repo": "AyoJared/Ecuery",
+   "sha": "5fb72238c3d9f185c4e371f46436a1ecad4ee63b",
+   "status": "used",
+   "candidates": 5,
+   "taken": 3
+  },
+  {
+   "repo": "vexxhost/entra-pim-mcp-server",
+   "sha": "445503dd0c87c4e2302bb7ee4063f0bc71a4f462",
+   "status": "used",
+   "candidates": 3,
+   "taken": 3
+  },
+  {
+   "repo": "Dwsy/agent",
+   "sha": "a657b3f10da2606231ba797c8f11249087a3d949",
+   "status": "used",
+   "candidates": 168,
+   "taken": 3
+  },
+  {
+   "repo": "SimplySF/simply-plugins",
+   "sha": "eb8e8c056d4ce3532539a5a23bf4178784622018",
+   "status": "used",
+   "candidates": 1,
+   "taken": 1
+  },
+  {
+   "repo": "equinix-labs/equinix-docs-mcp-server",
+   "sha": "049b99d1993d889557386ea7c8b67fa8fbf8f542",
+   "status": "used",
+   "candidates": 16,
+   "taken": 3
+  },
+  {
+   "repo": "JiangLing-js/UCAS-Campus-Assistant",
+   "sha": "c0386629d68b3ae24aa4740c06aff4635c9e5a99",
+   "status": "used",
+   "candidates": 5,
+   "taken": 3
+  },
+  {
+   "repo": "sanwudazhiyuan/-bid-analysis",
+   "sha": "08dc9366e408d335dca7d9e46974e46fe8d60f65",
+   "status": "used",
+   "candidates": 51,
+   "taken": 3
+  },
+  {
+   "repo": "screen-gd/Col",
+   "sha": "06dbc62a452c8a3fbe7bf0c8dec890f92ff263d8",
+   "status": "skipped: The read operation timed out"
+  },
+  {
+   "repo": "ephemara/GreebleFS",
+   "sha": "cd76e0f13295aa73c92ce24f33a98502faa5acb9",
+   "status": "skipped: download budget exceeded"
+  },
+  {
+   "repo": "vitrionbv/mijn-host-mcp",
+   "sha": "a312a0f01fd2a9c9ed436adedb333b03ebd5e9fb",
+   "status": "used",
+   "candidates": 23,
+   "taken": 3
+  },
+  {
+   "repo": "code-rabi/toolception",
+   "sha": "45ab1612d8186d97c5974b00bad3c168982685eb",
+   "status": "used",
+   "candidates": 0,
+   "taken": 0
+  },
+  {
+   "repo": "staticrevolution-com/sr-truenas-mcp",
+   "sha": "3c01e909787e5f6abc2a0147cf67cf957b460845",
+   "status": "used",
+   "candidates": 0,
+   "taken": 0
+  },
+  {
+   "repo": "FredFang1216/MARs",
+   "sha": "2be8f43368b151270eb4fd633ad7e850a2a063a3",
+   "status": "used",
+   "candidates": 7,
+   "taken": 3
+  },
+  {
+   "repo": "lovetimo0421/yumina-oss",
+   "sha": "9293fa1532ebe80da213172a766a76e275b67247",
+   "status": "skipped: archive too large"
+  },
+  {
+   "repo": "JasGujral/mokata-oss",
+   "sha": "b9dde50af0f3ca9f386b894429f68b9384c59e96",
+   "status": "used",
+   "candidates": 10,
+   "taken": 3
+  },
+  {
+   "repo": "Kaption-AI/mcp-extension",
+   "sha": "2e48574ef7719f3f17dc6d74150adb4dbd57312c",
+   "status": "used",
+   "candidates": 0,
+   "taken": 0
+  },
+  {
+   "repo": "mikepsinn/dfda",
+   "sha": "7844911ee5911bdddc244eff0aa510ae258d8719",
+   "status": "skipped: download budget exceeded"
+  },
+  {
+   "repo": "RameshGilaka/designing-multiagent-systems",
+   "sha": "1aebb3111c667238e31fe3c698af2dc49baf4f3f",
+   "status": "used",
+   "candidates": 22,
+   "taken": 1
+  },
+  {
+   "repo": "s-block/monzo-mcp",
+   "sha": "b96732db62b495ea70f052c200144521b41370c3",
+   "status": "used",
+   "candidates": 0,
+   "taken": 0
+  },
+  {
+   "repo": "pmmvr/obsidian-api-mcp-server",
+   "sha": "9a93913eb8f771b59930d7bbdc3377eacfe51cac",
+   "status": "used",
+   "candidates": 0,
+   "taken": 0
+  },
+  {
+   "repo": "yarnovo/mastra-docs-mcp",
+   "sha": "20ae4aebf5a197279ba43a11feceb51154aa02b7",
+   "status": "used",
+   "candidates": 0,
+   "taken": 0
+  },
+  {
+   "repo": "mapbox/mcp-server",
+   "sha": "d12ba8b70df8b7a6c98465cbc72f341b541979fe",
+   "status": "skipped: download budget exceeded"
+  },
+  {
+   "repo": "amalshehu/backtick",
+   "sha": "9ecf62f1587b70550207522830e59eca01d08d7c",
+   "status": "used",
+   "candidates": 0,
+   "taken": 0
+  },
+  {
+   "repo": "TCXM/llm-for-zotero-ui",
+   "sha": "b8bf7a9fb75da5e81551d9d2843eea1a1eda5d89",
+   "status": "skipped: archive too large"
+  },
+  {
+   "repo": "yaralahruthik/build-an-mcp-server",
+   "sha": "735025fd0ba647bf83c4603c6c836724104e7b0b",
+   "status": "used",
+   "candidates": 0,
+   "taken": 0
+  },
+  {
+   "repo": "redsnic/TheoremProver",
+   "sha": "a4a8d1ed1b0dfe81ddacbaefa533e4b7dda4211a",
+   "status": "used",
+   "candidates": 0,
+   "taken": 0
+  },
+  {
+   "repo": "NPGameDev/godot-mcp-server",
+   "sha": "79f6e8d5558c3604b69bbd85121ec6cb920a247d",
+   "status": "used",
+   "candidates": 0,
+   "taken": 0
+  },
+  {
+   "repo": "dbuldum4/zsearch",
+   "sha": "56099e5265221a205359c15b1dbf7713c13f296a",
+   "status": "used",
+   "candidates": 0,
+   "taken": 0
+  }
+ ],
+ "fill": {
+  "SDK": 10,
+  "GET": 15,
+  "POST": 15,
+  "DELETE": 1,
+  "PUT_PATCH": 2
+ },
+ "downloaded_bytes": 85143741
+}
