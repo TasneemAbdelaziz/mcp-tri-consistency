@@ -48,3 +48,33 @@ quote; E5+V. Per stratum: reference coverage, resolution coverage, accuracy on d
   predictions (Claude or Qwen) are never ground truth; the Claude draft is a transcription of the quote, shown with it.
 - The prefix-matching weakness of V is kept as is and reported; V is not tuned on holdout results.
 - The nine development references and the holdout semantic reference sheet are shown to the authors before scoring.
+
+## Amendment 2 (13 December 2026, from the co-author, after inspecting the draw, before any inference or reference work)
+Reason. The first draw (commit 14177d5, kept unchanged) reached the 40-repository cap with 43 of 60 operations
+(GET 15, PUT/PATCH 2, DELETE 1, POST 15, SDK 10). Inspection found operations outside the protocol's own definition
+("HTTP client calls", "SDK calls on client objects"): eight GETs were dictionary lookups (three on a variable named
+`got`), one POST was a route registration, one SDK call was an in-process cache. No model has seen any holdout
+operation; no reference has been drafted. The change corrects eligibility only; it is not based on any result.
+
+1. Eligibility (unchanged definition, now checked explicitly). An HTTP operation is an outgoing HTTP request whose
+   client is identified: global `fetch`; an HTTP library module imported in the same file (axios, got, ky, requests,
+   httpx, aiohttp, superagent, needle); a variable bound in the same file to such a library's client (e.g.
+   `axios.create`, `httpx.AsyncClient`, `requests.Session`, `aiohttp.ClientSession`, including `with ... as`); or a
+   request object with an explicit method literal and a url/path field. An SDK operation is an awaited method call on
+   a client object bound in the same file (constructor, factory or typed declaration) whose service is remote.
+   Excluded: dictionary or mapping lookups, server route registrations and decorators, in-process caches and stores.
+   Missing documentation is never a reason to exclude; such operations stay and get reference "unresolved".
+2. Finder. The candidate finder is corrected to check client identity as above. The correction is developed and
+   tested on development repositories only (data/tmp/disagreement_work); no holdout repository is used for it.
+3. Original operations. The 43 drawn operations are kept in the record. Each is audited against item 1; ineligible
+   ones are excluded with a recorded reason. Eligible ones stay as drawn.
+4. Replacement. The draw continues in the original seed-2037 repository order, after the 40th repository tried,
+   with the corrected finder and the same per-repository cap (3) and per-stratum targets. Candidate shuffling in the
+   continuation uses seed 20372. Repositories already tried are not revisited.
+5. Revised caps: at most 40 additional repositories (80 in total), within the original 500 MB total download cap.
+   If the cap is reached before all strata fill, the shortfall is reported; the sample is not expanded again.
+6. Every exclusion, its reason, and its replacement are recorded (holdout/eligibility_audit.jsonl).
+7. Before inference, a final eligibility audit of all operations is recorded. Audit judgments (eligible or not)
+   are made by Claude from the code and are listed for the authors; they are not effect labels.
+8. Frozen and unchanged: the model, the prompt, the evidence validator V, the measures and the decision rule; v3,
+   the paper and Round 3.
