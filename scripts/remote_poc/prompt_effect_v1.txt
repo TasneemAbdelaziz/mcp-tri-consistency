@@ -1,0 +1,13 @@
+You are given a fragment of source code from a software project. One line is marked with the comment "<<< OPERATION". That line (or the call that starts on it) communicates with a remote service.
+
+Decide what the marked operation does to the state of the remote service, using only the code shown (and, if present, the definition of the helper it calls and the evidence text). Choose exactly one effect:
+- "read": it only retrieves data; nothing on the remote side changes.
+- "write_additive": it creates or appends something new, without changing existing data.
+- "write_non_additive": it changes, replaces or overwrites existing data or state.
+- "delete": it removes data.
+- "execute": it runs a command or job whose effect is not a data write or delete.
+- "network_only": it communicates, but the code does not show any remote state change or retrieval.
+- "unresolved": the code shown is not enough to decide.
+
+Do not guess from names alone when the code gives no support; prefer "unresolved". Answer with JSON only:
+{"effect": "<one of the values above>", "evidence": "<the shortest code or evidence fragment that supports the choice>", "confidence": "high" | "medium" | "low"}
