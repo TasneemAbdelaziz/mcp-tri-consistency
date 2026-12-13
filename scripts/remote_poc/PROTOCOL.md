@@ -44,3 +44,27 @@ The first control draw matched lines that do not send a GET (route-table entries
 function's default parameter). The control definition is unchanged; its implementation now requires a call on the
 line: a request-like callee with a `"GET"` first argument, `<http client>.get(<string>)`, or a request-like call with
 `method: "GET"`; comments and definitions are skipped. The controls are redrawn with the same seed (2036).
+
+## Amendment 2 (13 December 2026, after the E1/E2 baselines, before any evidence retrieval or model run)
+Proposed by the co-author (Menna) after reviewing the design; adopted before any reference beyond the verb rule exists.
+- Methods become E1 verb rule, E2 frozen v3, E3 Qwen + code context (variants A and B as above), E4 documentation or
+  implementation evidence + deterministic rules, E5 Qwen + code context + the same evidence text.
+- The 43 operations split into the 27 sanity-check operations (mechanical reference, unchanged) and the 16 semantic
+  operations. The verb rule reads the whole call expression (all its lines), not only the first line; operations whose
+  reference changes by this are listed.
+- For the 16 semantic operations, a reference is built from evidence and frozen before any model output exists. Two
+  kinds, kept apart: contract-supported (a quote from official API or SDK documentation) and
+  implementation-supported (a quote from the server-side route or the stored procedure in the repository, or from SDK
+  source). Each reference is a label in the five-category vocabulary (read, write additive / non-additive, delete,
+  execute, network only) with the quote and its URL or file:line. Authentication or login is not a category.
+  The labels are extracted by Claude from the quotes and are model-generated until an author confirms them; scoring
+  waits for that confirmation. Operations with no evidence get "no reference" and are not scored.
+- Report for every method: reference coverage (operations with a reference), resolution coverage (operations the
+  method decides), accuracy on decided operations, correct-resolution yield (correct / all with a reference), and the
+  false-alarm count on the 20 GET controls.
+- Stated in advance: E4 and E5 receive the evidence text the reference is built from, so on the contract-supported
+  set they measure semantic extraction from documentation, not independent discovery. Only E3 is evaluated without
+  that text. All 43 operations are development material; any adopted component is re-evaluated on a new holdout.
+- Decision table (from the co-author, fixed now): E3 better than E2 on the semantic set -> continue learned inference;
+  E5 better than E3 -> add retrieval; E4 equal to E5 -> prefer the rules; more effects with more false alarms -> add
+  evidence validation; all methods lack information -> coverage-aware reporting.

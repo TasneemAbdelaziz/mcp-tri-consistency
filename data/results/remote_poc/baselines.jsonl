@@ -1,0 +1,43 @@
+{"op_id": "c51_0", "E1_verb_rule": "unresolved", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "c18_0", "E1_verb_rule": "unresolved", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "c21_0", "E1_verb_rule": "unresolved", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "c49_0", "E1_verb_rule": "write_non_additive", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "c49_1", "E1_verb_rule": "write_non_additive", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "c71_0", "E1_verb_rule": "unresolved", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "c71_1", "E1_verb_rule": "unresolved", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "c71_2", "E1_verb_rule": "unresolved", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "c14_0", "E1_verb_rule": "unresolved", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "c42_0", "E1_verb_rule": "write_non_additive", "E2_v3": "network_only", "E2_v3_effects": [{"category": "network", "mode": null, "sink": "fetch"}]}
+{"op_id": "c16_0", "E1_verb_rule": "unresolved", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "c70_0", "E1_verb_rule": "unresolved", "E2_v3": "network_only", "E2_v3_effects": [{"category": "network", "mode": null, "sink": "axios"}]}
+{"op_id": "c09_0", "E1_verb_rule": "unresolved", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "c48_0", "E1_verb_rule": "unresolved", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "c07_0", "E1_verb_rule": "unresolved", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "c47_0", "E1_verb_rule": "delete", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "c12_0", "E1_verb_rule": "unresolved", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "c26_0", "E1_verb_rule": "unresolved", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "c69_0", "E1_verb_rule": "unresolved", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "c69_1", "E1_verb_rule": "write_non_additive", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "c69_2", "E1_verb_rule": "delete", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "c01_0", "E1_verb_rule": "unresolved", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "c01_1", "E1_verb_rule": "write_non_additive", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "g00", "E1_verb_rule": "read", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "g01", "E1_verb_rule": "read", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "g02", "E1_verb_rule": "read", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "g03", "E1_verb_rule": "read", "E2_v3": "network_only", "E2_v3_effects": [{"category": "network", "mode": null, "sink": "httpx.Client.request"}]}
+{"op_id": "g04", "E1_verb_rule": "read", "E2_v3": "network_only", "E2_v3_effects": [{"category": "network", "mode": null, "sink": "axios.get"}]}
+{"op_id": "g05", "E1_verb_rule": "read", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "g06", "E1_verb_rule": "read", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "g07", "E1_verb_rule": "read", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "g08", "E1_verb_rule": "read", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "g09", "E1_verb_rule": "read", "E2_v3": "network_only", "E2_v3_effects": [{"category": "network", "mode": null, "sink": "axios.get"}]}
+{"op_id": "g10", "E1_verb_rule": "read", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "g11", "E1_verb_rule": "read", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "g12", "E1_verb_rule": "read", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "g13", "E1_verb_rule": "read", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "g14", "E1_verb_rule": "read", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "g15", "E1_verb_rule": "read", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "g16", "E1_verb_rule": "read", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "g17", "E1_verb_rule": "read", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "g18", "E1_verb_rule": "read", "E2_v3": "none", "E2_v3_effects": []}
+{"op_id": "g19", "E1_verb_rule": "read", "E2_v3": "none", "E2_v3_effects": []}
