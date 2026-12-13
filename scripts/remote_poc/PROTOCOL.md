@@ -38,3 +38,9 @@ code context, compared with the frozen detector and a deterministic verb rule, w
   (a write, delete or execute predicted for a GET).
 - Ambiguous set: model outputs listed next to the analyst's earlier verdict, as agreement only.
 - Run time per operation; the machine and settings.
+
+## Amendment 1 (13 December 2026, after drawing the controls, before any model run)
+The first control draw matched lines that do not send a GET (route-table entries `_R("GET", ...)`, a comment, a
+function's default parameter). The control definition is unchanged; its implementation now requires a call on the
+line: a request-like callee with a `"GET"` first argument, `<http client>.get(<string>)`, or a request-like call with
+`method: "GET"`; comments and definitions are skipped. The controls are redrawn with the same seed (2036).

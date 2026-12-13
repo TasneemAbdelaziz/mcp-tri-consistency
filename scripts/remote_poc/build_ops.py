@@ -17,7 +17,16 @@ EXT = {".ts", ".tsx", ".js", ".mjs", ".cjs", ".py"}
 SKIP = {"node_modules", "dist", "build", ".git", "test", "tests", "__tests__", "vendor"}
 HIDE = re.compile(r"readOnlyHint|destructiveHint|openWorldHint|idempotentHint|annotations|description|\btitle\b|"
                   r"registerTool|server\.tool\(|mcp\.tool|@tool|addTool|setRequestHandler", re.I)
-GET_RE = re.compile(r"""method\s*:\s*["']GET["']|["']GET["']\s*,|\b(axios|http\w*|client|api\w*|fetcher|request)\.get\(\s*[`'"/]""", re.I)
+GET_CALLS = [  # amendment 1 (13 Dec, before any model run): an explicit GET must be sent by a call on that line
+    re.compile(r"""\b\w*(request|req|call|fetch|send|http|api)\w*\s*(<[^>]*>)?\(\s*["']GET["']""", re.I),
+    re.compile(r"""\b(axios|http\w*|client|api\w*|request|fetcher)\.get\(\s*[`'"]""", re.I),
+    re.compile(r"""\b\w*(request|fetch|send|http|api)\w*\s*\([^)]*\{[^}]*method\s*:\s*["']GET["']""", re.I)]
+COMMENT = re.compile(r"^\s*(#|//|\*|/\*)")
+DEFINITION = re.compile(r"^\s*(export\s+)?(async\s+)?(def|function)\b")
+
+
+def is_get(t):
+    return not COMMENT.match(t) and not DEFINITION.match(t) and any(r.search(t) for r in GET_CALLS)
 
 
 def verb_reference(code):
@@ -75,7 +84,7 @@ def main():
             if p.suffix not in EXT or any(s in p.parts for s in SKIP) or not p.is_file():
                 continue
             for i, t in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
-                if GET_RE.search(t) and not HIDE.search(t):
+                if is_get(t) and not HIDE.search(t):
                     cand.append({"repo": repo, "file": p.relative_to(src).as_posix(), "line": i, "code": t.strip()})
     controls = rng.sample(cand, min(20, len(cand)))
     ops, key = [], []
