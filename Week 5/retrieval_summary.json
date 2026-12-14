@@ -1,0 +1,197 @@
+{
+  "matches": {
+    "c01_0": {
+      "candidates": [
+        {
+          "kind": "contract",
+          "location": "POST /api/v1/tasks/{task_id}/start",
+          "path": "docs/crew/openapi.json",
+          "sha256": "a22cc083c5fb56bf1e6a5c0f1f7295738af722e13edf90a5c4a9967680a29b49"
+        }
+      ],
+      "query": [
+        "POST",
+        "/api/v1/tasks/{}/start"
+      ],
+      "repo": "remembra-ai/remembra",
+      "sha": "49ae5f546ef9488e744b12b36e0f6a8d3db6ed69"
+    },
+    "c01_1": {
+      "candidates": [
+        {
+          "kind": "contract",
+          "location": "PATCH /api/v1/tasks/{task_id}",
+          "path": "docs/crew/openapi.json",
+          "sha256": "4e36617045672b6a2e39d0b33b52383b081bc0b9bef40a175ec76e638173c351"
+        }
+      ],
+      "query": [
+        "PATCH",
+        "/api/v1/tasks/{}"
+      ],
+      "repo": "remembra-ai/remembra",
+      "sha": "49ae5f546ef9488e744b12b36e0f6a8d3db6ed69"
+    },
+    "c14_0": {
+      "candidates": [
+        {
+          "kind": "documentation",
+          "location": 111,
+          "path": "README.md",
+          "sha256": "e5020bf88368442a15496791f925d033ac0a682472491cf35733acc6865be952"
+        }
+      ],
+      "query": [
+        "POST",
+        "/api/herald/announce"
+      ],
+      "repo": "nirholas/herald-mcp",
+      "sha": "508a1d66873ed42f0c06bb9035c989d8657bec82"
+    },
+    "c49_1": {
+      "candidates": [
+        {
+          "kind": "documentation",
+          "location": 228,
+          "path": "CHANGELOG.md",
+          "sha256": "70077588334d27d25860389514cd3f51fce22e44e6e1b5d211c600aa74ad9bbf"
+        }
+      ],
+      "query": [
+        "PUT",
+        "/v2/bot"
+      ],
+      "repo": "dappros/ethora-mcp-server",
+      "sha": "196f4d6c1e4fe46ae8f4428aa2810b909ea44142"
+    },
+    "c69_0": {
+      "candidates": [
+        {
+          "kind": "sql_definition",
+          "location": 11,
+          "path": "supabase/migrations/20260610223332_update_order_with_items.sql",
+          "sha256": "17bdd3ddcefabb757214d0bfacd622728d886a2d81c413966c6a5d1fc0f6779d"
+        },
+        {
+          "kind": "sql_definition",
+          "location": 111,
+          "path": "supabase/migrations/20260611140100_order_items_authoritative_line_total.sql",
+          "sha256": "3f999eb48a9de9d90ce3aa5e8dc5e8e82480e32895dcd8a28ece5b65667ab556"
+        },
+        {
+          "kind": "sql_definition",
+          "location": 118,
+          "path": "supabase/migrations/20260805090500_order_writers_v2.sql",
+          "sha256": "f1dcdb5f4072cc125a4ecd278be86d47cf5cef5762f770a2e60863e2a7c62fc2"
+        }
+      ],
+      "query": [
+        "RPC",
+        "update_order_with_items"
+      ],
+      "repo": "memonun/tavuk-sepeti",
+      "sha": "e69258b87b768c7e89fa5cc0efa9a4608f838fdd"
+    },
+    "g01": {
+      "candidates": [
+        {
+          "kind": "contract",
+          "location": "GET /api/v1/crews/{crew_id}/zones",
+          "path": "docs/crew/openapi.json",
+          "sha256": "48c2a7cec6657e7ee184964bd90cd124efd15723b4d65e3567f8b7d58787ef9a"
+        }
+      ],
+      "query": [
+        "GET",
+        "/api/v1/crews/{}/zones"
+      ],
+      "repo": "remembra-ai/remembra",
+      "sha": "49ae5f546ef9488e744b12b36e0f6a8d3db6ed69"
+    },
+    "g13": {
+      "candidates": [
+        {
+          "kind": "contract",
+          "location": "GET /api/v1/crews/{crew_id}/inbox",
+          "path": "docs/crew/openapi.json",
+          "sha256": "6b7b054eb0a4960cfc0ab1777e9428f10aa338545bf4f88f9f7bc913985d2769"
+        }
+      ],
+      "query": [
+        "GET",
+        "/api/v1/crews/{}/inbox"
+      ],
+      "repo": "remembra-ai/remembra",
+      "sha": "49ae5f546ef9488e744b12b36e0f6a8d3db6ed69"
+    },
+    "g15": {
+      "candidates": [
+        {
+          "kind": "documentation",
+          "location": 819,
+          "path": "CHANGELOG.md",
+          "sha256": "d8a24f36a1cf8cfa5aa2768143144099ab53ef795f3a5fc36112ae25af265a4d"
+        },
+        {
+          "kind": "documentation",
+          "location": 835,
+          "path": "CHANGELOG.md",
+          "sha256": "515e79e55460da8de0a317495f7cfe7089307d3cd53dbe16ba2328f432c66936"
+        },
+        {
+          "kind": "contract",
+          "location": "GET /api/v1/trail",
+          "path": "docs/crew/openapi.json",
+          "sha256": "d59db5ec1f63d47fcbb034b31770f7d5ce29922890efd33309f7066cc4c80dd3"
+        }
+      ],
+      "query": [
+        "GET",
+        "/api/v1/trail"
+      ],
+      "repo": "remembra-ai/remembra",
+      "sha": "49ae5f546ef9488e744b12b36e0f6a8d3db6ed69"
+    },
+    "g16": {
+      "candidates": [
+        {
+          "kind": "documentation",
+          "location": 236,
+          "path": "ARCHITECTURE.md",
+          "sha256": "9790bdce7877b45edf8dd9d590e87dbb590ad4d40a8b5484c84658e5d2783e51"
+        },
+        {
+          "kind": "documentation",
+          "location": 218,
+          "path": "docs/guides/rest-api.md",
+          "sha256": "9790bdce7877b45edf8dd9d590e87dbb590ad4d40a8b5484c84658e5d2783e51"
+        }
+      ],
+      "query": [
+        "GET",
+        "/api/v1/memories/{}"
+      ],
+      "repo": "remembra-ai/remembra",
+      "sha": "49ae5f546ef9488e744b12b36e0f6a8d3db6ed69"
+    }
+  },
+  "repos": 13,
+  "samples": {
+    "controls": {
+      "candidate": 4,
+      "no_match": 12,
+      "no_query": 4
+    },
+    "original": {
+      "candidate": 5,
+      "no_match": 9,
+      "no_query": 9
+    }
+  },
+  "status": {
+    "candidate": 9,
+    "no_match": 21,
+    "no_query": 13
+  },
+  "total": 43
+}
