@@ -1,0 +1,260 @@
+{
+  "coverage": {
+    "DELETE": {
+      "E1": {
+        "available": 8,
+        "resolved": 8
+      },
+      "E3A": {
+        "available": 8,
+        "resolved": 8
+      },
+      "E3A+V": {
+        "available": 8,
+        "resolved": 8
+      },
+      "E4": {
+        "available": 0,
+        "resolved": 0
+      },
+      "E5": {
+        "available": 0,
+        "resolved": 0
+      },
+      "E5+V": {
+        "available": 0,
+        "resolved": 0
+      }
+    },
+    "GET": {
+      "E1": {
+        "available": 15,
+        "resolved": 15
+      },
+      "E3A": {
+        "available": 15,
+        "resolved": 15
+      },
+      "E3A+V": {
+        "available": 15,
+        "resolved": 15
+      },
+      "E4": {
+        "available": 0,
+        "resolved": 0
+      },
+      "E5": {
+        "available": 0,
+        "resolved": 0
+      },
+      "E5+V": {
+        "available": 0,
+        "resolved": 0
+      }
+    },
+    "POST": {
+      "E1": {
+        "available": 15,
+        "resolved": 0
+      },
+      "E3A": {
+        "available": 15,
+        "resolved": 15
+      },
+      "E3A+V": {
+        "available": 15,
+        "resolved": 12
+      },
+      "E4": {
+        "available": 13,
+        "resolved": 6
+      },
+      "E5": {
+        "available": 13,
+        "resolved": 13
+      },
+      "E5+V": {
+        "available": 13,
+        "resolved": 10
+      }
+    },
+    "PUT_PATCH": {
+      "E1": {
+        "available": 10,
+        "resolved": 10
+      },
+      "E3A": {
+        "available": 10,
+        "resolved": 10
+      },
+      "E3A+V": {
+        "available": 10,
+        "resolved": 10
+      },
+      "E4": {
+        "available": 0,
+        "resolved": 0
+      },
+      "E5": {
+        "available": 0,
+        "resolved": 0
+      },
+      "E5+V": {
+        "available": 0,
+        "resolved": 0
+      }
+    },
+    "SDK": {
+      "E1": {
+        "available": 9,
+        "resolved": 0
+      },
+      "E3A": {
+        "available": 9,
+        "resolved": 9
+      },
+      "E3A+V": {
+        "available": 9,
+        "resolved": 8
+      },
+      "E4": {
+        "available": 9,
+        "resolved": 6
+      },
+      "E5": {
+        "available": 9,
+        "resolved": 9
+      },
+      "E5+V": {
+        "available": 9,
+        "resolved": 7
+      }
+    },
+    "all": {
+      "E1": {
+        "available": 57,
+        "resolved": 33
+      },
+      "E3A": {
+        "available": 57,
+        "resolved": 57
+      },
+      "E3A+V": {
+        "available": 57,
+        "resolved": 53
+      },
+      "E4": {
+        "available": 22,
+        "resolved": 12
+      },
+      "E5": {
+        "available": 22,
+        "resolved": 22
+      },
+      "E5+V": {
+        "available": 22,
+        "resolved": 17
+      }
+    },
+    "paired": {
+      "E1": {
+        "available": 22,
+        "resolved": 0
+      },
+      "E3A": {
+        "available": 22,
+        "resolved": 22
+      },
+      "E3A+V": {
+        "available": 22,
+        "resolved": 19
+      },
+      "E4": {
+        "available": 22,
+        "resolved": 12
+      },
+      "E5": {
+        "available": 22,
+        "resolved": 22
+      },
+      "E5+V": {
+        "available": 22,
+        "resolved": 17
+      }
+    },
+    "semantic": {
+      "E1": {
+        "available": 24,
+        "resolved": 0
+      },
+      "E3A": {
+        "available": 24,
+        "resolved": 24
+      },
+      "E3A+V": {
+        "available": 24,
+        "resolved": 20
+      },
+      "E4": {
+        "available": 22,
+        "resolved": 12
+      },
+      "E5": {
+        "available": 22,
+        "resolved": 22
+      },
+      "E5+V": {
+        "available": 22,
+        "resolved": 17
+      }
+    }
+  },
+  "get_raw": {
+    "network_only": 4,
+    "read": 11
+  },
+  "high_confidence_semantic": 24,
+  "mask_changes": [
+    "h10"
+  ],
+  "replay_seconds": 707.0,
+  "seconds": {
+    "E3A": 1569.2,
+    "E3A_masked": 138.5,
+    "E5": 426.4
+  },
+  "semantic_scores": null,
+  "sha256": "697418b0eb77345ef311cf85a2529d19c4d01afa4125e2a5f3ad58e13d28634b",
+  "transitions": {
+    "changed": [
+      "h02",
+      "h04",
+      "h11",
+      "h15"
+    ],
+    "gained": [
+      "h16",
+      "h19"
+    ],
+    "lost": [
+      "h01",
+      "h09",
+      "h12",
+      "h46"
+    ],
+    "same": [
+      "h00",
+      "h10",
+      "h13",
+      "h14",
+      "h22",
+      "h23",
+      "h27",
+      "h28",
+      "h29",
+      "h43",
+      "h44",
+      "h48"
+    ]
+  }
+}
