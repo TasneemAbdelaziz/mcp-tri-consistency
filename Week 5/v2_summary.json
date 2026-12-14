@@ -1,0 +1,39 @@
+{
+  "tried": 80,
+  "automatic_exclusions": 14,
+  "final_exclusions": [
+    "h21"
+  ],
+  "inputs": 57,
+  "repos": 29,
+  "strata": {
+    "DELETE": 8,
+    "GET": 15,
+    "POST": 15,
+    "PUT_PATCH": 10,
+    "SDK": 9
+  },
+  "draft_categories": {
+    "delete": 1,
+    "execute": 5,
+    "network": 2,
+    "no reference": 2,
+    "read": 4,
+    "write": 10
+  },
+  "missing": [
+    "h05",
+    "h45"
+  ],
+  "schema_text": [
+    "h09",
+    "h10",
+    "h33",
+    "h34",
+    "h35",
+    "h44",
+    "h70"
+  ],
+  "author_entries": 0,
+  "sha256": "2b88de2b34dd5ad58a39cf1b3645023cbf9827a3e7273738bb94994058eba068"
+}
