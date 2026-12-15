@@ -1,0 +1,173 @@
+{
+  "c09_0": {
+    "kind": "factory",
+    "lock": "package-lock.json",
+    "package": "axios",
+    "repo": "dappros/ethora-mcp-server",
+    "sha": "196f4d6c1e4fe46ae8f4428aa2810b909ea44142",
+    "version": "1.11.0",
+    "via": "src/apiClientDappros.ts"
+  },
+  "c12_0": {
+    "kind": "factory",
+    "lock": "package-lock.json",
+    "package": "axios",
+    "repo": "dappros/ethora-mcp-server",
+    "sha": "196f4d6c1e4fe46ae8f4428aa2810b909ea44142",
+    "version": "1.11.0",
+    "via": "src/apiClientDappros.ts"
+  },
+  "c21_0": {
+    "kind": "one_hop",
+    "lock": "mcps/meta-ads-mcp/package-lock.json",
+    "package": "axios",
+    "repo": "jorgehn98/jorgex-custom-tools",
+    "sha": "ef19f8e07e56b474c2122817c48c76cfb0f1dcd8",
+    "version": "1.13.6",
+    "via": "mcps/meta-ads-mcp/src/client.ts"
+  },
+  "c49_0": {
+    "kind": "factory",
+    "lock": "package-lock.json",
+    "package": "axios",
+    "repo": "dappros/ethora-mcp-server",
+    "sha": "196f4d6c1e4fe46ae8f4428aa2810b909ea44142",
+    "version": "1.11.0",
+    "via": "src/apiClientDappros.ts"
+  },
+  "c49_1": {
+    "kind": "factory",
+    "lock": "package-lock.json",
+    "package": "axios",
+    "repo": "dappros/ethora-mcp-server",
+    "sha": "196f4d6c1e4fe46ae8f4428aa2810b909ea44142",
+    "version": "1.11.0",
+    "via": "src/apiClientDappros.ts"
+  },
+  "c70_0": {
+    "kind": "direct",
+    "lock": "mcps/meta-ads-mcp/package-lock.json",
+    "package": "axios",
+    "repo": "jorgehn98/jorgex-custom-tools",
+    "sha": "ef19f8e07e56b474c2122817c48c76cfb0f1dcd8",
+    "version": "1.13.6",
+    "via": "mcps/meta-ads-mcp/src/client.ts"
+  },
+  "g00": {
+    "kind": "factory",
+    "lock": "package-lock.json",
+    "package": "axios",
+    "repo": "dappros/ethora-mcp-server",
+    "sha": "196f4d6c1e4fe46ae8f4428aa2810b909ea44142",
+    "version": "1.11.0",
+    "via": "src/apiClientDappros.ts"
+  },
+  "g04": {
+    "kind": "direct",
+    "lock": "mcps/wise-mcp/package-lock.json",
+    "package": "axios",
+    "repo": "jorgehn98/jorgex-custom-tools",
+    "sha": "ef19f8e07e56b474c2122817c48c76cfb0f1dcd8",
+    "version": "1.15.2",
+    "via": "mcps/wise-mcp/src/client.ts"
+  },
+  "g05": {
+    "kind": "factory",
+    "lock": "package-lock.json",
+    "package": "axios",
+    "repo": "dappros/ethora-mcp-server",
+    "sha": "196f4d6c1e4fe46ae8f4428aa2810b909ea44142",
+    "version": "1.11.0",
+    "via": "src/apiClientDappros.ts"
+  },
+  "g06": {
+    "kind": "factory",
+    "lock": "package-lock.json",
+    "package": "axios",
+    "repo": "dappros/ethora-mcp-server",
+    "sha": "196f4d6c1e4fe46ae8f4428aa2810b909ea44142",
+    "version": "1.11.0",
+    "via": "src/apiClientDappros.ts"
+  },
+  "g08": {
+    "kind": "factory",
+    "lock": "package-lock.json",
+    "package": "axios",
+    "repo": "dappros/ethora-mcp-server",
+    "sha": "196f4d6c1e4fe46ae8f4428aa2810b909ea44142",
+    "version": "1.11.0",
+    "via": "src/apiClientDappros.ts"
+  },
+  "g09": {
+    "kind": "direct",
+    "lock": "mcps/linkedin-mcp/package-lock.json",
+    "package": "axios",
+    "repo": "jorgehn98/jorgex-custom-tools",
+    "sha": "ef19f8e07e56b474c2122817c48c76cfb0f1dcd8",
+    "version": "1.13.5",
+    "via": "mcps/linkedin-mcp/src/client.ts"
+  },
+  "g10": {
+    "kind": "direct",
+    "lock": "mcps/linkedin-mcp/package-lock.json",
+    "package": "axios",
+    "repo": "jorgehn98/jorgex-custom-tools",
+    "sha": "ef19f8e07e56b474c2122817c48c76cfb0f1dcd8",
+    "version": "1.13.5",
+    "via": "mcps/linkedin-mcp/src/client.ts"
+  },
+  "g11": {
+    "kind": "factory",
+    "lock": "package-lock.json",
+    "package": "axios",
+    "repo": "dappros/ethora-mcp-server",
+    "sha": "196f4d6c1e4fe46ae8f4428aa2810b909ea44142",
+    "version": "1.11.0",
+    "via": "src/apiClientDappros.ts"
+  },
+  "g12": {
+    "kind": "factory",
+    "lock": "package-lock.json",
+    "package": "axios",
+    "repo": "dappros/ethora-mcp-server",
+    "sha": "196f4d6c1e4fe46ae8f4428aa2810b909ea44142",
+    "version": "1.11.0",
+    "via": "src/apiClientDappros.ts"
+  },
+  "g14": {
+    "kind": "one_hop",
+    "lock": "mcps/x-mcp/package-lock.json",
+    "package": "axios",
+    "repo": "jorgehn98/jorgex-custom-tools",
+    "sha": "ef19f8e07e56b474c2122817c48c76cfb0f1dcd8",
+    "version": "1.13.5",
+    "via": "mcps/x-mcp/src/client.ts"
+  },
+  "g17": {
+    "kind": "factory",
+    "lock": "package-lock.json",
+    "package": "axios",
+    "repo": "dappros/ethora-mcp-server",
+    "sha": "196f4d6c1e4fe46ae8f4428aa2810b909ea44142",
+    "version": "1.11.0",
+    "via": "src/apiClientDappros.ts"
+  },
+  "g18": {
+    "kind": "factory",
+    "lock": "package-lock.json",
+    "package": "axios",
+    "repo": "dappros/ethora-mcp-server",
+    "sha": "196f4d6c1e4fe46ae8f4428aa2810b909ea44142",
+    "version": "1.11.0",
+    "via": "src/apiClientDappros.ts"
+  },
+  "g19": {
+    "kind": "factory",
+    "lock": "package-lock.json",
+    "package": "axios",
+    "repo": "dappros/ethora-mcp-server",
+    "sha": "196f4d6c1e4fe46ae8f4428aa2810b909ea44142",
+    "version": "1.11.0",
+    "via": "src/apiClientDappros.ts"
+  }
+}

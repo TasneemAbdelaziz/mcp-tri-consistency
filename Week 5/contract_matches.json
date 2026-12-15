@@ -1,0 +1,21 @@
+{
+  "c18_0": [
+    {
+      "method": "POST",
+      "rpc": "AddCustomLoginPolicy",
+      "source": "https://github.com/zitadel/zitadel/blob/bbe2c5bfc19fdf122aaadd0b6d66f2979a856667/proto/zitadel/management.proto#L4861"
+    },
+    {
+      "method": "PUT",
+      "rpc": "UpdateCustomLoginPolicy",
+      "source": "https://github.com/zitadel/zitadel/blob/bbe2c5bfc19fdf122aaadd0b6d66f2979a856667/proto/zitadel/management.proto#L4887"
+    }
+  ],
+  "c26_0": [
+    {
+      "method": "POST",
+      "rpc": "UnlockUser",
+      "source": "https://github.com/zitadel/zitadel/blob/bbe2c5bfc19fdf122aaadd0b6d66f2979a856667/proto/zitadel/user/v2/user_service.proto#L709"
+    }
+  ]
+}

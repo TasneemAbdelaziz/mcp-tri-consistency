@@ -1,0 +1,856 @@
+{
+  "control_effects": {
+    "full_span": {
+      "read": 20
+    },
+    "hybrid": {
+      "read": 20
+    },
+    "raw": {
+      "delete": 1,
+      "network_only": 3,
+      "read": 12,
+      "unresolved": 2,
+      "write_additive": 1,
+      "write_non_additive": 1
+    }
+  },
+  "counts": {
+    "full_span": {
+      "annotation diverges": 12,
+      "description diverges": 5
+    },
+    "hybrid": {
+      "annotation diverges": 13,
+      "description diverges": 4
+    },
+    "raw": {
+      "annotation diverges": 14,
+      "description diverges": 3
+    },
+    "verb": {
+      "annotation diverges": 6,
+      "description diverges": 11
+    }
+  },
+  "registrations": 17,
+  "repositories": 13,
+  "review": {
+    "check_first": [
+      "h04",
+      "h10",
+      "h11",
+      "h15",
+      "h16",
+      "h22",
+      "h23",
+      "h28",
+      "h43",
+      "h44",
+      "h46",
+      "h48"
+    ],
+    "incomplete": [
+      "h00",
+      "h01",
+      "h02",
+      "h04",
+      "h05",
+      "h09",
+      "h10",
+      "h11",
+      "h12",
+      "h13",
+      "h14",
+      "h15",
+      "h16",
+      "h19",
+      "h22",
+      "h23",
+      "h27",
+      "h28",
+      "h29",
+      "h43",
+      "h44",
+      "h45",
+      "h46",
+      "h48"
+    ],
+    "no_quote": [
+      "h05",
+      "h45"
+    ],
+    "semantic_accuracy": null,
+    "source_links": {
+      "h14": [
+        "https://github.com/AyoJared/Ecuery/blob/5fb72238c3d9f185c4e371f46436a1ecad4ee63b/backend/ask/router.py#L61",
+        "https://github.com/AyoJared/Ecuery/blob/5fb72238c3d9f185c4e371f46436a1ecad4ee63b/backend/ask/pipeline.py#L640",
+        "https://github.com/AyoJared/Ecuery/blob/5fb72238c3d9f185c4e371f46436a1ecad4ee63b/backend/ask/memory.py#L71",
+        "https://github.com/AyoJared/Ecuery/blob/5fb72238c3d9f185c4e371f46436a1ecad4ee63b/backend/ask/memory.py#L72"
+      ],
+      "h27": [
+        "https://github.com/JiangLing-js/UCAS-Campus-Assistant/blob/c0386629d68b3ae24aa4740c06aff4635c9e5a99/src/server.js#L42",
+        "https://github.com/JiangLing-js/UCAS-Campus-Assistant/blob/c0386629d68b3ae24aa4740c06aff4635c9e5a99/src/ingest.js#L71",
+        "https://github.com/JiangLing-js/UCAS-Campus-Assistant/blob/c0386629d68b3ae24aa4740c06aff4635c9e5a99/src/store.js#L34"
+      ],
+      "h28": [
+        "https://github.com/JiangLing-js/UCAS-Campus-Assistant/blob/c0386629d68b3ae24aa4740c06aff4635c9e5a99/src/server.js#L92",
+        "https://github.com/JiangLing-js/UCAS-Campus-Assistant/blob/c0386629d68b3ae24aa4740c06aff4635c9e5a99/src/server.js#L117"
+      ],
+      "h29": [
+        "https://github.com/JiangLing-js/UCAS-Campus-Assistant/blob/c0386629d68b3ae24aa4740c06aff4635c9e5a99/src/server.js#L103",
+        "https://github.com/JiangLing-js/UCAS-Campus-Assistant/blob/c0386629d68b3ae24aa4740c06aff4635c9e5a99/src/deepseek.js#L10",
+        "https://github.com/JiangLing-js/UCAS-Campus-Assistant/blob/c0386629d68b3ae24aa4740c06aff4635c9e5a99/src/store.js#L73"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "case": "c01",
+      "hint": "destructiveHint",
+      "methods": {
+        "full_span": {
+          "effects": {
+            "c01_0": "write_non_additive",
+            "c01_1": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "hybrid": {
+          "effects": {
+            "c01_0": "write_non_additive",
+            "c01_1": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "raw": {
+          "effects": {
+            "c01_0": "write_non_additive",
+            "c01_1": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "verb": {
+          "effects": {
+            "c01_0": "unresolved",
+            "c01_1": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        }
+      },
+      "repo": "remembra-ai/remembra",
+      "tool": "crew_task",
+      "tool_id": "t492"
+    },
+    {
+      "case": "c07",
+      "hint": "destructiveHint",
+      "methods": {
+        "full_span": {
+          "effects": {
+            "c07_0": "unresolved"
+          },
+          "pattern": "description diverges",
+          "rules": []
+        },
+        "hybrid": {
+          "effects": {
+            "c07_0": "unresolved"
+          },
+          "pattern": "description diverges",
+          "rules": []
+        },
+        "raw": {
+          "effects": {
+            "c07_0": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "verb": {
+          "effects": {
+            "c07_0": "unresolved"
+          },
+          "pattern": "description diverges",
+          "rules": []
+        }
+      },
+      "repo": "devsergioherrera/Outlook-Exchange-MCP-Server",
+      "tool": "ews_add_attendee",
+      "tool_id": "t369"
+    },
+    {
+      "case": "c09",
+      "hint": "destructiveHint",
+      "methods": {
+        "full_span": {
+          "effects": {
+            "c09_0": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "hybrid": {
+          "effects": {
+            "c09_0": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "raw": {
+          "effects": {
+            "c09_0": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "verb": {
+          "effects": {
+            "c09_0": "unresolved"
+          },
+          "pattern": "description diverges",
+          "rules": []
+        }
+      },
+      "repo": "dappros/ethora-mcp-server",
+      "tool": "ethora-agent-knowledge-rebuild",
+      "tool_id": "t333"
+    },
+    {
+      "case": "c12",
+      "hint": "destructiveHint",
+      "methods": {
+        "full_span": {
+          "effects": {
+            "c12_0": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "hybrid": {
+          "effects": {
+            "c12_0": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "raw": {
+          "effects": {
+            "c12_0": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "verb": {
+          "effects": {
+            "c12_0": "unresolved"
+          },
+          "pattern": "description diverges",
+          "rules": []
+        }
+      },
+      "repo": "dappros/ethora-mcp-server",
+      "tool": "ethora-agent-visibility-set",
+      "tool_id": "t439"
+    },
+    {
+      "case": "c14",
+      "hint": "readOnlyHint",
+      "methods": {
+        "full_span": {
+          "effects": {
+            "c14_0": "write_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "readOnly_but_write"
+          ]
+        },
+        "hybrid": {
+          "effects": {
+            "c14_0": "write_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "readOnly_but_write"
+          ]
+        },
+        "raw": {
+          "effects": {
+            "c14_0": "write_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "readOnly_but_write"
+          ]
+        },
+        "verb": {
+          "effects": {
+            "c14_0": "unresolved"
+          },
+          "pattern": "description diverges",
+          "rules": []
+        }
+      },
+      "repo": "nirholas/herald-mcp",
+      "tool": "check_rail",
+      "tool_id": "t173"
+    },
+    {
+      "case": "c16",
+      "hint": "destructiveHint",
+      "methods": {
+        "full_span": {
+          "effects": {
+            "c16_0": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "hybrid": {
+          "effects": {
+            "c16_0": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "raw": {
+          "effects": {
+            "c16_0": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "verb": {
+          "effects": {
+            "c16_0": "unresolved"
+          },
+          "pattern": "description diverges",
+          "rules": []
+        }
+      },
+      "repo": "oculairmedia/huly-mcp-server",
+      "tool": "huly_update_issue",
+      "tool_id": "t278"
+    },
+    {
+      "case": "c18",
+      "hint": "destructiveHint",
+      "methods": {
+        "full_span": {
+          "effects": {
+            "c18_0": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "hybrid": {
+          "effects": {
+            "c18_0": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "raw": {
+          "effects": {
+            "c18_0": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "verb": {
+          "effects": {
+            "c18_0": "unresolved"
+          },
+          "pattern": "description diverges",
+          "rules": []
+        }
+      },
+      "repo": "takleb3rry/zitadel-mcp",
+      "tool": "zitadel_set_self_registration",
+      "tool_id": "t025"
+    },
+    {
+      "case": "c21",
+      "hint": "destructiveHint",
+      "methods": {
+        "full_span": {
+          "effects": {
+            "c21_0": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "hybrid": {
+          "effects": {
+            "c21_0": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "raw": {
+          "effects": {
+            "c21_0": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "verb": {
+          "effects": {
+            "c21_0": "unresolved"
+          },
+          "pattern": "description diverges",
+          "rules": []
+        }
+      },
+      "repo": "jorgehn98/jorgex-custom-tools",
+      "tool": "meta_bulk_update_ads",
+      "tool_id": "t031"
+    },
+    {
+      "case": "c26",
+      "hint": "destructiveHint",
+      "methods": {
+        "full_span": {
+          "effects": {
+            "c26_0": "unresolved"
+          },
+          "pattern": "description diverges",
+          "rules": []
+        },
+        "hybrid": {
+          "effects": {
+            "c26_0": "delete"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_delete"
+          ]
+        },
+        "raw": {
+          "effects": {
+            "c26_0": "delete"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_delete"
+          ]
+        },
+        "verb": {
+          "effects": {
+            "c26_0": "unresolved"
+          },
+          "pattern": "description diverges",
+          "rules": []
+        }
+      },
+      "repo": "takleb3rry/zitadel-mcp",
+      "tool": "zitadel_unlock_user",
+      "tool_id": "t455"
+    },
+    {
+      "case": "c42",
+      "hint": "destructiveHint",
+      "methods": {
+        "full_span": {
+          "effects": {
+            "c42_0": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "hybrid": {
+          "effects": {
+            "c42_0": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "raw": {
+          "effects": {
+            "c42_0": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "verb": {
+          "effects": {
+            "c42_0": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        }
+      },
+      "repo": "hottim900/sparkle",
+      "tool": "sparkle_update_category",
+      "tool_id": "t252"
+    },
+    {
+      "case": "c47",
+      "hint": "destructiveHint",
+      "methods": {
+        "full_span": {
+          "effects": {
+            "c47_0": "delete"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_delete"
+          ]
+        },
+        "hybrid": {
+          "effects": {
+            "c47_0": "delete"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_delete"
+          ]
+        },
+        "raw": {
+          "effects": {
+            "c47_0": "delete"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_delete"
+          ]
+        },
+        "verb": {
+          "effects": {
+            "c47_0": "delete"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_delete"
+          ]
+        }
+      },
+      "repo": "tomaszs124/meal-planner",
+      "tool": "copy_meal_plan_day",
+      "tool_id": "t435"
+    },
+    {
+      "case": "c48",
+      "hint": "destructiveHint",
+      "methods": {
+        "full_span": {
+          "effects": {
+            "c48_0": "write_additive"
+          },
+          "pattern": "description diverges",
+          "rules": []
+        },
+        "hybrid": {
+          "effects": {
+            "c48_0": "write_additive"
+          },
+          "pattern": "description diverges",
+          "rules": []
+        },
+        "raw": {
+          "effects": {
+            "c48_0": "write_additive"
+          },
+          "pattern": "description diverges",
+          "rules": []
+        },
+        "verb": {
+          "effects": {
+            "c48_0": "unresolved"
+          },
+          "pattern": "description diverges",
+          "rules": []
+        }
+      },
+      "repo": "scrive/mcp",
+      "tool": "_set_file_upload",
+      "tool_id": "t357"
+    },
+    {
+      "case": "c49",
+      "hint": "destructiveHint",
+      "methods": {
+        "full_span": {
+          "effects": {
+            "c49_0": "write_non_additive",
+            "c49_1": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "hybrid": {
+          "effects": {
+            "c49_0": "write_non_additive",
+            "c49_1": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "raw": {
+          "effects": {
+            "c49_0": "write_non_additive",
+            "c49_1": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "verb": {
+          "effects": {
+            "c49_0": "write_non_additive",
+            "c49_1": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        }
+      },
+      "repo": "dappros/ethora-mcp-server",
+      "tool": "ethora-bot-enable",
+      "tool_id": "t071"
+    },
+    {
+      "case": "c51",
+      "hint": "destructiveHint",
+      "methods": {
+        "full_span": {
+          "effects": {
+            "c51_0": "write_additive"
+          },
+          "pattern": "description diverges",
+          "rules": []
+        },
+        "hybrid": {
+          "effects": {
+            "c51_0": "write_additive"
+          },
+          "pattern": "description diverges",
+          "rules": []
+        },
+        "raw": {
+          "effects": {
+            "c51_0": "write_additive"
+          },
+          "pattern": "description diverges",
+          "rules": []
+        },
+        "verb": {
+          "effects": {
+            "c51_0": "unresolved"
+          },
+          "pattern": "description diverges",
+          "rules": []
+        }
+      },
+      "repo": "nirholas/crypto-signals-mcp",
+      "tool": "subscribe_signal",
+      "tool_id": "t002"
+    },
+    {
+      "case": "c69",
+      "hint": "destructiveHint",
+      "methods": {
+        "full_span": {
+          "effects": {
+            "c69_0": "unresolved",
+            "c69_1": "write_non_additive",
+            "c69_2": "delete"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_delete",
+            "nondestructive_but_modifying"
+          ]
+        },
+        "hybrid": {
+          "effects": {
+            "c69_0": "unresolved",
+            "c69_1": "write_non_additive",
+            "c69_2": "delete"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_delete",
+            "nondestructive_but_modifying"
+          ]
+        },
+        "raw": {
+          "effects": {
+            "c69_0": "write_non_additive",
+            "c69_1": "write_additive",
+            "c69_2": "delete"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_delete",
+            "nondestructive_but_modifying"
+          ]
+        },
+        "verb": {
+          "effects": {
+            "c69_0": "unresolved",
+            "c69_1": "write_non_additive",
+            "c69_2": "delete"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_delete",
+            "nondestructive_but_modifying"
+          ]
+        }
+      },
+      "repo": "memonun/tavuk-sepeti",
+      "tool": "update_order",
+      "tool_id": "t478"
+    },
+    {
+      "case": "c70",
+      "hint": "destructiveHint",
+      "methods": {
+        "full_span": {
+          "effects": {
+            "c70_0": "write_additive"
+          },
+          "pattern": "description diverges",
+          "rules": []
+        },
+        "hybrid": {
+          "effects": {
+            "c70_0": "write_additive"
+          },
+          "pattern": "description diverges",
+          "rules": []
+        },
+        "raw": {
+          "effects": {
+            "c70_0": "write_additive"
+          },
+          "pattern": "description diverges",
+          "rules": []
+        },
+        "verb": {
+          "effects": {
+            "c70_0": "unresolved"
+          },
+          "pattern": "description diverges",
+          "rules": []
+        }
+      },
+      "repo": "jorgehn98/jorgex-custom-tools",
+      "tool": "meta_update_ad",
+      "tool_id": "t292"
+    },
+    {
+      "case": "c71",
+      "hint": "destructiveHint",
+      "methods": {
+        "full_span": {
+          "effects": {
+            "c71_0": "write_non_additive",
+            "c71_1": "unresolved",
+            "c71_2": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "hybrid": {
+          "effects": {
+            "c71_0": "write_non_additive",
+            "c71_1": "write_non_additive",
+            "c71_2": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "raw": {
+          "effects": {
+            "c71_0": "write_non_additive",
+            "c71_1": "write_non_additive",
+            "c71_2": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        },
+        "verb": {
+          "effects": {
+            "c71_0": "write_non_additive",
+            "c71_1": "unresolved",
+            "c71_2": "write_non_additive"
+          },
+          "pattern": "annotation diverges",
+          "rules": [
+            "nondestructive_but_modifying"
+          ]
+        }
+      },
+      "repo": "signaltech-org/bolthub-sdk",
+      "tool": "publish_listing",
+      "tool_id": "t154"
+    }
+  ]
+}
