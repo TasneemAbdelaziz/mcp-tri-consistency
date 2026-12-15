@@ -1,0 +1,31 @@
+{
+  "exchange": {
+    "repo": "MicrosoftDocs/office-developer-exchange-docs",
+    "revision": "1decceff40902e1381fe761119f3d891570b1f14",
+    "files": {
+      "docs/web-service-reference/updateitem-operation.md": "53f1d781aa0321debb98cae86aa5e1a4084b4751d011204ef8498e2cdfe325ff"
+    }
+  },
+  "2.105.3": {
+    "repo": "supabase/supabase-js",
+    "revision": "84a729bdd73e808f5158b4e1ec07bc14af42c1ae",
+    "files": {
+      "packages/core/postgrest-js/package.json": "506a4eaa9bd287f1a666ba29b3f45df0ab6432e6d9d3a6e3196913551ab67110",
+      "packages/core/postgrest-js/src/PostgrestClient.ts": "04b7726f35c9d5784fb6e7658726948b6517682f208e4fbdb011d04daffeeb8d",
+      "packages/core/postgrest-js/src/PostgrestQueryBuilder.ts": "f24dfac4459c0d80f389bf67bb576c98a08c8fe325dc4417305957a10121e48c",
+      "packages/core/supabase-js/package.json": "a013f147394296aa659eff5a6a03200dbcce3f3bbe03b898a0a126acdbc4ab49",
+      "packages/core/supabase-js/src/SupabaseClient.ts": "97f10bede78e9b8379326a80b1b63d014578e5da7bdf773b0056997ce2249082"
+    }
+  },
+  "2.93.2": {
+    "repo": "supabase/supabase-js",
+    "revision": "91b36d7e582d57b03f7c4a09db04801a21091156",
+    "files": {
+      "packages/core/postgrest-js/package.json": "506a4eaa9bd287f1a666ba29b3f45df0ab6432e6d9d3a6e3196913551ab67110",
+      "packages/core/postgrest-js/src/PostgrestClient.ts": "8b310d1d13de522b574db96faf06d071cef86cbc544d44d30a103a813225fc21",
+      "packages/core/postgrest-js/src/PostgrestQueryBuilder.ts": "8961d4db990a77b5fc32098f3123b4ba9f48b6092586d19ecb035cff428bd61a",
+      "packages/core/supabase-js/package.json": "2166698d653aac13db3d8d30bb2660c8219570b97db4d15b70cfeee9df64ead9",
+      "packages/core/supabase-js/src/SupabaseClient.ts": "2ff8599d80978d191e42032bbf9b9c9463158b1fb30f14aa7274afab2dd408fb"
+    }
+  }
+}

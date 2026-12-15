@@ -1,0 +1,108 @@
+{
+  "added": [
+    "c07_0",
+    "c47_0",
+    "c69_1",
+    "c69_2"
+  ],
+  "combined": 13,
+  "local": 9,
+  "matches": {
+    "c07_0": {
+      "caller": "https://github.com/devsergioherrera/Outlook-Exchange-MCP-Server/blob/51e45e846e7b76f4853bbbfb16c30a26709cba3a/src/index.ts#L548",
+      "evidence": [
+        "https://github.com/MicrosoftDocs/office-developer-exchange-docs/blob/1decceff40902e1381fe761119f3d891570b1f14/docs/web-service-reference/updateitem-operation.md#L22"
+      ],
+      "helpers": [
+        "src/ews-client.ts"
+      ],
+      "kind": "service_documentation",
+      "lock": "package-lock.json",
+      "operation": "UpdateItem",
+      "package": "node-ews",
+      "version": "3.5.0"
+    },
+    "c47_0": {
+      "caller": "https://github.com/tomaszs124/meal-planner/blob/df7597dff3036ecf350ca6cfa7690593f3778b60/src/lib/mcp/tools/plan.ts#L452",
+      "evidence": [
+        "https://github.com/supabase/supabase-js/blob/91b36d7e582d57b03f7c4a09db04801a21091156/packages/core/supabase-js/src/SupabaseClient.ts#L216",
+        "https://github.com/supabase/supabase-js/blob/91b36d7e582d57b03f7c4a09db04801a21091156/packages/core/postgrest-js/src/PostgrestClient.ts#L96",
+        "https://github.com/supabase/supabase-js/blob/91b36d7e582d57b03f7c4a09db04801a21091156/packages/core/postgrest-js/src/PostgrestQueryBuilder.ts#L497",
+        "https://github.com/supabase/supabase-js/blob/91b36d7e582d57b03f7c4a09db04801a21091156/packages/core/postgrest-js/src/PostgrestQueryBuilder.ts#L510"
+      ],
+      "helpers": [
+        "src/lib/mcp/context.ts"
+      ],
+      "kind": "sdk_source",
+      "lock": "package-lock.json",
+      "operation": "delete",
+      "package": "@supabase/supabase-js",
+      "version": "2.93.2"
+    },
+    "c69_0": {
+      "caller": "https://github.com/memonun/tavuk-sepeti/blob/e69258b87b768c7e89fa5cc0efa9a4608f838fdd/features/orders/infrastructure/order.repository.ts#L529",
+      "evidence": [
+        "https://github.com/supabase/supabase-js/blob/84a729bdd73e808f5158b4e1ec07bc14af42c1ae/packages/core/supabase-js/src/SupabaseClient.ts#L462",
+        "https://github.com/supabase/supabase-js/blob/84a729bdd73e808f5158b4e1ec07bc14af42c1ae/packages/core/postgrest-js/src/PostgrestClient.ts#L404"
+      ],
+      "helpers": [
+        "shared/supabase/server.ts",
+        "shared/supabase/request-client.ts"
+      ],
+      "kind": "sdk_source",
+      "lock": "pnpm-lock.yaml",
+      "operation": "rpc",
+      "package": "@supabase/supabase-js",
+      "version": "2.105.3"
+    },
+    "c69_1": {
+      "caller": "https://github.com/memonun/tavuk-sepeti/blob/e69258b87b768c7e89fa5cc0efa9a4608f838fdd/features/customers/infrastructure/customer-price.repository.ts#L44",
+      "evidence": [
+        "https://github.com/supabase/supabase-js/blob/84a729bdd73e808f5158b4e1ec07bc14af42c1ae/packages/core/supabase-js/src/SupabaseClient.ts#L387",
+        "https://github.com/supabase/supabase-js/blob/84a729bdd73e808f5158b4e1ec07bc14af42c1ae/packages/core/postgrest-js/src/PostgrestClient.ts#L174",
+        "https://github.com/supabase/supabase-js/blob/84a729bdd73e808f5158b4e1ec07bc14af42c1ae/packages/core/postgrest-js/src/PostgrestQueryBuilder.ts#L1315",
+        "https://github.com/supabase/supabase-js/blob/84a729bdd73e808f5158b4e1ec07bc14af42c1ae/packages/core/postgrest-js/src/PostgrestQueryBuilder.ts#L1345",
+        "https://github.com/supabase/supabase-js/blob/84a729bdd73e808f5158b4e1ec07bc14af42c1ae/packages/core/postgrest-js/src/PostgrestQueryBuilder.ts#L1348"
+      ],
+      "helpers": [
+        "shared/supabase/server.ts",
+        "shared/supabase/request-client.ts"
+      ],
+      "kind": "sdk_source",
+      "lock": "pnpm-lock.yaml",
+      "operation": "upsert",
+      "package": "@supabase/supabase-js",
+      "version": "2.105.3"
+    },
+    "c69_2": {
+      "caller": "https://github.com/memonun/tavuk-sepeti/blob/e69258b87b768c7e89fa5cc0efa9a4608f838fdd/features/customers/infrastructure/customer-price.repository.ts#L69",
+      "evidence": [
+        "https://github.com/supabase/supabase-js/blob/84a729bdd73e808f5158b4e1ec07bc14af42c1ae/packages/core/supabase-js/src/SupabaseClient.ts#L387",
+        "https://github.com/supabase/supabase-js/blob/84a729bdd73e808f5158b4e1ec07bc14af42c1ae/packages/core/postgrest-js/src/PostgrestClient.ts#L174",
+        "https://github.com/supabase/supabase-js/blob/84a729bdd73e808f5158b4e1ec07bc14af42c1ae/packages/core/postgrest-js/src/PostgrestQueryBuilder.ts#L1673",
+        "https://github.com/supabase/supabase-js/blob/84a729bdd73e808f5158b4e1ec07bc14af42c1ae/packages/core/postgrest-js/src/PostgrestQueryBuilder.ts#L1686"
+      ],
+      "helpers": [
+        "shared/supabase/server.ts",
+        "shared/supabase/request-client.ts"
+      ],
+      "kind": "sdk_source",
+      "lock": "pnpm-lock.yaml",
+      "operation": "delete",
+      "package": "@supabase/supabase-js",
+      "version": "2.105.3"
+    }
+  },
+  "operations": 43,
+  "original_cases": [
+    "c01",
+    "c07",
+    "c14",
+    "c47",
+    "c49",
+    "c69"
+  ],
+  "overlap": [
+    "c69_0"
+  ]
+}
