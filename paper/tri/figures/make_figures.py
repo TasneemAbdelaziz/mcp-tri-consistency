@@ -7,9 +7,9 @@ import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-BLUE, BLUE_F = "#2b6cb0", "#e3eefa"
-TEAL, TEAL_F = "#2c7a7b", "#ddf3ef"
-GRAY, GRAY_F = "#4a5568", "#f1f3f5"
+BLUE, BLUE_F = "#000000", "#ffffff"
+TEAL, TEAL_F = "#000000", "#ffffff"
+GRAY, GRAY_F = "#000000", "#ffffff"
 FONT = 'font-family="Arial, Helvetica, sans-serif"'
 
 
@@ -20,16 +20,16 @@ def box(x, y, w, h, lines, stroke, fill, size=11, bold_first=True):
         ty = y + h / 2 + (i - (n - 1) / 2) * (size + 3) + size * 0.35
         weight = ' font-weight="bold"' if (i == 0 and bold_first) else ""
         sz = size if i == 0 else size - 1.5
-        out.append(f'<text x="{x + w / 2}" y="{ty:.1f}" text-anchor="middle" font-size="{sz}"{weight} {FONT} fill="#1a202c">{t}</text>')
+        out.append(f'<text x="{x + w / 2}" y="{ty:.1f}" text-anchor="middle" font-size="{sz}"{weight} {FONT} fill="#000000">{t}</text>')
     return "\n".join(out)
 
 
-def arrow(x1, y1, x2, y2, color="#4a5568"):
+def arrow(x1, y1, x2, y2, color="#000000"):
     return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{color}" stroke-width="1.3" marker-end="url(#ah)"/>'
 
 
 DEFS = ('<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
-        '<path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>')
+        '<path d="M0,0 L10,5 L0,10 z" fill="#000000"/></marker></defs>')
 
 
 def fig1():
@@ -44,8 +44,8 @@ def fig1():
     for x, y, t in ((96, 112, "D–A"), (264, 112, "C–A"), (180, 214, "C–D")):
         s.append(f'<rect x="{x - 20}" y="{y - 11}" width="40" height="16" fill="white"/>')
         s.append(f'<text x="{x}" y="{y + 1}" text-anchor="middle" font-size="11" font-weight="bold" {FONT} fill="{GRAY}">{t}</text>')
-    s.append(f'<text x="180" y="132" text-anchor="middle" font-size="11" font-style="italic" {FONT} fill="#1a202c">Behavioral</text>')
-    s.append(f'<text x="180" y="146" text-anchor="middle" font-size="11" font-style="italic" {FONT} fill="#1a202c">tri-consistency</text>')
+    s.append(f'<text x="180" y="132" text-anchor="middle" font-size="11" font-style="italic" {FONT} fill="#000000">Behavioral</text>')
+    s.append(f'<text x="180" y="146" text-anchor="middle" font-size="11" font-style="italic" {FONT} fill="#000000">tri-consistency</text>')
     s.append("</svg>")
     return w, h, "\n".join(s)
 
