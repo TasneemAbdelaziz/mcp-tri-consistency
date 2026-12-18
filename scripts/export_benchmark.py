@@ -89,3 +89,32 @@ for name in ("mutation_report_holdout.md", "mutation_report_final.md"):
     put(f"mutation/{name}", f"data/results/{name}")
 
 print(json.dumps({"tools": n_all, "with_explicit_hint": n_ann, "claims_A": na, "claims_B": nb}))
+
+
+# 7. readable forms of the same records: one JSONL per repository, and a flat CSV (one row per tool)
+by = DEST / "tools/by_repo"
+by.mkdir(parents=True, exist_ok=True)
+rows = 0
+with open(DEST / "tools/tools_v3.csv", "w", encoding="utf-8", newline="") as fc:
+    w = csv.writer(fc)
+    w.writerow(["repo", "sha", "file", "line", "tool", "lang", "style", "description", "readOnlyHint", "destructiveHint",
+                "idempotentHint", "openWorldHint", "has_explicit_hint", "handler_resolved", "effects",
+                "inconsistencies_strict", "inconsistencies_lenient", "github_link"])
+    for q in sorted((ROOT / "data/results/scan_v3").glob("*.jsonl")):
+        recs = [json.loads(x) for x in open(q, encoding="utf-8") if x.strip()]
+        if not recs:
+            continue
+        with open(by / q.name, "w", encoding="utf-8") as fj:
+            for r in recs:
+                a = r.get("annotations") or {}
+                r["has_explicit_hint"] = any(str(v).lower() in ("true", "false") for v in a.values())
+                fj.write(json.dumps(r, ensure_ascii=False) + "\n")
+                eff = "; ".join(f"{e['category']}:{e.get('sink')}@{e.get('file')}:{e.get('line')}" for e in r.get("effects", []))
+                w.writerow([r["repo"], r.get("sha"), r.get("file"), r.get("line"), r.get("tool"), r.get("lang"), r.get("style"),
+                            r.get("description") or "", a.get("readOnlyHint", ""), a.get("destructiveHint", ""),
+                            a.get("idempotentHint", ""), a.get("openWorldHint", ""), r["has_explicit_hint"],
+                            bool(r.get("entry")), eff, "; ".join(v["rule"] for v in r.get("inconsistencies", [])),
+                            "; ".join(v["rule"] for v in r.get("inconsistencies_lenient", [])),
+                            f"https://github.com/{r['repo']}/blob/{r.get('sha')}/{r.get('file')}#L{r.get('line')}"])
+                rows += 1
+print("csv rows", rows)
