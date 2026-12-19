@@ -1,0 +1,76 @@
+2026-12-01 19:59:24.402 | INFO     | spotify_core.db.migrations:init_history_db:69 - History database initialized at /home/run/.local/share/spotify-mcp/history.db
+2026-12-01 19:59:24.472 | INFO     | spotify_core.db.migrations:init_tokens_db:89 - Tokens database initialized at /home/run/.local/share/spotify-mcp/tokens.db
+2026-12-01 19:59:24.527 | DEBUG    | spotify_core.spotify_client.token_store:load_tokens:102 - No token row found for user default
+2026-12-01 19:59:24.583 | DEBUG    | spotify_core.spotify_client.token_store:load_tokens:102 - No token row found for user default
+2026-12-01 19:59:24.675 | INFO     | spotify_core.spotify_client.auth:run_pkce_flow:162 - Waiting for OAuth callback on http://127.0.0.1:8888/callback ...
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /app/apps/mcp/spotify_mcp/cli.py:66 in _default                              │
+│                                                                              │
+│    63 ) -> None:                                                             │
+│    64 │   """Default action when no subcommand is given: run setup."""       │
+│    65 │   if ctx.invoked_subcommand is None:                                 │
+│ ❱  66 │   │   ctx.invoke(setup)                                              │
+│    67                                                                        │
+│    68                                                                        │
+│    69 @app.command()                                                         │
+│                                                                              │
+│ /app/.venv-run/lib/python3.12/site-packages/typer/_click/core.py:489 in      │
+│ invoke                                                                       │
+│                                                                              │
+│ /app/apps/mcp/spotify_mcp/cli.py:77 in setup                                 │
+│                                                                              │
+│    74 │   ] = False,                                                         │
+│    75 ) -> None:                                                             │
+│    76 │   """Run the interactive setup wizard."""                            │
+│ ❱  77 │   _setup(setup_claude_desktop=setup_claude_desktop)                  │
+│    78                                                                        │
+│    79                                                                        │
+│    80 def _setup(setup_claude_desktop: bool) -> None:                        │
+│                                                                              │
+│ /app/apps/mcp/spotify_mcp/cli.py:83 in _setup                                │
+│                                                                              │
+│    80 def _setup(setup_claude_desktop: bool) -> None:                        │
+│    81 │   """Internal helper shared by the default callback and the setup    │
+│       subcommand."""                                                         │
+│    82 │   try:                                                               │
+│ ❱  83 │   │   run_wizard(setup_claude_desktop=setup_claude_desktop)          │
+│    84 │   except NotImplementedError:                                        │
+│    85 │   │   console.print("[yellow]Setup wizard is not yet                 │
+│       implemented.[/yellow]")                                                │
+│    86                                                                        │
+│                                                                              │
+│ /app/apps/mcp/spotify_mcp/wizard/__init__.py:49 in run_wizard                │
+│                                                                              │
+│   46 │   │   console.print("[green]Databases initialized.[/green]")          │
+│   47 │                                                                       │
+│   48 │   if not state.tokens_valid():                                        │
+│ ❱ 49 │   │   oauth_step.run_oauth(console=console, force=False)              │
+│   50 │                                                                       │
+│   51 │   if not state.history_has_data():                                    │
+│   52 │   │   history_import.run_step(console=console, import_path=None)      │
+│                                                                              │
+│ /app/apps/mcp/spotify_mcp/wizard/oauth_step.py:41 in run_oauth               │
+│                                                                              │
+│   38 │   │   raise RuntimeError("TOKEN_ENCRYPT_KEY not set — run earlier     │
+│      wizard steps first.")                                                   │
+│   39 │                                                                       │
+│   40 │   console.print("[bold]Opening browser for Spotify login...[/bold]")  │
+│ ❱ 41 │   token_data = _auth.run_pkce_flow(client_id=client_id,               │
+│      port=spotify_app.OAUTH_PORT)                                            │
+│   42 │   _token_store.save_tokens(paths.tokens_db(),                         │
+│      settings.spotify_user_id, token_data, fernet_key.encode())              │
+│   43 │   console.print("[green]Spotify authorization complete.[/green]")     │
+│   44                                                                         │
+│                                                                              │
+│ /app/packages/core/spotify_core/spotify_client/auth.py:167 in run_pkce_flow  │
+│                                                                              │
+│   164 │   server.server_close()                                              │
+│   165 │                                                                      │
+│   166 │   if not result:                                                     │
+│ ❱ 167 │   │   raise RuntimeError("OAuth flow timed out - no callback         │
+│       received within 120 seconds.")                                         │
+│   168 │   if "error" in result:                                              │
+│   169 │   │   raise RuntimeError(f"OAuth error: {result['error']}")          │
+│   170 │   if result.get("state") != state:                                   │
+╰──────────────────────────────────────────────────────────────────────────────╯
+RuntimeError: OAuth flow timed out - no callback received within 120 seconds.

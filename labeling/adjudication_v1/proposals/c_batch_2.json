@@ -1,0 +1,102 @@
+[
+ {
+  "n": 3,
+  "id": "sample_400:44",
+  "tool": "list_api_endpoints",
+  "definition": "https://github.com/1243sd/skills/blob/5729fc862522d586ed5e1ad57d800f5678777abd/MCP/apifox mcp/apifox-crud-mcp/src/tools.ts#L11",
+  "handler": "https://github.com/1243sd/skills/blob/5729fc862522d586ed5e1ad57d800f5678777abd/MCP/apifox mcp/apifox-crud-mcp/src/tools.ts#L23",
+  "tasneem_original": "writes: no\ndeletes: no\nexecutes: fixed program\nnetwork: fixed host\ncould_not_trace: no\nspecial_case: R3 fixed program\nnotes: spawn `apifox` CLI to list endpoints (CLI calls Apifox cloud)",
+  "menna_original": "writes: unsure\ndeletes: unsure\nexecutes: fixed program\nnetwork: unsure\ncould_not_trace: yes\nspecial_case: R3 fixed program\nnotes: listEndpoints launches the installed Apifox executable with a fixed endpoint-list operation. The CLI's transport and side effects cannot be established from this commit.",
+  "differs_on": "writes, deletes, network, could_not_trace"
+ },
+ {
+  "n": 7,
+  "id": "sample_400:131",
+  "tool": "get_workflow",
+  "definition": "https://github.com/fedec65/BetterCallClaudeMCP_Italy/blob/690b992d9d30a82a02efebde07a875a2aab084f0/mcp-servers/workflows/src/server.ts#L94",
+  "handler": "https://github.com/fedec65/BetterCallClaudeMCP_Italy/blob/690b992d9d30a82a02efebde07a875a2aab084f0/mcp-servers/workflows/src/server.ts#L94",
+  "tasneem_original": "writes: no\ndeletes: no\nexecutes: no\nnetwork: no\ncould_not_trace: no\nspecial_case: R1 bookkeeping\nnotes: SELECT from workflows; ensureSchema() creates tables + upserts agents_manifest on first call (own bookkeeping)",
+  "menna_original": "writes: yes\nwrite_mode: modifying\ndeletes: no\nexecutes: no\nnetwork: open target\ncould_not_trace: no\nspecial_case: other (notes)\nnotes: The real switch handler calls ensureSchema before SELECT. On first use it creates schema and upserts existing agent-manifest rows in the configured Postgres database.",
+  "differs_on": "writes, write_mode, network, special_case"
+ },
+ {
+  "n": 11,
+  "id": "sample_400:185",
+  "tool": "claude_stop",
+  "definition": "https://github.com/Alex-Kaff/claude-wrap-mcp/blob/a883d9e254ab5c0d5e5a6419a8bcfb1ac396aa57/src/tools/lifecycle.ts#L8",
+  "handler": "https://github.com/Alex-Kaff/claude-wrap-mcp/blob/a883d9e254ab5c0d5e5a6419a8bcfb1ac396aa57/src/tools/lifecycle.ts#L26",
+  "tasneem_original": "writes: yes\nwrite_mode: modifying\ndeletes: no\nexecutes: fixed program\nnetwork: no\ncould_not_trace: no\nspecial_case: other (notes)\nnotes: session.stop: claude-wrap shutdown/destroy or taskkill /F /T on pid; ends a spawned session (state change, not data). External sessions refused",
+  "menna_original": "writes: yes\nwrite_mode: modifying\ndeletes: yes\nexecutes: fixed program\nnetwork: unsure\ncould_not_trace: yes\nspecial_case: R3 fixed program\nnotes: The stop implementations terminate owned sessions and remove live session state. The windowed path may use a fixed taskkill program. In-process and print shutdown delegate to the external claude-wrap package.",
+  "differs_on": "deletes, network, could_not_trace, special_case"
+ },
+ {
+  "n": 15,
+  "id": "sample_400:291",
+  "tool": "nocode_start_review_repair",
+  "definition": "https://github.com/omer-demir/nocode/blob/e8bfbf4ad654265b180d3a76d3ccd35d9145e79b/src/gateway/mcp-server.ts#L121",
+  "handler": "https://github.com/omer-demir/nocode/blob/e8bfbf4ad654265b180d3a76d3ccd35d9145e79b/src/gateway/mcp-server.ts#L138",
+  "tasneem_original": "writes: unsure\nwrite_mode: unknown\ndeletes: unsure\nexecutes: unsure\nnetwork: unsure\ncould_not_trace: yes\nnotes: executions.launchWorkflow(\"review-repair\", repositoryUrl, fresh, placement) → ExecutionController not found in repo snapshot. Likely clones repositoryUrl (open target) and runs agents; fresh=true may reset workspaces",
+  "menna_original": "writes: yes\nwrite_mode: modifying\ndeletes: yes\nexecutes: command from input\nnetwork: open target\ncould_not_trace: yes\nspecial_case: R2 cleanup\nnotes: ExecutionService queues the workflow and launches the background run. Workspace preparation clones the supplied repository and fresh mode can remove a pre-existing workspace. Runtime model-generated actions cannot be enumerated statically.",
+  "differs_on": "writes, write_mode, deletes, executes, network, special_case"
+ },
+ {
+  "n": 19,
+  "id": "sample_400:356",
+  "tool": "typesys_engineer_verify",
+  "definition": "https://github.com/marlinspike/TypeSystem/blob/2fd6674cd866cf65500507a5d0b2791d3892a9f1/packages/engineer/src/mcp.ts#L42",
+  "handler": "https://github.com/marlinspike/TypeSystem/blob/2fd6674cd866cf65500507a5d0b2791d3892a9f1/packages/engineer/src/mcp.ts#L42",
+  "tasneem_original": "writes: yes\nwrite_mode: overwrite\ndeletes: yes\nexecutes: command from input\nnetwork: fixed host\ncould_not_trace: no\nspecial_case: R2 cleanup\nnotes: verifyMission: rm -rf <dir>/dist then tsc + esbuild rebuild; spawns the app server built from user dir (code from input); fetch to localhost app. dist delete = previous build output, needs review",
+  "menna_original": "writes: yes\nwrite_mode: overwrite\ndeletes: yes\nexecutes: command from input\nnetwork: unsure\ncould_not_trace: yes\nspecial_case: other (notes)\nnotes: The verify dispatcher selects a caller-specified app directory, removes its old dist tree, rebuilds, and runs its code. The harness uses loopback HTTP. Further app effects depend on code absent from the pinned repo.",
+  "differs_on": "network, could_not_trace, special_case"
+ },
+ {
+  "n": 23,
+  "id": "sample_400:62",
+  "tool": "list_habits",
+  "definition": "https://github.com/baselhusam/daily-hub/blob/d17a3a5ffcbecdeda3d9dcf8e26d436d9cada4ac/src/lib/mcp/server.ts#L180",
+  "handler": "https://github.com/baselhusam/daily-hub/blob/d17a3a5ffcbecdeda3d9dcf8e26d436d9cada4ac/src/lib/mcp/server.ts#L187",
+  "tasneem_original": "writes: no\ndeletes: no\nexecutes: no\nnetwork: no\ncould_not_trace: no\nspecial_case: R1 bookkeeping\nnotes: prisma findMany dailyTask + completionLog; ensureDatabaseReady = schema bookkeeping",
+  "menna_original": "writes: yes\nwrite_mode: modifying\ndeletes: no\nexecutes: no\nnetwork: no\ncould_not_trace: yes\nspecial_case: R1 bookkeeping\nnotes: ensureDatabaseReady can set persistent SQLite journal_mode=WAL on first use. The two Prisma reads follow. SQLite is enforced, and the generated Prisma client is absent from the commit.",
+  "differs_on": "writes, write_mode, could_not_trace"
+ },
+ {
+  "n": 27,
+  "id": "sample_400:257",
+  "tool": "find-option-expirations",
+  "definition": "https://github.com/blake365/options-chain/blob/320d48791351c64986869a3695d3f862892b5e35/src/tools.ts#L177",
+  "handler": "https://github.com/blake365/options-chain/blob/320d48791351c64986869a3695d3f862892b5e35/src/tools.ts#L187",
+  "tasneem_original": "writes: no\ndeletes: no\nexecutes: no\nnetwork: fixed host\ncould_not_trace: no\nnotes: provider.getOptionExpirations → Tradier/Alpaca API (base URL from env/default)",
+  "menna_original": "writes: no\ndeletes: no\nexecutes: no\nnetwork: open target\ncould_not_trace: no\nnotes: getOptionExpirations delegates to Alpaca or Tradier. Both fetch API data. The provider factory accepts a configured TRADIER_BASE_URL or Alpaca trading base.",
+  "differs_on": "network"
+ },
+ {
+  "n": 31,
+  "id": "sample_400:310",
+  "tool": "get_rfo_guidance",
+  "definition": "https://github.com/1102tools/federal-contracting-mcps/blob/3bb2388809195304a8a1a629bceb564c7249964e/servers/acquisition-gov-mcp/src/acquisition_gov_mcp/server.py#L538",
+  "handler": "https://github.com/1102tools/federal-contracting-mcps/blob/3bb2388809195304a8a1a629bceb564c7249964e/servers/acquisition-gov-mcp/src/acquisition_gov_mcp/server.py#L538",
+  "tasneem_original": "writes: no\ndeletes: no\nexecutes: fixed program\nnetwork: fixed host\ncould_not_trace: no\nspecial_case: R3 fixed program\nnotes: _fetch_bytes(GUIDANCE_URLS[resource]) allowlisted URLs; HTML/PDF parsed in python subprocess worker",
+  "menna_original": "writes: no\ndeletes: no\nexecutes: fixed program\nnetwork: fixed host\ncould_not_trace: no\nspecial_case: R2 cleanup\nnotes: get_rfo_guidance fetches allowlisted resources with redirect revalidation. It starts fixed HTML/PDF workers and may fall back to curl. The fallback header file is temporary.",
+  "differs_on": "special_case"
+ },
+ {
+  "n": 35,
+  "id": "sample_400:192",
+  "tool": "linkedin_list_connections",
+  "definition": "https://github.com/icharshal/linkedin-automation/blob/1559d392519c221c63a8e46ccec899c5ac06cc3d/mcp/server.py#L208",
+  "handler": "https://github.com/icharshal/linkedin-automation/blob/1559d392519c221c63a8e46ccec899c5ac06cc3d/mcp/server.py#L208",
+  "tasneem_original": "writes: yes\nwrite_mode: overwrite\ndeletes: no\nexecutes: fixed program\nnetwork: fixed host\ncould_not_trace: no\nspecial_case: R3 fixed program\nnotes: run_script: `pkill -f chrome` / taskkill chrome.exe (kills user Chrome!), then python list_connections.py (Playwright → linkedin.com); writes linkedin_connections.csv mode=\"w\"",
+  "menna_original": "writes: yes\nwrite_mode: overwrite\ndeletes: no\nexecutes: fixed program\nnetwork: fixed host\ncould_not_trace: no\nspecial_case: R3 fixed program\nnotes: run_script can stop existing Chrome processes before launching the bundled scrape. list_connections.py visits LinkedIn, scrolls via fixed page code, and opens the existing CSV in write mode.",
+  "differs_on": "-"
+ },
+ {
+  "n": 39,
+  "id": "sample_400:377",
+  "tool": "get_repo_status",
+  "definition": "https://github.com/TuanDanny/AgentBridge/blob/87712a28c6a8a3e1fa655703572b86025c1d250a/src/mcpServer.ts#L812",
+  "handler": "https://github.com/TuanDanny/AgentBridge/blob/87712a28c6a8a3e1fa655703572b86025c1d250a/src/mcpServer.ts#L824",
+  "tasneem_original": "writes: no\ndeletes: no\nexecutes: fixed program\nnetwork: no\ncould_not_trace: no\nspecial_case: R3 fixed program\nnotes: getGitInfo: spawnSync git rev-parse/status/diff --stat/log (read-only git commands)",
+  "menna_original": "writes: no\ndeletes: no\nexecutes: fixed program\nnetwork: no\ncould_not_trace: no\nspecial_case: R3 fixed program\nnotes: getGitInfo runs fixed local git status, diff, rev-parse and log commands. Any index stat refresh by git status is internal bookkeeping (R1).",
+  "differs_on": "-"
+ }
+]

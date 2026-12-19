@@ -1,0 +1,1 @@
+{"command": ["/app/.venv-run/bin/python", "--call", "forgejo_mcp.__main__:main"], "cwd": "/app", "tool": "forgejo_profiles", "env": {"FORGEJO_TOKEN": "test", "FORGEJO_WEBHOOK_SECRET": "test", "PYTHONPATH": "/app/src:/app"}, "calls": null, "sinks": [], "init_timeout": 120, "repeat": true}

@@ -1,0 +1,1 @@
+{"command": ["/app/.venv-run/bin/python", "--call", "browser_bookmarks_tools.mcp_server:main"], "cwd": "/app", "tool": "ai_bookmark_portmanteau", "env": {"APPDATA": "/work", "BOOKMARKS_MCP_DATA_DIR": "/work", "FIREFOX_TOOLS_SECRET": "test", "LOCALAPPDATA": "/work", "PYTHONPATH": "/app/src:/app"}, "calls": null, "sinks": [], "init_timeout": 120, "repeat": true}

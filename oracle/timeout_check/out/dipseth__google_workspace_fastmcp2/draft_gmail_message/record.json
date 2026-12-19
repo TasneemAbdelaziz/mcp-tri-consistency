@@ -1,0 +1,52 @@
+{
+ "spec": {
+  "command": [
+   "/app/.venv-run/bin/python",
+   "--call",
+   "server:main"
+  ],
+  "cwd": "/app",
+  "tool": "draft_gmail_message",
+  "env": {
+   "ANTHROPIC_API_KEY": "test",
+   "AUDIT_LOG_DIR": "/work",
+   "CREDENTIALS_DIR": "/work",
+   "ENABLE_JWT_AUTH": "test",
+   "FASTMCP_SERVER_AUTH": "test",
+   "FASTMCP_SERVER_AUTH_GOOGLE_BASE_URL": "test",
+   "FASTMCP_SERVER_AUTH_GOOGLE_CLIENT_ID": "test",
+   "FASTMCP_SERVER_AUTH_GOOGLE_CLIENT_SECRET": "test",
+   "GITHUB_OAUTH_CLIENT_ID": "test",
+   "GITHUB_OAUTH_CLIENT_SECRET": "test",
+   "LANGFUSE_PUBLIC_KEY": "test",
+   "LANGFUSE_SECRET_KEY": "test",
+   "LOG_PATH": "/work",
+   "MCP_API_KEY": "test",
+   "MCP_API_KEY_HEADERS": "test",
+   "MCP_EMAIL_ALLOWLIST_FILE": "/work/data/store.json",
+   "OAUTHLIB_INSECURE_TRANSPORT": "test",
+   "OAUTHLIB_RELAX_TOKEN_SCOPE": "test",
+   "OAUTH_REDIRECT_URI": "/work",
+   "QDRANT_API_KEY": "test",
+   "QDRANT_KEY": "test",
+   "QDRANT_OPTIMIZATION_PROFILE": "/work/data/store.json",
+   "SSL_CERT_FILE": "/work/data/store.json",
+   "USE_GOOGLE_OAUTH": "test",
+   "VENICE_INFERENCE_KEY": "test",
+   "PYTHONPATH": "/app"
+  },
+  "calls": null,
+  "sinks": [],
+  "init_timeout": 240
+ },
+ "calls": [],
+ "timing": {
+  "t0": 1796154188.8885288,
+  "init_timeout_s": 240,
+  "call_timeout_s": 60,
+  "total_s": 271.28,
+  "saved_at_s": 271.28
+ },
+ "error": "TimeoutError:  | server stderr: lib/python3.11/site-packages/httpx2/_config.py\", line 35, in create_ssl_context\n    ctx = httpcore2.default_ssl_context(_trust_env=trust_env)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv-run/lib/python3.11/site-packages/httpcore2/_ssl.py\", line 22, in default_ssl_context\n    return ssl.create_default_context(cafile=cafile)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.11/ssl.py\", line 770, in create_default_context\n    context.load_verify_locations(cafile, capath, cadata)\nFileNotFoundError: [Errno 2] No such file or directory\n",
+ "partial": false
+}

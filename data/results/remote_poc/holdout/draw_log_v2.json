@@ -1,0 +1,355 @@
+{
+ "owners_excluded": 1424,
+ "population_repos": 992,
+ "first_draw_repos": 40,
+ "continuation": [
+  {
+   "repo": "kshitiz305/analytics-mcp-server",
+   "sha": "d5fb817cb5054d1aba83bee4b7e7ea350dca0d17",
+   "status": "used",
+   "eligible_candidates": 0,
+   "taken": 0,
+   "rejected_by_eligibility": {}
+  },
+  {
+   "repo": "handwrytten/mcp-server",
+   "sha": "80f9df6511b8d4fa5fd59753e83955f4976b3ccb",
+   "status": "used",
+   "eligible_candidates": 36,
+   "taken": 3,
+   "rejected_by_eligibility": {
+    "HTTP client not identified for this verb": 17
+   }
+  },
+  {
+   "repo": "inkeep/open-knowledge",
+   "sha": "a93aa5f09d8ee2a08d4c5d06df59cd0937d9ef1d",
+   "status": "skipped: download budget exceeded"
+  },
+  {
+   "repo": "wdnmdtonyma/SOTA-Agent-LLM-Wiki",
+   "sha": "6e64c7d3f8555aff65966569bce9624b2f08727f",
+   "status": "used",
+   "eligible_candidates": 44,
+   "taken": 3,
+   "rejected_by_eligibility": {
+    "HTTP client not identified for this verb": 3
+   }
+  },
+  {
+   "repo": "rulloa1/daysinn",
+   "sha": "3c2bbe86b8943de0201a90a6680279bdc2520739",
+   "status": "used",
+   "eligible_candidates": 1,
+   "taken": 1,
+   "rejected_by_eligibility": {
+    "HTTP client not identified for this verb": 1
+   }
+  },
+  {
+   "repo": "itsimonfredlingjack/rag-project",
+   "sha": "60d201ab8af6fbf4701b97870159fdd0c8a7a5b3",
+   "status": "used",
+   "eligible_candidates": 2,
+   "taken": 2,
+   "rejected_by_eligibility": {
+    "HTTP client not identified for this verb": 3
+   }
+  },
+  {
+   "repo": "ouestcharlie/ouestcharlie-woof",
+   "sha": "dc8a6e923bd65d433b739a54db2d15b305090a1f",
+   "status": "used",
+   "eligible_candidates": 0,
+   "taken": 0,
+   "rejected_by_eligibility": {
+    "HTTP client not identified for this verb": 1
+   }
+  },
+  {
+   "repo": "coldlogicAI/3notch",
+   "sha": "65f04f543f315b361c862056a56806e6111b5bb4",
+   "status": "used",
+   "eligible_candidates": 0,
+   "taken": 0,
+   "rejected_by_eligibility": {}
+  },
+  {
+   "repo": "drew-keever/advisorfinder-mcp",
+   "sha": "d1fb386a4afd1c19adead2b8363d541d375d2238",
+   "status": "used",
+   "eligible_candidates": 0,
+   "taken": 0,
+   "rejected_by_eligibility": {}
+  },
+  {
+   "repo": "LKRCharon/field-current",
+   "sha": "a89336c94e92a737347e9aa4f1dbc24ba19e2c28",
+   "status": "used",
+   "eligible_candidates": 0,
+   "taken": 0,
+   "rejected_by_eligibility": {}
+  },
+  {
+   "repo": "anomalyco/fiend",
+   "sha": "263ff7db3cd65287bedf9f46de598870cd3368f8",
+   "status": "used",
+   "eligible_candidates": 0,
+   "taken": 0,
+   "rejected_by_eligibility": {
+    "HTTP client not identified for this verb": 1
+   }
+  },
+  {
+   "repo": "hanger-source/ab",
+   "sha": "eb580cb34526efed7cecc67bfdbceac639d0820f",
+   "status": "used",
+   "eligible_candidates": 0,
+   "taken": 0,
+   "rejected_by_eligibility": {}
+  },
+  {
+   "repo": "madebypan/chatgpt-bookmark-site",
+   "sha": "90315ec4035527035572c9bddb6e9061b599b77b",
+   "status": "used",
+   "eligible_candidates": 6,
+   "taken": 3,
+   "rejected_by_eligibility": {
+    "HTTP client not identified for this verb": 4
+   }
+  },
+  {
+   "repo": "jordantete/verychic-mcp",
+   "sha": "846379b2201f1c956fd33686fe744420f1a2f98a",
+   "status": "used",
+   "eligible_candidates": 0,
+   "taken": 0,
+   "rejected_by_eligibility": {}
+  },
+  {
+   "repo": "petems/ai-mates-mcp-server",
+   "sha": "0946c3ede6de18bf3843116e0fee04f27bcb5e6c",
+   "status": "used",
+   "eligible_candidates": 0,
+   "taken": 0,
+   "rejected_by_eligibility": {}
+  },
+  {
+   "repo": "trampim/mcp-hub-ai",
+   "sha": "f02f98faa62e175a761bce48bd81557158af1870",
+   "status": "used",
+   "eligible_candidates": 1,
+   "taken": 1,
+   "rejected_by_eligibility": {}
+  },
+  {
+   "repo": "theGeekist/llm-core",
+   "sha": "8c77ecc30ca97dfd146d513777f99843c0a031af",
+   "status": "used",
+   "eligible_candidates": 0,
+   "taken": 0,
+   "rejected_by_eligibility": {
+    "HTTP client not identified for this verb": 3
+   }
+  },
+  {
+   "repo": "Mostafijemon24/super-mcp",
+   "sha": "877fc781f887221c2ae001f77371e6f08dab2d06",
+   "status": "used",
+   "eligible_candidates": 2,
+   "taken": 2,
+   "rejected_by_eligibility": {
+    "HTTP client not identified for this verb": 2
+   }
+  },
+  {
+   "repo": "Pleasurecruise/my-memos",
+   "sha": "c55ec46b4eebd76b300246832e1c346354e4fb36",
+   "status": "used",
+   "eligible_candidates": 3,
+   "taken": 3,
+   "rejected_by_eligibility": {}
+  },
+  {
+   "repo": "jackjin1997/douban-mcp",
+   "sha": "db244c17055380afb791ac338c2ac2d658b0dacb",
+   "status": "used",
+   "eligible_candidates": 1,
+   "taken": 1,
+   "rejected_by_eligibility": {}
+  },
+  {
+   "repo": "SU-AN-coder/private-ai-consent-vault",
+   "sha": "8d526e3cf1ecb2ccad0dc346aebb541cf135496f",
+   "status": "used",
+   "eligible_candidates": 0,
+   "taken": 0,
+   "rejected_by_eligibility": {}
+  },
+  {
+   "repo": "codemedavid/webnegosyo-whitelabel",
+   "sha": "58c2a08e6a5b6558faa9a56bc7785d13f9d4709d",
+   "status": "skipped: archive too large"
+  },
+  {
+   "repo": "ChainBench/OpenChainBench",
+   "sha": "79db7ab4efcae3943591bef9c830832aa0e5aa14",
+   "status": "skipped: archive too large"
+  },
+  {
+   "repo": "HSOffice/playwright-dotnet-mcp",
+   "sha": "ddb6676495ddacac9f43564f1db5ed2be32fb6e7",
+   "status": "used",
+   "eligible_candidates": 0,
+   "taken": 0,
+   "rejected_by_eligibility": {}
+  },
+  {
+   "repo": "secure-workflows/mcp-server",
+   "sha": "a31b07c35b4f98568b13f8e8c827e7892ba19475",
+   "status": "used",
+   "eligible_candidates": 0,
+   "taken": 0,
+   "rejected_by_eligibility": {}
+  },
+  {
+   "repo": "aryannverse/Custom-GitLab-MCP",
+   "sha": "2b15005146c5c3ae12bf9b33bccac4a692d37582",
+   "status": "used",
+   "eligible_candidates": 50,
+   "taken": 3,
+   "rejected_by_eligibility": {}
+  },
+  {
+   "repo": "haema3/ShipMCP",
+   "sha": "9c1239ba5fdbf371deebb68d2a2d2ab6cbb250b8",
+   "status": "used",
+   "eligible_candidates": 0,
+   "taken": 0,
+   "rejected_by_eligibility": {}
+  },
+  {
+   "repo": "iamTim0/quantified-self",
+   "sha": "8b1007f9a503318cba2b338d190f1494f543aba3",
+   "status": "used",
+   "eligible_candidates": 0,
+   "taken": 0,
+   "rejected_by_eligibility": {
+    "HTTP client not identified for this verb": 4
+   }
+  },
+  {
+   "repo": "T-Aman19/InBill",
+   "sha": "7df9bad60a005ee35faba84f3672887948a8a052",
+   "status": "used",
+   "eligible_candidates": 0,
+   "taken": 0,
+   "rejected_by_eligibility": {
+    "HTTP client not identified for this verb": 1
+   }
+  },
+  {
+   "repo": "krrr/sparkle-cli",
+   "sha": "2d60ce5befcbdb9e107921828fcd8369947b246e",
+   "status": "skipped: download budget exceeded"
+  },
+  {
+   "repo": "Nick-Lucas/feedback-tango",
+   "sha": "6f42c1e24eb2fb77ced314f5b61803bafca42573",
+   "status": "used",
+   "eligible_candidates": 0,
+   "taken": 0,
+   "rejected_by_eligibility": {}
+  },
+  {
+   "repo": "yoy123/remembermcp-for-lm-studio",
+   "sha": "f8b0ad298464fff798265fd152e6f26591f8da14",
+   "status": "used",
+   "eligible_candidates": 0,
+   "taken": 0,
+   "rejected_by_eligibility": {}
+  },
+  {
+   "repo": "ncsound919/recourse",
+   "sha": "53a6ca61a88f76e7a46255190e09ff2aeee8549e",
+   "status": "used",
+   "eligible_candidates": 6,
+   "taken": 3,
+   "rejected_by_eligibility": {
+    "HTTP client not identified for this verb": 24
+   }
+  },
+  {
+   "repo": "Pascapone/pibo",
+   "sha": "e25d49c45b899715f427c5b99fb8acb1e841e8fa",
+   "status": "skipped: download budget exceeded"
+  },
+  {
+   "repo": "Azure/containerization-assist",
+   "sha": "cfbbae683e46fd4a78c20bb44fa41f6aa3aff760",
+   "status": "used",
+   "eligible_candidates": 3,
+   "taken": 1,
+   "rejected_by_eligibility": {
+    "HTTP client not identified for this verb": 1
+   }
+  },
+  {
+   "repo": "srivastavaamishka-glitch/MCP-server",
+   "sha": "813e18f5746ff2604e614042c262337eeb06da16",
+   "status": "used",
+   "eligible_candidates": 0,
+   "taken": 0,
+   "rejected_by_eligibility": {}
+  },
+  {
+   "repo": "lploc94/cross-review",
+   "sha": "2dd22c9c388aadb98cc8a192ab2bc748e882a0dc",
+   "status": "used",
+   "eligible_candidates": 1,
+   "taken": 1,
+   "rejected_by_eligibility": {}
+  },
+  {
+   "repo": "agrublev/freedcamp-mcp",
+   "sha": "79b46a2aeb5b0674a1470a206e218f863b559ba7",
+   "status": "used",
+   "eligible_candidates": 0,
+   "taken": 0,
+   "rejected_by_eligibility": {
+    "HTTP client not identified for this verb": 16
+   }
+  },
+  {
+   "repo": "drzamarian/n8n-mcp-community",
+   "sha": "fd2185e9874514684be9c90911e4805af6506886",
+   "status": "used",
+   "eligible_candidates": 2,
+   "taken": 1,
+   "rejected_by_eligibility": {}
+  },
+  {
+   "repo": "Miftahul-Islam-Efaz/My-Portfolio-Miftahul-Islam-Efaz",
+   "sha": "e26a7d09b769ccf1498a118a72a02bcdf65b0258",
+   "status": "used",
+   "eligible_candidates": 1,
+   "taken": 1,
+   "rejected_by_eligibility": {}
+  }
+ ],
+ "fill": {
+  "SDK": 10,
+  "POST": 15,
+  "GET": 15,
+  "DELETE": 8,
+  "PUT_PATCH": 10
+ },
+ "targets": {
+  "GET": 15,
+  "PUT_PATCH": 10,
+  "DELETE": 10,
+  "POST": 15,
+  "SDK": 10
+ },
+ "downloaded_bytes_total": 197800508
+}

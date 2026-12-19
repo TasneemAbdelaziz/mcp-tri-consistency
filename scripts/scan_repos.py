@@ -37,22 +37,25 @@ import httpx
 
 ROOT = Path(__file__).resolve().parents[1]
 DATASET = ROOT / "data/processed/dataset_repos.csv"
-RESULTS = ROOT / "data/results/scan"
-MANIFEST = ROOT / "data/results/scan_manifest.csv"
-WORK = ROOT / "data/tmp/scan"
+# environment overrides let another scan (e.g. the registry repositories) reuse this code unchanged
+RESULTS = ROOT / os.environ.get("SCAN_RESULTS", "data/results/scan")
+MANIFEST = ROOT / os.environ.get("SCAN_MANIFEST", "data/results/scan_manifest.csv")
+WORK = ROOT / os.environ.get("SCAN_WORK", "data/tmp/scan")
 PYTHON = str(ROOT / ".venv/Scripts/python.exe") if os.name == "nt" else str(ROOT / ".venv/bin/python")
 CODE_EXTS = {".py", ".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs"}
 SKIP_DIRS = {"node_modules", ".git", "dist", "build", "out", "coverage", ".next", "vendor", "site-packages",
              ".venv", "venv", "__pycache__"}
 MAX_ARCHIVE = 300 * 1024 * 1024
 MAX_FILE = 2 * 1024 * 1024
-DOWNLOAD_BUDGET = 300  # seconds per repo for the archive (all attempts; 8 run in parallel)
+DOWNLOAD_BUDGET = int(__import__("os").environ.get("SCAN_DOWNLOAD_BUDGET", 300))  # seconds per repo for the archive (all attempts; 8 run in parallel); retries of big repos set more
 ANALYSIS_BUDGET = 240  # seconds per repo for all detector runs; the rest is marked partial
 FIELDS = ["repo", "sha", "status", "py_files", "ts_files", "tools", "annotated", "inconsistent_strict",
           "inconsistent_lenient", "review", "seconds", "error"]
 BAD_CHARS = re.compile(r'[<>:"|?*\x00-\x1f]')
 PACKAGE_MARKERS = ("package.json", "pyproject.toml", "setup.py", "setup.cfg")
-HINT_RE = re.compile(r"readOnlyHint|destructiveHint|openWorldHint|idempotentHint")
+# camelCase (MCP schema) and snake_case (newer SDK types: read_only_hint=True)
+HINT_RE = re.compile(r"readOnlyHint|destructiveHint|openWorldHint|idempotentHint"
+                     r"|read_only_hint|destructive_hint|open_world_hint|idempotent_hint")
 
 
 class NetworkDown(Exception):

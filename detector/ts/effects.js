@@ -49,7 +49,17 @@ const ORM = { create: ["write", "additive"], createMany: ["write", "additive"], 
   update: ["write", "modifying"], updateMany: ["write", "modifying"], upsert: ["write", "modifying"],
   delete: ["delete"], deleteMany: ["delete"], remove: ["delete"], destroy: ["delete"], truncate: ["delete"],
   findMany: ["read"], findUnique: ["read"], findFirst: ["read"], select: ["read"], count: ["read"] };
-const HTTP_RECEIVER = /client|http|api|session|axios|request|fetcher/i;
+// a receiver that looks like an HTTP client: `api`, `client`, `githubApi`, `httpClient` ...,
+// not any name that merely contains "api" (apiNamesById is a Map)
+const HTTP_RECEIVER = /^(api|client|http|https|session|axios|request|fetcher|got|ky)$|(api|client|http|session|fetcher)$/i;
+const OPEN_DOMAIN = CATALOG.open_domain_hosts || [];
+// remote-service SDKs (fix 4): calls on these clients are network to their configured host,
+// and the method's first word gives the effect (createComment -> create -> additive write)
+const SDK_CLIENTS = CATALOG.sdk_clients || [];
+const SDK_VERBS = {};
+for (const [mode, words] of Object.entries(CATALOG.sdk_verbs || {})) for (const w of words) SDK_VERBS[w] = mode;
+const sdkRoot = q => typeof q === "string" ? SDK_CLIENTS.find(r => q === r || q.startsWith(r + ".")) || null : null;
+const sdkVerb = method => { const m = /^[a-z]+/.exec(method || ""); return m ? own(SDK_VERBS, m[0]) || null : null; };
 // repos with more source files than this are loaded lazily
 const LAZY_OVER = 300;
 // name-based call resolution: skip names too common to identify one function
@@ -344,6 +354,11 @@ function classify(node, scope) {
     const [cat, mode] = typeof sql === "string" ? sqlCategory(sql) : [null, null];
     if (cat) return [[cat, typeof q === "string" ? q : `?.${method}`, "high", mode]];
   }
+  const sdk = sdkRoot(q);
+  if (sdk && q !== sdk) {
+    const verb = sdkVerb(q.split(".").pop());
+    return [["network", q, "high"], ...(verb ? [[verb === "delete" ? "delete" : "write", q, "high"]] : [])];
+  }
   if (typeof q === "string") {
     const hits = new Set();
     for (const [re, cat] of MATCHERS) if (re.test(q) && !hits.has(cat)) { hits.add(cat); out.push([cat, q, "high"]); }
@@ -410,9 +425,68 @@ function effectKind(cat, sink, node, scope) {
   return "plain";
 }
 
+// file flag of a write: writeFile(p, d, { flag }) / writeFile(p, d, "utf8"), createWriteStream(p, { flags }), open(p, "wx")
+const FLAG_ARG = { writeFile: 2, outputFile: 2, writeJson: 2, outputJson: 2, createWriteStream: 1, open: 1 };
+function fileFlag(last, node, scope) {
+  const i = FLAG_ARG[last];
+  const a = i !== undefined && node.arguments && node.arguments[i] && unwrap(node.arguments[i]);
+  if (!a) return null;
+  if (last === "open") { const v = scope.literal(a); return typeof v === "string" ? v : null; }
+  const o = scope.ctx.resolve(a);
+  if (!o || !ts.isObjectLiteralExpression(o)) return null;  // a string here is the encoding
+  const v = scope.literal(scope.ctx.prop(o, last === "createWriteStream" ? "flags" : "flag"));
+  return typeof v === "string" ? v : null;
+}
+
+// existsSync(p) / await exists(p) / pathExists(p): the path text it tests, or null
+const EXISTS = /^(existsSync|exists|pathExists|pathExistsSync|access|accessSync)$/;
+function existsTarget(expr, sf) {
+  let e = unwrap(expr);
+  if (e && e.kind === ts.SyntaxKind.AwaitExpression) e = unwrap(e.expression);
+  if (!e || !ts.isCallExpression(e) || !e.arguments.length) return null;
+  const callee = unwrap(e.expression);
+  const name = ts.isPropertyAccessExpression(callee) ? callee.name.text : ts.isIdentifier(callee) ? callee.text : null;
+  return name && EXISTS.test(name) ? unwrap(e.arguments[0]).getText(sf) : null;
+}
+
+// the write only happens when its target does not exist yet: inside `if (!exists(p))`,
+// or after `if (exists(p)) return / throw / continue` in the same block (rules v0.4 C6)
+function writeIfMissing(node, scope) {
+  const sf = scope.info.sf;
+  const target = node.arguments && node.arguments[0] && unwrap(node.arguments[0]).getText(sf);
+  if (!target) return false;
+  for (let n = node; n && n.parent && !isFn(n); n = n.parent) {
+    const p = n.parent;
+    if (ts.isIfStatement(p) && p.thenStatement === n) {
+      const c = unwrap(p.expression);
+      if (ts.isPrefixUnaryExpression(c) && c.operator === ts.SyntaxKind.ExclamationToken && existsTarget(c.operand, sf) === target) return true;
+    }
+    if (ts.isBlock(p) || ts.isSourceFile(p)) {
+      for (const s of p.statements) {
+        if (s === n) break;
+        const exits = s2 => s2 && (ts.isReturnStatement(s2) || ts.isThrowStatement(s2) || ts.isContinueStatement(s2) ||
+          (ts.isBlock(s2) && s2.statements.length === 1 && exits(s2.statements[0])));
+        if (ts.isIfStatement(s) && !s.elseStatement && exits(s.thenStatement) && existsTarget(s.expression, sf) === target) return true;
+      }
+    }
+  }
+  return false;
+}
+
+// [mode, basis]: basis says why a file write counts as additive: "flag" (append / exclusive
+// create, enforced when the file is opened) or "exists_check" (only the visible code path;
+// another writer could create the file between check and write, TOCTOU)
 function writeMode(sink, node, scope, given) {
-  if (given) return given;
+  if (given) return [given, null];
   const last = sink.split(".").pop().replace(/Sync$/, "");
+  const flag = fileFlag(last, node, scope);
+  if (flag && /[ax]/.test(flag)) return ["additive", "flag"];
+  if (own(WRITE_MODE, lower(last)) === "overwrite" && writeIfMissing(node, scope)) return ["additive", "exists_check"];
+  return [writeModeOfCall(sink, node, scope, last), null];
+}
+
+function writeModeOfCall(sink, node, scope, last) {
+  if (sdkRoot(sink)) { const v = sdkVerb(last); return v === "additive" || v === "modifying" ? v : "unknown"; }
   if (/^(fetch|axios|got|ky|node-fetch|undici)/.test(sink) || /client|http|api|request/i.test(sink)) {
     const v = httpVerbOf(node, scope, sink);
     return v === "post" ? "additive" : v === "put" || v === "patch" ? "modifying" : "unknown";
@@ -420,18 +494,41 @@ function writeMode(sink, node, scope, given) {
   return own(WRITE_MODE, lower(last)) || "unknown";
 }
 
+// process.env.X, or a variable / expression built from it (`process.env.X ?? "..."`)
+function fromEnv(expr, scope, depth = 0) {
+  const e = unwrap(expr);
+  if (!e || depth > 3) return false;
+  if (ts.isPropertyAccessExpression(e) || ts.isElementAccessExpression(e)) return /^process\.env\b/.test(e.expression.getText(scope.info.sf));
+  if (ts.isBinaryExpression(e)) return fromEnv(e.left, scope, depth + 1);
+  if (ts.isIdentifier(e)) {
+    const v = (scope.params && scope.params.get(e.text)) || scope.vars.get(e.text) || scope.ctx.resolve(e);
+    return !!v && v !== e && !v.typeName && fromEnv(v, scope, depth + 1);
+  }
+  return false;
+}
+
+// open = the target comes from data (likely tool input), or is a general open-web service (C1b);
+// config = a host the deployer sets (env), relative = a path on a client's configured base URL,
+// unknown = a fixed host. Only "open" counts as an inconsistency; the others go to review.
 function networkWorld(node, scope) {
+  if (sdkRoot(scope.qualify(node.expression))) return "config";  // the SDK client's configured host
   let url = node.arguments && node.arguments[0];
   if (!url) return "unknown";
   let u = unwrap(url);
   if (ts.isObjectLiteralExpression(u)) { const p = scope.ctx.prop(u, "url"); if (!p) return "unknown"; u = unwrap(p); }
+  const text = typeof scope.literal(u) === "string" ? scope.literal(u) : ts.isTemplateExpression(u) ? u.head.text : "";
+  if (OPEN_DOMAIN.some(h => text.includes(h))) return "open";
   if (typeof scope.literal(u) === "string" && !ts.isTemplateExpression(u)) return "unknown";
   if (ts.isTemplateExpression(u)) {
     const head = u.head.text;
     if (/:\/\/[^/]/.test(head)) return "unknown";
-    const first = u.templateSpans[0] && scope.literal(u.templateSpans[0].expression);
+    if (head.startsWith("/")) return "relative";  // `/envs/${id}` on a configured client
+    const span = u.templateSpans[0] && u.templateSpans[0].expression;
+    const first = span && scope.literal(span);
     if (!head && typeof first === "string" && /:\/\//.test(first)) return "unknown";  // `${BASE}/x`
+    if (!head && span && fromEnv(span, scope)) return "config";                       // `${process.env.URL}/x`
   }
+  if (fromEnv(u, scope)) return "config";
   if (ts.isIdentifier(u)) { const v = scope.vars.get(u.text); if (v && !v.typeName && typeof scope.literal(v) === "string") return "unknown"; }
   return "open";
 }
@@ -459,7 +556,11 @@ class Analyzer {
         for (const [cat, sink, confidence, mode] of classify(n, scope)) {
           const e = { category: cat, sink, confidence, kind: effectKind(cat, sink, n, scope),
             file: scope.info.rel, line: line(scope.info.sf, n), path: [] };
-          if (cat === "write") e.mode = writeMode(sink, n, scope, mode);
+          if (cat === "write") {
+            const [m, basis] = writeMode(sink, n, scope, mode);
+            e.mode = m;
+            if (basis) e.mode_basis = basis;
+          }
           if (cat === "network") e.world = networkWorld(n, scope);
           effects.push(e);
         }
@@ -608,7 +709,10 @@ class Analyzer {
       const { handler, ctx, params } = t._ast;
       const info = this.repo.files.get(t.file);
       let effects = [], entry = null;
-      const h = handler && unwrap(handler);
+      let h = handler && unwrap(handler);
+      // v3: a wrapper's handler parameter stands for the argument of each wrapper call
+      // (register(name, config, async (input) => ...)); found by mutation testing
+      for (let i = 0; i < 3 && h && params && ts.isIdentifier(h) && params.has(h.text); i++) h = unwrap(params.get(h.text));
       if (h && isFn(h)) {
         entry = `${t.file}:${line(info.sf, h)}`;
         effects = this.bodyEffects(h, new Scope(this.repo, info, h, params), 0);

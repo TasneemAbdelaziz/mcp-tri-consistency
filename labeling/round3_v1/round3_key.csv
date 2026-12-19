@@ -1,0 +1,101 @@
+tool_id,repo,sha,file,line,tool,language,stratum_hint,stratum_detector,wave,stratum_population,all_strata
+r3_001,heznpc/iConnect,e22e07a5484175a857fa861bbda2aa8325402dee,src/speech/tools.ts,72,smart_clipboard,ts,readOnlyHint,flagged,1,1002,readOnlyHint:flagged; openWorldHint:not flagged
+r3_002,kgoedecke/doop,0531b70ea127a7390e1d1b2fcbb6ecfc2cafe85c,server/mcp.ts,1173,list_backgrounds,ts,readOnlyHint,flagged,1,1002,readOnlyHint:flagged; openWorldHint:flagged
+r3_003,tomaszs124/meal-planner,df7597dff3036ecf350ca6cfa7690593f3778b60,src/lib/mcp/tools/plan.ts,127,get_meal_plan,ts,openWorldHint,not flagged,1,8877,readOnlyHint:not flagged; openWorldHint:not flagged
+r3_004,icon-project/sodax-mcp-server,d3f71a5c79574aba85ba6746f12940fa56430b7a,src/tools/sodaxApi.ts,428,sodax_get_money_market_assets,ts,openWorldHint,flagged,1,723,readOnlyHint:not flagged; openWorldHint:flagged
+r3_005,chief-builder/mcp-typescript-demo,3e3d8d76b3e91b17781ee8ab8a9bf67c4da0768d,packages/servers/analytics/src/index.ts,166,generate_sample_data,ts,destructiveHint,flagged,2,680,destructiveHint:flagged
+r3_006,dadbodgeoff/agentgit,5e019d3cd5fd7910d6ece0b2be3d6a2e48252bb7,packages/execution-adapters/src/mcp-test-server.mjs,35,echo_note,ts,readOnlyHint,flagged,2,1002,readOnlyHint:flagged
+r3_007,beidaomitu233/FlyMind,17baab13108e4544a8d9a1ac53d58675be6c18a8,server/mcp-native/server.ts,110,move_diagram_to_group,ts,openWorldHint,not flagged,1,8877,openWorldHint:not flagged
+r3_008,SUGUKURU-CO-LTD/ssw-workforce-intel-mcp,fbcc533c7a71a32b761d72ea57a09b6eddc2eb15,src/tools/recommend-target-regions.ts,21,intel_recommend_target_regions,ts,openWorldHint,flagged,2,723,readOnlyHint:flagged; openWorldHint:flagged
+r3_009,plagtech/spraay-x402-mcp,327cfc7fcf2c9b35b04398910d746a34410ba6c5,src/auto-tools.ts,668,spraay_bittensor_embeddings,ts,destructiveHint,not flagged,2,4106,destructiveHint:not flagged
+r3_010,UmutKDev/enabiz-mcp,fb05c9d147f52b693bcc19c40ea3a0afef014071,src/enabiz_mcp/tools/mhrs_appointments.py,116,enabiz_mhrs_list_upcoming,python,readOnlyHint,flagged,1,1002,readOnlyHint:flagged
+r3_011,LaurenceFang/gpt-to-windows,ad081b6b4c4fce8d270bc9f42c25108ae19891ab,src/server.ts,89,comfyui_queue_workflow,ts,openWorldHint,flagged,2,723,destructiveHint:not flagged; openWorldHint:flagged
+r3_012,Harzva/chatgpt2localbridge,7e0b9a72db19ae615a66f37ef8c2f08c074d1fdc,src/mcpServer.ts,695,policy_read,ts,readOnlyHint,flagged,2,1002,readOnlyHint:flagged; openWorldHint:not flagged
+r3_013,SufficientDaikon/hugbrowse,5c14bc33fa6a41b1578d5b03bc1583453d12b6c7,mcp-server/src/index.ts,277,hugbrowse_list_loaded_models,ts,openWorldHint,flagged,2,723,readOnlyHint:not flagged; openWorldHint:flagged
+r3_014,shaun0927/openchrome,e2ee5e30fa54f44e1fa0202ad5bc83d8702f1417,src/tools/profile-status.ts,18,oc_profile_status,ts,readOnlyHint,not flagged,1,12484,readOnlyHint:not flagged; openWorldHint:not flagged
+r3_015,avnet-iotconnect/iotc-mcp-server,3252a39228bb463a262028c067a099f7814cf4bd,src/iotc_mcp_server/tools/entities.py,44,entity_list,python,readOnlyHint,not flagged,2,12484,readOnlyHint:not flagged
+r3_016,ayhammouda/python-docs-mcp-server,e4f8b717d8b0c14c68fd3069efc64330985ab0e1,src/mcp_server_python_docs/server.py,377,detect_python_version,python,openWorldHint,not flagged,2,8877,readOnlyHint:not flagged; openWorldHint:not flagged
+r3_017,denvey/ai-todos,e29ecb4d95d06d314d49ded791ee841e01c07537,plugins/ai-todos/src/mcp.js,43919,ai_todos_manage,ts,openWorldHint,flagged,1,723,openWorldHint:flagged
+r3_018,caseys/ksp-mcp,020659d213c58e5c3ad84772be42a2009604ea7f,src/lib/mechjeb/targeting/target-info.ts,72,get_target_position,ts,readOnlyHint,flagged,1,1002,readOnlyHint:flagged; openWorldHint:not flagged
+r3_019,guipmilek/despezzas-mcp,1bf0cb150ebae2da21b198ebde17d66ebbefa704,src/despezzas_mcp/tools.py,324,despezzas_personal_config,python,openWorldHint,not flagged,1,8877,readOnlyHint:not flagged; openWorldHint:not flagged
+r3_020,Carellix17/erga-2028,2c251e86f7298b7458750cd73f150f1c2565f025,src/lib/mcp/tools/list-lessons.ts,12,list_lessons,ts,readOnlyHint,not flagged,1,12484,readOnlyHint:not flagged; openWorldHint:not flagged
+r3_021,Presscart/presscart-mcp,792109b09a42e6d252cf724f70bb82c37ded6872,src/tools/teams.ts,93,update_profile,ts,destructiveHint,not flagged,2,4106,destructiveHint:not flagged
+r3_022,gumruyanzh/raisebook,7a48e1774da2ac42e04794f48ab93018c90aad69,backend/raisebook/mcp/tools/research.py,68,get_dossier,python,readOnlyHint,not flagged,1,12484,readOnlyHint:not flagged; openWorldHint:not flagged
+r3_023,tuantqse90/chord-ai-infra,ed18502f99f5ef1e37da46b4b8e374120bc5d0a7,src/mcp.ts,22,agent_record,ts,readOnlyHint,flagged,1,1002,readOnlyHint:flagged
+r3_024,apoorvdarshan/fud-mail,615520cc93512dd6b9c83d8257652454b4b9b79b,plugins/multi-account-gmail-mcp/src/server.mjs,742,untrash_message,ts,openWorldHint,flagged,1,723,destructiveHint:not flagged; openWorldHint:flagged
+r3_025,menaje/codex-mcp-bridge-for-chatgpt,8bb81b1b27745532b7bc2113bb00e66c43df3bbb,src/tools.ts,6599,codex_agent_recovery_detach,ts,destructiveHint,flagged,2,680,destructiveHint:flagged; openWorldHint:not flagged
+r3_026,pdwi2020/mcp-server-lightning-exec,5276dfc08c4c2d3ea81dd4fe900ee1b8a1f86a79,src/mcp_server_lightning_exec/server.py,119,lightning_execute_file,python,destructiveHint,not flagged,1,4106,destructiveHint:not flagged
+r3_027,fccview/jotty,54a3e1122280b7792458aea60d202a99e47aba4d,mcp-server/src/tools/builtins.ts,47,health,ts,readOnlyHint,not flagged,1,12484,readOnlyHint:not flagged; openWorldHint:not flagged
+r3_028,MythicalLTD/FeatherPanel,66654173e91dbda07f49a216d8b79767a85c38cf,mcp/src/tools/vds.ts,293,vds_power_action,ts,openWorldHint,flagged,2,723,openWorldHint:flagged
+r3_029,PrototyperAI/prototyper-ui,eff1e06fa43a1fc3ba4e940b43b7ba0fa5b72339,packages/mcp/src/tools/design-templates.ts,5,design_templates,ts,openWorldHint,flagged,1,723,readOnlyHint:not flagged; openWorldHint:flagged
+r3_030,Aditya251610/opentool,903331ef5aafb58b814c512c12057f3773e6bb3f,apps/server/tools/paypal/index.ts,494,Create PayPal Product,ts,destructiveHint,not flagged,1,4106,destructiveHint:not flagged
+r3_031,Nooticr/nooticr-mcp,23ce4ec1a912c4ed022f226feeb9a2183d528536,src/shared/sources.ts,283,draft_discord_reply,ts,openWorldHint,flagged,2,723,destructiveHint:not flagged; openWorldHint:flagged
+r3_032,timseidel/formr-mcp,6810aab7b1f5f1a413025fbf852810c2396eb098,server.py,129,create_run,python,destructiveHint,not flagged,1,4106,destructiveHint:not flagged; openWorldHint:not flagged
+r3_033,JCodesMore/youtube-for-ai-agents,67fc069460bba02576b4a91171e50783031144e9,src/index.ts,87,youtube_highlight_reel,ts,destructiveHint,not flagged,1,4106,destructiveHint:not flagged
+r3_034,s-pl/ios-simulator-mcp,0b6763bb114cb4fd37cd660fc22fcf9ebf26e004,src/mcp/tools/DeviceTools.ts,31,boot_device,ts,destructiveHint,not flagged,2,4106,destructiveHint:not flagged; openWorldHint:not flagged
+r3_035,phuc-nt/my-designer,99f3298e2aa514e962912a975e2dc67e680e1fdd,src/app/editor.tsx,1506,studio_approve_brief,ts,openWorldHint,flagged,1,723,destructiveHint:not flagged; openWorldHint:flagged
+r3_036,Rehan-khan999/find-it-again-website,4da73523954f3ba14b8f439c7af0df13855ad847,src/lib/mcp/tools/report-item.ts,5,report_item,ts,destructiveHint,not flagged,2,4106,destructiveHint:not flagged; openWorldHint:not flagged
+r3_037,RK0429/agentic-memory,583adf0dc8eee2c1e963aede6ba6864383a794e7,src/agentic_memory/server.py,2163,memory_state_from_note,python,openWorldHint,not flagged,1,8877,openWorldHint:not flagged
+r3_038,garyhe0780/kernel-agent,b99a6f8f33f5702dd93a490dd8972dfab7c4b5e0,src/lib/mcp.server.ts,90,query_records,ts,readOnlyHint,flagged,1,1002,readOnlyHint:flagged; openWorldHint:not flagged
+r3_039,jasondentler/photo-workflow-mcp,b16d73c16483386bea8a83685581d4f048dc0a57,mcp-server/src/mcp/tools/lightroom-set-multiple-adjustment-threshold.ts,12,lightroom_set_multiple_adjustment_threshold,ts,destructiveHint,not flagged,1,4106,destructiveHint:not flagged; openWorldHint:not flagged
+r3_040,zaccomode/github-issues-mcp,0c5f6f2f59cb13aaab3dbdb90acdae6c9a35119d,src/tools/index.ts,198,get_issue,ts,readOnlyHint,flagged,1,1002,readOnlyHint:flagged
+r3_041,humanpen/humanpen-mcp,705597a8f5c50d2b9b019e69bd866cf7580ed539,src/index.ts,289,free_rehumanize,ts,destructiveHint,flagged,1,680,destructiveHint:flagged
+r3_042,different-ai-studio/teamclu,7b945ed019bc627d78d5f905c461b793d121a48b,apps/desktop/tauri-plugin-mcp-local/mcp-server-ts/src/tools/devtools_bridge.ts,7,query_devtools_hierarchy,ts,openWorldHint,flagged,1,723,readOnlyHint:not flagged; openWorldHint:flagged
+r3_043,CBaileyDev/MCPs,b2ae7afd0749f057b01fdd057d317c482fbeb4dc,servers/obd-diagnostics/src/tools/register.ts,208,obd_read_readiness,ts,readOnlyHint,not flagged,2,12484,readOnlyHint:not flagged; openWorldHint:not flagged
+r3_044,valtergneto26-debug/beautiful-browser-boost,a630c33c1be39754bb596b520765d7a80d849e28,src/lib/mcp/tools/update-order-status.ts,5,update_order_status,ts,destructiveHint,flagged,2,680,destructiveHint:flagged; openWorldHint:not flagged
+r3_045,artmotion/claude_2ndbrain,ce3c435ed7229a7d43944051962ccf35aa161b10,app/apps/server/src/mcp/tools.ts,483,append_note,ts,destructiveHint,flagged,2,680,destructiveHint:flagged; openWorldHint:not flagged
+r3_046,terass-inc/home-buying-framework,29ec13ce77fe7a5f3a445bcca555a259cc1f519d,scripts/hbf_mcp/server.py,339,loan_term_comparison,python,openWorldHint,not flagged,2,8877,readOnlyHint:not flagged; openWorldHint:not flagged
+r3_047,pedrogbraz/cronus-ui,a9db61809a25fa7edd06cb7af5aabd2e07a7ddad,packages/mcp/src/server.ts,134,list_components,ts,readOnlyHint,not flagged,2,12484,readOnlyHint:not flagged; openWorldHint:not flagged
+r3_048,squadrun/lens-mcp,e73acb2282d6de17c648b0111339d098468f9beb,lens_mcp/server.py,3062,search_trace_logs,python,readOnlyHint,flagged,2,1002,readOnlyHint:flagged
+r3_049,UseVynix/vynix-mcp,d60e3db3ea95cc3e9e419bfe58ab3cff67b66a19,src/index.ts,896,get_metrics,ts,openWorldHint,flagged,2,723,readOnlyHint:not flagged; openWorldHint:flagged
+r3_050,zhiwuyazhe-fjr/CodexUseZcode,675d19b6785408d5bdd1f941a21332832251f00e,scripts/zcode_mcp.py,63,zcode_wait_tasks,python,readOnlyHint,not flagged,1,12484,readOnlyHint:not flagged; openWorldHint:not flagged
+r3_051,Zyclotrop-j/js-excel-mcp,a0ac536d2024fc945e9e907547b4468d4db03768,src/tools/handleNumberFormat.ts,190,set_cell_number_format,ts,openWorldHint,not flagged,2,8877,destructiveHint:not flagged; openWorldHint:not flagged
+r3_052,yripper/paperplane,b31b58177ac905fd5cf5b26ad5218bed1c1688dd,src/mcp/tools/read.ts,26,status,ts,openWorldHint,not flagged,2,8877,readOnlyHint:not flagged; openWorldHint:not flagged
+r3_053,kvdm-co-pilot/create-cmp,1d8769d344fba3ec822e33a428ef55a4ca69109d,inspector/mcp/bin/server.mjs,1034,approval_status,ts,readOnlyHint,not flagged,1,12484,readOnlyHint:not flagged
+r3_054,TwelveTake-Studios/reaper-mcp,11003cc7df6b8e553adc1a26c2a547ca913a47e8,reaper_mcp_server.py,3502,get_track_peak_hold,python,readOnlyHint,flagged,2,1002,readOnlyHint:flagged
+r3_055,vinaes/succ,6a025b825c6f8839b1cc2f87374483285d196dd3,src/mcp/tools/graph.ts,42,succ_link,ts,openWorldHint,flagged,2,723,openWorldHint:flagged
+r3_056,handsontable/hyperformula-mcp,ba71c4bed4c9fed70d3aa3d2cd198a51a0b50d05,mcp-server.mjs,87,calc_grid,ts,destructiveHint,flagged,1,680,destructiveHint:flagged
+r3_057,rodrodr/luz-tools,e77a007a156e9595b9616660ed84e2e5ce046cda,src/luz_mcp/server.py,540,homophily,python,destructiveHint,flagged,1,680,destructiveHint:flagged; openWorldHint:not flagged
+r3_058,BillyBunn/local-apple-data,383de858181c0883257acf8acd830d60b4cda9f6,src/local_apple_data/mcp_server.py,1062,voice_memos_search,python,readOnlyHint,flagged,2,1002,readOnlyHint:flagged; openWorldHint:not flagged
+r3_059,simurayousuke/steam-mcp-server,f25079344a885104eda4d20a85ad58a0559baf9a,src/tools/web-api.ts,255,steam_get_recommended_tags_for_user,ts,readOnlyHint,not flagged,2,12484,readOnlyHint:not flagged
+r3_060,QA-army/mcp,5f53b3ce3b4ac28737e878a208e24c4c99be8edc,src/server.ts,118,workspaces.list,ts,readOnlyHint,not flagged,2,12484,readOnlyHint:not flagged
+r3_061,Blendfoul/beamng-mcp,769118d305e66f7d83a2d0defff9a92f959e9b1d,src/server.ts,126,beamng_mod_scaffold,ts,openWorldHint,not flagged,1,8877,destructiveHint:not flagged; openWorldHint:not flagged
+r3_062,Fronesis-Labs/dcl-webhook,a5c80687399b9ed3fc80e979b7daea90508215e8,mcp_server.py,545,dcl_evaluate_jailbreak,python,openWorldHint,not flagged,1,8877,destructiveHint:not flagged; openWorldHint:not flagged
+r3_063,makunoia/ccf-eastwood-app,96c9671f44d0f97bbb60e8ec5f2318d390d3fe07,lib/mcp/server.ts,416,confirm_dgroup_import_review,ts,destructiveHint,flagged,2,680,destructiveHint:flagged; openWorldHint:not flagged
+r3_064,SaladTechnologies/mcproxy,7df0ae2e8faa898eeb502a25d274b8f4a0c19465,mcp-server/src/tools/index.ts,615,browser_screenshot,ts,readOnlyHint,flagged,1,1002,readOnlyHint:flagged
+r3_065,siam1113/unfold,1f32354e199b6771a32a16e5f3098c0d4f4f7951,packages/mcp/src/app-server.ts,129,Authenticate,ts,destructiveHint,flagged,2,680,destructiveHint:flagged
+r3_066,AngeloGiacco/harvestr-mcp,d9583e4d681ff198daab591eaff898793286d014,src/harvestr_mcp/server.py,114,harvestr_update_user_attribute_values,python,destructiveHint,flagged,2,680,destructiveHint:flagged; openWorldHint:not flagged
+r3_067,BASIC-BIT/VRDex,f6b0b95ef8e51e941951533034b8a8216151fd3e,packages/vrdex-mcp/src/server.ts,279,vrdex_get_profile,ts,readOnlyHint,not flagged,2,12484,readOnlyHint:not flagged
+r3_068,orbit-search/orbit-mcp,39bda26613de40501bad1f8f76e125edf89d841c,packages/mcp-server/src/server.ts,141,get_search_status,ts,readOnlyHint,not flagged,1,12484,readOnlyHint:not flagged; openWorldHint:not flagged
+r3_069,matematicsolutions/kio-orzeczenia-mcp,7456d137d06e14dc6e1222d5eca247aed01f97cf,src/kio_orzeczenia_mcp/server.py,338,kio_get_orzeczenie,python,readOnlyHint,flagged,2,1002,readOnlyHint:flagged
+r3_070,nuxt-modules/mcp-toolkit,00c130fbed88108bb6262c9c7981a1f44946ee11,apps/playground/server/mcp/tools/toggle-todo.ts,5,toggle_todo,ts,destructiveHint,flagged,1,680,destructiveHint:flagged; openWorldHint:not flagged
+r3_071,tylyan/taskwarrior-mcp,f37700464fa321eac574ff4383f00c15ba865d7d,taskwarrior_mcp/tools/core.py,641,taskwarrior_project_summary,python,readOnlyHint,flagged,1,1002,readOnlyHint:flagged; openWorldHint:not flagged
+r3_072,PeerapolSelanon/roblox-mcp-pro,096209a50d512548d3ae9fce854a17169f68f592,src/tools/capture.ts,33,capture_studio,ts,readOnlyHint,flagged,2,1002,readOnlyHint:flagged
+r3_073,OrangeproAI/orangepro-mcp,faabd57dcf072b10df1eafc22a17973827e16f35,src/local/mcp.ts,542,orangepro_ai_flows,ts,destructiveHint,flagged,1,680,destructiveHint:flagged
+r3_074,ahmeetdeeniz/stone,6e004a597ed639a6b1342213736487c5bd3f2174,services/mcp/src/tools.ts,206,create_markdown_task,ts,destructiveHint,not flagged,2,4106,destructiveHint:not flagged; openWorldHint:not flagged
+r3_075,urcades/poll,4ad2ad508471fec3690c5c49b9ade95804c19a0a,src/lib/server/mcp/tools.ts,1054,export_results,ts,openWorldHint,not flagged,1,8877,readOnlyHint:not flagged; openWorldHint:not flagged
+r3_076,allistera/monzo-mcp,9645aa81058bf9666209c2f7f8221c98da904ecf,src/tools.ts,423,register_webhook,ts,destructiveHint,not flagged,2,4106,destructiveHint:not flagged
+r3_077,agencyenterprise/fathom-mcp-server,ae138924ad817fe8503ae36c0fb39b3769e2a877,src/tools/server.ts,125,list_teams,ts,readOnlyHint,not flagged,2,12484,readOnlyHint:not flagged
+r3_078,onlybuzyfm/perceptia-insight,a2b5510f743bfe8368c4234532ae28e91522e83c,src/lib/mcp/tools/create-weekly-update.ts,5,create_weekly_update,ts,destructiveHint,not flagged,1,4106,destructiveHint:not flagged; openWorldHint:not flagged
+r3_079,reirei-lab/dona,4643869c6dc336ffc11bd9277fbacbd7e16901fc,dispatcher/src/mcp/server.ts,342,resume_job,ts,destructiveHint,flagged,2,680,destructiveHint:flagged
+r3_080,tatran0195/cms-leaf,054f3b3210175a3d60ee487f02092f96c50c9ba2,apps/server/src/mcp/operations.ts,27,list_deployments,ts,readOnlyHint,flagged,2,1002,readOnlyHint:flagged; openWorldHint:not flagged
+r3_081,Andrez421/secopia,5b90055e2069f4dafc4e8f4244444bbec155fcce,packages/mcp/src/tools.ts,148,buscar_proveedores,ts,readOnlyHint,not flagged,1,12484,readOnlyHint:not flagged
+r3_082,CodeVault-LLC/security,791be08448910b1b62aaa148e863c4c8c9f3552b,packages/mcp/src/tools/cases.ts,114,codevault_add_case_stakeholder,ts,destructiveHint,not flagged,1,4106,destructiveHint:not flagged
+r3_083,vedantggwp/terminal-mcp-server,2a24c9d5abfaa5a0d9ef6b53268f723e4f813f41,src/tools/terminal.ts,358,term_resize,ts,destructiveHint,not flagged,2,4106,destructiveHint:not flagged; openWorldHint:not flagged
+r3_084,shivamdubey2310/Wren_AI_Saas,6bdae6857fc0e6c27d4481096e178d5fcd0255b4,core/wren/src/wren/mcp_server.py,364,recall_queries,python,readOnlyHint,not flagged,2,12484,readOnlyHint:not flagged
+r3_085,Yurij2015/digipulse-mcp,eef99b17745c41647e5f1c06a09b722a0ee15faa,src/index.ts,70,digipulse_get_overview,ts,openWorldHint,not flagged,2,8877,readOnlyHint:not flagged; openWorldHint:not flagged
+r3_086,lokal-id/lokal,0c964025c30387527afbd02ab4c3638648862c44,packages/mcp/src/server.ts,523,anonymize_file,ts,openWorldHint,not flagged,2,8877,destructiveHint:flagged; openWorldHint:not flagged
+r3_087,StealthSurf-VPN/mcp,ab4dfb77bb93157aba3d471debf05453a8ed46ba,src/tools/paid-options.ts,128,paid_options_toggle_auto_renewal,ts,destructiveHint,flagged,1,680,destructiveHint:flagged; openWorldHint:flagged
+r3_088,mrslbt/japan-ux-mcp,8ed5bb64f90cb1a3bbec13b6dab692fe16573a9b,src/index.ts,275,get_seasonal_context,ts,openWorldHint,not flagged,2,8877,readOnlyHint:not flagged; openWorldHint:not flagged
+r3_089,quantumproxies/quanticdata-mcp-server,4bd2e8ef776a4fe2d533a50b395647b6206ab4dc,src/server.ts,1958,collector_run_status,ts,openWorldHint,not flagged,2,8877,readOnlyHint:not flagged; openWorldHint:not flagged
+r3_090,johnmwhitman/agent-mesh,1a8ef740b44a2d02d57dccebfdaface571ee0c38,src/index.ts,710,spawn_fleet,ts,destructiveHint,not flagged,2,4106,destructiveHint:not flagged
+r3_091,norman-finance/norman-mcp-server,03a84714ec24d1a5714c153293854d25b0351dfa,norman_mcp/tools/documents.py,401,upload_structured_attachments,python,destructiveHint,flagged,1,680,destructiveHint:flagged
+r3_092,dappros/ethora-mcp-server,196f4d6c1e4fe46ae8f4428aa2810b909ea44142,src/tools.ts,2194,ethora-chat-create,ts,destructiveHint,not flagged,1,4106,destructiveHint:not flagged
+r3_093,madonchik123/umbrella-mcp,1f6614b0984cc7f80e933b635f39e87095b0713d,umbrella_mcp/server.py,420,get_game_snapshot,python,openWorldHint,not flagged,1,8877,readOnlyHint:not flagged; openWorldHint:not flagged
+r3_094,antideploy/antideploy-mcp,3add4408420bb6f2a9d53de181b1fc74c1a12eb5,index.js,1541,email_overview,ts,openWorldHint,flagged,1,723,readOnlyHint:not flagged; openWorldHint:flagged
+r3_095,SalesforgeAI/emailengine-mcp,a2eeba13d531df711931416e069426064fbfbf10,src/server.ts,198,list_mailboxes,ts,readOnlyHint,not flagged,1,12484,readOnlyHint:not flagged
+r3_096,pskoett/pmx-canvas,84e51d1e8c7763de5eb0d81e056a5f7d2e6138fc,src/mcp/canvas-app.ts,149,pmx_read_canvas,ts,openWorldHint,flagged,1,723,readOnlyHint:not flagged; openWorldHint:flagged
+r3_097,Jaysunnn8solutions/candystore_mcp,d16725be876f216fa177d415f3a29443daf0c169,mcp/stdio.ts,57,render_map,ts,destructiveHint,flagged,1,680,destructiveHint:flagged; openWorldHint:not flagged
+r3_098,nonomnonom/meta-tools,c6ab539d9d5f192f36489af3261e2fc2a6169066,src/tools/pages/engagement.ts,249,meta_like_object,ts,destructiveHint,flagged,1,680,destructiveHint:flagged; openWorldHint:flagged
+r3_099,Thanatos9404/hearthbeat,569c69023346764b4fc223f019e678f0821d229c,hearthbeat/server.py,199,log_response,python,destructiveHint,not flagged,1,4106,destructiveHint:not flagged
+r3_100,dburt-proex/trades-workforce,fbaa3328899ce2c25d59084b82f5f0f981571d22,mcp/src/server.ts,101,workforce_generate_draft,ts,openWorldHint,flagged,2,723,destructiveHint:not flagged; openWorldHint:flagged

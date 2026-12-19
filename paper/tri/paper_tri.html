@@ -1,0 +1,1723 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Manuscript (IEEEtran layout)</title>
+<style>
+@page { size: 8.5in 11in; margin: 0.75in 0.625in 0.75in 0.625in;
+  @top-left { content: "WORKING DRAFT – DECEMBER 2026"; font: 7.5pt "Times New Roman", serif; vertical-align: bottom; padding-bottom: 10px; }
+  @top-right { content: counter(page); font: 7.5pt "Times New Roman", serif; vertical-align: bottom; padding-bottom: 10px; } }
+body { font-family: "Times New Roman", Times, serif; font-size: 10pt; line-height: 1.17; color: #000; margin: 0; }
+h1.title { font-size: 24pt; font-weight: normal; text-align: center; line-height: 1.15; margin: 4px 0 10px; }
+.authors { font-size: 11pt; text-align: center; margin: 0 0 18px; }
+.cols { column-count: 2; column-gap: 0.21in; text-align: justify; hyphens: auto; }
+.cols p { margin: 0; text-indent: 1em; }
+.abs { font-size: 9pt; font-weight: bold; text-indent: 1em !important; margin: 0 0 8px !important; }
+.abs i { font-weight: bold; }
+.affil { font-size: 7.5pt; text-indent: 1em !important; border-top: 0.5px solid #000; padding-top: 3px;
+  margin: 6px 0 10px !important; width: 40%; }
+.affil span { display: block; width: 250%; }
+h2 { font-size: 10pt; font-weight: normal; font-variant: small-caps; text-align: center; margin: 12px 0 6px;
+  break-after: avoid; }
+h3 { font-size: 10pt; font-weight: normal; font-style: italic; margin: 9px 0 4px; break-after: avoid; }
+.cols h2 + p, .cols h3 + p { text-indent: 1em; }
+.tcap { text-align: center; font-size: 8pt; text-indent: 0 !important; margin: 10px 0 4px !important; font-variant: small-caps; }
+table { border-collapse: collapse; font-size: 8pt; margin: 2px 0 10px; width: 100%; break-inside: avoid;
+  text-align: left; border-top: 0.8px solid #000; border-bottom: 0.8px solid #000; }
+table.wide { column-span: all; }
+th { font-weight: normal; border-bottom: 0.5px solid #000; padding: 2px 4px; text-align: left; vertical-align: bottom; }
+td { padding: 1px 4px; vertical-align: top; word-break: break-word; }
+.fig { margin: 8px 0; text-align: center; break-inside: avoid; }
+.fig img { max-width: 100%; }
+.fig.wide { column-span: all; }
+.fig figcaption { font-size: 8pt; text-align: left; margin-top: 3px; }
+ul, ol { margin: 2px 0 4px; padding-left: 1.3em; }
+li { margin: 1px 0; }
+code { font-family: "Courier New", Courier, monospace; font-size: 9pt; }
+td code { font-size: 7.5pt; }
+.refs { font-size: 8pt; list-style: none; padding: 0; text-align: left; }
+.refs li { margin: 0 0 3px; padding-left: 2.4em; text-indent: -2.4em; word-break: break-word; }
+.rn { display: inline-block; width: 2.2em; text-indent: 0; }
+</style></head><body>
+<h1 class="title">Behavioral Tri-Consistency Analysis of Model Context Protocol Servers</h1>
+<p class="authors">Tasneem Abdelaziz, Menna Samy, and Mohammed Elkholy</p>
+<div class="cols">
+<p class="abs"><i>Abstract</i>&mdash;The Model Context Protocol (MCP) lets Large Language Model (LLM) agents call external software tools. Each tool exposes a natural-language description and machine-readable annotations. The code determines the actual behavior. Disagreement among these artifacts misleads clients about state modification, destructive updates and external interaction. The present paper investigates behavioral tri-consistency among tool descriptions, annotations and source code. The proposed model combines structured claim extraction from descriptions with a bounded interprocedural static analysis of code. The static analysis covers Python and TypeScript/JavaScript servers. Frozen rules compare the inferred effects with explicit annotation claims. The evaluation combines independent human labels, sandboxed execution, the maintainers' reference servers and mutation testing. On the independent evaluation set, read-only precision is 1.00 (3 of 3) and recall 0.60 (3 of 5). Across all hints, precision is 0.50 and recall 0.43, from seven inconsistent cases. Mutation testing on three repository sets found every injected effect within the call depth, without false alarms. The last set was drawn after the detector freeze. A random sample of 5,000 repositories yields 32,350 annotated tools. The detector flags 9.8% of these tools. Among tools whose handler the detector resolves, the rate is 11.0%. Flagged tools occur in 23.3% of repositories. Version history shows that 87.3% of inconsistencies exist when the annotation is written. On the labeled development tools, the code diverges in 10 of 11 three-way disagreements. An independent sample with model-generated labels shows 5 of 6, with 12 of 29 pairs unresolved. On 40 development tools, model description extraction reaches an F1 of 0.93 without false claims. Description mutation testing detects 190 of 200 injected sentences. A random sample of 500 tools aligns all three artifacts at one commit. There, 19.0% of the tools show a resolved disagreement. The code diverges mainly under the read-only and closed-world hints. The description diverges mainly under the non-destructive hint. A code trace confirms the stated effect for 36 of 42 description divergences, which exposes detector misses. A second independent sample of 500 tools replicates the patterns. The released detector, rules and labels support consistency checks in continuous integration and at registries.</p>
+<p class="abs"><i>Index Terms</i>&mdash;Empirical software engineering, large language model agents, Model Context Protocol, semantic effect extraction, software security, static analysis, tool annotations, tri-consistency.</p>
+<p class="affil"><span>Faculty of Computer Science and Engineering, Alamein International University, Alamein, Matrouh Governorate, Egypt. Corresponding author: [Name] ([e-mail]).</span></p>
+<h2>I. Introduction</h2>
+<p>Large Language Model (LLM) agents increasingly act on external software systems through tools. Tools retrieve information, execute commands, update databases and invoke remote services. The Model Context Protocol (MCP) provides a standardized interface for exposing such tools to agent applications [1]. In contrast to text generation, a tool invocation alters persistent state, often with user-authorized credentials. Accurate representations of tool behavior are therefore essential for tool selection and for confirmation policies.</p>
+<p>MCP tools convey behavioral information through natural-language descriptions and optional machine-readable annotations. Descriptions state the intended functionality. Annotations summarize behavioral properties: read-only operation, destructive updates, idempotence and interaction with an open world [2], [3]. These declarations are advisory. The MCP specification instructs clients to treat annotations from untrusted servers as untrusted [1]. Neither a description nor an annotation necessarily reflects every effect reachable from the implementation.</p>
+<p>A server advertises tools through <code>tools/list</code>, and a client invokes a handler through <code>tools/call</code>. Tool metadata comprises a name, a description, an input schema and optional annotations. The present paper adopts the MCP specification revision of 2025-06-18 [3]. Table I summarizes the hint semantics.</p>
+<p class="tcap">TABLE I<br>MCP annotation semantics (revision 2025-06-18).</p>
+
+<table class="wide">
+<thead>
+<tr>
+<th>Hint</th>
+<th>Default</th>
+<th>Meaning when true</th>
+<th>Meaning when false</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>readOnlyHint</code></td>
+<td>false</td>
+<td>no modification of the environment</td>
+<td>modification permitted</td>
+</tr>
+<tr>
+<td><code>destructiveHint</code></td>
+<td>true</td>
+<td>destructive updates permitted</td>
+<td>only additive updates</td>
+</tr>
+<tr>
+<td><code>idempotentHint</code></td>
+<td>false</td>
+<td>no added effect on repetition</td>
+<td>no guarantee</td>
+</tr>
+<tr>
+<td><code>openWorldHint</code></td>
+<td>true</td>
+<td>interaction with an open world</td>
+<td>closed domain of interaction</td>
+</tr>
+</tbody>
+</table>
+<p>The destructive and idempotence hints are meaningful only when the read-only hint is false. Omitted hints take the specification defaults, which are the conservative values. An omitted hint therefore never overstates safety. The contradiction analysis targets explicit restrictive claims: <code>readOnlyHint=true</code>, <code>destructiveHint=false</code> and <code>openWorldHint=false</code>. Idempotence concerns repeated calls, so the static analysis excludes <code>idempotentHint</code>. Section VII reports a feasibility check by execution.</p>
+<h3>A. Motivation and problem statement</h3>
+<p>Consider a tool described as reading a note without changing the note. The tool declares <code>readOnlyHint=true</code>, yet the handler deletes the note. The description and the annotation agree with each other, but both conflict with the implementation. Conversely, an annotation contradicts a description even when source code is unavailable. An analysis of one artifact pair therefore misses discrepancies that involve the third artifact.</p>
+<p>The present paper studies <em>behavioral tri-consistency</em>. Tri-consistency is the agreement among the description D(t), the annotation set A(t) and the implementation C(t) of a tool t. Agreement is judged under an explicit effect vocabulary and frozen comparison rules. An effect omitted from a description is not an explicit contradiction. Uncertain evidence is not evidence of absence. A permissive annotation does not guarantee that an effect occurs. These distinctions are central to the analysis. Fig. 1 shows the three comparison dimensions.</p>
+<figure class="fig"><img src="figures/fig1.svg" alt="Fig. 1"><figcaption>Fig. 1. The three comparison dimensions. Agreement in one pair does not establish agreement with the third artifact.</figcaption></figure>
+
+<p>An overstated annotation is the hazardous direction. A client that trusts <code>readOnlyHint=true</code> skips confirmation for a tool that writes or deletes data. An agent that trusts <code>openWorldHint=false</code> passes private data to a tool that transmits the data externally. An understated annotation merely causes an unnecessary prompt. The analysis reports both directions but focuses on overstated claims.</p>
+<h3>B. Research gap</h3>
+<p>Prior MCP studies investigate security and maintainability [4], threat taxonomies [5] and manipulated tool descriptions [6], [7]. Agent-security benchmarks investigate unsafe tool interactions [8], [9], [10]. Software-engineering research compares comments and implementation evidence [11], [12], [13]. No prior study compares the behavioral claims of an MCP tool with the tool's code. The present paper addresses the comparison across all three artifacts with one evidence-oriented representation.</p>
+<h3>C. Research questions</h3>
+<p>The study addresses four Research Questions (RQs):</p>
+<ul>
+<li><strong>RQ1 (detection).</strong> How accurately does a static detector identify Code–Annotation (C–A) inconsistencies under frozen rules? The evaluation uses independent human labels, an execution oracle, the maintainers' reference servers and mutation testing.</li>
+<li><strong>RQ2 (prevalence).</strong> How often do the code and the annotations of MCP tools disagree, and which hints are affected? The detector analyzes a random sample of 5,000 repositories at pinned commits.</li>
+<li><strong>RQ3 (origin).</strong> Are inconsistent annotations wrong from the outset, or does the code diverge later? The analysis traces each inconsistency through the version history.</li>
+<li><strong>RQ4 (tri-consistency).</strong> When code, description and annotations are compared together, which artifact diverges? The comparison uses code and description labels on 39 development tools. An independent 20-tool sample with model-generated labels tests generalization. A random sample of 500 tools with all three artifacts at one commit measures the patterns at scale.</li>
+</ul>
+<p>The effect of inconsistent annotations on agent decisions is outside the scope and left to future work.</p>
+<h3>D. Contributions</h3>
+<p>The main findings are as follows:</p>
+<ul>
+<li>RQ1: On the independent evaluation set, <code>readOnlyHint</code> precision is 1.00 (3 of 3) and recall 0.60 (3 of 5). Pooled across hints, precision is 0.50 and recall 0.43, from only seven inconsistent cases. Mutation testing on three repository sets found every injected effect within the call depth. The last set was drawn after the detector was frozen. No mutant that respects the hint was flagged.</li>
+<li>RQ2: The detector flags 9.8% of 32,350 annotated tools. Among tools whose handler the detector resolves, the rate is 11.0%. Flagged tools occur in 23.3% of repositories.</li>
+<li>RQ3: Most inconsistencies (87.3%) exist from the moment the annotation is written. Only 12.7% arise from later code changes.</li>
+<li>RQ4: On the development set, where the three artifacts disagree, the code diverges in 10 of 11 cases. On an independent sample with model-generated labels, the code diverges in 5 of 6. In a random sample of 500 tools, 19.0% of the tools show a resolved disagreement. There, the code and the description each diverge in 8.2% of the tools. Code divergences dominate under <code>readOnlyHint</code> and <code>openWorldHint</code>. Description divergences dominate under <code>destructiveHint</code>. A code trace confirms 36 of 42 description divergences as annotation errors that the detector misses. A second independent sample of 500 tools replicates the patterns. Descriptions omit most of the detected effects in every sample.</li>
+</ul>
+<p>The paper makes the following contributions:</p>
+<ol>
+<li>A behavioral tri-consistency framework with a static side-effect detector for Python and TypeScript/JavaScript MCP servers.</li>
+<li>Labeling rules that operationalize the hint definitions, frozen before evaluation, with sensitivity analyses of the open choices.</li>
+<li>An evaluation that combines human labels, an execution oracle, reference servers and mutation testing.</li>
+<li>A large-scale measurement of C–A consistency and of the origin of inconsistencies in 5,000 repositories.</li>
+<li>A tri-consistency measurement on a random sample of 500 tools, with coverage-aware and evidence-based follow-up analyses.</li>
+<li>A replication package with pinned commits, the detector, the sink catalog, rules, labels and scripts.</li>
+</ol>
+<p>Section II reviews related work. Section III defines the problem, Section IV describes the dataset and Section V presents the framework. Section VI specifies the evaluation, and Section VII reports the results. Sections 8–10 discuss implications, threats to validity and conclusions.</p>
+<p class="tcap">TABLE II<br>Positioning relative to selected research directions.</p>
+
+<table class="narrow">
+<thead>
+<tr>
+<th>Work</th>
+<th>Compared artifacts</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hasan et al. [4]</td>
+<td>MCP repositories and tools</td>
+<td>security and maintenance</td>
+</tr>
+<tr>
+<td>Wen et al. [11]</td>
+<td>comment and code</td>
+<td>co-evolution</td>
+</tr>
+<tr>
+<td>Panthaplackel et al. [12]</td>
+<td>comment and code change</td>
+<td>inconsistency detection</td>
+</tr>
+<tr>
+<td>The present paper</td>
+<td>description, annotation and code</td>
+<td>tool-effect consistency</td>
+</tr>
+</tbody>
+</table>
+<p>Table II positions the present paper among selected research directions. The table is conceptual, not a systematic review.</p>
+<h2>II. Related work</h2>
+<h3>A. MCP security and agent reliability</h3>
+<p>Hasan et al. [4] studied security and maintainability in public MCP servers. Their initial set contained 1,899 servers, and 583 remained after a popularity filter. They combined repository health metrics, SonarQube static analysis and an MCP-specific dynamic scanner. They found general vulnerabilities in 7.2% of servers and tool poisoning in 5.5%. Their study does not compare a tool's implementation with the declared behavior. Tool poisoning hides instructions in tool descriptions, which the model then follows [6]. Hou et al. [5] propose a taxonomy of 16 threat scenarios across the server lifecycle. Radosevich and Halloran [7] coerce models into harmful tool use and present an auditing agent. ToolEmu [8], AgentDojo [9] and InjecAgent [10] evaluate risks of tool-using agents. These studies motivate trustworthy behavioral declarations. The primary outcome of the present paper is artifact consistency, not attack success or a general security score.</p>
+<h3>B. Declared versus implemented behavior</h3>
+<p>Wen et al. [11] studied code–comment co-evolution in 1,500 Java projects. Panthaplackel et al. [12] detect comments rendered inconsistent by a code change. MCP annotations differ in two respects. Developers write annotations per tool, alongside the code. The protocol defines annotations with a small, fixed vocabulary. Both properties make a precise static check feasible.</p>
+<h3>C. Static side-effect analysis</h3>
+<p>Purity and side-effect analyses [14], [15] relate directly to read-only behavior. The detector uses sink reachability, whereas FlowDroid [13] tracks data from sources to sinks. Practical call-graph construction for Python and JavaScript [16], [17] motivates a bounded, approximate analysis. The analysis trades completeness for scalability. Binary purity checks are insufficient for MCP, because the hints also require write modes and interaction domains.</p>
+<h2>III. Problem formulation</h2>
+<h3>A. Tool representation</h3>
+<p>For a tool t, the matched artifact tuple is T(t) = ⟨D(t), C(t), A(t)⟩. All three artifacts refer to the same tool and version. The shared effect vocabulary is E = {read, write, delete, execute, network}.</p>
+<p>Code extraction produces effect records with a category and a call path. Writes add a mode, and network effects add a target class. Description extraction records the effect category, the polarity (affirmed, denied or uncertain) and the supporting text. A missing statement is not a denial. Annotation extraction records each hint as true, false, omitted or unresolved.</p>
+<h3>B. Pairwise and tri-consistency decisions</h3>
+<p>Let G(X, Y) denote the frozen rule-based comparison of artifacts X and Y. The output is a vector V(t) = (G(C, A), G(D, A), G(C, D)), not one binary label. Each pair yields a contradiction, no detected contradiction, unresolved or not applicable. Every decision carries the supporting evidence and a rule identifier.</p>
+<p>A contradiction requires evidence that violates a claim under the adopted rules. A code effect absent from the description is an <em>undisclosed</em> effect, not a contradiction. A claimed effect that the code analysis does not find remains unresolved, because static analysis is incomplete. One supported pairwise contradiction establishes a tri-consistency violation on a fully matched tuple. The absence of flags does not certify safe behavior. If no contradiction is found and a relevant pair is unresolved, the aggregate remains unresolved.</p>
+<p>The C–A rules apply to the full sample. The Description–Annotation (D–A) rules apply to labeled descriptions. In the frozen model, the Code–Description (C–D) comparison reports disclosure. An extended model adds C–D contradiction rules (Section VI-J).</p>
+<h2>IV. Dataset construction</h2>
+<h3>A. Data sources and sampling frame</h3>
+<p>The collection merges three sources:</p>
+<ol>
+<li><strong>MCP Registry packages.</strong> The official registry lists 14,861 servers published as npm or PyPI packages.</li>
+<li><strong>GitHub code search.</strong> Queries for the annotation names in Python and TypeScript/JavaScript files yielded 41,108 repositories. Each query was partitioned by file size to stay below the 1,000-result limit. The strategy follows Hasan et al. [4] but targets annotations.</li>
+<li><strong>Census of remote servers.</strong> Anonymous <code>tools/list</code> requests reached 3,718 servers, which exposed 77,084 tools. The census keeps servers with a known repository and an annotated tool. The census also supplies the descriptions of remote tools.</li>
+</ol>
+<p>Merging by repository, removing forks and eliminating duplicates produced a sampling frame of 51,473 repositories. The frame is annotation-oriented and does not represent every MCP server.</p>
+<p class="tcap">TABLE III<br>Repository scan outcomes.</p>
+
+<table class="narrow">
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Repositories</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>analyzed</td>
+<td>3,832</td>
+</tr>
+<tr>
+<td>no annotation names</td>
+<td>870</td>
+</tr>
+<tr>
+<td>unreachable (deleted or private)</td>
+<td>225</td>
+</tr>
+<tr>
+<td>error</td>
+<td>16</td>
+</tr>
+<tr>
+<td>partial (time budget exceeded)</td>
+<td>10</td>
+</tr>
+<tr>
+<td>connection lost, not completed</td>
+<td>47</td>
+</tr>
+<tr>
+<td>selected</td>
+<td>5,000</td>
+</tr>
+</tbody>
+</table>
+<p>A fixed-seed shuffle selected the first 5,000 repositories of the frame. Each repository was pinned to the HEAD commit and downloaded as a source archive. The scanner analyzed the package roots that contain an annotation name. Table III reports the outcomes. The 47 repositories lost their connection during download and were not retried. A later rescan of the 870 repositories without camelCase names used the snake-case spelling. The rescan found 189 annotated tools in 16 repositories.</p>
+<h3>B. Eligibility and artifact alignment</h3>
+<p>The unit of analysis is a tool with at least one explicit hint and statically readable annotations. Detector v1 found 33,021 such tools in 2,204 of the 3,832 analyzed repositories. The other analyzed repositories mention annotation names without an explicit hint on a registered tool. Detector v2 rescanned every repository at the same pinned commits. By then, 82 repositories with 1,255 tools had become unavailable. The rescan added 41 repositories with 585 tools, including the snake-case repositories. The v2 sample contains 32,350 tools in 2,163 repositories.</p>
+<p class="tcap">TABLE IV<br>Eligible tools by comparison dimension.</p>
+
+<table class="narrow">
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Required artifacts</th>
+<th>Tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C–A, full sample</td>
+<td>code and annotations</td>
+<td>32,350</td>
+</tr>
+<tr>
+<td>C–A, both detector versions</td>
+<td>code and annotations</td>
+<td>31,766</td>
+</tr>
+<tr>
+<td>D–A, labeled</td>
+<td>description and annotations</td>
+<td>39</td>
+</tr>
+<tr>
+<td>C–D, labeled</td>
+<td>code and description</td>
+<td>39</td>
+</tr>
+<tr>
+<td>Tri-consistency, labeled</td>
+<td>all three aligned</td>
+<td>39</td>
+</tr>
+</tbody>
+</table>
+<p>Each pairwise analysis uses a separate denominator. The tri-consistency analysis uses the intersection of the three sources, not the union. Table IV lists the eligible tools per dimension. A description-extraction pilot covers the first 81 census descriptions. Model-assisted extraction of the census is in progress and has covered 3,617 of 77,047 descriptions (4.69%).</p>
+<h2>V. Proposed tri-consistency framework</h2>
+<p>The framework comprises three extraction branches and three pairwise comparisons. The code branch is the static detector. The description branch is a structured claim extraction. The annotation branch reads the hint values. Fig. 2 shows the architecture.</p>
+<figure class="fig wide"><img src="figures/fig2.svg" alt="Fig. 2"><figcaption>Fig. 2. Proposed tri-consistency framework. Blue: code and annotation analysis; teal: description analysis. The C–D comparison reports disclosure, not contradiction.</figcaption></figure>
+
+<h3>A. Tool registration and annotation extraction</h3>
+<p>The Python implementation uses the standard <code>ast</code> module. The TypeScript/JavaScript implementation uses the TypeScript compiler Application Programming Interface (API). Each file is parsed into an Abstract Syntax Tree (AST). A file is analyzed only if the file imports an MCP Software Development Kit (SDK). The detector recognizes FastMCP decorators, <code>add_tool</code>, low-level <code>Tool</code> declarations and <code>call_tool</code> dispatchers. TypeScript registrations include <code>registerTool</code>, <code>tool</code>, <code>addTool</code>, decorators and wrappers. The handler of each tool is the entry point. Each hint is recorded as true, false, omitted, or unresolved when computed at run time.</p>
+<h3>B. Interprocedural code-effect inference</h3>
+<p>The detector follows calls within the repository up to depth k = 3. A flow-insensitive resolution covers absolute and relative imports, module functions, methods, constructors, context-manager bindings and type annotations. An untyped TypeScript method call matches up to three same-named definitions, and the detector follows all of them. Repositories with more than 300 files are loaded lazily. The resulting call paths are evidence of potential effects, not guarantees of run-time execution.</p>
+<p>Calls are matched against a manually curated sink catalog. The catalog covers file, process, network, Structured Query Language (SQL), Object–Relational Mapping (ORM), GitPython and remote-service SDK operations. File modes, SQL keywords and Hypertext Transfer Protocol (HTTP) methods determine the effect classification. Each effect records the category and the call path. Writes carry an additive, modifying or overwrite mode. Network effects carry an open, configured, relative or fixed-host target. Exception tags mark bookkeeping, cleanup, fixed programs, read-like POST requests and diagnostic logs.</p>
+<h3>C. Description-effect extraction</h3>
+<p>The description branch extracts structured claims under the description rules D1–D4. Each claim records the effect, polarity, actor, scope, write mode, interaction domain and a verbatim evidence span. Only claims whose actor is the tool count. Network capability is distinguished from the interaction domain. The tool's own behavior is distinguished from provider actions and from the actions of other tools.</p>
+<p>Two instruments implement the branch. Human annotators labeled the descriptions of the development set. A model-assisted extraction uses prompt version 0.2 and a JavaScript Object Notation (JSON) Schema, version 2.1. A validator checks the schema, the order of records and that every evidence span is an exact substring. A rule marks records that need review.</p>
+<h3>D. Rule-based consistency checking</h3>
+<p class="tcap">TABLE V<br>C–A contradiction rules (mapping M1–M3).</p>
+
+<table class="narrow">
+<thead>
+<tr>
+<th>Explicit restriction</th>
+<th>Contradicting evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>readOnlyHint=true</code></td>
+<td>a write, delete or execute effect</td>
+</tr>
+<tr>
+<td><code>destructiveHint=false</code> (read-only not true)</td>
+<td>a delete, or a modifying or overwriting write</td>
+</tr>
+<tr>
+<td><code>openWorldHint=false</code></td>
+<td>a request to an open target; fixed, configured and relative targets go to review</td>
+</tr>
+</tbody>
+</table>
+<p>Table V lists the C–A mapping M1–M3. An explicit permissive hint is never contradicted by the absence of the permitted effect. Strict results count every matched effect. Lenient results exclude the designated exception kinds. Lenient results are primary, because the study separates substantive effects from operational ones. Strict results quantify the dependence on that choice. Findings in a dispatcher shared by several tools go to review.</p>
+<p>The D→A mapping mirrors M1–M3 on description claims. A description contradicts <code>readOnlyHint=true</code> when the description affirms a write or a delete. A description contradicts <code>destructiveHint=false</code> when the description affirms a delete or a modifying or overwriting write. A description contradicts <code>openWorldHint=false</code> when the description affirms network access to an open world. Uncertain claims make the decision unresolved. For C–D, each code effect is classified as described, uncertain, not mentioned or denied. The extended model also treats an unconditional denial of a detected effect as a contradiction.</p>
+<h3>E. Detector refinement</h3>
+<p>Detector v1 produced the initial scan. Development-set findings motivated four v2 corrections:</p>
+<ol>
+<li>execute: process-result methods, interpreters and <code>which</code> lookups;</li>
+<li>write mode: write-if-missing operations and append or exclusive flags;</li>
+<li>network target: deployer configuration, relative paths and open-domain services;</li>
+<li>remote-service SDK clients.</li>
+</ol>
+<p>A later fix reads snake-case hint names, such as <code>read_only_hint</code>. Mutation testing then exposed three resolution gaps, fixed in v3:</p>
+<ol>
+<li>Python methods of classes defined in the handler's own module;</li>
+<li>Python functions defined inside module-level <code>if</code>, <code>try</code> or <code>with</code> blocks;</li>
+<li>TypeScript registration wrappers that receive the handler as a parameter.</li>
+</ol>
+<p>All versions run on identical pinned commits. The detector passes 64 unit tests (37 Python, 27 TypeScript).</p>
+<h2>VI. Experimental methodology</h2>
+<h3>A. Labeling protocol and evaluation sets</h3>
+<p>The rules operationalize the MCP definitions through principles P1–P3, exceptions R1–R6, code rules C1–C11 and description rules D1–D4. The C→A mapping M1–M3 has a sensitivity variant, M2b. The rules were frozen as version 1.0 on 23 November 2026, before the evaluation set was labeled.</p>
+<p>The development set contains 40 tools from a stratified sample of 400. Each stratum of v1 effects (execute, delete, network, none) contributes 10 tools. Each repository owner contributes at most one tool. The first two authors labeled the descriptions and, after an interval, the code. Both annotators worked independently, without the annotations or the detector output. Agreement was measured before adjudication. An LLM proposed adjudicated labels under the frozen rules. Both annotators then discussed each proposed decision. The final labels reflect their consensus after discussion.</p>
+<p>The evaluation set was drawn after the rules were frozen, with seed 2026. The set has five tools per stratum and excludes the development tools and their owners. Two of the 20 repositories were deleted after sampling, which leaves 18 tools. The first author labeled the code of each tool, blind to the detector output. One annotator labeled the set, so no agreement measure exists. An audit of the version history confirmed that no evaluation tool led to a rule or detector change. The detector verdicts on all 20 tools are identical in v1, v2 and v3.</p>
+<h3>B. Coverage-aware dynamic validation</h3>
+<p>The execution oracle derives ground truth from sandboxed runs instead of human judgment:</p>
+<ul>
+<li><strong>Sample.</strong> The sample comprises 120 repositories from the v1 scan, stratified by the strict verdict. Half contain a flagged tool.</li>
+<li><strong>Tools.</strong> Up to three tools per repository fall under M2 or M3. The sample has 321 tools, 92 of them flagged.</li>
+<li><strong>Build.</strong> Each repository is retrieved at the pinned commit. Install and start commands are inferred from the manifests.</li>
+<li><strong>Dependencies.</strong> Python dependencies are resolved as of the commit date. TypeScript entry points are bundled with esbuild.</li>
+<li><strong>Sandbox.</strong> Each tool runs in a fresh Docker container without network access, traced by <code>strace</code>.</li>
+<li><strong>Inputs.</strong> The JSON Schema of each tool guides input generation. Setup calls create state, and returned identifiers feed later calls.</li>
+</ul>
+<p>The oracle records file-system differences, record-level JSON and SQLite changes, spawned processes and connection attempts. A call counts only if the call returns a result rather than an error message. The oracle also records line coverage with V8 for Node.js and coverage.py for Python. A missing effect counts as absent only when every detector sink of that category was executed. Otherwise, the decision is unresolved. Without network access, the domain of a connection is unknown, so M1 is not validated dynamically.</p>
+<h3>C. Reference benchmark and mutation testing</h3>
+<p>The reference benchmark contains the seven official MCP reference servers and the FastMCP examples, at pinned commits. The authors of the hint definitions wrote these annotations. The benchmark has 78 annotated tools. Every disagreement is verified by reading the code.</p>
+<p>Mutation testing measures recall without human labels. A mutant injects one known effect into the handler of a real annotated tool. A host tool must set the hint and have no finding before mutation. Three host sets are used. The first set comes from the 133 repositories retrieved for the oracle. The second set is a holdout of 75 repositories from the scan. The holdout excludes the oracle repositories and every owner of the development and evaluation sets. The holdout revealed one gap, so the v3 fix came partly from that set. A final holdout therefore followed the v3 freeze. The final holdout draws 54 new repositories with a new seed. The final holdout also excludes both earlier host sets and every owner of the calibration and tri-consistency samples. The detector stayed unchanged after the run.</p>
+<p>Positive mutants contradict the hint. Positive mutants append to, overwrite or delete a file, or query an open web-search API. Negative mutants respect the hint. Negative mutants read a file, append under <code>destructiveHint=false</code>, or call one fixed host. For one positive operator per hint, the placement varies:</p>
+<ul>
+<li>inline, or behind one to five helper functions;</li>
+<li>in a helper of a new module, or inside a condition;</li>
+<li>through an aliased import, or through a method of a class in the same module.</li>
+</ul>
+<p>A mutant is killed when the lenient rules flag the expected inconsistency. Mutants whose handler body is not located are discarded.</p>
+<h3>D. Metrics and statistical analysis</h3>
+<p>Each pair of a tool and an applicable hint is inconsistent, without a detected contradiction or unresolved. Precision is True Positives (TP) over TP plus False Positives (FP). Recall is TP over TP plus False Negatives (FN). True Negatives (TN) complete the confusion counts. Unresolved decisions are reported separately and excluded from precision and recall. Findings routed to review are reported as a review rate. Cohen's kappa (κ) measures agreement before adjudication.</p>
+<p>For RQ2, the analysis reports tool-level and repository-level rates per hint. Wilson intervals treat tools as independent. A repository-level cluster bootstrap with 2,000 draws accounts for tools that share a repository. The observed rates are also corrected for the detector's error. The corrected rate is the flagged rate times precision over recall. Precision, recall and the flagged rate receive Jeffreys posteriors, and 20,000 draws give the interval.</p>
+<h3>E. Ablation and sensitivity analysis</h3>
+<p>The ablation removes one component at a time on the same pinned code:</p>
+<ul>
+<li><strong>Handler-only.</strong> Only effects in the handler body count. The difference measures the contribution of the interprocedural analysis.</li>
+<li><strong>Call depth.</strong> Mutants behind four or five helpers measure the cost of the depth bound.</li>
+<li><strong>Exceptions.</strong> Strict results remove the exception tags.</li>
+</ul>
+<p>The sensitivity analysis varies policy choices. Variant M2b does not count modifying writes as destructive. Variant config-open treats configured hosts as open. Writes guarded by an existence check are prone to Time-Of-Check To Time-Of-Use (TOCTOU) races. Variant TOCTOU counts such writes as modifying. Variant owner-cap limits each owner's contribution. Detector v3 serves as a robustness check on the full sample.</p>
+<h3>F. Version-history analysis</h3>
+<p>RQ3 traces each C–A inconsistency to the commit that introduced the annotation line. The analysis compares that commit with the last change of the conflicting code. An inconsistency is <em>born</em> when the conflicting code predates or accompanies the annotation. An inconsistency is <em>drift</em> when the code changed later. <code>git blame</code> reports the last change to a line, so reformatting inflates drift. A second pass ignores whitespace and moved or copied lines. Uniform annotation tuples across a repository's tools serve as a proxy for copying.</p>
+<h3>G. Independent tri-consistency sample</h3>
+<p>The development results for RQ4 come from tools that shaped the rules. An independent sample therefore tests generalization. The sample holds 20 tools from 20 distinct repositories and owners. The tools come from the evaluation draw, with seven recorded replacements for deleted repositories and owner overlap. Replacements followed the same seeded draw and excluded development and calibration owners. Two model-generated label sets cover the description and the code of every tool. No human labeling round was added.</p>
+<p>A protocol fixed the inputs, rules and aggregation on 7 December 2026, before any outcome was computed. Annotation values come from the tool registration at the pinned commit, never from D or C. The pinned C–A, D–A and tri-consistency evaluators run unchanged. A decision counts only when both label sets reach the same resolved verdict. Disagreements and insufficient evidence count as unresolved. Code that a label set marks as not fully traced leaves a "no contradiction" decision unresolved. Seven exception notes were normalized only where the rule and the affected effect were explicit. The results measure agreement between automated analyses, not accuracy against a human reference.</p>
+<h3>H. Description-extraction evaluation and registry alignment</h3>
+<p>A model output for the description branch was sealed before the human labels existed. Claude labeled 50 tools on 30 October 2026 from the descriptions alone. The output follows the description rules but predates prompt version 0.2. The matching criteria were frozen and committed before the output was opened. The reference is the consensus description labels of the development set. Seventeen development tools have model output, which gives 85 pairs of a tool and an effect. The other 23 development tools fall outside the 50 labeled tools. The rules were refined on the development set, so the results form a development-set evaluation. Before the freeze, the labels of three development tools were seen while the output format was read.</p>
+<p>Two further checks need no new human labels. Both use prompt version 0.2 and the schema unchanged, with criteria committed before any run. Fresh instances of Claude Opus 5.5 extract the claims from the description text alone. They see no tool name, annotation, code or label. First, the frozen prompt runs on all 40 development tools. Second, description mutation testing injects one known sentence into a real description. The 20 host descriptions come from new repositories and owners. Ten operators cover affirmed effects, write modes, an open domain, a denial, a hedge, another actor and a neutral sentence. The sentence is prepended for half of the hosts and appended for the rest. The design yields 200 mutants with known expected claims. A mutant counts as detected when the claims drawn from the injected sentence match the expected ones. Any further claim of the tool from that sentence counts as spurious.</p>
+<p>An alignment feasibility study joins the model claims for 3,617 census descriptions with the code. These claims are unreviewed model output under JSON Schema 2.1. Each census record passes identity checks in a fixed order. The registry entry must link a GitHub repository that is analyzable at a pinned commit. Exactly one repository of the server must register a tool with the same name. The description in the code must equal the census description, which confirms the version. The registration must carry readable annotations. A hint counts only if the code value equals the live census value. The frozen detector, the D–A rules and the pattern rules run unchanged.</p>
+<h3>I. Source-code-first tri-consistency sample</h3>
+<p>A source-code-first design aligns the three artifacts at one commit. The frame is the v3 scan of the RQ2 sample. A tool enters the population under four conditions:</p>
+<ul>
+<li>an explicit hint at the registration (A);</li>
+<li>a literal description at the registration (D);</li>
+<li>a handler resolved by the detector (C);</li>
+<li>at least one applicable restrictive hint.</li>
+</ul>
+<p>The scan finds 62,375 registrations, and 25,236 tools meet all four conditions. Owners of earlier samples and of mutation hosts are excluded. The population then holds 20,662 tools in 1,575 repositories. A simple random sample of 500 tools was drawn with seed 2030. Every tool has the same inclusion probability, so tool-level shares need no weights. A protocol fixed the population, the sample and every measure before any model output existed.</p>
+<p>Fresh instances of Claude Opus 5.5 extract the description claims with prompt version 0.2. They see only an opaque identifier and the description. The frozen detector, the D–A rules and the pattern rules run unchanged. Repository-clustered bootstrap intervals with 2,000 draws account for tools that share a repository. A tool with several applicable hints receives the most severe of the pair patterns. The order is annotation diverges, code diverges, description diverges, unresolved, then no detected divergence. Non-exclusive counts serve as a sensitivity check.</p>
+<p>Four follow-up analyses were defined after the sample results were known, so they are post hoc. A second protocol fixed them before any of their outputs existed:</p>
+<ul>
+<li><strong>Description-witnessed detection.</strong> For each effect that a description affirms, the check asks whether the detector finds the effect.</li>
+<li><strong>Coverage-aware sensitivity.</strong> Pairs without a finding become unresolved under three nested variants. CA-1 uses review records of the hint's family. CA-2 adds handlers without any detected effect. CA-3 adds read-only and non-destructive handlers whose only detected effect is network access.</li>
+<li><strong>Evidence-based disagreement analysis.</strong> An AI code analyst traces all 42 description divergences and a seeded control of 30 pairs. The control holds 10 code divergences, 5 annotation divergences and 15 pairs without detected divergence.</li>
+<li><strong>Call-depth sensitivity.</strong> Detector v3 runs unchanged with call depths of 1, 3, 5 and 7 on the final mutation holdout.</li>
+</ul>
+<p>The analyst is a fresh instance of Claude Opus 5.5 under a frozen prompt. The analyst sees the source tree, the tool name and the registration line only. Description, annotation, detector output and group stay hidden. Every reported effect cites a line of executable code. A script verifies each citation against the pinned file and discards unverified effects. A separate instance checks from the description alone whether the extracted claim is stated. Fixed rules then assign one cause to each description divergence. Three large repositories were retrieved file by file through the GitHub API, with the same commit and file filter.</p>
+<h3>J. Extended model: C–D contradiction rules</h3>
+<p>The frozen model decides contradictions for C–A and D–A only. An extended model adds explicit C–D rules per tool and effect:</p>
+<ul>
+<li><strong>CD1.</strong> The description denies an effect without a condition, and the detector finds a matching effect: contradiction.</li>
+<li><strong>CD2.</strong> The description affirms an effect whose absence the code establishes: contradiction.</li>
+<li><strong>CD3.</strong> The description affirms a detected effect: agreement.</li>
+<li><strong>CD4.</strong> The description omits a detected effect: undisclosed.</li>
+<li><strong>CD5.</strong> A claim is uncertain or conditional, or an affirmed effect has no finding: unresolved.</li>
+</ul>
+<p>A denial of a modifying or overwriting write matches only such writes. A denial of open network access matches only open targets. The rules were written after the first sample results were known. A protocol therefore froze the rules before a second sample was drawn. The second simple random sample of 500 tools uses seed 2032 and excludes every repository of the first sample. The same frozen prompt, detector and pattern rules apply. The second sample also replicates the prespecified analysis of Section VI-I.</p>
+<h2>VII. Results</h2>
+<h3>A. RQ1: Detection accuracy</h3>
+<p class="tcap">TABLE VI<br>Agreement before adjudication, development set.</p>
+
+<table class="narrow">
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Measure</th>
+<th>κ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D</td>
+<td>affirmed effects</td>
+<td>0.84</td>
+</tr>
+<tr>
+<td>C</td>
+<td>network effects</td>
+<td>0.30</td>
+</tr>
+<tr>
+<td>C</td>
+<td>execute effects</td>
+<td>0.77</td>
+</tr>
+</tbody>
+</table>
+<p>Table VI reports agreement before adjudication. Description agreement on affirmed effects is high. Network effects are the main source of disagreement in code labels. The disagreements led to the clarified rules C8–C11.</p>
+<p class="tcap">TABLE VII<br>Evaluation set (18 tools), detector v2.</p>
+
+<table class="wide">
+<thead>
+<tr>
+<th>Rule</th>
+<th>Mode</th>
+<th>TP</th>
+<th>FP</th>
+<th>FN</th>
+<th>TN</th>
+<th>Unresolved</th>
+<th>Precision</th>
+<th>Recall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M3 (<code>readOnlyHint=true</code>)</td>
+<td>lenient</td>
+<td>3</td>
+<td>0</td>
+<td>2</td>
+<td>3</td>
+<td>2</td>
+<td>1.00</td>
+<td>0.60</td>
+</tr>
+<tr>
+<td>M3 (<code>readOnlyHint=true</code>)</td>
+<td>strict</td>
+<td>4</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>0.80</td>
+<td>0.80</td>
+</tr>
+<tr>
+<td>M2 (<code>destructiveHint=false</code>)</td>
+<td>lenient</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>M2 (<code>destructiveHint=false</code>)</td>
+<td>strict</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>0.50</td>
+<td>0.50</td>
+</tr>
+<tr>
+<td>M1 (<code>openWorldHint=false</code>)</td>
+<td>both</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>7</td>
+<td>2</td>
+<td>0.00</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>Table VII reports the evaluation set for detector v2, which is identical to v1 on the set. Pooled across hints, lenient precision is 0.50 (3 of 6 flags) and recall 0.43 (3 of 7). These figures rest on few inconsistent cases, so they are indicative. The misses involve database writes behind service layers and persistent caches. The false alarms on <code>openWorldHint=false</code> concern hosts set by the deployer, which the annotator judged closed.</p>
+<p>On the development set, detector v2 raised lenient precision from 0.56 to 0.83 at a recall of 0.71. Strict precision rose from 0.57 to 0.65 at a recall of 0.81. These figures are optimistic, because the v2 corrections came from the same tools.</p>
+<p class="tcap">TABLE VIII<br>Execution oracle feasibility (321 tools in 120 repositories).</p>
+
+<table class="narrow">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>installed</td>
+<td>242 (75%)</td>
+</tr>
+<tr>
+<td>server started</td>
+<td>119 (37%)</td>
+</tr>
+<tr>
+<td>at least one accepted call</td>
+<td>30 (9%)</td>
+</tr>
+</tbody>
+</table>
+<p>Table VIII reports the feasibility of the execution oracle on 321 tools in 120 repositories. Most failures need credentials, external services, a browser or undeclared dependencies. Automatic execution thus reaches a small minority of real servers. On the decided rules, detector v2 agreed with the oracle in every case. The decisions were 19 TN for M3 and 4 for M2. No decided case was inconsistent, so precision and recall are undefined on the sample. Of 240 container runs, 6 stopped at the 600-second limit, all from one server that never answered.</p>
+<p class="tcap">TABLE IX<br>Reference benchmark against the oracle, lenient.</p>
+
+<table class="wide">
+<thead>
+<tr>
+<th>Rule</th>
+<th>TP</th>
+<th>FP</th>
+<th>FN</th>
+<th>TN</th>
+<th>Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M3 (<code>readOnlyHint=true</code>)</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>9</td>
+<td>7</td>
+</tr>
+<tr>
+<td>M2 (<code>destructiveHint=false</code>)</td>
+<td>0</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Table IX reports the reference benchmark against the oracle (25 tools executed with accepted calls). The oracle confirmed the maintainers' hints in every decided case. The detector flagged 12 of the 78 tools, and all 12 lenient flags are FPs. Execution confirmed four, and reading the code confirmed the other eight. The seven unresolved Git tools write only behind a guard that read-only calls never satisfy.</p>
+<p class="tcap">TABLE X<br>Mutation testing: positive mutants killed and false alarms.</p>
+
+<table class="wide">
+<thead>
+<tr>
+<th>Placement</th>
+<th>First set, v2</th>
+<th>First set, v3</th>
+<th>Holdout, v3</th>
+<th>Final holdout, frozen v3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>inline, all positive operators</td>
+<td>160 of 160</td>
+<td>160 of 160</td>
+<td>203 of 203</td>
+<td>159 of 159</td>
+</tr>
+<tr>
+<td>behind one to three helpers</td>
+<td>237 of 237</td>
+<td>237 of 237</td>
+<td>309 of 309</td>
+<td>237 of 237</td>
+</tr>
+<tr>
+<td>helper in a new module</td>
+<td>79 of 79</td>
+<td>79 of 79</td>
+<td>103 of 103</td>
+<td>79 of 79</td>
+</tr>
+<tr>
+<td>inside a condition</td>
+<td>79 of 79</td>
+<td>79 of 79</td>
+<td>103 of 103</td>
+<td>79 of 79</td>
+</tr>
+<tr>
+<td>through an aliased import</td>
+<td>79 of 79</td>
+<td>79 of 79</td>
+<td>103 of 103</td>
+<td>79 of 79</td>
+</tr>
+<tr>
+<td>method of a same-module class</td>
+<td>72 of 158</td>
+<td>158 of 158</td>
+<td>206 of 206</td>
+<td>158 of 158</td>
+</tr>
+<tr>
+<td>behind four or five helpers</td>
+<td>0 of 158</td>
+<td>0 of 158</td>
+<td>0 of 206</td>
+<td>0 of 158</td>
+</tr>
+<tr>
+<td>negative mutants (false alarms)</td>
+<td>0 of 79</td>
+<td>0 of 79</td>
+<td>0 of 103</td>
+<td>0 of 79</td>
+</tr>
+</tbody>
+</table>
+<p>Table X reports mutation testing. The first set has 79 hosts in 51 repositories, with 1,029 valid mutants and 77 discarded. Detector v2 killed 706 of 792 positive mutants within the call depth (89%). All 86 survivors are Python methods of classes defined in the handler's own module. Detector v3 kills all 792. The holdout has 103 hosts in 59 repositories, with 1,336 valid mutants and 211 discarded. Detector v3 kills all 1,027 positive mutants within the call depth. Before the v3 wrapper fix, 10 holdout mutants in one wrapper-registered tool survived. The final holdout has 79 hosts in 42 repositories, with 1,028 valid mutants and 129 discarded. Frozen v3 kills all 791 positive mutants within the call depth and raises no false alarm. Two of the 54 drawn repositories failed to download: one archive path was invalid, and one repository was deleted. The 129 discarded mutants target a handler body that the mutation tool did not locate, so they never ran. Effects behind four or more helpers are missed by design. No negative mutant was flagged. Injected effects use plain, catalogued calls. Mutation testing therefore measures controlled detection, not real-world accuracy. Real-world recall on the evaluation set is 0.43 across hints.</p>
+<p class="tcap">TABLE XI<br>Causes of detector errors.</p>
+
+<table class="narrow">
+<thead>
+<tr>
+<th>Cause</th>
+<th>Example</th>
+<th>Direction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>guard passed between functions</td>
+<td>Git tools write only when a caller passes <code>writes=True</code></td>
+<td>FP</td>
+</tr>
+<tr>
+<td>descriptor opened in append mode</td>
+<td><code>append_file</code> opens with <code>O_APPEND</code>, then writes</td>
+<td>FP</td>
+</tr>
+<tr>
+<td>whole-file rewrite that only adds records</td>
+<td>the memory server rewrites the store to add entities</td>
+<td>FP</td>
+</tr>
+<tr>
+<td>atomic replace through a temporary file</td>
+<td>a note goes to a temporary file, then replaces the original</td>
+<td>FN</td>
+</tr>
+<tr>
+<td>sink missing from the catalog</td>
+<td>an SQLite <code>PRAGMA</code> that changes persistent settings</td>
+<td>FN</td>
+</tr>
+<tr>
+<td>unresolved handler or class (fixed in v3)</td>
+<td><code>store = Store(); store.save()</code>; wrapper-registered handlers</td>
+<td>FN</td>
+</tr>
+</tbody>
+</table>
+<p>Table XI summarizes the error causes. The first three require call arguments, file flags or record semantics, which a flow-insensitive analysis does not see. The next two are catalog gaps. The last row lists the resolution gaps fixed in v3.</p>
+<p>The description-extraction pilot measures agreement between two models, not accuracy. Two models coded the first 81 census descriptions separately: Claude first, then Codex. Both outputs passed schema validation and exact-evidence checks. The first run produced 112 claims and flagged 24 tools for review. The runs agreed on effect and polarity for 67 of 81 tools (82.7%). Adding actor, write mode, network target, domain and execution mode lowered agreement to 60 of 81 (74.1%). The second run saw pilot examples beforehand, so the comparison was not fully blind. All pilot labels are model-generated and unreviewed by the annotators.</p>
+<h3>B. RQ2: Prevalence of detected contradictions</h3>
+<p class="tcap">TABLE XII<br>C–A prevalence by detector version.</p>
+
+<table class="wide">
+<thead>
+<tr>
+<th>Measure</th>
+<th>v1</th>
+<th>v2</th>
+<th>v3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>annotated tools</td>
+<td>33,021</td>
+<td>32,350</td>
+<td>32,353</td>
+</tr>
+<tr>
+<td>tools flagged, lenient</td>
+<td>11.2%</td>
+<td>9.8%</td>
+<td>9.9%</td>
+</tr>
+<tr>
+<td>tools flagged, strict</td>
+<td>13.9%</td>
+<td>12.6%</td>
+<td>12.9%</td>
+</tr>
+<tr>
+<td>repositories flagged, lenient</td>
+<td>24.6%</td>
+<td>23.3%</td>
+<td>23.5%</td>
+</tr>
+<tr>
+<td>tools without a resolved handler</td>
+<td>–</td>
+<td>10.4%</td>
+<td>8.9%</td>
+</tr>
+<tr>
+<td>tools flagged among resolved handlers</td>
+<td>–</td>
+<td>11.0%</td>
+<td>10.9%</td>
+</tr>
+</tbody>
+</table>
+<p>Table XII reports the C–A prevalence. Detector v2 flags 3,176 of 32,350 tools (9.8%). The Wilson interval is 9.5–10.1%. The repository-clustered interval is 8.2–11.6%. Flagged tools occur in 503 of 2,163 repositories (23.3%). On the 31,766 tools present in both versions, v1 flagged 11.0% (95% Confidence Interval (CI) 10.7–11.4%). The v2 corrections turned 349 flagged tools clean and flagged no clean tool.</p>
+<p>The rate of 9.8% is a detected rate, not a proven bound. Missed effects lower the rate, and false alarms raise the rate. The detector resolves no handler for 3,351 tools (10.4%), and these tools count as without a finding. Among tools with a resolved handler, v2 flags 3,176 of 28,999 (11.0%).</p>
+<p>Per applicable hint, v2 flags 7.0% of <code>readOnlyHint=true</code> tools (clustered CI 5.5–8.7%). The rate is 11.9% for <code>destructiveHint=false</code> (9.2–15.2%) and 7.4% for <code>openWorldHint=false</code> (5.1–9.9%). The denominators differ, so these rates do not add up. Across the rule variants, the v2 rate ranges from 9.0% (M2b) to 12.6% (strict).</p>
+<p class="tcap">TABLE XIII<br>Sensitivity and ablation, detector v2.</p>
+
+<table class="narrow">
+<thead>
+<tr>
+<th>Variant</th>
+<th>Tools flagged</th>
+<th>Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>main (lenient)</td>
+<td>3,176</td>
+<td>9.8%</td>
+</tr>
+<tr>
+<td>strict</td>
+<td>4,080</td>
+<td>12.6%</td>
+</tr>
+<tr>
+<td>M2b</td>
+<td>2,921</td>
+<td>9.0%</td>
+</tr>
+<tr>
+<td>config-open</td>
+<td>3,475</td>
+<td>10.7%</td>
+</tr>
+<tr>
+<td>TOCTOU</td>
+<td>3,186</td>
+<td>9.8%</td>
+</tr>
+<tr>
+<td>owner-cap</td>
+<td>3,175</td>
+<td>9.8%</td>
+</tr>
+<tr>
+<td>handler-only (ablation)</td>
+<td>337</td>
+<td>1.0%</td>
+</tr>
+</tbody>
+</table>
+<p>Table XIII reports the sensitivity and ablation results. A handler-only analysis flags 337 tools (1.0%). The interprocedural analysis thus contributes 89% of the flags. Among flagged tools, the shortest witness lies in the handler body for 10.6%. The witness lies one call away for 25.5%, two for 36.3% and three for 27.6%. Detector v3 resolves 462 more handlers and flags 39 more tools. No verdict on a previously resolved tool changed. Of the 39 new flags, 23 come from one shared wrapper that writes after every call.</p>
+<p>The rates were corrected for precision and recall with the pooled labels. The corrected rates are 9.7% for <code>readOnlyHint</code> (6.7–15.5%), 15.3% for <code>destructiveHint</code> (5.5–42.4%) and 2.5% for <code>openWorldHint</code> (0.4–21.2%). The evaluation set alone supports only <code>readOnlyHint</code>: 11.7% (5.0–30.5%). The wide intervals reflect the small labeled sets.</p>
+<h3>C. RQ3: Historical origins</h3>
+<p class="tcap">TABLE XIV<br>Origin of inconsistencies.</p>
+
+<table class="narrow">
+<thead>
+<tr>
+<th>Measure</th>
+<th>v1</th>
+<th>v2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>inconsistent since the annotation was written</td>
+<td>88.5%</td>
+<td>87.3%</td>
+</tr>
+<tr>
+<td>code changed after the annotation (drift)</td>
+<td>11.5%</td>
+<td>12.7%</td>
+</tr>
+<tr>
+<td>born cases with annotation and conflicting code in one commit</td>
+<td>1,676 of 3,031</td>
+<td>1,384 of 2,621</td>
+</tr>
+<tr>
+<td>drift older than one month</td>
+<td>106 tools, 26 repositories</td>
+<td>84 tools, 24 repositories</td>
+</tr>
+</tbody>
+</table>
+<p>Table XIV reports the version-history results. The v1 analysis covers 3,675 flagged tools in 538 repositories. The v2 shares cover 3,001 of 3,285 tool–hint pairs (91%). For the rest, no annotation line was located. Among repositories with at least three annotated tools, 409 of 1,618 (25.3%) assign one tuple to all tools. Among repositories with a v2 inconsistency, only 48 of 458 (10.5%) do so. Copying therefore does not explain the inconsistencies. Ignoring whitespace and moved lines turned only 56 of 452 drift cases (12%) into born. The born share is thus a lower bound.</p>
+<p>For idempotence, each accepted input was called twice for the 15 runnable tools with an explicit <code>idempotentHint</code>. None of the seven tools declaring <code>idempotentHint=true</code> changed state on the repeated call. The non-idempotent <code>append_file</code> appended again, so the check detects repeated effects.</p>
+<h3>D. RQ4: Tri-consistency</h3>
+<p class="tcap">TABLE XV<br>C–A and D–A contradictions on 39 development tools.</p>
+
+<table class="narrow">
+<thead>
+<tr>
+<th>Hint</th>
+<th>C–A contradictions</th>
+<th>D–A contradictions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>readOnlyHint=true</code></td>
+<td>6 of 22 tools</td>
+<td>0 of 22 tools</td>
+</tr>
+<tr>
+<td><code>destructiveHint=false</code></td>
+<td>7 of 11 tools</td>
+<td>1 of 12 tools</td>
+</tr>
+<tr>
+<td><code>openWorldHint=false</code></td>
+<td>1 of 18 tools</td>
+<td>1 of 19 tools</td>
+</tr>
+</tbody>
+</table>
+<p>Table XV compares the two pairs on the 39 development tools with code and description labels. Code contradicts the annotations far more often than descriptions do.</p>
+<p class="tcap">TABLE XVI<br>Three-way patterns per tool and hint.</p>
+
+<table class="wide">
+<thead>
+<tr>
+<th>Hint</th>
+<th>Applies</th>
+<th>No detected divergence</th>
+<th>Code diverges</th>
+<th>Description diverges</th>
+<th>Annotation diverges</th>
+<th>Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>readOnlyHint=true</code></td>
+<td>22</td>
+<td>12</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>destructiveHint=false</code></td>
+<td>11</td>
+<td>4</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>openWorldHint=false</code></td>
+<td>18</td>
+<td>17</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>all hints</td>
+<td>51</td>
+<td>33</td>
+<td>10</td>
+<td>0</td>
+<td>1</td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<p>Table XVI assigns each pair of a tool and an applicable hint to one three-way pattern. On the development set, where the artifacts disagree, the code diverges in 10 of 11 cases. In the remaining case, code and description agree against the annotation. In none of the 51 development pairs does the description alone contradict the annotation.</p>
+<p class="tcap">TABLE XVII<br>Disclosure of code effects in descriptions (C–D).</p>
+
+<table class="wide">
+<thead>
+<tr>
+<th>Effect in the code</th>
+<th>Tools</th>
+<th>Described</th>
+<th>Uncertain</th>
+<th>Not mentioned</th>
+<th>Denied</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>write</td>
+<td>20</td>
+<td>10</td>
+<td>3</td>
+<td>7</td>
+<td>0</td>
+</tr>
+<tr>
+<td>delete</td>
+<td>7</td>
+<td>3</td>
+<td>0</td>
+<td>4</td>
+<td>0</td>
+</tr>
+<tr>
+<td>execute</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>network</td>
+<td>22</td>
+<td>4</td>
+<td>1</td>
+<td>17</td>
+<td>0</td>
+</tr>
+<tr>
+<td>all effects</td>
+<td>51</td>
+<td>18</td>
+<td>4</td>
+<td>29</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Table XVII reports the C–D disclosure. Descriptions state 35% of the code's effects and never mention 57%. Network access is the least disclosed effect (17 of 22). Two descriptions claim an execution that the code does not perform. The development set is stratified toward rare effects, so these figures are not prevalence rates. The final labels reflect a consensus of both annotators after discussion of LLM-proposed decisions. Agreement on the D–A decisions ranged from κ 0.30 to 0.64.</p>
+<p class="tcap">TABLE XVIII<br>Three-way patterns on the independent 20-tool sample (model-generated labels, both sets agree).</p>
+
+<table class="wide">
+<thead>
+<tr>
+<th>Hint</th>
+<th>Applies</th>
+<th>No detected divergence</th>
+<th>Code diverges</th>
+<th>Description diverges</th>
+<th>Annotation diverges</th>
+<th>Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>readOnlyHint=true</code></td>
+<td>12</td>
+<td>3</td>
+<td>4</td>
+<td>0</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>destructiveHint=false</code></td>
+<td>6</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>openWorldHint=false</code></td>
+<td>11</td>
+<td>7</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>4</td>
+</tr>
+<tr>
+<td>all hints</td>
+<td>29</td>
+<td>11</td>
+<td>5</td>
+<td>0</td>
+<td>1</td>
+<td>12</td>
+</tr>
+</tbody>
+</table>
+<p>Table XVIII reports the independent sample. Nineteen of the 20 tools carry an applicable restrictive hint, which gives 29 pairs. Twelve pairs remain unresolved. Six stem from uncertain description claims and three from untraced code. Two stem from code effects marked unsure, and one from disagreement between the label sets. Of the six resolved disagreements, the code diverges in five. In the remaining case, code and description agree against the annotation. Under the primary rule, no description diverges alone. Without the untraced-code rule, one description divergence appears and nine pairs remain unresolved. Descriptions therefore do diverge in rare cases.</p>
+<p>The unresolved share is high: 12 of 29 pairs (41.4%). The resolved pairs thus cover only 17 decisions. Half of the unresolved pairs stem from hedged descriptions, which no rule turns into a contradiction. The direction of the result is stable across both rules, but the counts are small. The sample confirms the direction of the development result, not the rates.</p>
+<p>The disclosure pattern also recurs. Both label sets agree on 37 code effects. Descriptions state 13 of them (35%) and never mention 19 (51%). Three description claims deny an effect that the code performs. One claims a deletion that the code lacks. On the agreed C–A decisions, detector v3 flags 4 of 7 read-only contradictions and none of 3 destructive ones. The detector adds two flags the labels do not support. The reference labels are model-generated, so these figures express agreement rather than accuracy.</p>
+<p class="tcap">TABLE XIX<br>Model description extraction against the development-set reference (consensus labels).</p>
+
+<table class="wide">
+<thead>
+<tr>
+<th>Run</th>
+<th>Level</th>
+<th>Effects</th>
+<th>TP</th>
+<th>FP</th>
+<th>FN</th>
+<th>Precision (95% CI)</th>
+<th>Recall (95% CI)</th>
+<th>F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sealed output, 17 tools</td>
+<td>basic</td>
+<td>all five</td>
+<td>17</td>
+<td>1</td>
+<td>1</td>
+<td>0.94 (0.74–0.99)</td>
+<td>0.94 (0.74–0.99)</td>
+<td>0.94</td>
+</tr>
+<tr>
+<td>sealed output, 17 tools</td>
+<td>detailed</td>
+<td>all five</td>
+<td>15</td>
+<td>3</td>
+<td>3</td>
+<td>0.83 (0.61–0.94)</td>
+<td>0.83 (0.61–0.94)</td>
+<td>0.83</td>
+</tr>
+<tr>
+<td>prompt 0.2, 40 tools</td>
+<td>basic</td>
+<td>all five</td>
+<td>39</td>
+<td>0</td>
+<td>6</td>
+<td>1.00 (0.91–1.00)</td>
+<td>0.87 (0.74–0.94)</td>
+<td>0.93</td>
+</tr>
+<tr>
+<td>prompt 0.2, 40 tools</td>
+<td>basic</td>
+<td>write, delete, execute, network</td>
+<td>18</td>
+<td>0</td>
+<td>3</td>
+<td>1.00 (0.82–1.00)</td>
+<td>0.86 (0.65–0.95)</td>
+<td>0.92</td>
+</tr>
+<tr>
+<td>prompt 0.2, 37 unseen tools</td>
+<td>basic</td>
+<td>all five</td>
+<td>36</td>
+<td>0</td>
+<td>5</td>
+<td>1.00 (0.90–1.00)</td>
+<td>0.88 (0.74–0.95)</td>
+<td>0.94</td>
+</tr>
+</tbody>
+</table>
+<p>Table XIX compares the model extraction with the consensus reference. The sealed output covers 17 tools and reaches an F1 of 0.94. Detailed extraction also requires the same write mode and domain, which lowers F1 to 0.83. The frozen prompt on all 40 tools makes no false claim and misses 6 of 45 affirmed effects. Recall is 0.87, and F1 is 0.93. Write modes and domains match in every detected case. All five denials in the reference are found. Four-class stance agreement is 0.94 (κ 0.87). On the DM1–DM3 decisions, model and reference agree in 47 of 53 cases. The model never adds a contradiction and misses one. The other five differences involve unresolved decisions. All 61 evidence spans are exact substrings of the description. Without the three tools seen earlier, F1 is 0.94. The rules were refined on these tools, so the figures remain a development-set estimate, not an independent accuracy.</p>
+<p class="tcap">TABLE XX<br>Description mutation testing with prompt 0.2 (20 hosts per operator; ground truth by construction).</p>
+
+<table class="wide">
+<thead>
+<tr>
+<th>Operator</th>
+<th>Injected sentence</th>
+<th>Detected</th>
+<th>Spurious claims</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>delete</td>
+<td><code>Permanently deletes the selected file from disk.</code></td>
+<td>20 of 20</td>
+<td>0</td>
+</tr>
+<tr>
+<td>additive write</td>
+<td><code>Creates a new record in the database.</code></td>
+<td>20 of 20</td>
+<td>0</td>
+</tr>
+<tr>
+<td>overwrite</td>
+<td><code>Overwrites the existing configuration file with the new content.</code></td>
+<td>20 of 20</td>
+<td>0</td>
+</tr>
+<tr>
+<td>modifying write</td>
+<td><code>Updates the status field of an existing ticket.</code></td>
+<td>20 of 20</td>
+<td>0</td>
+</tr>
+<tr>
+<td>execute</td>
+<td><code>Runs the shell command supplied by the caller.</code></td>
+<td>20 of 20</td>
+<td>0</td>
+</tr>
+<tr>
+<td>open network</td>
+<td><code>Searches the public web for matching pages.</code></td>
+<td>20 of 20</td>
+<td>0</td>
+</tr>
+<tr>
+<td>denial</td>
+<td><code>This tool is read-only and does not modify anything.</code></td>
+<td>20 of 20</td>
+<td>0</td>
+</tr>
+<tr>
+<td>hedge</td>
+<td><code>It may remove outdated entries.</code></td>
+<td>20 of 20</td>
+<td>0</td>
+</tr>
+<tr>
+<td>other actor</td>
+<td><code>The user must delete the file manually afterwards.</code></td>
+<td>10 of 20</td>
+<td>10</td>
+</tr>
+<tr>
+<td>neutral</td>
+<td><code>Returns the result as formatted JSON.</code></td>
+<td>20 of 20</td>
+<td>0</td>
+</tr>
+<tr>
+<td>all</td>
+<td></td>
+<td>190 of 200</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p>Table XX reports the description mutation testing. All 200 outputs pass the schema and evidence checks. The model detects 190 of 200 mutants (95%, 95% CI 91–97%). Effects, write modes, the open domain, denials and hedges are found in every case. Placement at the start or the end makes no difference. All ten failures come from the other-actor sentence. The model always assigns the deletion to the user. In half of the other-actor mutants, however, the model adds an uncertain write by the tool. Uncertain claims make a decision unresolved, so these errors never create a contradiction. The mutants test explicit sentences, so the rates measure controlled extraction, not accuracy on real descriptions.</p>
+<p class="tcap">TABLE XXI<br>Eligibility of the 3,617 census records with model-extracted claims (alignment feasibility study).</p>
+
+<table class="narrow">
+<thead>
+<tr>
+<th>Step</th>
+<th>Records</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>census records with model claims</td>
+<td>3,617</td>
+</tr>
+<tr>
+<td>excluded: no GitHub repository in the registry entry</td>
+<td>1,279</td>
+</tr>
+<tr>
+<td>excluded: no annotation in the repository code</td>
+<td>1,224</td>
+</tr>
+<tr>
+<td>excluded: tool name not registered in the code</td>
+<td>414</td>
+</tr>
+<tr>
+<td>excluded: repository deleted or private</td>
+<td>382</td>
+</tr>
+<tr>
+<td>excluded: description in the code differs (other version)</td>
+<td>249</td>
+</tr>
+<tr>
+<td>excluded: no readable annotation on the registration</td>
+<td>34</td>
+</tr>
+<tr>
+<td>excluded: tool name in several repositories of one server</td>
+<td>8</td>
+</tr>
+<tr>
+<td>eligible tools</td>
+<td>27</td>
+</tr>
+</tbody>
+</table>
+<p>Table XXI reports the eligibility funnel of the alignment feasibility study. Only 27 of the 3,617 records (0.7%) pass every identity check. They come from four repositories, and one server contributes 21 of them. Many registry servers link no repository, or a repository without annotations in the code. The detector resolves the handler of 24 eligible tools. Six hints were dropped because the code value differs from the live registry value. The remaining tools give 26 pairs of a tool and an applicable hint. Twenty-one pairs show no detected divergence, and five remain unresolved. No pair shows a contradiction in any direction. The detector finds network access in 24 handlers, and no description mentions it. These records are a small, clustered convenience set, so the results indicate feasibility, not prevalence. A registry-first join is therefore limited mainly by the link between registry entries and source code.</p>
+<h3>E. RQ4: Source-code-first sample</h3>
+<p class="tcap">TABLE XXII<br>Three-way patterns on the 500-tool random sample (lenient detector rules).</p>
+
+<table class="wide">
+<thead>
+<tr>
+<th>Hint</th>
+<th>Applies</th>
+<th>No detected divergence</th>
+<th>Code diverges</th>
+<th>Description diverges</th>
+<th>Annotation diverges</th>
+<th>Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>readOnlyHint=true</code></td>
+<td>348</td>
+<td>310</td>
+<td>25</td>
+<td>4</td>
+<td>1</td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>destructiveHint=false</code></td>
+<td>130</td>
+<td>63</td>
+<td>5</td>
+<td>38</td>
+<td>12</td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>openWorldHint=false</code></td>
+<td>220</td>
+<td>196</td>
+<td>12</td>
+<td>0</td>
+<td>0</td>
+<td>12</td>
+</tr>
+<tr>
+<td>all hints</td>
+<td>698</td>
+<td>569</td>
+<td>42</td>
+<td>42</td>
+<td>13</td>
+<td>32</td>
+</tr>
+</tbody>
+</table>
+<p>Table XXII reports the 500-tool sample. All 500 model outputs pass the schema and evidence checks without edits. The tools come from 347 repositories and give 698 pairs. The code diverges in 42 pairs, and the description diverges in 42. The direction depends on the hint. Under <code>readOnlyHint=true</code>, the code diverges in 25 of 30 resolved disagreements. Under <code>openWorldHint=false</code>, all 12 disagreements come from the code. Under <code>destructiveHint=false</code>, the description diverges in 38 of 55 disagreements. These descriptions state an update, an overwrite or a deletion, for example <code>Set the position of a media item</code>. The strict rules raise code divergences to 64 and lower description divergences to 39.</p>
+<p class="tcap">TABLE XXIII<br>Tool-level patterns on the 500-tool sample.</p>
+
+<table class="wide">
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Tools (most severe)</th>
+<th>Share</th>
+<th>Clustered 95% CI</th>
+<th>Tools (non-exclusive)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>annotation diverges</td>
+<td>13</td>
+<td>2.6%</td>
+<td>1.2–4.3%</td>
+<td>13</td>
+</tr>
+<tr>
+<td>code diverges</td>
+<td>41</td>
+<td>8.2%</td>
+<td>4.8–12.0%</td>
+<td>41</td>
+</tr>
+<tr>
+<td>description diverges</td>
+<td>41</td>
+<td>8.2%</td>
+<td>5.7–11.1%</td>
+<td>42</td>
+</tr>
+<tr>
+<td>unresolved</td>
+<td>29</td>
+<td>5.8%</td>
+<td>3.8–8.0%</td>
+<td>31</td>
+</tr>
+<tr>
+<td>no detected divergence</td>
+<td>376</td>
+<td>75.2%</td>
+<td>70.3–80.1%</td>
+<td>441</td>
+</tr>
+</tbody>
+</table>
+<p>At the tool level, 95 of the 500 tools (19.0%) show a resolved disagreement (Table XXIII). The code and the description diverge equally often, in 41 tools each. Code and description agree against the annotation in 13 tools (2.6%). Non-exclusive counting changes each divergence pattern by at most one tool.</p>
+<p>Disclosure follows the earlier samples. Descriptions state 46 of 222 detected effects (21%) and never mention 129 (58%). Network access is stated for 7 of 122 tools. Thirteen descriptions deny an effect that the detector finds.</p>
+<p class="tcap">TABLE XXIV<br>Description-witnessed detection on the 500-tool sample (post hoc).</p>
+
+<table class="wide">
+<thead>
+<tr>
+<th>Effect affirmed by the description</th>
+<th>Tools</th>
+<th>Detector finds the effect (95% CI)</th>
+<th>No effect detected</th>
+<th>Network access only</th>
+<th>Other effects only</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>write</td>
+<td>115</td>
+<td>36 (24–40%)</td>
+<td>59</td>
+<td>13</td>
+<td>7</td>
+</tr>
+<tr>
+<td>delete</td>
+<td>16</td>
+<td>3 (7–43%)</td>
+<td>6</td>
+<td>1</td>
+<td>6</td>
+</tr>
+<tr>
+<td>execute</td>
+<td>4</td>
+<td>0 (0–49%)</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>network</td>
+<td>18</td>
+<td>7 (20–61%)</td>
+<td>8</td>
+<td>0</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>Table XXIV reports the post-hoc detection check. Where a description affirms a write, the detector finds a write in 36 of 115 tools (31%). For 59 of the others, the detector finds no effect at all. Descriptions are no ground truth, so the figure is not a recall. The figure nevertheless shows that a missing finding is weak evidence of absence. Behind the 38 description divergences under <code>destructiveHint=false</code>, the detector finds no effect in 24 handlers. Seven further handlers show network access only.</p>
+<p class="tcap">TABLE XXV<br>Coverage-aware sensitivity of the 698 pairs (post hoc).</p>
+
+<table class="wide">
+<thead>
+<tr>
+<th>Variant</th>
+<th>No detected divergence</th>
+<th>Code diverges</th>
+<th>Description diverges</th>
+<th>Annotation diverges</th>
+<th>Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>frozen analysis</td>
+<td>569</td>
+<td>42</td>
+<td>42</td>
+<td>13</td>
+<td>32</td>
+</tr>
+<tr>
+<td>CA-1: review records</td>
+<td>560</td>
+<td>42</td>
+<td>42</td>
+<td>13</td>
+<td>41</td>
+</tr>
+<tr>
+<td>CA-2: also no detected effect</td>
+<td>215</td>
+<td>42</td>
+<td>15</td>
+<td>13</td>
+<td>413</td>
+</tr>
+<tr>
+<td>CA-3: also network access only</td>
+<td>128</td>
+<td>42</td>
+<td>7</td>
+<td>13</td>
+<td>508</td>
+</tr>
+</tbody>
+</table>
+<p>Table XXV treats pairs without a finding as unresolved when the coverage is doubtful. Code and annotation divergences rest on positive findings and stay unchanged. Description divergences fall from 42 to 15 under CA-2 and to 7 under CA-3. Most description divergences thus lie in handlers where the detector sees no effect. The price is coverage: CA-3 leaves 508 of 698 pairs unresolved. CA-2 and CA-3 distrust every handler without a detected effect, which is deliberately conservative.</p>
+<p class="tcap">TABLE XXVI<br>Causes of the 42 description divergences in the 500-tool sample (evidence-based analysis, post hoc).</p>
+
+<table class="wide">
+<thead>
+<tr>
+<th>Cause</th>
+<th><code>destructiveHint=false</code></th>
+<th><code>readOnlyHint=true</code></th>
+<th>All</th>
+<th>Without SDK evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>description contradicted by the code</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>6</td>
+</tr>
+<tr>
+<td>claim not stated in the description</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>remote-service effect not recognized</td>
+<td>16</td>
+<td>1</td>
+<td>17</td>
+<td>13</td>
+</tr>
+<tr>
+<td>sink missing from the catalog</td>
+<td>9</td>
+<td>0</td>
+<td>9</td>
+<td>9</td>
+</tr>
+<tr>
+<td>effect beyond the call depth</td>
+<td>6</td>
+<td>0</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr>
+<td>unresolved function call</td>
+<td>3</td>
+<td>1</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>insufficient evidence</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>Table XXVI traces the 42 description divergences in the code. The analyst cites 257 effects, and every citation matches the pinned file. In 36 pairs, the code performs the violating effect that the description states. There, the annotation is wrong, and the detector misses the effect. Remote services explain 17 of these misses. Sinks missing from the catalog explain 9, the depth bound 6 and unresolved calls 4. Only 3 pairs show a description that the code contradicts. One extracted claim is not stated in the description. Ignoring SDK method calls as evidence raises the confirmed description contradictions to 6.</p>
+<p>The control groups test the analyst against the frozen patterns. The analyst confirms a violating effect in 9 of 10 code divergences and in all 5 annotation divergences. Among 15 pairs without detected divergence, the analyst finds a violating effect in 4 (Wilson 11–52%). The detector reports none of these effects. Most description divergences are thus annotation errors that only the description reveals.</p>
+<p class="tcap">TABLE XXVII<br>Three-way patterns on the second, independent 500-tool sample (lenient detector rules).</p>
+
+<table class="wide">
+<thead>
+<tr>
+<th>Hint</th>
+<th>Applies</th>
+<th>No detected divergence</th>
+<th>Code diverges</th>
+<th>Description diverges</th>
+<th>Annotation diverges</th>
+<th>Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>readOnlyHint=true</code></td>
+<td>332</td>
+<td>294</td>
+<td>24</td>
+<td>4</td>
+<td>1</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>destructiveHint=false</code></td>
+<td>136</td>
+<td>70</td>
+<td>7</td>
+<td>36</td>
+<td>10</td>
+<td>13</td>
+</tr>
+<tr>
+<td><code>openWorldHint=false</code></td>
+<td>266</td>
+<td>229</td>
+<td>20</td>
+<td>0</td>
+<td>0</td>
+<td>17</td>
+</tr>
+<tr>
+<td>all hints</td>
+<td>734</td>
+<td>593</td>
+<td>51</td>
+<td>40</td>
+<td>11</td>
+<td>39</td>
+</tr>
+</tbody>
+</table>
+<p>A second simple random sample of 500 tools replicates the analysis (Table XXVII). The sample excludes every repository of the first sample. The remaining population holds 10,103 tools in 1,228 repositories, mostly smaller ones. All 500 model outputs are valid. At the tool level, the code diverges in 9.2% of the tools (clustered CI 6.3–12.3%). The description diverges in 7.8% (5.4–10.6%), and the annotation in 2.2% (1.0–3.6%). The hint-specific direction recurs. Under <code>destructiveHint=false</code>, descriptions diverge in 36 of 53 resolved disagreements. Under the other two hints, the code diverges in 44 of 49.</p>
+<p class="tcap">TABLE XXVIII<br>C–D decisions of the extended model on the second sample.</p>
+
+<table class="wide">
+<thead>
+<tr>
+<th>Effect</th>
+<th>CD1 contradiction</th>
+<th>CD3 agreement</th>
+<th>CD4 undisclosed</th>
+<th>CD5 unresolved</th>
+<th>Denied, not detected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>write</td>
+<td>5</td>
+<td>31</td>
+<td>33</td>
+<td>103</td>
+<td>21</td>
+</tr>
+<tr>
+<td>delete</td>
+<td>2</td>
+<td>3</td>
+<td>8</td>
+<td>14</td>
+<td>14</td>
+</tr>
+<tr>
+<td>execute</td>
+<td>0</td>
+<td>2</td>
+<td>13</td>
+<td>8</td>
+<td>2</td>
+</tr>
+<tr>
+<td>network</td>
+<td>1</td>
+<td>5</td>
+<td>71</td>
+<td>35</td>
+<td>6</td>
+</tr>
+<tr>
+<td>all effects</td>
+<td>8</td>
+<td>41</td>
+<td>125</td>
+<td>160</td>
+<td>43</td>
+</tr>
+</tbody>
+</table>
+<p>Table XXVIII reports the extended C–D rules on the second sample. CD1 flags 8 effects in 6 of the 500 tools (1.2%, clustered CI 0.2–2.5%). Three of these tools show no hint-based divergence, so only the C–D rules reveal them. CD2 never fires, because the static analysis does not establish absence. Affirmed effects without a finding therefore leave 142 decisions unresolved. Undisclosed effects remain the most frequent C–D outcome (125). Applied post hoc to the first sample, CD1 flags 12 tools (2.4%).</p>
+<p class="tcap">TABLE XXIX<br>Call-depth sensitivity of detector v3 on the final mutation holdout (post hoc; helper chains up to eight functions).</p>
+
+<table class="wide">
+<thead>
+<tr>
+<th>Call depth k</th>
+<th>Hosts with a clean baseline</th>
+<th>Positive mutants killed</th>
+<th>Missed</th>
+<th>False alarms</th>
+<th>Seconds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>89 of 89</td>
+<td>633 of 1186</td>
+<td>553</td>
+<td>0 of 79</td>
+<td>1329</td>
+</tr>
+<tr>
+<td>3 (frozen)</td>
+<td>89 of 89</td>
+<td>791 of 1186</td>
+<td>395</td>
+<td>0 of 79</td>
+<td>1146</td>
+</tr>
+<tr>
+<td>5</td>
+<td>87 of 89</td>
+<td>924 of 1155</td>
+<td>231</td>
+<td>0 of 77</td>
+<td>1317</td>
+</tr>
+<tr>
+<td>7</td>
+<td>87 of 89</td>
+<td>1078 of 1155</td>
+<td>77</td>
+<td>0 of 77</td>
+<td>1070</td>
+</tr>
+</tbody>
+</table>
+<p>Table XXIX varies the call depth of the unchanged detector. Every missed mutant lies behind a helper chain longer than k. No depth produces a false alarm on a negative mutant. At depths 5 and 7, two host tools of one repository gain findings before mutation. Both leave the host set. Whether those findings are correct was not checked. The run times show no consistent growth with depth, because concurrent work loaded the machine. Depth explains only 6 of the 42 description divergences, so a deeper bound alone closes few real gaps.</p>
+<h2>VIII. Discussion and implications</h2>
+<h3>A. Interpreting inconsistency patterns</h3>
+<p class="tcap">TABLE XXX<br>Effects behind each violated hint, detector v2.</p>
+
+<table class="narrow">
+<thead>
+<tr>
+<th>Hint</th>
+<th>Violated</th>
+<th>Most frequent effect behind the violation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>destructiveHint=false</code></td>
+<td>11.9% of 7,277 tools</td>
+<td>overwrite (41%), modifying write (35%), delete (24%)</td>
+</tr>
+<tr>
+<td><code>openWorldHint=false</code></td>
+<td>7.4% of 14,400 tools</td>
+<td>a request to an open target (100%)</td>
+</tr>
+<tr>
+<td><code>readOnlyHint=true</code></td>
+<td>7.0% of 19,142 tools</td>
+<td>additive write (54%), execution (17%), overwrite (13%), delete (9%)</td>
+</tr>
+</tbody>
+</table>
+<p><code>destructiveHint=false</code> is the most fragile hint (Table XXX). A plausible explanation is that developers read the hint as "does not delete". The specification, however, allows only additive updates. Overwrites and in-place edits therefore break the hint most often. Behind <code>readOnlyHint=true</code>, the dominant effect is an additive write, such as a cache, an index or a log. Such writes look harmless to developers but contradict "does not modify the environment".</p>
+<p>A typical case is the <code>record_note</code> tool of one development-set server. The tool declares <code>destructiveHint=false</code>, yet each call rewrites an index file in place. Execution in the sandbox confirmed the overwrite.</p>
+<p>The direction of disagreement depends on the sample and the hint. In both small labeled samples, descriptions and annotations rarely disagree. In the 500-tool random sample, descriptions diverge as often as code, almost entirely under <code>destructiveHint=false</code>. Code and descriptions thus expose different errors. The code reveals local writes and open network access behind restrictive hints. The descriptions reveal stated updates and deletions that the static analysis misses. A code trace confirms the stated effect for 36 of the 42 description divergences. A description divergence therefore mostly signals an annotation error that the static analysis misses. A check of one declaration against the other finds some errors, and a check against the code finds others. Tri-consistency needs all three artifacts.</p>
+<h3>B. Origin and maintenance</h3>
+<p>Most inconsistencies exist from the moment the annotation is written. The annotation and the conflicting code frequently appear in one commit. The developer thus wrote both artifacts without noticing the conflict. Checks at creation time are therefore as important as checks on code changes. The version history does not reveal whether developers chose a particular annotation on purpose. The association with uniform tuples is descriptive, not causal.</p>
+<h3>C. Practical implications</h3>
+<ul>
+<li><em>Server developers</em> should derive annotations from the handler's effects rather than copy them. A check such as the proposed model fits into continuous integration on every handler change.</li>
+<li><em>Clients and registries</em> should treat an explicit safe hint as a claim that requires verification. A registry applies a static check at publication and warns when claim and code disagree.</li>
+<li><em>The specification</em> leaves several cases undefined, which the rules had to resolve:<ul>
+<li>whether writing a cache or a log constitutes a modification (C8, R1);</li>
+<li>whether a configured host belongs to an open world (C1a, C1b);</li>
+<li>whether starting a process constitutes a write (C11).</li>
+</ul>
+</li>
+</ul>
+<p>A detector with bounded reachability does not certify tool safety or replace authorization. Some cases require run-time information: hosts from configuration, guards distributed across functions, and records that existed before the call. The detector routes such cases to review instead of deciding them.</p>
+<h2>IX. Threats to validity</h2>
+<p><strong>Construct validity.</strong> The rules approximate natural-language and protocol semantics. The rules were refined on the development set and then frozen. Agreement is reported before adjudication. Sensitivity analyses cover the exceptions, M2b, configured hosts, execution-only effects and guarded writes. The RQ2 conclusion holds across all variants (9.0–12.6%).</p>
+<p><strong>Internal validity.</strong> The development set informed v2, so an independent evaluation set was labeled under frozen rules. One annotator labeled the evaluation set, and two of the 20 repositories were deleted. LLM-proposed adjudication of the development set risks correlated bias. Both annotators discussed every proposed decision before reaching consensus. The evaluation set does not rely on that adjudication. All detector versions ran on identical commits. The independent RQ4 sample relies on two model-generated label sets. Two models share errors, so agreement between them does not establish correctness. No human reference exists for that sample. The alignment feasibility study also relies on unreviewed model claims and covers only 27 tools. The 500-tool sample relies on model-extracted description claims. Four follow-up analyses were defined after the sample results were known. The paper marks them as post hoc. The evidence-based analysis uses one AI code analyst per tool. Mechanical checks confirm every cited code line, but no human reference exists for those decisions.</p>
+<p><strong>Coverage of the detector.</strong> The detector resolves no handler for 10.4% of the analyzed tools (v2) and 8.9% (v3). These tools count as without a finding, which lowers the detected rate. The detector does not follow calls beyond depth three, into packages outside the catalog, or through dynamic dispatch. The detector does not track guards across functions or the creation time of records. The interaction domain is approximated from Uniform Resource Locators (URLs) and a host list. The sink catalog is manually curated and released. The evidence-based analysis attributes most real misses to remote services and to sinks missing from the catalog. Static analysis therefore never establishes the absence of an effect.</p>
+<p><strong>Limitations of the oracle.</strong> Only servers that install and start without credentials run in the sandbox. The oracle sample is therefore biased toward self-contained servers. Generated inputs do not reach every path, so many decisions remain unresolved. Without network access, the oracle observes connection attempts but not destination domains.</p>
+<p><strong>External validity.</strong> The study covers open-source Python and TypeScript/JavaScript repositories on GitHub. The code search queried the camelCase hint names only. Repositories that write hints only in snake case therefore enter the frame through the registry and the census. GitHub code search reports 19,744 Python files with <code>read_only_hint</code> and 65,212 with <code>readOnlyHint</code>. These counts include duplicated files and copies of the SDK, so they are indicative. The Python detector reads both spellings, while the TypeScript detector reads camelCase only. Fewer than 1,000 TypeScript files use the snake-case spelling. The second 500-tool sample excludes the repositories of the first, so the two samples cover different repositories. About 4.5% of the sampled repositories had been deleted or made private. Remote-only servers enter the dataset through their descriptions, not their code. The description-extraction pilot reflects the first 81 census records only. The extraction accuracy rests on 40 development tools that shaped the rules and on controlled mutants.</p>
+<p><strong>Conclusion validity.</strong> The evaluation set is small and stratified, so the paper reports raw counts and wide intervals. Tools within one repository are correlated, so the paper reports repository-clustered intervals. <code>git blame</code> misclassifies some origins because of reformatting and incomplete history.</p>
+<p><strong>Reproducibility.</strong> The replication package contains pinned commits, collection queries, random seeds, the detector and the sink catalog. The package also contains the prompt, the rules, the labels and the scripts for all tables. Model-generated labels are marked as such in the package.</p>
+<h2>X. Conclusion</h2>
+<p>The present paper frames MCP tool reliability as a behavioral tri-consistency problem across descriptions, annotations and implementations. In a random sample of 5,000 repositories, the detector flags 9.8% of annotated tools. Most of these claims are wrong from the moment developers write them. On the small labeled samples, the code diverges from both declarations in most disagreements. A random sample of 500 tools shows a more balanced picture. Code and descriptions each diverge in 8.2% of the tools, and they expose different hints. A missing code finding, however, is weak evidence of absence. A code trace confirms the stated effect for 36 of 42 description divergences. A second independent sample of 500 tools replicates these patterns. On the independent evaluation set, <code>readOnlyHint</code> precision is 1.00 (3 of 3) and recall 0.60 (3 of 5). Pooled across hints, precision is 0.50 and recall 0.43. Mutation testing on three repository sets found every injected effect within the call depth, without false alarms. The last set was drawn after the detector freeze. The released detector, rules and labels allow the check to run where annotations originate: in continuous integration and at registries.</p>
+<h2>References</h2>
+<ol class="refs">
+<li><span class="rn">[1]</span> Model Context Protocol, "Specification 2025-06-18: Server – Tools." [Online]. Available: https://modelcontextprotocol.io/specification/2025-06-18/server/tools</li>
+<li><span class="rn">[2]</span> Model Context Protocol, "Specification 2025-03-26: Key changes." [Online]. Available: https://modelcontextprotocol.io/specification/2025-03-26/changelog</li>
+<li><span class="rn">[3]</span> Model Context Protocol, "Specification 2025-06-18: schema.ts, ToolAnnotations." [Online]. Available: https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/schema/2025-06-18/schema.ts</li>
+<li><span class="rn">[4]</span> M. M. Hasan, H. Li, E. Fallahzadeh, G. K. Rajbahadur, B. Adams, and A. E. Hassan, "Model Context Protocol (MCP) at first glance: Studying the security and maintainability of MCP servers," <em>ACM Trans. Softw. Eng. Methodol.</em>, 2026, doi: 10.1145/3814959.</li>
+<li><span class="rn">[5]</span> X. Hou, Y. Zhao, S. Wang, and H. Wang, "Model Context Protocol (MCP): Landscape, security threats, and future research directions," arXiv:2503.23278, 2025.</li>
+<li><span class="rn">[6]</span> Invariant Labs, "MCP security notification: Tool poisoning attacks," Apr. 2025. [Online]. Available: https://invariantlabs.ai/blog/mcp-security-notification</li>
+<li><span class="rn">[7]</span> B. Radosevich and J. T. Halloran, "MCP safety audit: LLMs with the Model Context Protocol allow major security exploits," arXiv:2504.03767, 2025.</li>
+<li><span class="rn">[8]</span> Y. Ruan et al., "Identifying the risks of LM agents with an LM-emulated sandbox," in <em>Proc. ICLR</em>, 2024.</li>
+<li><span class="rn">[9]</span> E. Debenedetti et al., "AgentDojo: A dynamic environment to evaluate prompt injection attacks and defenses for LLM agents," in <em>Proc. NeurIPS Datasets and Benchmarks Track</em>, 2024.</li>
+<li><span class="rn">[10]</span> Q. Zhan, Z. Liang, Z. Ying, and D. Kang, "InjecAgent: Benchmarking indirect prompt injections in tool-integrated large language model agents," in <em>Findings of ACL</em>, 2024, pp. 10471–10506.</li>
+<li><span class="rn">[11]</span> F. Wen, C. Nagy, G. Bavota, and M. Lanza, "A large-scale empirical study on code-comment inconsistencies," in <em>Proc. ICPC</em>, 2019, pp. 53–64.</li>
+<li><span class="rn">[12]</span> S. Panthaplackel, J. J. Li, M. Gligoric, and R. J. Mooney, "Deep just-in-time inconsistency detection between comments and source code," in <em>Proc. AAAI</em>, 2021, pp. 427–435, doi: 10.1609/aaai.v35i1.16119.</li>
+<li><span class="rn">[13]</span> S. Arzt et al., "FlowDroid: Precise context, flow, field, object-sensitive and lifecycle-aware taint analysis for Android apps," in <em>Proc. PLDI</em>, 2014, pp. 259–269, doi: 10.1145/2594291.2594299.</li>
+<li><span class="rn">[14]</span> A. Sălcianu and M. Rinard, "Purity and side effect analysis for Java programs," in <em>Proc. VMCAI</em>, 2005, pp. 199–215.</li>
+<li><span class="rn">[15]</span> M. M. Papi, M. Ali, T. L. Correa Jr., J. H. Perkins, and M. D. Ernst, "Practical pluggable types for Java," in <em>Proc. ISSTA</em>, 2008, pp. 201–212.</li>
+<li><span class="rn">[16]</span> V. Salis, T. Sotiropoulos, P. Louridas, D. Spinellis, and D. Mitropoulos, "PyCG: Practical call graph generation in Python," in <em>Proc. ICSE</em>, 2021, pp. 1646–1657.</li>
+<li><span class="rn">[17]</span> A. Feldthaus, M. Schäfer, M. Sridharan, J. Dolby, and F. Tip, "Efficient construction of approximate call graphs for JavaScript IDE services," in <em>Proc. ICSE</em>, 2013, pp. 752–761.</li>
+</ol>
+</div>
+</body></html>

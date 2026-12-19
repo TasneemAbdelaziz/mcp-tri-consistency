@@ -1,0 +1,8 @@
+tools: 3675; drift 393, born 3031, unknown 251; drift share of classified 11.5%
+same commit (annotation and sink written together): 1676
+  drift same day: 69
+  drift within a week: 116
+  drift 1-4 weeks: 102
+  drift over a month: 106
+repos with >=3 annotated tools: 1815; all tools share one annotation tuple: 460 (25.3%)
+  among repos with inconsistencies: 53/491 uniform

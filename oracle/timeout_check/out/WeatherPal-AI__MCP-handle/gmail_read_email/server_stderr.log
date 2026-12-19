@@ -1,0 +1,9 @@
+2026-12-01 20:04:44,791 - __main__ - INFO - Server starting on port 5000 with dual transports:
+2026-12-01 20:04:44,796 - __main__ - INFO -   - SSE endpoint: http://localhost:5000/sse
+2026-12-01 20:04:44,797 - __main__ - INFO -   - StreamableHTTP endpoint: http://localhost:5000/mcp
+INFO:     Started server process [17]
+INFO:     Waiting for application startup.
+2026-12-01 20:04:45,696 - mcp.server.streamable_http_manager - INFO - StreamableHTTP session manager started
+2026-12-01 20:04:45,700 - __main__ - INFO - Application started with dual transports!
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:5000 (Press CTRL+C to quit)

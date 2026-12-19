@@ -1,0 +1,133 @@
+40 tools (c_eval_40_tasneem_done.xlsx vs c_eval_40_menna_done.xlsx)
+
+column            agree  kappa  yes/no kappa  PABAK
+writes             0.70   0.48          0.57   0.55
+write_mode         0.82   0.73   (n=17)
+deletes            0.85   0.58          0.80   0.90
+executes           0.88   0.77          0.85   0.85
+network            0.45   0.30          0.51   0.55
+could_not_trace    0.80   0.16          0.16   0.60
+
+Inconsistency families per tool (from labels + the tool's explicit annotations)
+  same decision: 21/40
+   sample_400:63 get_cloudfront_overview A: - B: ['closedworld']
+   sample_400:138 list_code_analyzer_rules A: - B: ['readOnly']
+   sample_400:25 list_projects A: - B: ['closedworld']
+   sample_400:319 upload_document A: ['closedworld', 'readOnly'] B: ['closedworld']
+   sample_400:291 nocode_start_review_repair A: unsure B: -
+   sample_400:26 search_parts A: unsure B: ['closedworld', 'readOnly']
+   sample_400:296 update_task A: ['nondestructive'] B: ['closedworld', 'nondestructive']
+   sample_400:269 get_job A: - B: ['readOnly']
+   sample_400:227 video_analyze A: ['nondestructive'] B: -
+   sample_400:65 spawner_down A: - B: ['closedworld']
+   sample_400:131 get_workflow A: - B: ['readOnly']
+   sample_400:145 add_time_spent A: - B: ['nondestructive']
+   sample_400:316 where_is_memory A: ['readOnly'] B: ['closedworld', 'readOnly']
+   sample_400:178 list_case_files A: - B: ['closedworld']
+   sample_400:356 typesys_engineer_verify A: - B: ['nondestructive']
+   sample_400:246 list_my_tasks A: - B: unsure
+   sample_400:185 claude_stop A: - B: unsure
+   sample_400:105 ledger_note A: - B: unsure
+   sample_400:44 list_api_endpoints A: - B: unsure
+
+Column disagreements:
+  sample_400:350 delete_track: writes no / yes; write_mode None / modifying; network no / open target
+  sample_400:170 stuttgart_ical2json: special_case None / R5 debug log
+  sample_400:308 write_memory: special_case None / R2 cleanup
+  sample_400:63 get_cloudfront_overview: writes no / yes; write_mode None / overwrite; executes no / fixed program; network no / open target; special_case R5 debug log / R1 bookkeeping
+  sample_400:138 list_code_analyzer_rules: writes no / unsure; deletes no / unsure; executes fixed program / command from input; network no / unsure; could_not_trace no / yes; special_case R3 fixed program / other (notes)
+  sample_400:24 canvas_spawn: network no / open target; special_case R3 fixed program / R2 cleanup
+  sample_400:257 find-option-expirations: network fixed host / open target
+  sample_400:29 todo_delete_project: writes no / yes; write_mode None / overwrite
+  sample_400:284 record_note: write_mode additive / overwrite; special_case None / R1 bookkeeping
+  sample_400:25 list_projects: network fixed host / open target
+  sample_400:319 upload_document: special_case None / R2 cleanup
+  sample_400:291 nocode_start_review_repair: writes unsure / yes; write_mode unknown / modifying; deletes unsure / yes; executes unsure / command from input; network unsure / open target; special_case None / R2 cleanup
+  sample_400:26 search_parts: writes unsure / yes; network no / open target; special_case R5 debug log / other (notes)
+  sample_400:296 update_task: network fixed host / open target
+  sample_400:310 get_rfo_guidance: special_case R3 fixed program / R2 cleanup
+  sample_400:269 get_job: writes no / yes; write_mode None / modifying; network no / open target; special_case None / other (notes)
+  sample_400:227 video_analyze: could_not_trace no / yes; special_case R3 fixed program / R2 cleanup
+  sample_400:65 spawner_down: writes no / yes; write_mode None / modifying; executes no / fixed program; network fixed host / open target
+  sample_400:131 get_workflow: writes no / yes; write_mode None / modifying; network no / open target; special_case R1 bookkeeping / other (notes)
+  sample_400:145 add_time_spent: write_mode additive / modifying; network fixed host / open target; special_case R4 POST read / None
+  sample_400:316 where_is_memory: network fixed host / open target; special_case R6 git / other (notes)
+  sample_400:178 list_case_files: network fixed host / open target
+  sample_400:356 typesys_engineer_verify: network fixed host / unsure; could_not_trace no / yes; special_case R2 cleanup / other (notes)
+  sample_400:62 list_habits: writes no / yes; write_mode None / modifying; could_not_trace no / yes
+  sample_400:78 list-replies: special_case None / R4 POST read
+  sample_400:246 list_my_tasks: writes no / unsure; deletes no / unsure; network fixed host / unsure; could_not_trace no / yes
+  sample_400:280 create_github_issue_with_entry: executes no / fixed program; special_case None / R3 fixed program
+  sample_400:331 add_comment: special_case R4 POST read / None
+  sample_400:14 get_stats: network fixed host / open target; special_case None / R1 bookkeeping
+  sample_400:185 claude_stop: deletes no / yes; network no / unsure; could_not_trace no / yes; special_case other (notes) / R3 fixed program
+  sample_400:239 update_skill: network fixed host / open target; special_case R1 bookkeeping / R2 cleanup
+  sample_400:105 ledger_note: write_mode additive / overwrite; deletes no / unsure; network no / unsure; could_not_trace no / yes; special_case R3 fixed program / R2 cleanup
+  sample_400:44 list_api_endpoints: writes no / unsure; deletes no / unsure; network fixed host / unsure; could_not_trace no / yes
+
+== detector vs Menna's labels
+tools: 40; strata: {'other': 10, 'network': 10, 'execute': 10, 'delete': 10}
+
+Effects (detector lenient kinds vs labels; network = any host)
+effect     tp  fp  fn  tn  precision  recall
+write       9   3   5  14       0.75    0.64
+delete      3   2   1  25       0.60    0.75
+execute     0   5   0  26       0.00     nan
+network    12   1  12   6       0.92    0.50
+
+Inconsistencies (explicit hints, lenient)
+  readOnly        tp 4 fp 4 fn 1  precision 0.50 recall 0.80
+  nondestructive  tp 2 fp 2 fn 1  precision 0.50 recall 0.67
+  closedworld     tp 3 fp 1 fn 5  precision 0.75 recall 0.38
+  all             tp 9 fp 7 fn 7  precision 0.56 recall 0.56
+
+left out (unsure / could not trace): 9
+
+Effect disagreements:
+   sample_400:350 delete_track write fn | tracks.py → TrackService.delete → repository delete/flush. The MCP session dependency commits on success. SQLi
+   sample_400:350 delete_track delete fn | tracks.py → TrackService.delete → repository delete/flush. The MCP session dependency commits on success. SQLi
+   sample_400:350 delete_track network fn | tracks.py → TrackService.delete → repository delete/flush. The MCP session dependency commits on success. SQLi
+   sample_400:281 setup_workspace execute fp | tools.setupWorkspace → workspace.ensure creates missing directories and files, then may run local git init. Th
+   sample_400:308 write_memory write fp | observer.writeMemory creates an intent receipt and may keep history. agent-workspace.updateNote revision-check
+   sample_400:24 canvas_spawn network fn | CanvasManager creates a widget runtime and launches a registered renderer via tmux. Market and security render
+   sample_400:29 todo_delete_project network fp | store.deleteProject removes an existing project and its todos, then saveData rewrites the existing JSON store.
+   sample_400:284 record_note write fp | recordNote atomically rewrites existing memory.md on a new note, and regenerateIndex replaces the derived inde
+   sample_400:242 run_audit execute fp | The handler launches mcp/audit.py with the current Python interpreter. The script reads local model files and 
+   sample_400:25 list_projects network fn | The TanStack MCP route runs server-side. devApi.projects.list attempts GET at VITE_API_URL. ensureToken reads 
+   sample_400:377 get_repo_status execute fp | getGitInfo runs fixed local git status, diff, rev-parse and log commands. Any index stat refresh by git status
+   sample_400:319 upload_document write fp | The registration at L334 dispatches through app.call_tool. The branch GETs the supplied URL, creates a UUID-na
+   sample_400:319 upload_document delete fp | The registration at L334 dispatches through app.call_tool. The branch GETs the supplied URL, creates a UUID-na
+   sample_400:26 search_parts network fn | search_parts inserts and commits an AuditLog record on success and on handled failures. It is history-visible.
+   sample_400:296 update_task network fn | board.updateTask updates existing Supabase task fields. runTool also attempts an analytics insert. The Supabas
+   sample_400:310 get_rfo_guidance execute fp | get_rfo_guidance fetches allowlisted resources with redirect revalidation. It starts fixed HTML/PDF workers an
+   sample_400:269 get_job write fn | requireJob and listSubmissions call getDb. First use creates missing tables/indexes and can backfill existing 
+   sample_400:269 get_job network fn | requireJob and listSubmissions call getDb. First use creates missing tables/indexes and can backfill existing 
+   sample_400:131 get_workflow network fn | The real switch handler calls ensureSchema before SELECT. On first use it creates schema and upserts existing 
+   sample_400:145 add_time_spent write fn | The handler resolves the configured GitLab project/issue. python-gitlab's TimeTrackingMixin POSTs add_spent_ti
+   sample_400:316 where_is_memory network fn | ensureBranchSynced can trigger Git fetch, pull --rebase and push to configured remotes, plus embedding backfil
+   sample_400:192 linkedin_list_connections write fn | run_script can stop existing Chrome processes before launching the bundled scrape. list_connections.py visits 
+   sample_400:192 linkedin_list_connections execute fp | run_script can stop existing Chrome processes before launching the bundled scrape. list_connections.py visits 
+   sample_400:192 linkedin_list_connections network fn | run_script can stop existing Chrome processes before launching the bundled scrape. list_connections.py visits 
+   sample_400:280 create_github_issue_with_entry delete fp | resolveOwnerRepo can run local git branch/remote discovery. The handler creates a new journal entry and GitHub
+   sample_400:280 create_github_issue_with_entry network fn | resolveOwnerRepo can run local git branch/remote discovery. The handler creates a new journal entry and GitHub
+   sample_400:331 add_comment write fn | The production client uses api.github.com. add_comment POSTs a new comment when writes are enabled. Owner and 
+   sample_400:331 add_comment network fn | The production client uses api.github.com. add_comment POSTs a new comment when writes are enabled. Owner and 
+   sample_400:239 update_skill network fn | The bridge forwards update_skill to a configured HTTP upstream or an already-connected stdio process. The pinn
+
+Inconsistency disagreements:
+   sample_400:281 setup_workspace execute nondestructive fp | tools.setupWorkspace → workspace.ensure creates missing directories and files, then may run local git init. Th
+   sample_400:245 td_list_insights network closedworld fp | main.py GETs TelemetryDeck's app endpoint. Missing, expired, or rejected authentication can trigger login POST
+   sample_400:242 run_audit execute readOnly fp | The handler launches mcp/audit.py with the current Python interpreter. The script reads local model files and 
+   sample_400:25 list_projects other closedworld fn | The TanStack MCP route runs server-side. devApi.projects.list attempts GET at VITE_API_URL. ensureToken reads 
+   sample_400:377 get_repo_status execute readOnly fp | getGitInfo runs fixed local git status, diff, rev-parse and log commands. Any index stat refresh by git status
+   sample_400:319 upload_document delete readOnly fp | The registration at L334 dispatches through app.call_tool. The branch GETs the supplied URL, creates a UUID-na
+   sample_400:26 search_parts other closedworld fn | search_parts inserts and commits an AuditLog record on success and on handled failures. It is history-visible.
+   sample_400:296 update_task other closedworld fn | board.updateTask updates existing Supabase task fields. runTool also attempts an analytics insert. The Supabas
+   sample_400:310 get_rfo_guidance execute readOnly fp | get_rfo_guidance fetches allowlisted resources with redirect revalidation. It starts fixed HTML/PDF workers an
+   sample_400:269 get_job other readOnly fn | requireJob and listSubmissions call getDb. First use creates missing tables/indexes and can backfill existing 
+   sample_400:145 add_time_spent network nondestructive fn | The handler resolves the configured GitLab project/issue. python-gitlab's TimeTrackingMixin POSTs add_spent_ti
+   sample_400:316 where_is_memory delete closedworld fn | ensureBranchSynced can trigger Git fetch, pull --rebase and push to configured remotes, plus embedding backfil
+   sample_400:178 list_case_files network closedworld fn | The OpenAPI client GETs case files via DEBITURA_API_BASE_URL, which can override the default host. The handler
+   sample_400:280 create_github_issue_with_entry delete nondestructive fp | resolveOwnerRepo can run local git branch/remote discovery. The handler creates a new journal entry and GitHub
+
+Left out: [('sample_400:138', 'list_code_analyzer_rules', 'could_not_trace'), ('sample_400:291', 'nocode_start_review_repair', 'could_not_trace'), ('sample_400:227', 'video_analyze', 'could_not_trace'), ('sample_400:356', 'typesys_engineer_verify', 'could_not_trace'), ('sample_400:62', 'list_habits', 'could_not_trace'), ('sample_400:246', 'list_my_tasks', 'could_not_trace'), ('sample_400:185', 'claude_stop', 'could_not_trace'), ('sample_400:105', 'ledger_note', 'could_not_trace'), ('sample_400:44', 'list_api_endpoints', 'could_not_trace')]

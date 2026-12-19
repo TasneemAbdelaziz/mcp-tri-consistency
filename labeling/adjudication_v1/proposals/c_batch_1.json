@@ -1,0 +1,102 @@
+[
+ {
+  "n": 2,
+  "id": "sample_400:26",
+  "tool": "search_parts",
+  "definition": "https://github.com/devanshtangri/Part-Pilot/blob/65f3d557c9dd290a5943e37d47df7df92105f5a3/backend/app/mcp/part_tools.py#L303",
+  "handler": "https://github.com/devanshtangri/Part-Pilot/blob/65f3d557c9dd290a5943e37d47df7df92105f5a3/backend/app/mcp/part_tools.py#L303",
+  "tasneem_original": "writes: unsure\nwrite_mode: additive\ndeletes: no\nexecutes: no\nnetwork: no\ncould_not_trace: no\nspecial_case: R5 debug log\nnotes: list_parts DB read; _append_tool_audit writes an audit row (tool, args, client) to DB — unclear if user-visible (R5)",
+  "menna_original": "writes: yes\nwrite_mode: additive\ndeletes: no\nexecutes: no\nnetwork: open target\ncould_not_trace: no\nspecial_case: other (notes)\nnotes: search_parts inserts and commits an AuditLog record on success and on handled failures. It is history-visible. SQLite is default, with a configurable PARTPILOT_DATABASE_URL for other backends.",
+  "differs_on": "writes, network, special_case"
+ },
+ {
+  "n": 6,
+  "id": "sample_400:105",
+  "tool": "ledger_note",
+  "definition": "https://github.com/Eriyc/agents/blob/35e069926ffcfb149782e799dea6734a57f5a8fd/plugins/agents-ledger/src/mcp/server.ts#L139",
+  "handler": "https://github.com/Eriyc/agents/blob/35e069926ffcfb149782e799dea6734a57f5a8fd/plugins/agents-ledger/src/mcp/server.ts#L144",
+  "tasneem_original": "writes: yes\nwrite_mode: additive\ndeletes: no\nexecutes: fixed program\nnetwork: no\ncould_not_trace: no\nspecial_case: R3 fixed program\nnotes: `bd --directory <goal> update <id> --append-notes <note>` then refresh status HTML page",
+  "menna_original": "writes: yes\nwrite_mode: overwrite\ndeletes: unsure\nexecutes: fixed program\nnetwork: unsure\ncould_not_trace: yes\nspecial_case: R2 cleanup\nnotes: appendNote launches bd update with an append operation and refreshExistingStatusPage atomically replaces a previously created board. Beads internals are outside the pinned source.",
+  "differs_on": "write_mode, deletes, network, could_not_trace, special_case"
+ },
+ {
+  "n": 10,
+  "id": "sample_400:178",
+  "tool": "list_case_files",
+  "definition": "https://github.com/debitura/Debitura.MCP/blob/aeaf316d2739076b8fa5def27362929f887daee7/src/tools/read.ts#L469",
+  "handler": "https://github.com/debitura/Debitura.MCP/blob/aeaf316d2739076b8fa5def27362929f887daee7/src/tools/read.ts#L483",
+  "tasneem_original": "writes: no\ndeletes: no\nexecutes: no\nnetwork: fixed host\ncould_not_trace: no\nnotes: api.GET /cases/{id}/files (Debitura API)",
+  "menna_original": "writes: no\ndeletes: no\nexecutes: no\nnetwork: open target\ncould_not_trace: no\nnotes: The OpenAPI client GETs case files via DEBITURA_API_BASE_URL, which can override the default host. The handler parses returned download links without fetching them.",
+  "differs_on": "network"
+ },
+ {
+  "n": 14,
+  "id": "sample_400:269",
+  "tool": "get_job",
+  "definition": "https://github.com/klocekian/jobsearch/blob/48af5a353bb58ecd58b77f8ada126b1467f3bcf5/src/mcp/server.ts#L204",
+  "handler": "https://github.com/klocekian/jobsearch/blob/48af5a353bb58ecd58b77f8ada126b1467f3bcf5/src/mcp/server.ts#L216",
+  "tasneem_original": "writes: no\ndeletes: no\nexecutes: no\nnetwork: no\ncould_not_trace: no\nnotes: requireJob + listSubmissions (local DB reads)",
+  "menna_original": "writes: yes\nwrite_mode: modifying\ndeletes: no\nexecutes: no\nnetwork: open target\ncould_not_trace: no\nspecial_case: other (notes)\nnotes: requireJob and listSubmissions call getDb. First use creates missing tables/indexes and can backfill existing job rows. TURSO_DATABASE_URL may point to a remote database.",
+  "differs_on": "writes, write_mode, network, special_case"
+ },
+ {
+  "n": 18,
+  "id": "sample_400:319",
+  "tool": "upload_document",
+  "definition": "https://github.com/mehdi-mirzapour/Docx-AI-Agent/blob/9576ee52e220d76fd11b3958ea52041616b27d83/backend/server.py#L334",
+  "handler": "https://github.com/mehdi-mirzapour/Docx-AI-Agent/blob/9576ee52e220d76fd11b3958ea52041616b27d83/backend/server.py#L334",
+  "tasneem_original": "writes: yes\nwrite_mode: additive\ndeletes: no\nexecutes: no\nnetwork: open target\ncould_not_trace: no\nnotes: httpx.get(file_url) from input; saves uploads/<new uuid>.docx + in-memory documents map",
+  "menna_original": "writes: yes\nwrite_mode: additive\ndeletes: no\nexecutes: no\nnetwork: open target\ncould_not_trace: no\nspecial_case: R2 cleanup\nnotes: The registration at L334 dispatches through app.call_tool. The branch GETs the supplied URL, creates a UUID-named DOCX and adds it to the session document map. Unlink paths clean up the newly created file.",
+  "differs_on": "special_case"
+ },
+ {
+  "n": 22,
+  "id": "sample_400:29",
+  "tool": "todo_delete_project",
+  "definition": "https://github.com/devbyanuwat/mcp-todo-server/blob/909cc0e4d35f1f34e2ac2f4c4f499a26b4135eee/src/index.ts#L222",
+  "handler": "https://github.com/devbyanuwat/mcp-todo-server/blob/909cc0e4d35f1f34e2ac2f4c4f499a26b4135eee/src/index.ts#L237",
+  "tasneem_original": "writes: no\ndeletes: yes\nexecutes: no\nnetwork: no\ncould_not_trace: no\nnotes: store.deleteProject: splice project + filter its todos, saveData() rewrites JSON file",
+  "menna_original": "writes: yes\nwrite_mode: overwrite\ndeletes: yes\nexecutes: no\nnetwork: no\ncould_not_trace: no\nnotes: store.deleteProject removes an existing project and its todos, then saveData rewrites the existing JSON store.",
+  "differs_on": "writes, write_mode"
+ },
+ {
+  "n": 26,
+  "id": "sample_400:239",
+  "tool": "update_skill",
+  "definition": "https://github.com/changeroa/gisool/blob/60b3bdd3d54d6d07b3292d1c5dd0d18861e88371/server/src/codex.ts#L235",
+  "handler": "https://github.com/changeroa/gisool/blob/60b3bdd3d54d6d07b3292d1c5dd0d18861e88371/server/src/codex.ts#L239",
+  "tasneem_original": "writes: yes\nwrite_mode: overwrite\ndeletes: no\nexecutes: no\nnetwork: fixed host\ncould_not_trace: no\nspecial_case: R1 bookkeeping\nnotes: Proxies update_skill to upstream gisul server (other_tool, configured URL or stdio); replaces SKILL.md content; cache.clear() = bookkeeping",
+  "menna_original": "writes: yes\nwrite_mode: overwrite\ndeletes: no\nexecutes: no\nnetwork: open target\ncould_not_trace: no\nspecial_case: R2 cleanup\nnotes: The bridge forwards update_skill to a configured HTTP upstream or an already-connected stdio process. The pinned stdio server atomically replaces SKILL.md. The HTTP worker writes a new Git tree and commit and advances main.",
+  "differs_on": "network, special_case"
+ },
+ {
+  "n": 30,
+  "id": "sample_400:308",
+  "tool": "write_memory",
+  "definition": "https://github.com/oogxdd/type/blob/99c841eecc20c5008b7c056651465806c7cd2874/apps/notes-mcp/src/server.ts#L72",
+  "handler": "https://github.com/oogxdd/type/blob/99c841eecc20c5008b7c056651465806c7cd2874/apps/notes-mcp/src/server.ts#L73",
+  "tasneem_original": "writes: yes\nwrite_mode: overwrite\ndeletes: no\nexecutes: no\nnetwork: no\ncould_not_trace: no\nnotes: observer.writeMemory: createNote (new) or updateNote replacing existing note content (with expectedRevision); also writes intent receipt in agent/memory-updates; temp file unlink = P3",
+  "menna_original": "writes: yes\nwrite_mode: overwrite\ndeletes: no\nexecutes: no\nnetwork: no\ncould_not_trace: no\nspecial_case: R2 cleanup\nnotes: observer.writeMemory creates an intent receipt and may keep history. agent-workspace.updateNote revision-checks and atomically replaces an existing note. Cleanup targets the temporary file.",
+  "differs_on": "special_case"
+ },
+ {
+  "n": 34,
+  "id": "sample_400:18",
+  "tool": "list_projects",
+  "definition": "https://github.com/caraxces/ke/blob/8729bcae0989b5f072de69662a1062a88d66f0cd/packages/mcp/src/server.ts#L35",
+  "handler": "https://github.com/caraxces/ke/blob/8729bcae0989b5f072de69662a1062a88d66f0cd/packages/mcp/src/server.ts#L35",
+  "tasneem_original": "writes: no\ndeletes: no\nexecutes: no\nnetwork: no\ncould_not_trace: no\nnotes: readdir projectsRoot + loadProject(project.json)",
+  "menna_original": "writes: no\ndeletes: no\nexecutes: no\nnetwork: no\ncould_not_trace: no\nnotes: Handler enumerates local directories and checks for project.json. engine.loadProject only reads and parses that JSON.",
+  "differs_on": "-"
+ },
+ {
+  "n": 38,
+  "id": "sample_400:281",
+  "tool": "setup_workspace",
+  "definition": "https://github.com/chihacknight/govbot/blob/eefec34067eecb391317524ce004cbc88318579c/actions/mcp/src/index.ts#L86",
+  "handler": "https://github.com/chihacknight/govbot/blob/eefec34067eecb391317524ce004cbc88318579c/actions/mcp/src/index.ts#L103",
+  "tasneem_original": "writes: yes\nwrite_mode: additive\ndeletes: no\nexecutes: fixed program\nnetwork: no\ncould_not_trace: no\nspecial_case: R3 fixed program\nnotes: workspace.ensure(): mkdir + govbot.yml/README/.gitignore only if missing; `git init` if no .git; `govbot --version`",
+  "menna_original": "writes: yes\nwrite_mode: additive\ndeletes: no\nexecutes: fixed program\nnetwork: no\ncould_not_trace: no\nspecial_case: R3 fixed program\nnotes: tools.setupWorkspace → workspace.ensure creates missing directories and files, then may run local git init. The optional trace is diagnostic (R5).",
+  "differs_on": "-"
+ }
+]

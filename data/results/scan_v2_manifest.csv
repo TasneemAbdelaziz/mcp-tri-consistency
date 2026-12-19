@@ -1,0 +1,254 @@
+repo,status,tools,seconds,budget,error
+7155/scoutpi-workbench,gone,0,0.8,480,RuntimeError: archive http 404
+adacahq/lovelace-ide,ok,5,139.0,480,
+adamjali/perm,gone,0,0.7,480,RuntimeError: archive http 404
+agenticledger/restream-mcp-http,gone,0,0.8,480,RuntimeError: archive http 404
+AhmedSadek60/TestingAgent,gone,0,1.4,480,RuntimeError: archive http 404
+AakeshF/qbee-editor,ok,50,156.5,480,
+AndStrel/trading,gone,0,0.5,480,RuntimeError: archive http 404
+antithesishq/materialize-poc,gone,0,0.6,480,RuntimeError: archive http 404
+aadorian/MinimalVS,ok,63,169.2,480,
+anton-abyzov/specwithcode,gone,0,0.6,480,RuntimeError: archive http 404
+anup8571/jnv-ytl,gone,0,0.5,480,RuntimeError: archive http 404
+allenpeng0705/EnvoyMesh,error,0,1500.2,900,RuntimeError: download budget exceeded
+appolon1908/Superset,error,0,1500.4,900,RuntimeError: download budget exceeded
+anton-abyzov/specwithcode-hackathon,partial,0,2137.4,900,
+benjaminbreen/UHS,error,0,1500.4,900,RuntimeError: download budget exceeded
+bhrumom/fabushi,error,0,1500.4,900,RuntimeError: download budget exceeded
+blobfishai/legal-agent-simulation,error,0,1554.1,900,RemoteProtocolError: peer closed connection without sending complete message body (incomplete chunked read)
+CapSoftware/Cap,error,0,1500.0,900,RuntimeError: download budget exceeded
+clecioantao/platform-state-repo,error,0,1500.2,900,RuntimeError: download budget exceeded
+clodoaldoperito-droid/ARQUITETURA_JARVIS,error,0,1500.4,900,RuntimeError: download budget exceeded
+Coly010/rtistree,ok,26,732.1,900,
+cxy-lili/texun,ok,1,769.9,900,
+EnjoyDigital/Umbraco.Community.Schemeweaver,ok,14,759.0,900,
+ephemara/GreebleFS,ok,11,729.8,900,
+darwinboaventura/base-vscode-copilot,ok,43,856.8,900,
+errorlord-404/hackmattrix,ok,11,332.5,900,
+Fallstop/codeslop,ok,2,348.9,900,
+franklinmarceloferrer-cmd/educsme,ok,10,356.4,900,
+hyperlocalise/hyperlocalise,ok,40,79.5,900,
+himeno/BundleCode,ok,82,217.9,900,
+inkeep/open-knowledge,ok,19,174.1,900,
+ILYESS24/ZEDAURION,ok,3,428.3,900,
+issdandavis/SCBE-AETHERMOORE,ok,22,152.6,900,
+igorbianchdls/cognito,ok,11,640.2,900,
+ironflow-ai/posthog,ok,2,479.3,900,
+jmkq0056/dovo,ok,63,250.7,900,
+jwhazy/t3code-old,ok,1,303.5,900,
+khatri-rohit/lightdash,ok,121,194.9,900,
+ksivane/devin-superset,ok,1,374.1,900,
+koraussie7/-AI-agent,ok,2,530.0,900,
+lemma-work/lemma-platform,ok,10,261.1,900,
+liminal-ai/t3code-lhc,ok,2,292.9,900,
+l49227554-byte/Openclaw-,ok,60,785.6,900,
+lopugit/thingtime,ok,9,195.4,900,
+LiuGuangHS/EchoFlow-ClaudeCode,ok,2,303.4,900,
+lovetimo0421/yumina-oss,ok,3,243.8,900,
+Lunaroa/RPG-Agent-MV,ok,10,175.3,900,
+magiclane/magiclane-mcp-server,ok,2,131.0,900,
+LYH-Gini/coco-real-estate-agent,ok,4,291.9,900,
+mandatedisrael/vex-native-runtime-ci,ok,2,184.3,900,
+MarlBurroW/sillage,ok,45,63.5,900,
+magenie33/wfsim,ok,8,428.4,900,
+MatthiasHertel80/CMSIS-DebugMCP,ok,44,28.7,900,
+mangowhoiscloud/geode,ok,7,511.2,900,
+Melvin-Angel/DarkAngel,ok,1,289.4,900,
+melgarafael/DeskcommCRM,ok,76,335.5,900,
+miapre/html-to-figma-design-system,ok,1,29.8,900,
+microsoft/playwright,ok,16,49.0,900,
+Miftahul-Islam-Efaz/My-Portfolio-Miftahul-Islam-Efaz,ok,1,101.5,900,
+Meteoryte/turtlepen,ok,87,334.9,900,
+mhmdrzkyystiawnn/avunel-agent,ok,13,321.1,900,
+milind-soni/OpenMausBot,ok,106,127.5,900,
+mimimoneydev/MiMi-Money-AgentOS,ok,41,67.4,900,
+modu-ai/moai-cowork,ok,135,83.7,900,
+monoes/monomind,ok,233,83.9,900,
+mrlynn/netpad-v3,ok,6,178.8,900,
+mrrkrieg/loopgraph,ok,1,28.4,900,
+moo00310/BlueArchive,ok,5,280.7,900,
+MocA-Love/para-code,ok,183,442.0,900,
+mvnby/air-api,error,0,52209.5,900,ConnectError: [Errno 11001] getaddrinfo failed
+music-assistant/server,partial,4,52301.5,900,
+Mysterio6193/Helix,ok,14,90.0,900,
+Nakasar/joutes-app,ok,8,88.2,900,
+msgimanila/activepieces-intellicaai2,partial,0,52580.7,900,
+naveedharri/benai-skills,ok,50,334.2,900,
+nbrown02/FlowViz,ok,7,14.4,900,
+NearthYou/Studytube,ok,7,32.4,900,
+nakafaai/nakafa.com,ok,1,626.8,900,
+nehcuh/cmspark,ok,3,183.9,900,
+ngai123/2026,ok,16,196.7,900,
+Nandhan007/Apache_Superset_Plugins,ok,1,699.4,900,
+Nicolas-Arsenault/CareCircle,error,0,2076.9,900,ConnectError: [Errno 11001] getaddrinfo failed
+NiclasOlofsson/dbt-anvil-vscode,partial,0,2749.9,900,
+nick-pape/grackle,partial,0,2800.3,900,
+nikolasdehor/projetogerminacao,error,0,32.6,900,ConnectError: [Errno 11001] getaddrinfo failed
+nikonovmi/ai-advents,error,0,32.4,900,ConnectError: [Errno 11001] getaddrinfo failed
+NiKuma0/tolstoy-mcp,ok,2,36.9,900,
+no-trbl-2-u/Edventures,ok,6,43.4,900,
+nottelabs/notte,ok,2,59.6,900,
+NourMtir0722/echo-ui,ok,10,52.2,900,
+nove2311na/n8n_lab_1.0,ok,24,40.7,900,
+nmamano/isomux,ok,4,145.1,900,
+ocm-mcp-server/ocm-mcp-server,ok,37,11.9,900,
+nrwl/nx-console,ok,15,38.7,900,
+ofri-peretz/burgee,ok,2,61.6,900,
+olafkfreund/fides,ok,11,9.8,900,
+OlegLebedevRU/etranprocessing,ok,9,39.1,900,
+omid-ghozatlou/Madhoush-website,ok,1,41.9,900,
+ognjhunt/Blueprint-WebApp,ok,27,166.8,900,
+oogxdd/type,ok,23,26.4,900,
+openflowkit/openflowkit,ok,21,71.1,900,
+opengenesishq/EastGenesis,ok,1,113.7,900,
+OpenMario/OpenMario,ok,26,26.1,900,
+openreading-ai/openreading-core,ok,1,38.6,900,
+Noyoucringe/n8n-workflow,ok,16,488.7,900,
+OpenBMB/StaffDeck,ok,8,274.5,900,
+Overthrowing/ResumeDB,ok,13,13.9,900,
+openstory-so/openstory,ok,102,95.6,900,
+paichart/paichart,ok,51,94.2,900,
+Pars1fal0/Parsitasks,ok,57,24.1,900,
+otomata-tech/oto-backend,ok,920,225.6,900,
+partydecorkolkata-cmyk/decorza-book-master,ok,4,22.3,900,
+OxyHQ/oxy,ok,2,214.2,900,
+PAYES3/speedex-signages-da53374d,ok,4,15.1,900,
+Pascapone/pibo,ok,36,85.6,900,
+pedrogbraz/cronus-ui,ok,14,65.0,900,
+piggy43-ski/waterskipredictor,ok,10,17.6,900,
+phuc-nt/my-designer,ok,38,35.3,900,
+paulhshort/openclaude-azure,ok,1,116.5,900,
+pingcy/MCP-examples,ok,34,21.5,900,
+pioootrek/worktree-control,ok,36,29.2,900,
+pinilDissanayaka/CLI,ok,1,101.5,900,
+pinto-notes/pinto-notes,ok,66,140.1,900,
+allenpeng0705/EnvoyMesh,error,0,2286.0,900,RemoteProtocolError: peer closed connection without sending complete message body (incomplete chunked read)
+appolon1908/Superset,error,0,2286.1,900,RemoteProtocolError: peer closed connection without sending complete message body (incomplete chunked read)
+anton-abyzov/specwithcode-hackathon,partial,0,3272.4,900,
+benjaminbreen/UHS,error,0,1500.4,900,RuntimeError: download budget exceeded
+bhrumom/fabushi,error,0,1500.4,900,RuntimeError: download budget exceeded
+blobfishai/legal-agent-simulation,error,0,1500.8,900,RuntimeError: download budget exceeded
+clecioantao/platform-state-repo,error,0,1500.0,900,RuntimeError: download budget exceeded
+CapSoftware/Cap,error,0,1500.4,900,RuntimeError: download budget exceeded
+music-assistant/server,ok,4,661.9,900,
+msgimanila/activepieces-intellicaai2,ok,6,898.2,900,
+clodoaldoperito-droid/ARQUITETURA_JARVIS,error,0,1500.5,900,RuntimeError: download budget exceeded
+mvnby/air-api,ok,1,366.6,900,
+NiclasOlofsson/dbt-anvil-vscode,ok,3,201.5,900,
+Nicolas-Arsenault/CareCircle,ok,8,242.9,900,
+nikonovmi/ai-advents,ok,210,247.4,900,
+nick-pape/grackle,ok,80,658.9,900,
+PointerIDE/Pointer,ok,63,662.6,900,
+PramodDutta/qaskills,ok,6,249.9,900,
+nikolasdehor/projetogerminacao,ok,6,1351.5,900,
+priyanshuchawda/tracepilot-gemini-cli,ok,1,147.1,900,
+priyanshuraj97097-debug/csifans,ok,9,159.4,900,
+pskoett/pmx-canvas,ok,16,114.9,900,
+PuppetWen/RedScope-AI,ok,60,138.8,900,
+Qiao-920/claude-desktop-cn,ok,2,118.9,900,
+poe-platform/poe-code,error,0,1500.3,900,RuntimeError: download budget exceeded
+r4iju/lexidraw,ok,13,142.8,900,
+RAJ-IITROORKEE/datumm-opencode,ok,14,119.0,900,
+quyen244/n8n-1,ok,58,613.5,900,
+pydantic/pydantic-ai,ok,17,869.1,900,
+RameshGilaka/designing-multiagent-systems,ok,6,80.7,900,
+RajmaPlAyZ/Avaris-IDE,ok,20,201.4,900,
+rajinsyed/supermux,ok,6,514.3,900,
+Rasalas/tau,ok,14,135.3,900,
+raphaelhhh/supremenergies,ok,8,248.2,900,
+RandyChen1985/nanzi-ai-agent-platform,ok,10,465.5,900,
+reachjalil/openwork-forward,ok,52,741.9,900,
+rathishpadman/Recoup,ok,2,1292.6,900,
+reactive-resume/reactive-resume,ok,48,518.6,900,
+rdwj/retrieval-hub,error,0,1501.6,900,RuntimeError: download budget exceeded
+Rohanjain2312/customs-court,ok,8,348.1,900,
+rigoni0101/n8n_copy,ok,3,481.3,900,
+riclolsen/json-scada,ok,33,674.9,900,
+RooCodeInc/Roomote,ok,117,146.6,900,
+rudraksha127/Rudra-bots,ok,14,175.9,900,
+rrs301/vision-agent-web-app,error,0,1773.4,900,RemoteProtocolError: peer closed connection without sending complete message body (incomplete chunked read)
+RomaniumSSS/ai-advent-9,error,0,1786.2,900,RemoteProtocolError: peer closed connection without sending complete message body (incomplete chunked read)
+Ruwad-io/pocketping,error,0,2127.7,900,RemoteProtocolError: peer closed connection without sending complete message body (incomplete chunked read)
+ryanmeetup/ryanmeetup-web,error,0,2127.6,900,RemoteProtocolError: peer closed connection without sending complete message body (incomplete chunked read)
+ruvnet/ruflo,error,0,3584.4,900,RemoteProtocolError: peer closed connection without sending complete message body (incomplete chunked read)
+samayran-ik/helix-v3,ok,17,159.7,900,
+ryg40/openviking,ok,43,298.9,900,
+sambitcreate/aiden-agent,ok,18,222.3,900,
+sandraschi/bookmarks-mcp,ok,22,37.0,900,
+samsepoil1211/World-survellience-system,ok,44,154.1,900,
+sanwudazhiyuan/-bid-analysis,ok,2,103.6,900,
+screen-gd/Col,ok,1,31.4,900,
+scaliuslabs/scalius-commerce-lite,ok,7,151.6,900,
+ScriptedAlchemy/agent-bundle,ok,22,204.4,900,
+shehryarsaroya/agent-eve,ok,11,136.6,900,
+shalominattii-us/AEGENTIX-SECURITY-INTELLIGENCE,error,0,9530.4,900,ConnectError: [Errno 11001] getaddrinfo failed
+Saikrishna-Ambeti/kairo,partial,0,10193.0,900,
+shubh-3011/terramind,error,0,62.1,900,ConnectError: [Errno 11001] getaddrinfo failed
+siddharthamondal1002-droid/oniq-sparkle-pay,error,0,31.1,900,ConnectError: [Errno 11001] getaddrinfo failed
+siddsachar/row-bot,error,0,31.1,900,ConnectError: [Errno 11001] getaddrinfo failed
+Singhsh01/mcp-embodied-ai-thesis-,ok,31,74.1,900,
+sirakinb/manor,ok,84,48.7,900,
+ShipfoxHQ/shipfox,partial,0,9526.5,900,
+SirBadfish/batshit,error,0,94.1,900,ConnectError: [Errno 11001] getaddrinfo failed
+sjmsltx/deepseek-desktop-pet,error,0,31.2,900,ConnectError: [Errno 11001] getaddrinfo failed
+smartdoca/doca,error,0,31.0,900,ConnectError: [Errno 11001] getaddrinfo failed
+smith-horn/skillsmith,ok,45,242.4,900,
+Significant-Gravitas/AutoGPT,ok,2,521.0,900,
+SonghaiFan/frankie-tarot-api,ok,5,18.9,900,
+snorkel-marlin-repos/PostHog_posthog_pr_39299_471717ac-898f-44aa-a6f0-fc6414338dd8,ok,2,298.2,900,
+Soup729/NightFall,ok,28,12.5,900,
+spreadzp/agentbadge,ok,37,152.4,900,
+SnuboLLC/Amdahl-EZTeX,ok,5,272.6,900,
+StanHus/claude-code-src,ok,10,204.8,900,
+stella/folio,ok,6,173.9,900,
+speakeasy-api/gram,ok,14,368.7,900,
+stevologic/security-recipes.ai,ok,75,127.9,900,
+Sumitkumar1007/Superset-Analytics-Assistant,ok,1,291.9,900,
+takashi-ohmoto-git/CyberRiskScape,ok,8,24.3,900,
+stigmer/stigmer,ok,10,327.9,900,
+TencentCloudCommunity/mcp-server,ok,41,33.4,900,
+TCXM/llm-for-zotero-ui,ok,39,74.3,900,
+tendhearth/wechat-cc,ok,79,112.1,900,
+tercumantanumut/selene,ok,2,91.6,900,
+thekashmirweaver-design/hydrogen-the-kashmir-weaver,ok,9,89.5,900,
+testground-lab/designground,ok,28,399.7,900,
+sybil-solutions/local-studio,ok,2,754.1,900,
+thelabcorner/openfork,ok,3,321.7,900,
+thinkfashz/solucionfabrick2.5,ok,18,120.4,900,
+tmouchart/arran-dnd,ok,12,53.7,900,
+togechiyo/MMD_modoki,ok,2,47.5,900,
+ThinaTaliwe/server9,ok,13,244.3,900,
+Threadlines/threadlines,ok,8,306.9,900,
+TUsmartTongjiAuto/TUSmart-Agent-CodeV1.0,ok,1,163.5,900,
+tomikng/superset,ok,46,398.9,900,
+tunacosgun/sim,ok,32,390.8,900,
+typerobot/klavis,ok,1399,147.6,900,
+UmTemplates/UpDoc,ok,6,41.3,900,
+vietbevis/rag-reliability,ok,6,24.0,900,
+Utzel-Butzel/inventory,ok,10,71.8,900,
+w1ne/kernelCAD-web,error,0,83.9,900,ConnectError: [Errno 11001] getaddrinfo failed
+WeatherPal-AI/MCP-handle,error,0,32.7,900,ConnectError: [Errno 11001] getaddrinfo failed
+utom/zcode-oss,ok,4,209.4,900,
+Weavestream/Weavestream,error,0,32.8,900,ConnectError: [Errno 11001] getaddrinfo failed
+wendylabsinc/WendyOS,error,0,32.9,900,ConnectError: [Errno 11001] getaddrinfo failed
+wolfwdavid/multi-app-agent,error,0,33.0,900,ConnectError: [Errno 11001] getaddrinfo failed
+workstream-labs/workstreams,error,0,33.1,900,ConnectError: [Errno 11001] getaddrinfo failed
+wso2/product-apim,error,0,32.6,900,ConnectError: [Errno 11001] getaddrinfo failed
+Villain336/ShapesOS,ok,18,236.8,900,
+Wulfgardr/mediflow,error,0,32.8,900,ConnectError: [Errno 11001] getaddrinfo failed
+wvianna/mcp-kicad-vscode,error,0,32.7,900,ConnectError: [Errno 11001] getaddrinfo failed
+wysisoft/webcode.host,error,0,32.4,900,ConnectError: [Errno 11001] getaddrinfo failed
+wzhu22750-lang/KPL,error,0,32.6,900,ConnectError: [Errno 11001] getaddrinfo failed
+xopcai/xopc,error,0,32.6,900,ConnectError: [Errno 11001] getaddrinfo failed
+xuyun-io/k8s-mcp,error,0,31.9,900,ConnectError: [Errno 11001] getaddrinfo failed
+yappologistic/FACT3,error,0,32.9,900,ConnectError: [Errno 11001] getaddrinfo failed
+ynotfins/Formula_One_AI_Factory,error,0,32.7,900,ConnectError: [Errno 11001] getaddrinfo failed
+yortyrh/resubuild,error,0,31.7,900,ConnectError: [Errno 11001] getaddrinfo failed
+ypanagidis/t3code,error,0,32.8,900,ConnectError: [Errno 11001] getaddrinfo failed
+zhizhunbao/workbuddy,ok,1,141.1,900,
+yuexps/QwenPaw-FNOS,ok,22,211.9,900,
+Zinkelburger/Fantasy-Football-Tool,ok,79,53.7,900,
+ZluxYao/claude-code-hub,error,0,46.7,900,ConnectError: [WinError 10054] An existing connection was forcibly closed by the remote host
+zhuabo001/hac-with-claudecode,ok,1,156.9,900,
+zts212653/clowder-ai,error,0,34.6,900,ConnectError: [WinError 10054] An existing connection was forcibly closed by the remote host
+yuno7777/sleeperscode,partial,0,9210.4,900,

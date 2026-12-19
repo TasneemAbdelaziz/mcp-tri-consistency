@@ -1,0 +1,1 @@
+{"command": ["node", "/app/src/filesystem/.oracle-entry.mjs", "/work"], "cwd": "/app/src/filesystem", "tool": "edit_file", "env": {}, "calls": null, "sinks": [{"i": 0, "category": "read", "sink": "fs.lstat", "file": "lib.ts", "line": 701, "mode": null, "kind": "plain", "func": "overwriteInPlace", "versions": ["v1", "v2"]}], "init_timeout": 120, "repeat": true}

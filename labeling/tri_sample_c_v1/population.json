@@ -1,0 +1,9 @@
+{
+ "population": 5124,
+ "excluded": {
+  "owner used in another sample": 4559,
+  "duplicate registration": 15,
+  "repository of sample a or b": 15538
+ },
+ "repositories": 879
+}

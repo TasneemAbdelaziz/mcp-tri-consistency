@@ -161,3 +161,22 @@ def test_lowlevel_enum_name(tmp_path):
     t = tools["get_time"]
     assert t["style"] == "lowlevel" and t["handler"] is None
     assert hints(t) == ("true", "omitted", "omitted")
+
+
+def test_snake_case_hints(tmp_path):
+    """newer SDK types take snake_case hints (FastMCP tests/server/test_tool_annotations.py)"""
+    tools = parse(tmp_path, '''
+        from fastmcp import FastMCP
+        from mcp_types import ToolAnnotations
+        mcp = FastMCP("x")
+
+        @mcp.tool(annotations=ToolAnnotations(title="Echo", read_only_hint=True, open_world_hint=False))
+        def echo(message: str) -> str:
+            return message
+
+        @mcp.tool(annotations={"destructive_hint": False})
+        def add(x: int) -> int:
+            return x
+    ''')
+    assert hints(tools["echo"]) == ("true", "omitted", "false")
+    assert hints(tools["add"]) == ("omitted", "false", "omitted")

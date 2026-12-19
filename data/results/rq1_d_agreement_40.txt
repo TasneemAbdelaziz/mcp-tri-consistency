@@ -1,0 +1,59 @@
+200 tool x effect pairs (d_eval_40_tasneem_done.xlsx vs d_eval_40_menna_done.xlsx)
+
+affirmed_by_tool: agreement 0.94, kappa 0.84
+   read     37/40
+   write    38/40
+   delete   39/40
+   execute  38/40
+   network  37/40
+   differs: sample_400:185 delete  A=False B=True
+   differs: sample_400:192 network  A=False B=True
+   differs: sample_400:227 execute  A=False B=True
+   differs: sample_400:239 network  A=False B=True
+   differs: sample_400:24 write  A=False B=True
+   differs: sample_400:242 execute  A=False B=True
+   differs: sample_400:242 read  A=False B=True
+   differs: sample_400:319 network  A=False B=True
+   differs: sample_400:319 read  A=False B=True
+   differs: sample_400:319 write  A=False B=True
+   differs: sample_400:392 read  A=False B=True
+
+uncertain_tool: agreement 0.93, kappa 0.17
+   read     37/40
+   write    38/40
+   delete   39/40
+   execute  37/40
+   network  34/40
+   differs: sample_400:170 read  A=False B=True
+   differs: sample_400:185 delete  A=True B=False
+   differs: sample_400:192 network  A=True B=False
+   differs: sample_400:227 execute  A=True B=False
+   differs: sample_400:239 network  A=True B=False
+   differs: sample_400:242 execute  A=True B=False
+   differs: sample_400:242 read  A=True B=False
+   differs: sample_400:281 network  A=True B=False
+   differs: sample_400:291 execute  A=False B=True
+   differs: sample_400:291 write  A=False B=True
+   differs: sample_400:310 network  A=False B=True
+   differs: sample_400:319 network  A=True B=False
+   differs: sample_400:319 read  A=True B=False
+   differs: sample_400:319 write  A=True B=False
+   differs: sample_400:392 network  A=False B=True
+
+denied_unconditional: agreement 0.99, kappa 0.89
+   read     40/40
+   write    40/40
+   delete   39/40
+   execute  40/40
+   network  40/40
+   differs: sample_400:239 delete  A=True B=False
+
+denied_conditional: agreement 0.98, kappa 0.00
+   read     40/40
+   write    39/40
+   delete   38/40
+   execute  40/40
+   network  40/40
+   differs: sample_400:185 delete  A=False B=True
+   differs: sample_400:239 delete  A=False B=True
+   differs: sample_400:239 write  A=False B=True

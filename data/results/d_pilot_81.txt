@@ -1,0 +1,1 @@
+Pilot: 81 tools; 112 first-run claims; agreement 67/81 (effect, polarity) and 60/81 (structured); needs_review 24/81 first run, 18/81 after model adjudication.

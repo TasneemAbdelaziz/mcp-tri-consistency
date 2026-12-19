@@ -10,7 +10,8 @@ Tool definition styles handled:
   * raw       a dict literal {"name": ..., "inputSchema": ..., "annotations": ...}
               (hand-written JSON-RPC servers)
 
-Annotations may be ToolAnnotations(...) or a dict, inline or bound to a name:
+Annotations may be ToolAnnotations(...) or a dict, with camelCase (readOnlyHint) or snake_case
+(read_only_hint, newer SDK types) hint names, inline or bound to a name:
 module level, inside the enclosing function, or imported from another module
 of the same repo. Each hint is "true" / "false" / "omitted" (not written, the
 SDK default applies) / "unresolved" (written, but not statically evaluable).
@@ -24,6 +25,10 @@ from collections import defaultdict
 from pathlib import Path
 
 HINTS = ["readOnlyHint", "destructiveHint", "idempotentHint", "openWorldHint"]
+# the newer SDK types (mcp_types, FastMCP 3) take the same hints in snake_case: read_only_hint=True
+SNAKE = {"read_only_hint": "readOnlyHint", "destructive_hint": "destructiveHint",
+         "idempotent_hint": "idempotentHint", "open_world_hint": "openWorldHint"}
+SNAKE_OF = {v: k for k, v in SNAKE.items()}
 SKIP_DIRS = {".git", "node_modules", ".venv", "venv", "site-packages", "__pycache__", "dist", "build"}
 MCP_MODULES = ("mcp", "fastmcp")
 AMBIGUOUS = object()  # name bound to different values -> cannot resolve
@@ -134,6 +139,7 @@ class Module:
         else:
             return {h: "unresolved" for h in HINTS}, "unresolved"
         for key, value in pairs:
+            key = SNAKE.get(key, key)
             if key in states:
                 states[key] = self.state(value)
         return states, kind
@@ -181,7 +187,8 @@ def parse_file(path, rel, repo_consts=None):
                 desc = mod.literal(kw["description"]) if "description" in kw else ast.get_docstring(node)
                 name = mod.literal(kw["name"]) if "name" in kw else node.name
                 tools.append(record(rel, node, "fastmcp", mod, name, desc, kw.get("annotations"),
-                                    node.name, node.lineno, {h: kw[h] for h in HINTS if h in kw}))
+                                    node.name, node.lineno,
+                                    {h: kw.get(h, kw.get(SNAKE_OF[h])) for h in HINTS if h in kw or SNAKE_OF[h] in kw}))
 
         elif isinstance(node, ast.Call) and call_name(node).endswith(".add_tool"):
             kw, args = kwargs(node), node.args

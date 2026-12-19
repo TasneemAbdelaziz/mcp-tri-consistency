@@ -52,15 +52,28 @@ delete:
   - del
 
 execute:
-  - child_process.*
-  - execa.*
+  # the launching functions only: a trailing ".*" would also match methods on the
+  # returned process (spawnSync(...).stdout.trimEnd(), child.kill()), which run nothing new
+  - child_process.exec
+  - child_process.execSync
+  - child_process.execFile
+  - child_process.execFileSync
+  - child_process.spawn
+  - child_process.spawnSync
+  - child_process.fork
+  - execa.execa
+  - execa.execaSync
+  - execa.execaCommand
+  - execa.execaCommandSync
+  - execa.execaNode
+  - execa.$
   - execa
   - shelljs.exec
   - eval
   - vm.*
   - Function                  # new Function(...)
   - cross-spawn
-  - cross-spawn.*
+  - cross-spawn.sync
 
 network:
   - fetch
@@ -103,3 +116,35 @@ http_method_effects:
   PUT: write
   PATCH: write
   DELETE: delete
+
+# rules v0.4 C1b: services whose interaction domain is open even at a fixed host
+# (general web search over the open web); a request to one is an open-world target
+open_domain_hosts:
+  - api.search.brave.com
+  - api.bing.microsoft.com
+  - serpapi.com
+  - google.serper.dev
+  - www.googleapis.com/customsearch
+  - api.tavily.com
+  - api.exa.ai
+  - api.duckduckgo.com
+  - html.duckduckgo.com
+  - api.firecrawl.dev
+  - r.jina.ai
+  - s.jina.ai
+
+# remote-service SDKs (fix 4): see python.yaml
+sdk_clients:
+  - "@octokit/rest.Octokit"
+  - "@octokit/core.Octokit"
+  - "octokit.Octokit"
+  - "@gitbeaker/rest.Gitlab"
+  - "@slack/web-api.WebClient"
+  - "@notionhq/client.Client"
+  - "@linear/sdk.LinearClient"
+
+# first word of an SDK method (add_spent_time -> add, createComment -> create)
+sdk_verbs:
+  additive: [create, add, post, insert, send, upload, publish, comment, append, invite, star, fork]
+  modifying: [update, edit, set, put, patch, upsert, move, rename, merge, approve, close, reopen, assign, transition, archive, lock, unlock, replace]
+  delete: [delete, remove, destroy, purge, revoke, unassign, unstar]

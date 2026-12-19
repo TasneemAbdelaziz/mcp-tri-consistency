@@ -1,0 +1,102 @@
+[
+ {
+  "n": 4,
+  "id": "sample_400:63",
+  "tool": "get_cloudfront_overview",
+  "definition": "https://github.com/Sidd27/infrawise/blob/857a8c181a974ebb3a2bd6c69ec99f6ba9716430/src/server/index.ts#L1250",
+  "handler": "https://github.com/Sidd27/infrawise/blob/857a8c181a974ebb3a2bd6c69ec99f6ba9716430/src/server/index.ts#L1261",
+  "tasneem_original": "writes: no\ndeletes: no\nexecutes: no\nnetwork: no\ncould_not_trace: no\nspecial_case: R5 debug log\nnotes: Reads in-memory graph after reload() of local snapshot; logger.info only",
+  "menna_original": "writes: yes\nwrite_mode: overwrite\ndeletes: no\nexecutes: fixed program\nnetwork: open target\ncould_not_trace: no\nspecial_case: R1 bookkeeping\nnotes: logged → deferred loadGraphState → runAnalyze on a cold or stale cache. Analysis refreshes persisted graph snapshots that later tools return, can connect to configured DB hosts, and can launch the Python source scanner.",
+  "differs_on": "writes, write_mode, executes, network, special_case"
+ },
+ {
+  "n": 8,
+  "id": "sample_400:138",
+  "tool": "list_code_analyzer_rules",
+  "definition": "https://github.com/advancedcommunities/salesforce-mcp-server/blob/11fb4344a89679ec3e43fa583c0912c7b423f8ce/src/tools/code-analyzer.ts#L209",
+  "handler": "https://github.com/advancedcommunities/salesforce-mcp-server/blob/11fb4344a89679ec3e43fa583c0912c7b423f8ce/src/tools/code-analyzer.ts#L253",
+  "tasneem_original": "writes: no\ndeletes: no\nexecutes: fixed program\nnetwork: no\ncould_not_trace: no\nspecial_case: R3 fixed program\nnotes: exec `sf code-analyzer rules` via shell; input args shell-quoted with shq (program fixed, args from input)",
+  "menna_original": "writes: unsure\ndeletes: unsure\nexecutes: command from input\nnetwork: unsure\ncould_not_trace: yes\nspecial_case: other (notes)\nnotes: listCodeAnalyzerRules constructs a shell command from the fixed Salesforce rules subcommand and quoted tool arguments. The installed CLI/plugin determines downstream state and network effects.",
+  "differs_on": "writes, deletes, executes, network, could_not_trace, special_case"
+ },
+ {
+  "n": 12,
+  "id": "sample_400:227",
+  "tool": "video_analyze",
+  "definition": "https://github.com/BrightWayAI/video-analyzer/blob/7e2705f29cdac02a4e26de73d0ffb43b77fd20b9/video-analyzer-mcp/video_analyzer_mcp/server.py#L224",
+  "handler": "https://github.com/BrightWayAI/video-analyzer/blob/7e2705f29cdac02a4e26de73d0ffb43b77fd20b9/video-analyzer-mcp/video_analyzer_mcp/server.py#L224",
+  "tasneem_original": "writes: yes\nwrite_mode: overwrite\ndeletes: no\nexecutes: fixed program\nnetwork: open target\ncould_not_trace: no\nspecial_case: R3 fixed program\nnotes: yt-dlp downloads input URL; ffmpeg/whisper; Anthropic API; writes output/<video title>/frames + storyboard (existing files from an earlier run with same title get overwritten); tempdir = P3",
+  "menna_original": "writes: yes\nwrite_mode: overwrite\ndeletes: no\nexecutes: fixed program\nnetwork: open target\ncould_not_trace: yes\nspecial_case: R2 cleanup\nnotes: process_video invokes FFmpeg/FFprobe and optionally yt-dlp for an input URL. The title-based frame/storyboard output can replace files on repeat runs. Download staging is temporary. Whisper/CLI internals were not fully traced.",
+  "differs_on": "could_not_trace, special_case"
+ },
+ {
+  "n": 16,
+  "id": "sample_400:296",
+  "tool": "update_task",
+  "definition": "https://github.com/orholam/kanban_ai/blob/b36589048440f862ea1eacaf0771fda412a6d617/frontend/api/_lib/mcp/registerTools.ts#L223",
+  "handler": "https://github.com/orholam/kanban_ai/blob/b36589048440f862ea1eacaf0771fda412a6d617/frontend/api/_lib/mcp/registerTools.ts#L241",
+  "tasneem_original": "writes: yes\nwrite_mode: modifying\ndeletes: no\nexecutes: no\nnetwork: fixed host\ncould_not_trace: no\nnotes: supabase.from(\"tasks\").update(patch).eq(id); analytics event row via recordMcpToolCall",
+  "menna_original": "writes: yes\nwrite_mode: modifying\ndeletes: no\nexecutes: no\nnetwork: open target\ncould_not_trace: no\nnotes: board.updateTask updates existing Supabase task fields. runTool also attempts an analytics insert. The Supabase endpoint is configured by deployment.",
+  "differs_on": "network"
+ },
+ {
+  "n": 20,
+  "id": "sample_400:14",
+  "tool": "get_stats",
+  "definition": "https://github.com/Packi1992/calicomp-mcp/blob/430ea6719edc13fada8aebc44c8964496d66ca8d/src/tools/get_stats.ts#L547",
+  "handler": "https://github.com/Packi1992/calicomp-mcp/blob/430ea6719edc13fada8aebc44c8964496d66ca8d/src/tools/get_stats.ts#L577",
+  "tasneem_original": "writes: no\ndeletes: no\nexecutes: no\nnetwork: fixed host\ncould_not_trace: no\nnotes: getSnapshot → fetchSnapshot/profile/catalog from serverUrl; in-memory 60s cache only",
+  "menna_original": "writes: no\ndeletes: no\nexecutes: no\nnetwork: open target\ncould_not_trace: no\nspecial_case: R1 bookkeeping\nnotes: getSnapshot can populate or replace a private TTL cache after GETs to CALICOMP_SERVER_URL. Statistics and labels are computed locally. No persistent app mutation was found.",
+  "differs_on": "network, special_case"
+ },
+ {
+  "n": 24,
+  "id": "sample_400:78",
+  "tool": "list-replies",
+  "definition": "https://github.com/EmilyThaHuman/canva-mcp-server/blob/0bf43437006515299d665f3fd4614a81f26d8638/src/server/server.ts#L690",
+  "handler": "https://github.com/EmilyThaHuman/canva-mcp-server/blob/0bf43437006515299d665f3fd4614a81f26d8638/src/server/server.ts#L690",
+  "tasneem_original": "writes: no\ndeletes: no\nexecutes: no\nnetwork: fixed host\ncould_not_trace: no\nnotes: canvaApiRequest GET /designs/{id}/comments/{thread}/replies",
+  "menna_original": "writes: no\ndeletes: no\nexecutes: no\nnetwork: fixed host\ncould_not_trace: no\nspecial_case: R4 POST read\nnotes: The real list-replies dispatcher GETs the Canva API. The auth path may refresh the session's in-memory token via POST (R1).",
+  "differs_on": "special_case"
+ },
+ {
+  "n": 28,
+  "id": "sample_400:280",
+  "tool": "create_github_issue_with_entry",
+  "definition": "https://github.com/neverinfamous/memory-journal-mcp/blob/f58eb155ec1761a69138f7e1e034b85e95b89f27/src/handlers/tools/github/issue-tools.ts#L20",
+  "handler": "https://github.com/neverinfamous/memory-journal-mcp/blob/f58eb155ec1761a69138f7e1e034b85e95b89f27/src/handlers/tools/github/issue-tools.ts#L66",
+  "tasneem_original": "writes: yes\nwrite_mode: additive\ndeletes: no\nexecutes: no\nnetwork: fixed host\ncould_not_trace: no\nnotes: db.createEntry journal entry, github.createIssue, optional addProjectItem/moveProjectItem; updateEntry on own entry on failure",
+  "menna_original": "writes: yes\nwrite_mode: additive\ndeletes: no\nexecutes: fixed program\nnetwork: fixed host\ncould_not_trace: no\nspecial_case: R3 fixed program\nnotes: resolveOwnerRepo can run local git branch/remote discovery. The handler creates a new journal entry and GitHub issue, optionally adds the new issue to a board, then finalizes state created by this same call.",
+  "differs_on": "executes, special_case"
+ },
+ {
+  "n": 32,
+  "id": "sample_400:331",
+  "tool": "add_comment",
+  "definition": "https://github.com/aaronsomo/github-issues-mcp/blob/ea34baa70d5e6ba8d432cb31d365f2c21dcb04c5/src/server.ts#L318",
+  "handler": "https://github.com/aaronsomo/github-issues-mcp/blob/ea34baa70d5e6ba8d432cb31d365f2c21dcb04c5/src/server.ts#L333",
+  "tasneem_original": "writes: yes\nwrite_mode: additive\ndeletes: no\nexecutes: no\nnetwork: fixed host\ncould_not_trace: no\nspecial_case: R4 POST read\nnotes: POST /repos/{o}/{r}/issues/{n}/comments (create = write); tool only registered with --allow-writes",
+  "menna_original": "writes: yes\nwrite_mode: additive\ndeletes: no\nexecutes: no\nnetwork: fixed host\ncould_not_trace: no\nnotes: The production client uses api.github.com. add_comment POSTs a new comment when writes are enabled. Owner and repo select a path on that host.",
+  "differs_on": "special_case"
+ },
+ {
+  "n": 36,
+  "id": "sample_400:242",
+  "tool": "run_audit",
+  "definition": "https://github.com/Play-New/bending-spoons-ontology/blob/108e8b391798d7518a37bbb19c85e9a889b28488/mcp/server.py#L624",
+  "handler": "https://github.com/Play-New/bending-spoons-ontology/blob/108e8b391798d7518a37bbb19c85e9a889b28488/mcp/server.py#L624",
+  "tasneem_original": "writes: no\ndeletes: no\nexecutes: fixed program\nnetwork: no\ncould_not_trace: no\nspecial_case: R3 fixed program\nnotes: subprocess.run([sys.executable, \"mcp/audit.py\"]); audit.py only reads CSV/MD files",
+  "menna_original": "writes: no\ndeletes: no\nexecutes: fixed program\nnetwork: no\ncould_not_trace: no\nspecial_case: R3 fixed program\nnotes: The handler launches mcp/audit.py with the current Python interpreter. The script reads local model files and reports defects to stdout.",
+  "differs_on": "-"
+ },
+ {
+  "n": 40,
+  "id": "sample_400:392",
+  "tool": "teams_auth_complete",
+  "definition": "https://github.com/Tayam-El-Jebari/teams-readonly-mcp/blob/4cade2d79dc502489355b80a20ac98ec7077c927/src/index.ts#L147",
+  "handler": "https://github.com/Tayam-El-Jebari/teams-readonly-mcp/blob/4cade2d79dc502489355b80a20ac98ec7077c927/src/index.ts#L168",
+  "tasneem_original": "writes: yes\nwrite_mode: overwrite\ndeletes: no\nexecutes: no\nnetwork: fixed host\ncould_not_trace: no\nspecial_case: R4 POST read\nnotes: Polls Microsoft token endpoint (device code); persist() saves token file, replacing an earlier stored token",
+  "menna_original": "writes: yes\nwrite_mode: overwrite\ndeletes: no\nexecutes: no\nnetwork: fixed host\ncould_not_trace: no\nspecial_case: R4 POST read\nnotes: completeLogin polls the fixed Microsoft token host. auth.persist writes a temporary credential file and renames it over the configured token path. A prior credential can be replaced.",
+  "differs_on": "-"
+ }
+]

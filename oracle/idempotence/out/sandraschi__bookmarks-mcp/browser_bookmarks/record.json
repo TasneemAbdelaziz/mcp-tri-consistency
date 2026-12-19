@@ -1,0 +1,4758 @@
+{
+ "spec": {
+  "command": [
+   "/app/.venv-run/bin/python",
+   "--call",
+   "browser_bookmarks_tools.mcp_server:main",
+   "--path",
+   "/work"
+  ],
+  "cwd": "/app",
+  "tool": "browser_bookmarks",
+  "env": {
+   "APPDATA": "/work",
+   "BOOKMARKS_MCP_DATA_DIR": "/work",
+   "FIREFOX_TOOLS_SECRET": "test",
+   "LOCALAPPDATA": "/work",
+   "PYTHONPATH": "/app/src:/app"
+  },
+  "calls": null,
+  "sinks": [
+   {
+    "i": 0,
+    "category": "read",
+    "sink": "pathlib.Path.read_text",
+    "file": "src/browser_bookmarks_tools/services/bookmark_import.py",
+    "line": 38,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 1,
+    "category": "read",
+    "sink": "pathlib.Path.read_text",
+    "file": "src/browser_bookmarks_tools/services/bookmark_import.py",
+    "line": 14,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 2,
+    "category": "read",
+    "sink": "sqlite3.Cursor.execute",
+    "file": "src/browser_bookmarks_tools/tools/firefox/links.py",
+    "line": 236,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v1",
+     "v2",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 3,
+    "category": "write",
+    "sink": "sqlite3.Cursor.execute",
+    "file": "src/browser_bookmarks_tools/tools/firefox/links.py",
+    "line": 236,
+    "mode": "unknown",
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v1",
+     "v2",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 4,
+    "category": "delete",
+    "sink": "sqlite3.Cursor.execute",
+    "file": "src/browser_bookmarks_tools/tools/firefox/links.py",
+    "line": 236,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v1",
+     "v2",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 5,
+    "category": "read",
+    "sink": "sqlite3.Cursor.execute",
+    "file": "src/browser_bookmarks_tools/tools/firefox/links.py",
+    "line": 239,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v1",
+     "v2",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 6,
+    "category": "write",
+    "sink": "sqlite3.Cursor.execute",
+    "file": "src/browser_bookmarks_tools/tools/firefox/links.py",
+    "line": 258,
+    "mode": "additive",
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v1",
+     "v2",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 7,
+    "category": "write",
+    "sink": "sqlite3.Cursor.execute",
+    "file": "src/browser_bookmarks_tools/tools/firefox/links.py",
+    "line": 246,
+    "mode": "additive",
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v1",
+     "v2",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 8,
+    "category": "write",
+    "sink": "sqlite3.Cursor.execute",
+    "file": "src/browser_bookmarks_tools/tools/firefox/links.py",
+    "line": 270,
+    "mode": "modifying",
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v1",
+     "v2",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 9,
+    "category": "read",
+    "sink": "sqlite3.Cursor.execute",
+    "file": "src/browser_bookmarks_tools/tools/firefox/links.py",
+    "line": 276,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v1",
+     "v2",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 10,
+    "category": "write",
+    "sink": "sqlite3.Cursor.execute",
+    "file": "src/browser_bookmarks_tools/tools/firefox/links.py",
+    "line": 302,
+    "mode": "additive",
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v1",
+     "v2",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 11,
+    "category": "write",
+    "sink": "sqlite3.Cursor.execute",
+    "file": "src/browser_bookmarks_tools/tools/firefox/links.py",
+    "line": 287,
+    "mode": "additive",
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v1",
+     "v2",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 12,
+    "category": "write",
+    "sink": "?.write_text",
+    "file": "src/browser_bookmarks_tools/tools/chromium_common.py",
+    "line": 190,
+    "mode": "overwrite",
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 13,
+    "category": "read",
+    "sink": "pathlib.Path.open",
+    "file": "src/browser_bookmarks_tools/services/browser/safari_plist.py",
+    "line": 143,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 14,
+    "category": "write",
+    "sink": "shutil.copy2",
+    "file": "src/browser_bookmarks_tools/services/browser/safari_plist.py",
+    "line": 165,
+    "mode": "overwrite",
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 15,
+    "category": "write",
+    "sink": "pathlib.Path.open",
+    "file": "src/browser_bookmarks_tools/services/browser/safari_plist.py",
+    "line": 166,
+    "mode": "overwrite",
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 16,
+    "category": "delete",
+    "sink": "?.unlink",
+    "file": "src/browser_bookmarks_tools/tools/firefox_bookmarks.py",
+    "line": 258,
+    "mode": null,
+    "kind": "cleanup",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 17,
+    "category": "network",
+    "sink": "aiohttp.ClientSession.head",
+    "file": "src/browser_bookmarks_tools/tools/firefox_bookmarks.py",
+    "line": 1181,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v1",
+     "v2",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 18,
+    "category": "network",
+    "sink": "aiohttp.ClientSession.get",
+    "file": "src/browser_bookmarks_tools/tools/firefox_bookmarks.py",
+    "line": 1188,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v1",
+     "v2",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 19,
+    "category": "read",
+    "sink": "src.browser_bookmarks_tools.tools.firefox.db.FirefoxDB.execute",
+    "file": "src/browser_bookmarks_tools/tools/firefox/age_analyzer.py",
+    "line": 125,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 20,
+    "category": "read",
+    "sink": "src.browser_bookmarks_tools.tools.firefox.db.FirefoxDB.execute",
+    "file": "src/browser_bookmarks_tools/tools/firefox/age_analyzer.py",
+    "line": 144,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 21,
+    "category": "read",
+    "sink": "src.browser_bookmarks_tools.tools.firefox.db.FirefoxDB.execute",
+    "file": "src/browser_bookmarks_tools/tools/firefox/age_analyzer.py",
+    "line": 157,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 22,
+    "category": "read",
+    "sink": "json.load",
+    "file": "src/browser_bookmarks_tools/services/browser/chromium_registry.py",
+    "line": 210,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v1",
+     "v1",
+     "v1",
+     "v1",
+     "v1",
+     "v1",
+     "v1",
+     "v1",
+     "v1",
+     "v1",
+     "v2",
+     "v2",
+     "v2",
+     "v2",
+     "v2",
+     "v2",
+     "v2",
+     "v2",
+     "v2",
+     "v2",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 23,
+    "category": "read",
+    "sink": "sqlite3.Cursor.execute",
+    "file": "src/browser_bookmarks_tools/tools/firefox/links.py",
+    "line": 65,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 24,
+    "category": "read",
+    "sink": "sqlite3.Cursor.execute",
+    "file": "src/browser_bookmarks_tools/tools/firefox/links.py",
+    "line": 72,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 25,
+    "category": "read",
+    "sink": "sqlite3.Cursor.execute",
+    "file": "src/browser_bookmarks_tools/tools/firefox/links.py",
+    "line": 74,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 26,
+    "category": "write",
+    "sink": "?.mkdir",
+    "file": "src/browser_bookmarks_tools/tools/universal_bookmark_ops.py",
+    "line": 96,
+    "mode": "additive",
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 27,
+    "category": "write",
+    "sink": "pathlib.Path.write_text",
+    "file": "src/browser_bookmarks_tools/tools/universal_bookmark_ops.py",
+    "line": 109,
+    "mode": "overwrite",
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 28,
+    "category": "write",
+    "sink": "pathlib.Path.open",
+    "file": "src/browser_bookmarks_tools/tools/universal_bookmark_ops.py",
+    "line": 111,
+    "mode": "overwrite",
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 29,
+    "category": "write",
+    "sink": "pathlib.Path.write_text",
+    "file": "src/browser_bookmarks_tools/tools/universal_bookmark_ops.py",
+    "line": 126,
+    "mode": "overwrite",
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 30,
+    "category": "write",
+    "sink": "?.write_text",
+    "file": "src/browser_bookmarks_tools/tools/chromium_common.py",
+    "line": 390,
+    "mode": "overwrite",
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 31,
+    "category": "write",
+    "sink": "?.write_text",
+    "file": "src/browser_bookmarks_tools/tools/chromium_common.py",
+    "line": 439,
+    "mode": "overwrite",
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 32,
+    "category": "read",
+    "sink": "pathlib.Path.open",
+    "file": "src/browser_bookmarks_tools/services/browser/safari_plist.py",
+    "line": 190,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 33,
+    "category": "write",
+    "sink": "shutil.copy2",
+    "file": "src/browser_bookmarks_tools/services/browser/safari_plist.py",
+    "line": 224,
+    "mode": "overwrite",
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 34,
+    "category": "write",
+    "sink": "pathlib.Path.open",
+    "file": "src/browser_bookmarks_tools/services/browser/safari_plist.py",
+    "line": 225,
+    "mode": "overwrite",
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   }
+  ],
+  "init_timeout": 120,
+  "repeat": true
+ },
+ "calls": [
+  {
+   "args": {
+    "operation": "list_bookmarks",
+    "browser": "test"
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"operation\":\"list_bookmarks\",\"browser\":\"test\",\"error\":\"Unknown browser type: test\",\"supported_browsers\":[\"firefox\",\"floorp\",\"librewolf\",\"tor\",\"waterfox\",\"zen\",\"arc\",\"brave\",\"chrome\",\"chromium\",\"comet\",\"dia\",\"edge\",\"opera\",\"opera_gx\",\"vivaldi\",\"safari\"],\"recovery_options\":[\"Use a gecko id (firefox, floorp, librewolf, tor, waterfox, zen), chromium id (arc, brave, chrome, chromium, comet, dia, edge, opera, opera_gx, vivaldi), or safari.\"]}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [
+    {
+     "call": "open_write",
+     "path": "/out/cov/pids/17.ack",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_TRUNC",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/app/.venv-run/lib/python3.12/site-packages/fastmcp/server/tasks/__pycache__/routing.cpython-312.pyc.140392131629328",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_EXCL",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "rename",
+     "paths": [
+      "/app/.venv-run/lib/python3.12/site-packages/fastmcp/server/tasks/__pycache__/routing.cpython-312.pyc.140392131629328",
+      "/app/.venv-run/lib/python3.12/site-packages/fastmcp/server/tasks/__pycache__/routing.cpython-312.pyc"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/app/.venv-run/lib/python3.12/site-packages/fastmcp/server/tasks/__pycache__/handlers.cpython-312.pyc.140392131629040",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_EXCL",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "rename",
+     "paths": [
+      "/app/.venv-run/lib/python3.12/site-packages/fastmcp/server/tasks/__pycache__/handlers.cpython-312.pyc.140392131629040",
+      "/app/.venv-run/lib/python3.12/site-packages/fastmcp/server/tasks/__pycache__/handlers.cpython-312.pyc"
+     ],
+     "failed": false
+    }
+   ],
+   "coverage_files": [
+    "py-17-2.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 9,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 10,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 11,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 12,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 13,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 14,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 15,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 18,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 19,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 20,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 21,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 22,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 23,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 24,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 25,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 26,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 27,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 28,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 29,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 30,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 31,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 32,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 33,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 34,
+     "reached": false,
+     "by": "line"
+    }
+   ],
+   "duration_s": 3.14,
+   "coverage_s": 1.63
+  },
+  {
+   "args": {
+    "operation": "list_bookmarks",
+    "browser": "test"
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"operation\":\"list_bookmarks\",\"browser\":\"test\",\"error\":\"Unknown browser type: test\",\"supported_browsers\":[\"firefox\",\"floorp\",\"librewolf\",\"tor\",\"waterfox\",\"zen\",\"arc\",\"brave\",\"chrome\",\"chromium\",\"comet\",\"dia\",\"edge\",\"opera\",\"opera_gx\",\"vivaldi\",\"safari\"],\"recovery_options\":[\"Use a gecko id (firefox, floorp, librewolf, tor, waterfox, zen), chromium id (arc, brave, chrome, chromium, comet, dia, edge, opera, opera_gx, vivaldi), or safari.\"]}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-4.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 9,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 10,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 11,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 12,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 13,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 14,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 15,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 18,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 19,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 20,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 21,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 22,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 23,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 24,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 25,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 26,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 27,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 28,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 29,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 30,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 31,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 32,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 33,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 34,
+     "reached": false,
+     "by": "line"
+    }
+   ],
+   "duration_s": 0.54,
+   "coverage_s": 1.2
+  },
+  {
+   "args": {
+    "operation": "list_bookmarks",
+    "browser": "test",
+    "profile_name": null,
+    "folder_id": null,
+    "bookmark_id": null,
+    "url": null,
+    "title": null,
+    "folder": null,
+    "new_title": null,
+    "new_folder": null,
+    "tags": null,
+    "search_query": null,
+    "search_type": "all",
+    "limit": 100,
+    "offset": 0,
+    "export_format": "json",
+    "export_path": null,
+    "batch_size": 100,
+    "similarity_threshold": 0.85,
+    "age_days": 365,
+    "check_links": false,
+    "allow_duplicates": false,
+    "create_folders": true,
+    "dry_run": false,
+    "target_browser": null,
+    "target_profile": null,
+    "preserve_folders": true,
+    "import_path": null,
+    "import_format": "auto",
+    "import_to_metadata": false,
+    "include_metadata": false,
+    "force_access": false
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"operation\":\"list_bookmarks\",\"browser\":\"test\",\"error\":\"Unknown browser type: test\",\"supported_browsers\":[\"firefox\",\"floorp\",\"librewolf\",\"tor\",\"waterfox\",\"zen\",\"arc\",\"brave\",\"chrome\",\"chromium\",\"comet\",\"dia\",\"edge\",\"opera\",\"opera_gx\",\"vivaldi\",\"safari\"],\"recovery_options\":[\"Use a gecko id (firefox, floorp, librewolf, tor, waterfox, zen), chromium id (arc, brave, chrome, chromium, comet, dia, edge, opera, opera_gx, vivaldi), or safari.\"]}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-6.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 9,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 10,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 11,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 12,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 13,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 14,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 15,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 18,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 19,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 20,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 21,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 22,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 23,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 24,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 25,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 26,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 27,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 28,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 29,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 30,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 31,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 32,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 33,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 34,
+     "reached": false,
+     "by": "line"
+    }
+   ],
+   "duration_s": 0.52,
+   "coverage_s": 0.96
+  },
+  {
+   "args": {
+    "operation": "list_bookmarks",
+    "browser": "test",
+    "profile_name": null,
+    "folder_id": null,
+    "bookmark_id": null,
+    "url": null,
+    "title": null,
+    "folder": null,
+    "new_title": null,
+    "new_folder": null,
+    "tags": null,
+    "search_query": null,
+    "search_type": "all",
+    "limit": 100,
+    "offset": 0,
+    "export_format": "json",
+    "export_path": null,
+    "batch_size": 100,
+    "similarity_threshold": 0.85,
+    "age_days": 365,
+    "check_links": false,
+    "allow_duplicates": false,
+    "create_folders": true,
+    "dry_run": false,
+    "target_browser": null,
+    "target_profile": null,
+    "preserve_folders": true,
+    "import_path": null,
+    "import_format": "auto",
+    "import_to_metadata": false,
+    "include_metadata": false,
+    "force_access": false
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"operation\":\"list_bookmarks\",\"browser\":\"test\",\"error\":\"Unknown browser type: test\",\"supported_browsers\":[\"firefox\",\"floorp\",\"librewolf\",\"tor\",\"waterfox\",\"zen\",\"arc\",\"brave\",\"chrome\",\"chromium\",\"comet\",\"dia\",\"edge\",\"opera\",\"opera_gx\",\"vivaldi\",\"safari\"],\"recovery_options\":[\"Use a gecko id (firefox, floorp, librewolf, tor, waterfox, zen), chromium id (arc, brave, chrome, chromium, comet, dia, edge, opera, opera_gx, vivaldi), or safari.\"]}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-8.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 9,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 10,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 11,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 12,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 13,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 14,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 15,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 18,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 19,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 20,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 21,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 22,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 23,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 24,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 25,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 26,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 27,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 28,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 29,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 30,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 31,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 32,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 33,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 34,
+     "reached": false,
+     "by": "line"
+    }
+   ],
+   "duration_s": 0.52,
+   "coverage_s": 0.64
+  },
+  {
+   "args": {
+    "operation": "list_bookmarks",
+    "browser": "test",
+    "profile_name": null
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"operation\":\"list_bookmarks\",\"browser\":\"test\",\"error\":\"Unknown browser type: test\",\"supported_browsers\":[\"firefox\",\"floorp\",\"librewolf\",\"tor\",\"waterfox\",\"zen\",\"arc\",\"brave\",\"chrome\",\"chromium\",\"comet\",\"dia\",\"edge\",\"opera\",\"opera_gx\",\"vivaldi\",\"safari\"],\"recovery_options\":[\"Use a gecko id (firefox, floorp, librewolf, tor, waterfox, zen), chromium id (arc, brave, chrome, chromium, comet, dia, edge, opera, opera_gx, vivaldi), or safari.\"]}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-10.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 9,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 10,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 11,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 12,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 13,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 14,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 15,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 18,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 19,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 20,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 21,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 22,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 23,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 24,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 25,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 26,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 27,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 28,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 29,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 30,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 31,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 32,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 33,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 34,
+     "reached": false,
+     "by": "line"
+    }
+   ],
+   "duration_s": 0.52,
+   "coverage_s": 0.62
+  },
+  {
+   "args": {
+    "operation": "list_bookmarks",
+    "browser": "test",
+    "profile_name": null
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"operation\":\"list_bookmarks\",\"browser\":\"test\",\"error\":\"Unknown browser type: test\",\"supported_browsers\":[\"firefox\",\"floorp\",\"librewolf\",\"tor\",\"waterfox\",\"zen\",\"arc\",\"brave\",\"chrome\",\"chromium\",\"comet\",\"dia\",\"edge\",\"opera\",\"opera_gx\",\"vivaldi\",\"safari\"],\"recovery_options\":[\"Use a gecko id (firefox, floorp, librewolf, tor, waterfox, zen), chromium id (arc, brave, chrome, chromium, comet, dia, edge, opera, opera_gx, vivaldi), or safari.\"]}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-12.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 9,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 10,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 11,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 12,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 13,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 14,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 15,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 18,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 19,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 20,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 21,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 22,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 23,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 24,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 25,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 26,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 27,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 28,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 29,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 30,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 31,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 32,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 33,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 34,
+     "reached": false,
+     "by": "line"
+    }
+   ],
+   "duration_s": 0.52,
+   "coverage_s": 0.72
+  },
+  {
+   "args": {
+    "operation": "list_bookmarks",
+    "browser": "test",
+    "folder_id": null
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"operation\":\"list_bookmarks\",\"browser\":\"test\",\"error\":\"Unknown browser type: test\",\"supported_browsers\":[\"firefox\",\"floorp\",\"librewolf\",\"tor\",\"waterfox\",\"zen\",\"arc\",\"brave\",\"chrome\",\"chromium\",\"comet\",\"dia\",\"edge\",\"opera\",\"opera_gx\",\"vivaldi\",\"safari\"],\"recovery_options\":[\"Use a gecko id (firefox, floorp, librewolf, tor, waterfox, zen), chromium id (arc, brave, chrome, chromium, comet, dia, edge, opera, opera_gx, vivaldi), or safari.\"]}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-14.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 9,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 10,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 11,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 12,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 13,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 14,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 15,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 18,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 19,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 20,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 21,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 22,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 23,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 24,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 25,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 26,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 27,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 28,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 29,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 30,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 31,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 32,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 33,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 34,
+     "reached": false,
+     "by": "line"
+    }
+   ],
+   "duration_s": 0.53,
+   "coverage_s": 1.04
+  },
+  {
+   "args": {
+    "operation": "list_bookmarks",
+    "browser": "test",
+    "folder_id": null
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"operation\":\"list_bookmarks\",\"browser\":\"test\",\"error\":\"Unknown browser type: test\",\"supported_browsers\":[\"firefox\",\"floorp\",\"librewolf\",\"tor\",\"waterfox\",\"zen\",\"arc\",\"brave\",\"chrome\",\"chromium\",\"comet\",\"dia\",\"edge\",\"opera\",\"opera_gx\",\"vivaldi\",\"safari\"],\"recovery_options\":[\"Use a gecko id (firefox, floorp, librewolf, tor, waterfox, zen), chromium id (arc, brave, chrome, chromium, comet, dia, edge, opera, opera_gx, vivaldi), or safari.\"]}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-16.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 9,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 10,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 11,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 12,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 13,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 14,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 15,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 18,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 19,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 20,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 21,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 22,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 23,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 24,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 25,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 26,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 27,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 28,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 29,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 30,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 31,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 32,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 33,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 34,
+     "reached": false,
+     "by": "line"
+    }
+   ],
+   "duration_s": 0.51,
+   "coverage_s": 0.62
+  },
+  {
+   "args": {
+    "operation": "list_bookmarks",
+    "browser": "test",
+    "bookmark_id": null
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"operation\":\"list_bookmarks\",\"browser\":\"test\",\"error\":\"Unknown browser type: test\",\"supported_browsers\":[\"firefox\",\"floorp\",\"librewolf\",\"tor\",\"waterfox\",\"zen\",\"arc\",\"brave\",\"chrome\",\"chromium\",\"comet\",\"dia\",\"edge\",\"opera\",\"opera_gx\",\"vivaldi\",\"safari\"],\"recovery_options\":[\"Use a gecko id (firefox, floorp, librewolf, tor, waterfox, zen), chromium id (arc, brave, chrome, chromium, comet, dia, edge, opera, opera_gx, vivaldi), or safari.\"]}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-18.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 9,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 10,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 11,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 12,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 13,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 14,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 15,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 18,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 19,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 20,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 21,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 22,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 23,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 24,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 25,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 26,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 27,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 28,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 29,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 30,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 31,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 32,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 33,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 34,
+     "reached": false,
+     "by": "line"
+    }
+   ],
+   "duration_s": 0.51,
+   "coverage_s": 0.61
+  },
+  {
+   "args": {
+    "operation": "list_bookmarks",
+    "browser": "test",
+    "bookmark_id": null
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"operation\":\"list_bookmarks\",\"browser\":\"test\",\"error\":\"Unknown browser type: test\",\"supported_browsers\":[\"firefox\",\"floorp\",\"librewolf\",\"tor\",\"waterfox\",\"zen\",\"arc\",\"brave\",\"chrome\",\"chromium\",\"comet\",\"dia\",\"edge\",\"opera\",\"opera_gx\",\"vivaldi\",\"safari\"],\"recovery_options\":[\"Use a gecko id (firefox, floorp, librewolf, tor, waterfox, zen), chromium id (arc, brave, chrome, chromium, comet, dia, edge, opera, opera_gx, vivaldi), or safari.\"]}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-20.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 9,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 10,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 11,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 12,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 13,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 14,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 15,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 18,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 19,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 20,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 21,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 22,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 23,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 24,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 25,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 26,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 27,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 28,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 29,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 30,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 31,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 32,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 33,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 34,
+     "reached": false,
+     "by": "line"
+    }
+   ],
+   "duration_s": 0.52,
+   "coverage_s": 0.72
+  },
+  {
+   "args": {
+    "operation": "list_bookmarks",
+    "browser": "test",
+    "url": null
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"operation\":\"list_bookmarks\",\"browser\":\"test\",\"error\":\"Unknown browser type: test\",\"supported_browsers\":[\"firefox\",\"floorp\",\"librewolf\",\"tor\",\"waterfox\",\"zen\",\"arc\",\"brave\",\"chrome\",\"chromium\",\"comet\",\"dia\",\"edge\",\"opera\",\"opera_gx\",\"vivaldi\",\"safari\"],\"recovery_options\":[\"Use a gecko id (firefox, floorp, librewolf, tor, waterfox, zen), chromium id (arc, brave, chrome, chromium, comet, dia, edge, opera, opera_gx, vivaldi), or safari.\"]}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-22.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 9,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 10,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 11,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 12,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 13,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 14,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 15,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 18,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 19,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 20,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 21,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 22,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 23,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 24,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 25,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 26,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 27,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 28,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 29,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 30,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 31,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 32,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 33,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 34,
+     "reached": false,
+     "by": "line"
+    }
+   ],
+   "duration_s": 0.51,
+   "coverage_s": 0.62
+  },
+  {
+   "args": {
+    "operation": "list_bookmarks",
+    "browser": "test",
+    "url": null
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"operation\":\"list_bookmarks\",\"browser\":\"test\",\"error\":\"Unknown browser type: test\",\"supported_browsers\":[\"firefox\",\"floorp\",\"librewolf\",\"tor\",\"waterfox\",\"zen\",\"arc\",\"brave\",\"chrome\",\"chromium\",\"comet\",\"dia\",\"edge\",\"opera\",\"opera_gx\",\"vivaldi\",\"safari\"],\"recovery_options\":[\"Use a gecko id (firefox, floorp, librewolf, tor, waterfox, zen), chromium id (arc, brave, chrome, chromium, comet, dia, edge, opera, opera_gx, vivaldi), or safari.\"]}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-24.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 9,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 10,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 11,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 12,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 13,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 14,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 15,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 18,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 19,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 20,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 21,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 22,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 23,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 24,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 25,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 26,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 27,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 28,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 29,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 30,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 31,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 32,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 33,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 34,
+     "reached": false,
+     "by": "line"
+    }
+   ],
+   "duration_s": 0.52,
+   "coverage_s": 0.66
+  },
+  {
+   "args": {
+    "operation": "list_bookmarks",
+    "browser": "test",
+    "title": null
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"operation\":\"list_bookmarks\",\"browser\":\"test\",\"error\":\"Unknown browser type: test\",\"supported_browsers\":[\"firefox\",\"floorp\",\"librewolf\",\"tor\",\"waterfox\",\"zen\",\"arc\",\"brave\",\"chrome\",\"chromium\",\"comet\",\"dia\",\"edge\",\"opera\",\"opera_gx\",\"vivaldi\",\"safari\"],\"recovery_options\":[\"Use a gecko id (firefox, floorp, librewolf, tor, waterfox, zen), chromium id (arc, brave, chrome, chromium, comet, dia, edge, opera, opera_gx, vivaldi), or safari.\"]}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-26.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 9,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 10,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 11,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 12,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 13,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 14,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 15,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 18,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 19,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 20,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 21,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 22,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 23,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 24,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 25,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 26,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 27,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 28,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 29,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 30,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 31,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 32,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 33,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 34,
+     "reached": false,
+     "by": "line"
+    }
+   ],
+   "duration_s": 0.51,
+   "coverage_s": 0.58
+  },
+  {
+   "args": {
+    "operation": "list_bookmarks",
+    "browser": "test",
+    "title": null
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"operation\":\"list_bookmarks\",\"browser\":\"test\",\"error\":\"Unknown browser type: test\",\"supported_browsers\":[\"firefox\",\"floorp\",\"librewolf\",\"tor\",\"waterfox\",\"zen\",\"arc\",\"brave\",\"chrome\",\"chromium\",\"comet\",\"dia\",\"edge\",\"opera\",\"opera_gx\",\"vivaldi\",\"safari\"],\"recovery_options\":[\"Use a gecko id (firefox, floorp, librewolf, tor, waterfox, zen), chromium id (arc, brave, chrome, chromium, comet, dia, edge, opera, opera_gx, vivaldi), or safari.\"]}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-28.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 9,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 10,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 11,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 12,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 13,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 14,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 15,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 18,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 19,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 20,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 21,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 22,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 23,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 24,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 25,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 26,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 27,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 28,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 29,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 30,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 31,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 32,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 33,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 34,
+     "reached": false,
+     "by": "line"
+    }
+   ],
+   "duration_s": 0.52,
+   "coverage_s": 0.62
+  },
+  {
+   "args": {
+    "operation": "list_bookmarks",
+    "browser": "test",
+    "folder": null
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"operation\":\"list_bookmarks\",\"browser\":\"test\",\"error\":\"Unknown browser type: test\",\"supported_browsers\":[\"firefox\",\"floorp\",\"librewolf\",\"tor\",\"waterfox\",\"zen\",\"arc\",\"brave\",\"chrome\",\"chromium\",\"comet\",\"dia\",\"edge\",\"opera\",\"opera_gx\",\"vivaldi\",\"safari\"],\"recovery_options\":[\"Use a gecko id (firefox, floorp, librewolf, tor, waterfox, zen), chromium id (arc, brave, chrome, chromium, comet, dia, edge, opera, opera_gx, vivaldi), or safari.\"]}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-30.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 9,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 10,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 11,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 12,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 13,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 14,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 15,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 18,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 19,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 20,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 21,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 22,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 23,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 24,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 25,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 26,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 27,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 28,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 29,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 30,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 31,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 32,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 33,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 34,
+     "reached": false,
+     "by": "line"
+    }
+   ],
+   "duration_s": 0.52,
+   "coverage_s": 0.57
+  },
+  {
+   "args": {
+    "operation": "list_bookmarks",
+    "browser": "test",
+    "folder": null
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"operation\":\"list_bookmarks\",\"browser\":\"test\",\"error\":\"Unknown browser type: test\",\"supported_browsers\":[\"firefox\",\"floorp\",\"librewolf\",\"tor\",\"waterfox\",\"zen\",\"arc\",\"brave\",\"chrome\",\"chromium\",\"comet\",\"dia\",\"edge\",\"opera\",\"opera_gx\",\"vivaldi\",\"safari\"],\"recovery_options\":[\"Use a gecko id (firefox, floorp, librewolf, tor, waterfox, zen), chromium id (arc, brave, chrome, chromium, comet, dia, edge, opera, opera_gx, vivaldi), or safari.\"]}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-32.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 9,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 10,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 11,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 12,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 13,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 14,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 15,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 18,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 19,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 20,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 21,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 22,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 23,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 24,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 25,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 26,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 27,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 28,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 29,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 30,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 31,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 32,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 33,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 34,
+     "reached": false,
+     "by": "line"
+    }
+   ],
+   "duration_s": 0.52,
+   "coverage_s": 0.78
+  },
+  {
+   "args": {
+    "operation": "list_bookmarks",
+    "browser": "test",
+    "new_title": null
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"operation\":\"list_bookmarks\",\"browser\":\"test\",\"error\":\"Unknown browser type: test\",\"supported_browsers\":[\"firefox\",\"floorp\",\"librewolf\",\"tor\",\"waterfox\",\"zen\",\"arc\",\"brave\",\"chrome\",\"chromium\",\"comet\",\"dia\",\"edge\",\"opera\",\"opera_gx\",\"vivaldi\",\"safari\"],\"recovery_options\":[\"Use a gecko id (firefox, floorp, librewolf, tor, waterfox, zen), chromium id (arc, brave, chrome, chromium, comet, dia, edge, opera, opera_gx, vivaldi), or safari.\"]}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-34.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 9,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 10,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 11,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 12,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 13,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 14,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 15,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 18,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 19,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 20,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 21,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 22,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 23,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 24,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 25,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 26,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 27,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 28,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 29,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 30,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 31,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 32,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 33,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 34,
+     "reached": false,
+     "by": "line"
+    }
+   ],
+   "duration_s": 0.51,
+   "coverage_s": 0.63
+  },
+  {
+   "args": {
+    "operation": "list_bookmarks",
+    "browser": "test",
+    "new_title": null
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"operation\":\"list_bookmarks\",\"browser\":\"test\",\"error\":\"Unknown browser type: test\",\"supported_browsers\":[\"firefox\",\"floorp\",\"librewolf\",\"tor\",\"waterfox\",\"zen\",\"arc\",\"brave\",\"chrome\",\"chromium\",\"comet\",\"dia\",\"edge\",\"opera\",\"opera_gx\",\"vivaldi\",\"safari\"],\"recovery_options\":[\"Use a gecko id (firefox, floorp, librewolf, tor, waterfox, zen), chromium id (arc, brave, chrome, chromium, comet, dia, edge, opera, opera_gx, vivaldi), or safari.\"]}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-36.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 9,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 10,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 11,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 12,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 13,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 14,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 15,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 18,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 19,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 20,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 21,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 22,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 23,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 24,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 25,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 26,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 27,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 28,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 29,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 30,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 31,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 32,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 33,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 34,
+     "reached": false,
+     "by": "line"
+    }
+   ],
+   "duration_s": 0.52,
+   "coverage_s": 0.61
+  },
+  {
+   "args": {
+    "operation": "list_bookmarks",
+    "browser": "test",
+    "new_folder": null
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"operation\":\"list_bookmarks\",\"browser\":\"test\",\"error\":\"Unknown browser type: test\",\"supported_browsers\":[\"firefox\",\"floorp\",\"librewolf\",\"tor\",\"waterfox\",\"zen\",\"arc\",\"brave\",\"chrome\",\"chromium\",\"comet\",\"dia\",\"edge\",\"opera\",\"opera_gx\",\"vivaldi\",\"safari\"],\"recovery_options\":[\"Use a gecko id (firefox, floorp, librewolf, tor, waterfox, zen), chromium id (arc, brave, chrome, chromium, comet, dia, edge, opera, opera_gx, vivaldi), or safari.\"]}",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-38.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 9,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 10,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 11,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 12,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 13,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 14,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 15,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 18,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 19,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 20,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 21,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 22,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 23,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 24,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 25,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 26,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 27,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 28,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 29,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 30,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 31,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 32,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 33,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 34,
+     "reached": false,
+     "by": "line"
+    }
+   ],
+   "duration_s": 0.51,
+   "coverage_s": 0.62
+  },
+  {
+   "args": {
+    "operation": "list_bookmarks",
+    "browser": "test",
+    "new_folder": null
+   },
+   "status": "ok",
+   "result": "{\"success\":false,\"operation\":\"list_bookmarks\",\"browser\":\"test\",\"error\":\"Unknown browser type: test\",\"supported_browsers\":[\"firefox\",\"floorp\",\"librewolf\",\"tor\",\"waterfox\",\"zen\",\"arc\",\"brave\",\"chrome\",\"chromium\",\"comet\",\"dia\",\"edge\",\"opera\",\"opera_gx\",\"vivaldi\",\"safari\"],\"recovery_options\":[\"Use a gecko id (firefox, floorp, librewolf, tor, waterfox, zen), chromium id (arc, brave, chrome, chromium, comet, dia, edge, opera, opera_gx, vivaldi), or safari.\"]}",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-40.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 9,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 10,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 11,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 12,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 13,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 14,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 15,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 17,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 18,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 19,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 20,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 21,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 22,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 23,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 24,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 25,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 26,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 27,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 28,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 29,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 30,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 31,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 32,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 33,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 34,
+     "reached": false,
+     "by": "line"
+    }
+   ],
+   "duration_s": 0.52,
+   "coverage_s": 1.0
+  }
+ ],
+ "timing": {
+  "t0": 1796156739.8834445,
+  "init_timeout_s": 120,
+  "call_timeout_s": 60,
+  "initialize_s": 29.56,
+  "warmup_end_s": 29.66,
+  "saved_at_s": 75.82,
+  "total_s": 75.82
+ },
+ "tools_listed": [
+  "backup_restore",
+  "bookmark_metadata",
+  "browser_bookmarks",
+  "chrome_profiles",
+  "firefox_backup",
+  "ai_bookmark_portmanteau",
+  "firefox_curated",
+  "firefox_profiles",
+  "firefox_tagging",
+  "firefox_utils",
+  "browse_bookmarks_ui",
+  "bookmark_stats_ui",
+  "import_preview_ui",
+  "metadata_browser_ui",
+  "sync_preview_ui",
+  "backup_manager_ui",
+  "import_execute_ui",
+  "sync_bookmarks",
+  "bookmark_audit",
+  "collections",
+  "bookmarks_shutdown"
+ ],
+ "annotations": {
+  "title": null,
+  "readOnlyHint": false,
+  "destructiveHint": false,
+  "idempotentHint": false,
+  "openWorldHint": false
+ },
+ "warmup": [],
+ "ids_captured": [],
+ "partial": false,
+ "chained": 0
+}

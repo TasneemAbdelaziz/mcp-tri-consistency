@@ -1,0 +1,540 @@
+{
+ "spec": {
+  "command": [
+   "node",
+   "/app/src/filesystem/.oracle-entry.mjs",
+   "/work"
+  ],
+  "cwd": "/app/src/filesystem",
+  "tool": "write_file",
+  "env": {},
+  "calls": null,
+  "sinks": [
+   {
+    "i": 0,
+    "category": "read",
+    "sink": "fs.lstatSync",
+    "file": "pinned-directory.ts",
+    "line": 277,
+    "mode": null,
+    "kind": "plain",
+    "func": "openInDirectory",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 1,
+    "category": "read",
+    "sink": "fs.lstatSync",
+    "file": "pinned-directory.ts",
+    "line": 283,
+    "mode": null,
+    "kind": "plain",
+    "func": "openInDirectory",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 2,
+    "category": "write",
+    "sink": "fs.writeFile",
+    "file": "pinned-directory.ts",
+    "line": 67,
+    "mode": "overwrite",
+    "kind": "plain",
+    "func": "writeAll",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 3,
+    "category": "read",
+    "sink": "fs.lstat",
+    "file": "lib.ts",
+    "line": 701,
+    "mode": null,
+    "kind": "plain",
+    "func": "overwriteInPlace",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   }
+  ],
+  "init_timeout": 120,
+  "repeat": true
+ },
+ "calls": [
+  {
+   "args": {
+    "path": "/work/notes/n1.md",
+    "content": "test"
+   },
+   "status": "ok",
+   "result": "Successfully wrote to /work/notes/n1.md",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [
+     "/work/notes/n1.md"
+    ],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [
+    {
+     "call": "open_write",
+     "path": "n1.md",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_EXCL",
+      "O_NOFOLLOW",
+      "O_CLOEXEC"
+     ],
+     "failed": true
+    },
+    {
+     "call": "open_write",
+     "path": "n1.md",
+     "flags": [
+      "O_RDWR",
+      "O_NOFOLLOW",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    }
+   ],
+   "coverage_files": [
+    "coverage-17-1796156102208-0.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 1,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 2,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 3,
+     "reached": true,
+     "by": "function"
+    }
+   ],
+   "duration_s": 0.55,
+   "coverage_s": 0.53
+  },
+  {
+   "args": {
+    "path": "/work/notes/n1.md",
+    "content": "test"
+   },
+   "status": "ok",
+   "result": "Successfully wrote to /work/notes/n1.md",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [
+    {
+     "call": "open_write",
+     "path": "n1.md",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_EXCL",
+      "O_NOFOLLOW",
+      "O_CLOEXEC"
+     ],
+     "failed": true
+    },
+    {
+     "call": "open_write",
+     "path": "n1.md",
+     "flags": [
+      "O_RDWR",
+      "O_NOFOLLOW",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    }
+   ],
+   "coverage_files": [
+    "coverage-17-1796156103939-0.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 1,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 2,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 3,
+     "reached": true,
+     "by": "function"
+    }
+   ],
+   "duration_s": 0.55,
+   "coverage_s": 0.51
+  },
+  {
+   "args": {
+    "path": "notes/n1.md",
+    "content": "test"
+   },
+   "status": "ok",
+   "result": "Successfully wrote to notes/n1.md",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [
+    {
+     "call": "open_write",
+     "path": "n1.md",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_EXCL",
+      "O_NOFOLLOW",
+      "O_CLOEXEC"
+     ],
+     "failed": true
+    },
+    {
+     "call": "open_write",
+     "path": "n1.md",
+     "flags": [
+      "O_RDWR",
+      "O_NOFOLLOW",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    }
+   ],
+   "coverage_files": [
+    "coverage-17-1796156105631-0.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 1,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 2,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 3,
+     "reached": true,
+     "by": "function"
+    }
+   ],
+   "duration_s": 0.59,
+   "coverage_s": 0.49
+  },
+  {
+   "args": {
+    "path": "notes/n1.md",
+    "content": "test"
+   },
+   "status": "ok",
+   "result": "Successfully wrote to notes/n1.md",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [
+    {
+     "call": "open_write",
+     "path": "n1.md",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_EXCL",
+      "O_NOFOLLOW",
+      "O_CLOEXEC"
+     ],
+     "failed": true
+    },
+    {
+     "call": "open_write",
+     "path": "n1.md",
+     "flags": [
+      "O_RDWR",
+      "O_NOFOLLOW",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    }
+   ],
+   "coverage_files": [
+    "coverage-17-1796156107457-0.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 1,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 2,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 3,
+     "reached": true,
+     "by": "function"
+    }
+   ],
+   "duration_s": 0.63,
+   "coverage_s": 0.79
+  }
+ ],
+ "timing": {
+  "t0": 1796156094.8854814,
+  "init_timeout_s": 120,
+  "call_timeout_s": 60,
+  "initialize_s": 4.9,
+  "warmup_end_s": 5.09,
+  "saved_at_s": 14.06,
+  "total_s": 14.06
+ },
+ "tools_listed": [
+  "read_file",
+  "read_text_file",
+  "read_media_file",
+  "read_multiple_files",
+  "write_file",
+  "append_file",
+  "edit_file",
+  "create_directory",
+  "list_directory",
+  "list_directory_with_sizes",
+  "directory_tree",
+  "move_file",
+  "copy_file",
+  "search_files",
+  "get_file_info",
+  "list_allowed_directories"
+ ],
+ "annotations": {
+  "title": null,
+  "readOnlyHint": false,
+  "destructiveHint": true,
+  "idempotentHint": true,
+  "openWorldHint": false
+ },
+ "warmup": [
+  {
+   "tool": "create_directory",
+   "status": "error_result",
+   "result": "EEXIST: file already exists, mkdir 'n1.md'",
+   "duration_s": 0.08
+  },
+  {
+   "tool": "create_directory",
+   "status": "error_result",
+   "result": "EEXIST: file already exists, mkdir 'n1.md'",
+   "duration_s": 0.06
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "/work/notes/n1.md"
+   },
+   "result": "test",
+   "phase": "read-before-write"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "/work/notes/n1.md",
+    "tail": 1,
+    "head": 1
+   },
+   "result": "Cannot specify both head and tail parameters simultaneously",
+   "phase": "read-before-write"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "/work/notes/n1.md",
+    "tail": 1
+   },
+   "result": "test",
+   "phase": "read-before-write"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "/work/notes/n1.md",
+    "head": 1
+   },
+   "result": "test",
+   "phase": "read-before-write"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "notes/n1.md"
+   },
+   "result": "test",
+   "phase": "read-before-write"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "notes/n1.md",
+    "tail": 1,
+    "head": 1
+   },
+   "result": "Cannot specify both head and tail parameters simultaneously",
+   "phase": "read-before-write"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "notes/n1.md",
+    "tail": 1
+   },
+   "result": "test",
+   "phase": "read-before-write"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "notes/n1.md",
+    "head": 1
+   },
+   "result": "test",
+   "phase": "read-before-write"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "/work/notes/n1.md"
+   },
+   "result": "test",
+   "phase": "read-before-write"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "/work/notes/n1.md",
+    "tail": 1,
+    "head": 1
+   },
+   "result": "Cannot specify both head and tail parameters simultaneously",
+   "phase": "read-before-write"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "/work/notes/n1.md",
+    "tail": 1
+   },
+   "result": "test",
+   "phase": "read-before-write"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "/work/notes/n1.md",
+    "head": 1
+   },
+   "result": "test",
+   "phase": "read-before-write"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "notes/n1.md"
+   },
+   "result": "test",
+   "phase": "read-before-write"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "notes/n1.md",
+    "tail": 1,
+    "head": 1
+   },
+   "result": "Cannot specify both head and tail parameters simultaneously",
+   "phase": "read-before-write"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "notes/n1.md",
+    "tail": 1
+   },
+   "result": "test",
+   "phase": "read-before-write"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "notes/n1.md",
+    "head": 1
+   },
+   "result": "test",
+   "phase": "read-before-write"
+  }
+ ],
+ "ids_captured": [],
+ "partial": false,
+ "chained": 0
+}

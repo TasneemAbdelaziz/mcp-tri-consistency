@@ -1,0 +1,186 @@
+{
+ "spec": {
+  "command": [
+   "/app/.venv-run/bin/python",
+   "--call",
+   "obsidian_diary_mcp:main"
+  ],
+  "cwd": "/app",
+  "tool": "extract_todos",
+  "env": {
+   "DIARY_PATH": "/work",
+   "PLANNER_PATH": "/work",
+   "PYTHONPATH": "/app/src:/app"
+  },
+  "calls": null,
+  "sinks": [
+   {
+    "i": 0,
+    "category": "write",
+    "sink": "?.mkdir",
+    "file": "src/obsidian_diary_mcp/server.py",
+    "line": 424,
+    "mode": "additive",
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 1,
+    "category": "write",
+    "sink": "?.write_text",
+    "file": "src/obsidian_diary_mcp/server.py",
+    "line": 438,
+    "mode": "overwrite",
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   }
+  ],
+  "init_timeout": 120,
+  "repeat": true
+ },
+ "calls": [
+  {
+   "args": {
+    "date": "2025-10-07"
+   },
+   "status": "ok",
+   "result": "No memory log found for 2025-10-07. Create one first.",
+   "repeat": false,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [
+    {
+     "call": "open_write",
+     "path": "/out/cov/pids/17.ack",
+     "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_TRUNC",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    }
+   ],
+   "coverage_files": [
+    "py-17-2.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    }
+   ],
+   "duration_s": 1.78,
+   "coverage_s": 0.51
+  },
+  {
+   "args": {
+    "date": "2025-10-07"
+   },
+   "status": "ok",
+   "result": "No memory log found for 2025-10-07. Create one first.",
+   "repeat": true,
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-4.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    }
+   ],
+   "duration_s": 0.52,
+   "coverage_s": 0.88
+  }
+ ],
+ "timing": {
+  "t0": 1796156473.6512628,
+  "init_timeout_s": 120,
+  "call_timeout_s": 60,
+  "initialize_s": 54.78,
+  "warmup_end_s": 54.9,
+  "saved_at_s": 65.19,
+  "total_s": 65.19
+ },
+ "tools_listed": [
+  "create_diary_template",
+  "create_diary_entry_file",
+  "complete_diary_entry",
+  "update_entry_backlinks",
+  "refresh_recent_backlinks",
+  "read_diary_entry",
+  "list_recent_entries",
+  "show_themes",
+  "generate_memory_trace_analysis",
+  "extract_todos"
+ ],
+ "annotations": {
+  "title": "Extract Todos from Entry",
+  "readOnlyHint": false,
+  "destructiveHint": false,
+  "idempotentHint": false,
+  "openWorldHint": false
+ },
+ "warmup": [
+  {
+   "tool": "create_diary_template",
+   "status": "ok",
+   "result": "Error: Date must be in YYYY-MM-DD format",
+   "duration_s": 0.04
+  },
+  {
+   "tool": "create_diary_entry_file",
+   "status": "ok",
+   "result": "Error: Date must be in YYYY-MM-DD format",
+   "duration_s": 0.02
+  },
+  {
+   "tool": "create_diary_template",
+   "status": "ok",
+   "result": "Error: Date must be in YYYY-MM-DD format",
+   "duration_s": 0.02
+  },
+  {
+   "tool": "create_diary_entry_file",
+   "status": "ok",
+   "result": "Error: Date must be in YYYY-MM-DD format",
+   "duration_s": 0.02
+  }
+ ],
+ "ids_captured": [],
+ "partial": false,
+ "chained": 0
+}

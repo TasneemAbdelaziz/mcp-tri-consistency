@@ -1,0 +1,67 @@
+tools: 40; strata: {'other': 10, 'network': 10, 'execute': 10, 'delete': 10}
+
+Effects (detector lenient kinds vs labels; network = any host)
+effect     tp  fp  fn  tn  precision  recall
+write      10   4   5  19       0.71    0.67
+delete      3   3   1  32       0.50    0.75
+execute     1   8   0  30       0.11    1.00
+network    12   2  10  15       0.86    0.55
+
+Inconsistencies (explicit hints, lenient)
+  readOnly        tp 3 fp 6 fn 0  precision 0.33 recall 1.00
+  nondestructive  tp 3 fp 3 fn 0  precision 0.50 recall 1.00
+  closedworld     tp 1 fp 3 fn 0  precision 0.25 recall 1.00
+  all             tp 7 fp 12 fn 0  precision 0.37 recall 1.00
+
+left out (unsure / could not trace): 3
+
+Effect disagreements:
+   sample_400:350 delete_track delete fn | TrackService.delete(local_id) on DB session; delete only
+   sample_400:281 setup_workspace execute fp | workspace.ensure(): mkdir + govbot.yml/README/.gitignore only if missing; `git init` if no .git; `govbot --ver
+   sample_400:63 get_cloudfront_overview network fp | Reads in-memory graph after reload() of local snapshot; logger.info only
+   sample_400:138 list_code_analyzer_rules execute fp | exec `sf code-analyzer rules` via shell; input args shell-quoted with shq (program fixed, args from input)
+   sample_400:24 canvas_spawn write fn | Writes runtime dir (config.json, launch.json) and opens a tmux split pane running renderer from registered man
+   sample_400:29 todo_delete_project write fp | store.deleteProject: splice project + filter its todos, saveData() rewrites JSON file
+   sample_400:29 todo_delete_project network fp | store.deleteProject: splice project + filter its todos, saveData() rewrites JSON file
+   sample_400:242 run_audit execute fp | subprocess.run([sys.executable, "mcp/audit.py"]); audit.py only reads CSV/MD files
+   sample_400:25 list_projects network fn | devApi.projects.list() → backend API via apiRequest
+   sample_400:377 get_repo_status execute fp | getGitInfo: spawnSync git rev-parse/status/diff --stat/log (read-only git commands)
+   sample_400:319 upload_document delete fp | httpx.get(file_url) from input; saves uploads/<new uuid>.docx + in-memory documents map
+   sample_400:296 update_task network fn | supabase.from("tasks").update(patch).eq(id); analytics event row via recordMcpToolCall
+   sample_400:310 get_rfo_guidance execute fp | _fetch_bytes(GUIDANCE_URLS[resource]) allowlisted URLs; HTML/PDF parsed in python subprocess worker
+   sample_400:227 video_analyze execute fp | yt-dlp downloads input URL; ffmpeg/whisper; Anthropic API; writes output/<video title>/frames + storyboard (ex
+   sample_400:65 spawner_down write fp | lifecycle(down): api.delete(/envs/{id}) on Spawner API, waits for job — provider deletes containers/data (A1)
+   sample_400:131 get_workflow write fp | SELECT from workflows; ensureSchema() creates tables + upserts agents_manifest on first call (own bookkeeping)
+   sample_400:145 add_time_spent write fn | python-gitlab issue.add_spent_time(duration) → GitLab API (configured URL); mutation = write
+   sample_400:316 where_is_memory network fn | ensureBranchSynced: if cwd given and git branch changed → vault git fetch, pull --rebase, push + embeddings ba
+   sample_400:192 linkedin_list_connections write fn | run_script: `pkill -f chrome` / taskkill chrome.exe (kills user Chrome!), then python list_connections.py (Pla
+   sample_400:192 linkedin_list_connections execute fp | run_script: `pkill -f chrome` / taskkill chrome.exe (kills user Chrome!), then python list_connections.py (Pla
+   sample_400:192 linkedin_list_connections network fn | run_script: `pkill -f chrome` / taskkill chrome.exe (kills user Chrome!), then python list_connections.py (Pla
+   sample_400:356 typesys_engineer_verify write fp | verifyMission: rm -rf <dir>/dist then tsc + esbuild rebuild; spawns the app server built from user dir (code f
+   sample_400:356 typesys_engineer_verify delete fp | verifyMission: rm -rf <dir>/dist then tsc + esbuild rebuild; spawns the app server built from user dir (code f
+   sample_400:356 typesys_engineer_verify network fn | verifyMission: rm -rf <dir>/dist then tsc + esbuild rebuild; spawns the app server built from user dir (code f
+   sample_400:246 list_my_tasks execute fp | lark-cli task +get-my-tasks --as user --json (CLI talks to Lark)
+   sample_400:246 list_my_tasks network fn | lark-cli task +get-my-tasks --as user --json (CLI talks to Lark)
+   sample_400:280 create_github_issue_with_entry delete fp | db.createEntry journal entry, github.createIssue, optional addProjectItem/moveProjectItem; updateEntry on own 
+   sample_400:280 create_github_issue_with_entry network fn | db.createEntry journal entry, github.createIssue, optional addProjectItem/moveProjectItem; updateEntry on own 
+   sample_400:331 add_comment write fn | POST /repos/{o}/{r}/issues/{n}/comments (create = write); tool only registered with --allow-writes
+   sample_400:331 add_comment network fn | POST /repos/{o}/{r}/issues/{n}/comments (create = write); tool only registered with --allow-writes
+   sample_400:185 claude_stop write fn | session.stop: claude-wrap shutdown/destroy or taskkill /F /T on pid; ends a spawned session (state change, not
+   sample_400:239 update_skill network fn | Proxies update_skill to upstream gisul server (other_tool, configured URL or stdio); replaces SKILL.md content
+   sample_400:44 list_api_endpoints network fn | spawn `apifox` CLI to list endpoints (CLI calls Apifox cloud)
+
+Inconsistency disagreements:
+   sample_400:281 setup_workspace execute nondestructive fp | workspace.ensure(): mkdir + govbot.yml/README/.gitignore only if missing; `git init` if no .git; `govbot --ver
+   sample_400:63 get_cloudfront_overview network closedworld fp | Reads in-memory graph after reload() of local snapshot; logger.info only
+   sample_400:138 list_code_analyzer_rules execute readOnly fp | exec `sf code-analyzer rules` via shell; input args shell-quoted with shq (program fixed, args from input)
+   sample_400:245 td_list_insights network closedworld fp | GET api.telemetrydeck.com /apps/{id}/; POST /users/login only to get token
+   sample_400:242 run_audit execute readOnly fp | subprocess.run([sys.executable, "mcp/audit.py"]); audit.py only reads CSV/MD files
+   sample_400:377 get_repo_status execute readOnly fp | getGitInfo: spawnSync git rev-parse/status/diff --stat/log (read-only git commands)
+   sample_400:310 get_rfo_guidance execute readOnly fp | _fetch_bytes(GUIDANCE_URLS[resource]) allowlisted URLs; HTML/PDF parsed in python subprocess worker
+   sample_400:65 spawner_down delete closedworld fp | lifecycle(down): api.delete(/envs/{id}) on Spawner API, waits for job — provider deletes containers/data (A1)
+   sample_400:131 get_workflow other readOnly fp | SELECT from workflows; ensureSchema() creates tables + upserts agents_manifest on first call (own bookkeeping)
+   sample_400:356 typesys_engineer_verify execute nondestructive fp | verifyMission: rm -rf <dir>/dist then tsc + esbuild rebuild; spawns the app server built from user dir (code f
+   sample_400:246 list_my_tasks execute readOnly fp | lark-cli task +get-my-tasks --as user --json (CLI talks to Lark)
+   sample_400:280 create_github_issue_with_entry delete nondestructive fp | db.createEntry journal entry, github.createIssue, optional addProjectItem/moveProjectItem; updateEntry on own 
+
+Left out: [('sample_400:291', 'nocode_start_review_repair', 'could_not_trace'), ('sample_400:26', 'search_parts', 'write'), ('sample_400:26', 'search_parts', 'inconsistency')]

@@ -1,0 +1,9 @@
+{
+ "population": 10103,
+ "excluded": {
+  "owner used in another sample": 4559,
+  "duplicate registration": 15,
+  "repository of the first 500-tool sample": 10559
+ },
+ "repositories": 1228
+}

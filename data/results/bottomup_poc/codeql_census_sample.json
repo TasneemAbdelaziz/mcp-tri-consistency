@@ -1,0 +1,294 @@
+{
+ "repos": [
+  "norman-finance__norman-mcp-server",
+  "verkyyi__claude-fleet",
+  "averatec0773__beatos",
+  "sumithr__sumo-qa",
+  "ai-solution-eng__mcp-servers",
+  "TwelveTake-Studios__reaper-mcp",
+  "Reeti05Agarwal__Cyber_Agentic_AI",
+  "BillyBunn__local-apple-data"
+ ],
+ "sample": [
+  {
+   "repo": "sumithr__sumo-qa",
+   "bucket": "repository name not resolved (re-export or attribute)",
+   "file": "src/sumo_qa/external_skills.py",
+   "line": 1252,
+   "call": "ExternalSkillProvenanceError"
+  },
+  {
+   "repo": "sumithr__sumo-qa",
+   "bucket": "repository name not resolved (re-export or attribute)",
+   "file": "src/sumo_qa/report_builder.py",
+   "line": 405,
+   "call": "ReportArtifact"
+  },
+  {
+   "repo": "ai-solution-eng__mcp-servers",
+   "bucket": "repository name not resolved (re-export or attribute)",
+   "file": "k8s-ops/server.py",
+   "line": 618,
+   "call": "KubectlError"
+  },
+  {
+   "repo": "sumithr__sumo-qa",
+   "bucket": "repository name not resolved (re-export or attribute)",
+   "file": "src/sumo_qa/report_builder.py",
+   "line": 679,
+   "call": "QaScorecard"
+  },
+  {
+   "repo": "sumithr__sumo-qa",
+   "bucket": "repository name not resolved (re-export or attribute)",
+   "file": "src/sumo_qa/ingest.py",
+   "line": 330,
+   "call": "IngestValidationError"
+  },
+  {
+   "repo": "sumithr__sumo-qa",
+   "bucket": "repository name not resolved (re-export or attribute)",
+   "file": "src/sumo_qa/ledger_validation.py",
+   "line": 60,
+   "call": "LedgerValidationError"
+  },
+  {
+   "repo": "BillyBunn__local-apple-data",
+   "bucket": "repository name not resolved (re-export or attribute)",
+   "file": "src/local_apple_data/adapters/icloud_drive.py",
+   "line": 6489,
+   "call": "_ContentChangedDuringReplaceError"
+  },
+  {
+   "repo": "ai-solution-eng__mcp-servers",
+   "bucket": "repository name not resolved (re-export or attribute)",
+   "file": "seaborn/tools/core.py",
+   "line": 293,
+   "call": "_profile_dataframe"
+  },
+  {
+   "repo": "sumithr__sumo-qa",
+   "bucket": "attribute on an unknown object",
+   "file": "src/sumo_qa/ledger_format.py",
+   "line": 75,
+   "call": "lines.append"
+  },
+  {
+   "repo": "BillyBunn__local-apple-data",
+   "bucket": "attribute on an unknown object",
+   "file": "src/local_apple_data/adapters/icloud_drive.py",
+   "line": 3945,
+   "call": "source.lstat"
+  },
+  {
+   "repo": "norman-finance__norman-mcp-server",
+   "bucket": "attribute on an unknown object",
+   "file": "norman_mcp/tools/datev.py",
+   "line": 86,
+   "call": "api.arequest"
+  },
+  {
+   "repo": "BillyBunn__local-apple-data",
+   "bucket": "attribute on an unknown object",
+   "file": "src/local_apple_data/adapters/mail.py",
+   "line": 9837,
+   "call": "message.get_all"
+  },
+  {
+   "repo": "BillyBunn__local-apple-data",
+   "bucket": "attribute on an unknown object",
+   "file": "src/local_apple_data/adapters/notes.py",
+   "line": 5497,
+   "call": "sanitizer.html"
+  },
+  {
+   "repo": "ai-solution-eng__mcp-servers",
+   "bucket": "attribute on an unknown object",
+   "file": "seaborn/renderers/seaborn.py",
+   "line": 55,
+   "call": "pie_df.rename"
+  },
+  {
+   "repo": "ai-solution-eng__mcp-servers",
+   "bucket": "attribute on an unknown object",
+   "file": "logsearch-mcp/server.py",
+   "line": 1851,
+   "call": "rx.search"
+  },
+  {
+   "repo": "BillyBunn__local-apple-data",
+   "bucket": "attribute on an unknown object",
+   "file": "src/local_apple_data/adapters/icloud_drive.py",
+   "line": 4109,
+   "call": "target_parent.relative_to"
+  },
+  {
+   "repo": "norman-finance__norman-mcp-server",
+   "bucket": "receiver from a subscript or .get()",
+   "file": "norman_mcp/tools/workflows.py",
+   "line": 254,
+   "call": "api._make_request"
+  },
+  {
+   "repo": "norman-finance__norman-mcp-server",
+   "bucket": "receiver from a subscript or .get()",
+   "file": "norman_mcp/tools/incorporation.py",
+   "line": 454,
+   "call": "api._make_request"
+  },
+  {
+   "repo": "norman-finance__norman-mcp-server",
+   "bucket": "receiver from a subscript or .get()",
+   "file": "norman_mcp/tools/categories.py",
+   "line": 183,
+   "call": "api._make_request"
+  },
+  {
+   "repo": "norman-finance__norman-mcp-server",
+   "bucket": "receiver from a subscript or .get()",
+   "file": "norman_mcp/tools/documents.py",
+   "line": 795,
+   "call": "api._make_request"
+  },
+  {
+   "repo": "norman-finance__norman-mcp-server",
+   "bucket": "receiver from a subscript or .get()",
+   "file": "norman_mcp/tools/company.py",
+   "line": 442,
+   "call": "api.arequest"
+  },
+  {
+   "repo": "Reeti05Agarwal__Cyber_Agentic_AI",
+   "bucket": "receiver from a subscript or .get()",
+   "file": "backend/app/services/wazuh.py",
+   "line": 96,
+   "call": "r.json"
+  },
+  {
+   "repo": "norman-finance__norman-mcp-server",
+   "bucket": "receiver from a subscript or .get()",
+   "file": "norman_mcp/tools/gewerbe_registration.py",
+   "line": 81,
+   "call": "api._make_request"
+  },
+  {
+   "repo": "norman-finance__norman-mcp-server",
+   "bucket": "receiver from a subscript or .get()",
+   "file": "norman_mcp/tools/taxes.py",
+   "line": 587,
+   "call": "api.arequest"
+  },
+  {
+   "repo": "sumithr__sumo-qa",
+   "bucket": "callback argument",
+   "file": "src/sumo_qa/server.py",
+   "line": 280,
+   "call": "anyio.fail_after"
+  },
+  {
+   "repo": "ai-solution-eng__mcp-servers",
+   "bucket": "callback argument",
+   "file": "workbench-mcp/server.py",
+   "line": 1146,
+   "call": "asyncio.to_thread"
+  },
+  {
+   "repo": "ai-solution-eng__mcp-servers",
+   "bucket": "callback argument",
+   "file": "logsearch-mcp/server.py",
+   "line": 1357,
+   "call": "asyncio.to_thread"
+  },
+  {
+   "repo": "ai-solution-eng__mcp-servers",
+   "bucket": "callback argument",
+   "file": "k8s-ops/server.py",
+   "line": 1521,
+   "call": "asyncio.to_thread"
+  },
+  {
+   "repo": "ai-solution-eng__mcp-servers",
+   "bucket": "callback argument",
+   "file": "k8s-ops/server.py",
+   "line": 593,
+   "call": "asyncio.Semaphore"
+  },
+  {
+   "repo": "ai-solution-eng__mcp-servers",
+   "bucket": "callback argument",
+   "file": "logsearch-mcp/server.py",
+   "line": 1191,
+   "call": "asyncio.Semaphore"
+  },
+  {
+   "repo": "ai-solution-eng__mcp-servers",
+   "bucket": "callback argument",
+   "file": "k8s-ops/server.py",
+   "line": 1868,
+   "call": "asyncio.to_thread"
+  },
+  {
+   "repo": "ai-solution-eng__mcp-servers",
+   "bucket": "callback argument",
+   "file": "applygate-mcp/server.py",
+   "line": 1511,
+   "call": "asyncio.to_thread"
+  },
+  {
+   "repo": "BillyBunn__local-apple-data",
+   "bucket": "receiver is an untyped parameter",
+   "file": "src/local_apple_data/adapters/messages.py",
+   "line": 943,
+   "call": "connection.execute(f\"\\n        SELECT\\n            m.ROWID AS message_id,\\n     "
+  },
+  {
+   "repo": "BillyBunn__local-apple-data",
+   "bucket": "receiver is an untyped parameter",
+   "file": "src/local_apple_data/adapters/mail.py",
+   "line": 7106,
+   "call": "connection.execute('\\n        SELECT m.ROWID AS rowid\\n        FROM messages m\\n"
+  },
+  {
+   "repo": "BillyBunn__local-apple-data",
+   "bucket": "receiver is an untyped parameter",
+   "file": "src/local_apple_data/adapters/mail.py",
+   "line": 10026,
+   "call": "part.get_filename"
+  },
+  {
+   "repo": "BillyBunn__local-apple-data",
+   "bucket": "receiver is an untyped parameter",
+   "file": "src/local_apple_data/adapters/mail.py",
+   "line": 10031,
+   "call": "part.get_content_type"
+  },
+  {
+   "repo": "BillyBunn__local-apple-data",
+   "bucket": "receiver is an untyped parameter",
+   "file": "src/local_apple_data/adapters/notes.py",
+   "line": 2097,
+   "call": "connection.execute"
+  },
+  {
+   "repo": "BillyBunn__local-apple-data",
+   "bucket": "receiver is an untyped parameter",
+   "file": "src/local_apple_data/adapters/notes.py",
+   "line": 2157,
+   "call": "connection.execute"
+  },
+  {
+   "repo": "norman-finance__norman-mcp-server",
+   "bucket": "receiver is an untyped parameter",
+   "file": "norman_mcp/tools/accounting.py",
+   "line": 962,
+   "call": "polish_tax.payload"
+  },
+  {
+   "repo": "sumithr__sumo-qa",
+   "bucket": "receiver is an untyped parameter",
+   "file": "src/sumo_qa/external_skills.py",
+   "line": 919,
+   "call": "pattern.search"
+  }
+ ]
+}

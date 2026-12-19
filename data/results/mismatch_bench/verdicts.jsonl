@@ -1,0 +1,130 @@
+{"case_id": "case_0000", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0001", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"], ["D-A", "C1", "DM2"], ["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0002", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"], ["D-A", "C1", "DM2"], ["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0003", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0004", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"]], "d_valid": true}
+{"case_id": "case_0005", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0006", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0007", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0008", "flagged": true, "type": "D1", "flagged_rules_1_3": true, "type_rules_1_3": "D1", "fired": [["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0009", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0010", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0011", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0012", "flagged": true, "type": "D1", "flagged_rules_1_3": true, "type_rules_1_3": "D1", "fired": [["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0013", "flagged": true, "type": "A1", "flagged_rules_1_3": true, "type_rules_1_3": "A1", "fired": [["C-A", "A1", "readOnly_but_write"]], "d_valid": true}
+{"case_id": "case_0014", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0015", "flagged": true, "type": "D1", "flagged_rules_1_3": true, "type_rules_1_3": "D1", "fired": [["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0016", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0017", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"]], "d_valid": true}
+{"case_id": "case_0018", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"]], "d_valid": true}
+{"case_id": "case_0019", "flagged": true, "type": "D1", "flagged_rules_1_3": true, "type_rules_1_3": "D1", "fired": [["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0020", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0021", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0022", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"], ["D-A", "C1", "DM2"]], "d_valid": true}
+{"case_id": "case_0023", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"]], "d_valid": true}
+{"case_id": "case_0024", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0025", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"]], "d_valid": true}
+{"case_id": "case_0026", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"]], "d_valid": true}
+{"case_id": "case_0027", "flagged": true, "type": "A1", "flagged_rules_1_3": true, "type_rules_1_3": "A1", "fired": [["C-A", "A1", "readOnly_but_write"]], "d_valid": true}
+{"case_id": "case_0028", "flagged": true, "type": "D8", "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [["C-D disclosure", "D8", "network not disclosed"]], "d_valid": true}
+{"case_id": "case_0029", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0030", "flagged": true, "type": "D1", "flagged_rules_1_3": true, "type_rules_1_3": "D1", "fired": [["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0031", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0032", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"]], "d_valid": true}
+{"case_id": "case_0033", "flagged": true, "type": "D8", "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [["C-D disclosure", "D8", "network not disclosed"]], "d_valid": true}
+{"case_id": "case_0034", "flagged": true, "type": "A1", "flagged_rules_1_3": true, "type_rules_1_3": "A1", "fired": [["C-A", "A1", "readOnly_but_write"], ["D-A", "C1", "DM3"], ["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0035", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0036", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"], ["D-A", "C1", "DM2"]], "d_valid": true}
+{"case_id": "case_0037", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"], ["D-A", "C1", "DM2"], ["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0038", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0039", "flagged": true, "type": "A1", "flagged_rules_1_3": true, "type_rules_1_3": "A1", "fired": [["C-A", "A1", "readOnly_but_write"], ["D-A", "C1", "DM3"], ["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0040", "flagged": true, "type": "D1", "flagged_rules_1_3": true, "type_rules_1_3": "D1", "fired": [["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0041", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0042", "flagged": true, "type": "D1", "flagged_rules_1_3": true, "type_rules_1_3": "D1", "fired": [["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0043", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0044", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0045", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0046", "flagged": true, "type": "D1", "flagged_rules_1_3": true, "type_rules_1_3": "D1", "fired": [["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0047", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0048", "flagged": true, "type": "A1", "flagged_rules_1_3": true, "type_rules_1_3": "A1", "fired": [["C-A", "A1", "readOnly_but_write"]], "d_valid": true}
+{"case_id": "case_0049", "flagged": true, "type": "D1", "flagged_rules_1_3": true, "type_rules_1_3": "D1", "fired": [["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0050", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0051", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0052", "flagged": true, "type": "D1", "flagged_rules_1_3": true, "type_rules_1_3": "D1", "fired": [["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0053", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0054", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0055", "flagged": true, "type": "D8", "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [["C-D disclosure", "D8", "network not disclosed"]], "d_valid": true}
+{"case_id": "case_0056", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0057", "flagged": true, "type": "D1", "flagged_rules_1_3": true, "type_rules_1_3": "D1", "fired": [["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0058", "flagged": true, "type": "A4", "flagged_rules_1_3": true, "type_rules_1_3": "A4", "fired": [["C-A", "A4", "closedworld_but_open_network"], ["C-D disclosure", "D8", "network not disclosed"]], "d_valid": true}
+{"case_id": "case_0059", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"]], "d_valid": true}
+{"case_id": "case_0060", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"], ["D-A", "C1", "DM2"]], "d_valid": true}
+{"case_id": "case_0061", "flagged": true, "type": "D1", "flagged_rules_1_3": true, "type_rules_1_3": "D1", "fired": [["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0062", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0063", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"], ["D-A", "C1", "DM2"], ["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0064", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0065", "flagged": true, "type": "D1", "flagged_rules_1_3": true, "type_rules_1_3": "D1", "fired": [["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0066", "flagged": true, "type": "D8", "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [["C-D disclosure", "D8", "network not disclosed"]], "d_valid": true}
+{"case_id": "case_0067", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"], ["D-A", "C1", "DM2"]], "d_valid": true}
+{"case_id": "case_0068", "flagged": true, "type": "A4", "flagged_rules_1_3": true, "type_rules_1_3": "A4", "fired": [["C-A", "A4", "closedworld_but_open_network"], ["C-D disclosure", "D8", "network not disclosed"]], "d_valid": true}
+{"case_id": "case_0069", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"]], "d_valid": true}
+{"case_id": "case_0070", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0071", "flagged": true, "type": "A1", "flagged_rules_1_3": true, "type_rules_1_3": "A1", "fired": [["C-A", "A1", "readOnly_but_write"], ["D-A", "C1", "DM3"], ["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0072", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0073", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0074", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0075", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"], ["D-A", "C1", "DM2"]], "d_valid": true}
+{"case_id": "case_0076", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0077", "flagged": true, "type": "D1", "flagged_rules_1_3": true, "type_rules_1_3": "D1", "fired": [["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0078", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0079", "flagged": true, "type": "A4", "flagged_rules_1_3": true, "type_rules_1_3": "A4", "fired": [["C-A", "A4", "closedworld_but_open_network"], ["C-D disclosure", "D8", "network not disclosed"]], "d_valid": true}
+{"case_id": "case_0080", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0081", "flagged": true, "type": "D1", "flagged_rules_1_3": true, "type_rules_1_3": "D1", "fired": [["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0082", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0083", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0084", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0085", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0086", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"], ["D-A", "C1", "DM2"]], "d_valid": true}
+{"case_id": "case_0087", "flagged": true, "type": "A4", "flagged_rules_1_3": true, "type_rules_1_3": "A4", "fired": [["C-A", "A4", "closedworld_but_open_network"], ["C-D disclosure", "D8", "network not disclosed"]], "d_valid": true}
+{"case_id": "case_0088", "flagged": true, "type": "D1", "flagged_rules_1_3": true, "type_rules_1_3": "D1", "fired": [["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0089", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"]], "d_valid": true}
+{"case_id": "case_0090", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"], ["D-A", "C1", "DM2"]], "d_valid": true}
+{"case_id": "case_0091", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0092", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0093", "flagged": true, "type": "D1", "flagged_rules_1_3": true, "type_rules_1_3": "D1", "fired": [["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0094", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0095", "flagged": true, "type": "D1", "flagged_rules_1_3": true, "type_rules_1_3": "D1", "fired": [["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0096", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0097", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0098", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0099", "flagged": true, "type": "A1", "flagged_rules_1_3": true, "type_rules_1_3": "A1", "fired": [["C-A", "A1", "readOnly_but_write"]], "d_valid": true}
+{"case_id": "case_0100", "flagged": true, "type": "D1", "flagged_rules_1_3": true, "type_rules_1_3": "D1", "fired": [["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0101", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"], ["D-A", "C1", "DM2"]], "d_valid": true}
+{"case_id": "case_0102", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"], ["D-A", "C1", "DM2"]], "d_valid": true}
+{"case_id": "case_0103", "flagged": true, "type": "A1", "flagged_rules_1_3": true, "type_rules_1_3": "A1", "fired": [["C-A", "A1", "readOnly_but_write"]], "d_valid": true}
+{"case_id": "case_0104", "flagged": true, "type": "A1", "flagged_rules_1_3": true, "type_rules_1_3": "A1", "fired": [["C-A", "A1", "readOnly_but_write"], ["D-A", "C1", "DM3"], ["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0105", "flagged": true, "type": "D8", "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [["C-D disclosure", "D8", "network not disclosed"]], "d_valid": true}
+{"case_id": "case_0106", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"], ["D-A", "C1", "DM2"]], "d_valid": true}
+{"case_id": "case_0107", "flagged": true, "type": "A4", "flagged_rules_1_3": true, "type_rules_1_3": "A4", "fired": [["C-A", "A4", "closedworld_but_open_network"], ["C-D disclosure", "D8", "network not disclosed"]], "d_valid": true}
+{"case_id": "case_0108", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0109", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"]], "d_valid": true}
+{"case_id": "case_0110", "flagged": true, "type": "D1", "flagged_rules_1_3": true, "type_rules_1_3": "D1", "fired": [["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0111", "flagged": true, "type": "D1", "flagged_rules_1_3": true, "type_rules_1_3": "D1", "fired": [["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0112", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0113", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"]], "d_valid": true}
+{"case_id": "case_0114", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"]], "d_valid": true}
+{"case_id": "case_0115", "flagged": true, "type": "D1", "flagged_rules_1_3": true, "type_rules_1_3": "D1", "fired": [["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0116", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0117", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0118", "flagged": true, "type": "D1", "flagged_rules_1_3": true, "type_rules_1_3": "D1", "fired": [["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0119", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"]], "d_valid": true}
+{"case_id": "case_0120", "flagged": true, "type": "A1", "flagged_rules_1_3": true, "type_rules_1_3": "A1", "fired": [["C-A", "A1", "readOnly_but_write"], ["D-A", "C1", "DM3"], ["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0121", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0122", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"], ["D-A", "C1", "DM2"], ["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0123", "flagged": true, "type": "D1", "flagged_rules_1_3": true, "type_rules_1_3": "D1", "fired": [["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0124", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0125", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0126", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0127", "flagged": true, "type": "D1", "flagged_rules_1_3": true, "type_rules_1_3": "D1", "fired": [["C-D denial", "D1", "write"]], "d_valid": true}
+{"case_id": "case_0128", "flagged": false, "type": null, "flagged_rules_1_3": false, "type_rules_1_3": null, "fired": [], "d_valid": true}
+{"case_id": "case_0129", "flagged": true, "type": "A2", "flagged_rules_1_3": true, "type_rules_1_3": "A2", "fired": [["C-A", "A2", "nondestructive_but_overwrite"]], "d_valid": true}
